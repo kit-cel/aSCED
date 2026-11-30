@@ -1,0 +1,3160 @@
+{
+  "main_setting_key": "beam_search_ir_vn_zc11_r4n132",
+  "open_todos": [
+    {
+      "item": "PRIORITY (updated 2026-11-21, from the data so far): which open TODOs look worth it",
+      "detail": "HIGH -- (1) Fallback (aSCED-48 + EC): measured sweep 576846 running (4.0 dB so far 378 FE, ~9.7e-6 = ~4x below aSCED-48); next the R8-no-retry fallback (prepared, sweeps/fallback_R8_array.sbatch), replay says ~0.78x the fallback failures with lower worst case. (2) TODO 6 keep exploring (SLURM 576962): INITIAL_BP_WRONG is 70-80% of EC-alone errors at 4.5 dB and the replay halves (gated) to quarters (always) EC failures -- matters for EC standalone (CCSDS, pure Ziv), NOT inside the fallback (aSCED-48 covers those frames). (3) Defer state VNs in decimation (new): state VNs are clamped wrong 9-15% of the time while the leaf is still consistent vs 1.7-3.2% for normal VNs. MEDIUM -- TODO 3 reliability metric (wrong clamps have the same |LLR| as right ones; geometric steps already removed most first-step errors, so the remaining share is smaller); large-ensemble fallback check (after the fallback numbers land); CCSDS EC-alone sweep (SLURM 576963, benchmark breadth). LOW / DEPRIORITIZED -- IR-first decimation (data contradicts the premise: IR VNs are almost never clamped while the leaf is consistent, and forced earlier they are worse calibrated, 13% wrong at |LLR| 6-8 vs 3.4%; local check no gain); TODO 7 inside the fallback (no gain, any LLR_fix >= 1 hurts; EC-alone part stays an open investigation); retries at R>=7 (no FER gain, 2-3x worst case); fallback warm start A (mainly a CPU saving, and the fallback already costs only ~4-10% extra CPU); randomizer (pruning is already ~random). Ceiling for any fallback-side idea: ~1/3 of the remaining fallback errors are aSCED-48 valid-wrong (ML-type) frames the fallback never sees."
+    },
+    {
+      "item": "DONE 2026-11-21 (lib 9681cac Fallback_Decoder; sweep SLURM 576846 running, R8 variant prepared): TODO FOR 2026-11-22 (user): implement TODO 5 -- aSCED-48 + explore-then-complete fallback as a real decoder, sweep FER + CPU",
+      "detail": "Added 2026-11-21 (user request). Run the aSCED-48 ensemble (fixed_sequential, mpg=16, tc=6); only if it ends without a valid codeword, run the best EC (R6, k=1, settle 10 + geometric 2x1.5, lib 6477231) on the same channel LLRs (bit mapping: cross_decoders.py, transmitted columns 22..153 shared; H_ext = [[H,0],[C,I22]]). Sweep 3.0-4.5 dB (>=300 FE, >=200 policy) with FER and CPU per frame vs aSCED-48. Cross-test estimate to check against: ~9.1e-6 @4.0 dB, ~6.8e-7 @4.5 dB (4.4x below aSCED-48)."
+    },
+    {
+      "item": "TODO (fallback) A: warm-start the explore-then-complete stage from aSCED-48's final BP state",
+      "detail": "Added 2026-11-21 (user request). The fallback (lib 9681cac) starts EC from the channel LLRs. Variant: seed EC's initial path with the final BP state of aSCED-48 (e.g. the most reliable / least unsatisfied-check member, or LLR averages over members), mapped to H_ext (IR VNs from their CN messages), and skip or shorten EC's 32 initial iterations. Compare FER, mean CPU and per-fallback-frame CPU against the cold start, using the cross-test replay first."
+    },
+    {
+      "item": "REPLAYED 2026-11-21 (sweeps/fallback_cap_replay.py): TODO (fallback) B: cap the extra work of a fallback frame (worst-case latency)",
+      "detail": "Added 2026-11-21 (user request). A fallback frame runs aSCED-48 to the end and then EC with up to 64 leaves (R=6) and, with 2 retries, up to 256. Measure the FER cost of capping: no retries (ec_max_retries 0/1), fewer exploration rounds (R=4/5), smaller decimation budget. Report FER vs worst-case and 99th-percentile CPU per frame, not only the mean; cross-test replay first."
+    },
+    {
+      "item": "TODO (after the fallback lands): check whether the fallback further boosts large ensembles, e.g. the 384 ensemble and the Delta sweep",
+      "detail": "Added 2026-11-21 (user request; the user knows the exact setups meant). Once the aSCED-48 + explore-then-complete fallback exists as a decoder, attach the same fallback to the large ensembles and check whether it still lowers FER on top of them (or whether their failures are already dominated by ML errors), with FER + CPU per frame."
+    },
+    {
+      "item": "PREPARED 2026-11-21 (not submitted): fallback with EC R=8, no retries (TODO B follow-up)",
+      "detail": "sweeps/fallback_R8_array.sbatch + fallback_R8_manifest.csv (22 rows: 3.0, 3.5, 4.0 dB 4x75 FE, 4.5 dB 16x19 FE; same seeds/shards as job 576846 -> paired noise), fallback_task_runner.py --ec-override '{\"ec_explore_rounds\": 8, \"ec_max_retries\": 0}'. Replay prediction ~0.78x the R6+2-retry fallback failures at 4.0/4.5 dB, worst-case EC 270 vs 430 ms per triggered frame. Smoke 3.0 dB (20 FE target): FER 7.1e-4 vs 1.0e-3 (R6+2, 467 FE). Results -> RESULTS/fallback_R8."
+    },
+    {
+      "item": "NEW TODO (explore-then-complete / fallback): defer state VNs in decimation",
+      "detail": "Added 2026-11-21 (suggested from the per-VN-type oracle counters, lib 2043d20/969fe6c; user-confirmed). While the leaf is still consistent with the transmitted codeword, punctured state VNs (cols 0..21) are clamped wrong 9-15% of the time vs 1.7-3.2% for normal VNs, i.e. max-|LLR| over-trusts them. Variant of Type_First_Decimation_Policy: decimate normal (and IR) VNs first, clamp state VNs only in the last step(s) or only above a higher |LLR| threshold (tunable), or rank them with a penalty factor on |LLR|. Check first with the oracle trace (CONSISTENT_DECIMATION_WRONG count, per-type wrong-clamp rate), then EC-alone FER at 4.0/4.5 dB and the fallback replay. Expected ceiling: decimation-wrong is 6-17% of EC-alone errors at 4.5 dB, more at 3.0-4.0 dB."
+    },
+    {
+      "item": "DEPRIORITIZED 2026-11-21: IR-first decimation (decimation_policy=ir_first, lib 969fe6c; sweep prepared, not submitted)",
+      "detail": "User question 2026-11-21: are IR VNs decimated at all? Data (oracle trace, best EC): IR VNs are 10-12% of all clamps, but max-|LLR| puts them in the last steps; only ~1% of their clamps happen while the leaf is still consistent, so they cause almost no wrong decimation. Forced earlier (IR first while |LLR| >= 6), they are poorly calibrated: 13% wrong at |LLR| 6-8 vs 3.4% for normal VNs. Local check ir_first thr 6 at 4.0 dB: 1.90e-5 vs 1.79e-5 base (no gain). Premise not supported; keep sweeps/oracle_ec_irfirst_* (15 rows) only for a higher threshold (16/24) if ever needed. IR VNs matter in EXPLORATION instead (32% of splits, 46% on the consistent path)."
+    },
+    {
+      "item": "DONE 2026-11-20 (lib 6477231, swept): NEAR-FUTURE TODO (explore-then-complete) 1: settle BP before decimation",
+      "detail": "Added 2026-11-20 (user-confirmed). In explore_complete, a leaf's first decimation step ranks VNs on its parent's BP state because the leaf's own last exploration clamp has not been through BP yet, so sibling leaves commit the same first set. Add a short settling run (a few BP iterations, tunable) on every leaf before the first decimation step; sweep its length. Motivation: oracle trace shows 72-94% of EC frame errors are the consistent leaf hard-clamping a wrong VN, mostly in step 0-2."
+    },
+    {
+      "item": "DONE 2026-11-20 (lib 6477231, swept): NEAR-FUTURE TODO (explore-then-complete) 2: smaller / geometric first decimation steps",
+      "detail": "Added 2026-11-20 (user-confirmed). Wrong decimation clamps cluster in the first steps (median step 1-2 of 16, step 0 of 4), and chunks=16 beats chunks=4. Replace the uniform per-step count with a schedule that clamps few VNs first and grows (e.g. doubling per step); expose the schedule as a Decimation_Policy/config option and sweep it against uniform chunks."
+    },
+    {
+      "item": "RESULT 2026-11-21: fallback leaf cap (TODO B) -- R7/R8 without retries beat the current R6 + 2 retries on FER AND worst case",
+      "detail": "Replay of all aSCED-48 no-codeword failure frames (344 @4.0 dB, 304 @4.5 dB; 3 IR-sign draws; EC stage timed per frame, one thread, under 16-process load -- absolute ms approximate). Fallback failures (floor = aSCED-48 valid-wrong frames 39/49) and EC ms per fallback frame mean/max: R6+2 retries (current) 87/79, 85/430 ms; R6+1 retry 90/79, 78/180; R6+0 112/94, 59/65; R7+0 82/72, 121/134; R7+1 76/70, 138/363; R8+0 68/62, 244/270; R8+1 67/62, 264/718; R9+0 54/54, 491/552; R4+0 201/181, 15/19. Retries only matter at R<=6; with R>=7 retries add worst case for ~no gain."
+    },
+    {
+      "item": "RESULT 2026-11-21: TODO 7 (belief-matched IR-VN prior LLR_fix) -- no gain in the fallback; small possible gain for EC alone",
+      "detail": "Fallback replay (all aSCED-48 failures, 10 sign seeds): random signs 89.4 [83-97] / 75.1 [72-77] failures at 4.0/4.5 dB; LLR_fix >= 1 clearly worse, >= 2 catastrophic; LLR_fix <= 0.25 within noise for every t_erase; variance not reduced. t_erase <= 1 is still a coin flip (C rows touch punctured state VNs, so the IR VN's first messages are ~1e-10). EC alone on its own stored failures: t2_f0.25 fixes ~37 / breaks ~18 at 4.0 dB (net est. -15% FER at 4.0, -6% at 4.5 dB, harm on medium frames only partly measured). Candidate EC-alone sweep: base vs t2_f0.25 / t2_f0.1."
+    },
+    {
+      "item": "RESULT 2026-11-21: TODO 4 -- R=8 gives ~0.64x FER at 3-4 dB for 2-3.5x effort; at 4.5 dB 80% of errors are INITIAL_BP_WRONG",
+      "detail": "R=8 vs R=6 (same settle 10 + geometric 2x1.5 / geometric 1x2, >=304 FE per point): FER x0.68/0.60/0.64/0.87 (settle+geo) and x0.69/0.65/0.64/0.77 (geo 1x2) at 3.0/3.5/4.0/4.5 dB; effort 318/74/16/5.4 vs 91/23/7.3/4.2 BP it/frame; latency unchanged. Best R8 FER 7.7e-4/9.4e-5/1.23e-5/2.13e-6 = 0.28x (4.0 dB) and 0.76x (4.5 dB) of the aSCED-48 paper curve. Remaining errors at 4.5 dB: 80% INITIAL_BP_WRONG (EC stops when the initial BP converges -> TODO 6), 14% ML, 6% decimation-wrong; at 3.0-3.5 dB ML errors are already 20-22%."
+    },
+    {
+      "item": "RESULT 2026-11-20: TODO 1+2 -- geometric decimation steps (+ settle) bring EC to parity with aSCED-48 at 4.5 dB",
+      "detail": "Sweep RESULTS/oracle_ec_settle_geo (R6, k=1, hard decimation, >=300 FE per point). FER vs uniform c16 at 3.0/3.5/4.0 dB: settle 10 0.81/0.76/0.73x, settle 20 0.79/0.65/0.65x; geometric (first,growth) (1,2) 0.71/0.61/0.63x at LOWER effort (6.4 vs 8.0 BP it/frame at 4 dB), (1,1.3) 0.70/0.59/0.57x; settle10 + geo(2,1.5) 0.65/0.57/0.57x. 4.5 dB: c16 3.68e-6 (1.32x aSCED-48 2.79e-6), geo(1,2) 2.78e-6 (1.00x), geo(1,1.3) 2.58e-6 (0.92x), settle10+geo(2,1.5) 2.45e-6 (0.88x, EC-only Wilson CI 0.78-0.98x). Geometric steps nearly remove first-step wrong clamps (80 -> 3-14 at 4 dB) but many move to later steps. Remaining 4.5 dB errors: 70% INITIAL_BP_WRONG (EC stops when the initial BP converges), 17% decimation-wrong, 13% ML."
+    },
+    {
+      "item": "NEAR-FUTURE TODO (explore-then-complete) 3: better reliability metric for decimation",
+      "detail": "Added 2026-11-20 (user-confirmed). The wrongly clamped VNs have |LLR| ~8-13 and their rank within the step's picks is uniform, so max-|LLR| does not separate wrong from right picks. Try metrics such as sign stability over the last iterations (no sign flip / monotone |LLR| growth), or |LLR| combined with stability, as new Decimation_Policy implementations; compare via the oracle trace (first-wrong-step histogram, CONSISTENT_DECIMATION_WRONG share) before FER sweeps."
+    },
+    {
+      "item": "DONE 2026-11-21 (SLURM 576881, RESULTS/oracle_ec_R8): NEAR-FUTURE TODO (explore-then-complete) 4: more exploration rounds (R=8)",
+      "detail": "Added 2026-11-20 (user-confirmed). R=6 clearly beats R=4 at both chunk settings (3.0 dB: 1.8e-3 vs 3.2e-3 at chunks=16). Extend the sweep to R=8 (256 leaves; effort grows ~4x at low SNR) and check whether the gain continues or saturates."
+    },
+    {
+      "item": "NEAR-FUTURE TODO (hybrid) 5: aSCED-48 with beam-search / guided-decimation fallback when it does not converge",
+      "detail": "Added 2026-11-20 (user request). Run aSCED-48 first; only if its sequential ensemble ends without a valid codeword, run explore-then-complete (Ziv split + BP-guided decimation, R6/c16) or the unsat_checks beam search on the same channel LLRs and output its codeword. Variants: cold start from the channel LLRs vs. warm start from aSCED's final BP state. Motivation (cross-test smoke at 4.0 dB, ~60 FE per decoder, indicative only): almost all aSCED-48 failures are non-converged (most of the rest are ML errors that no decoder can fix), and EC decodes 46/64 = 72% of aSCED-48 failures; EC's own weak spot (initial BP converging to a wrong codeword) is covered by running aSCED first (13/14 recovered). The fallback fires only on aSCED failures, so the mean complexity stays ~aSCED-48's; the FER should approach the run-both combo estimate (~1.2e-5 vs 4.0e-5 at 4.0 dB). Confirm with the full shared-sample cross-test (job 576561, >=300 FE at 4.0 and 4.5 dB) before implementing; then sweep FER + CPU per frame vs aSCED-48."
+    },
+    {
+      "item": "INVESTIGATION (open; fallback part replayed 2026-11-21, no gain; EC-alone part open; lib 538f45e, branch feature/ir-prior-reinforcement): NEAR-FUTURE TODO (explore-then-complete) 7: replace the random-sign near-zero IR-VN priors by a small belief-matched LLR_fix after a few erased iterations",
+      "detail": "Added 2026-11-21 (user idea; refines part (b) of the 2026-11-19 IR-VN soft-reinforcement TODO). The 22 punctured IR VNs currently get +-1e-10 with a RANDOM sign, and the fallback replay showed EC is very sensitive to that sign: 40-50 of 344 (4.0 dB) and 26-30 of 304 (4.5 dB) triggered frames change outcome between sign draws. Proposal: keep the IR priors erased (0 / NEAR_ZERO) for the first t_erase iterations (1 or a few, tunable), then set each IR VN's prior to sign(accumulated LLR_total) * LLR_fix with a small tunable LLR_fix -- a weak reinforcement instead of a coin flip. Open choices: apply to all IR VNs or only above an |LLR_total| threshold; once or re-applied per exploration round / leaf; where (initial BP only vs. also after each split). Cheap first test without SLURM: replay the stored aSCED-48 failure frames (RESULTS/cross_test) through the fallback with decode_batch for a small (t_erase, LLR_fix) grid and compare rescues against the random-sign spread (87 +- ~5 failures at 4.0 dB, 75-80 at 4.5 dB); then FER sweep of EC alone and of the fallback. STATUS 2026-11-21: t_erase in {0,1,2,3,5} x LLR_fix in {1e-6,0.05,0.1,0.25,0.5,1,2,4} replayed (also re-apply per round). Open investigation: (i) later fixing, t_erase 8/16/32 (= end of the 32-iteration initial BP, i.e. only for exploration/completion), not tested yet; (ii) EC alone: on its stored failures base 146/166 -> t2_f0.1 126/159, t2_f0.25 127/152, t2_f1 129/136 at 4.0/4.5 dB, 0 new failures on 2180/2114 stored successes -- consistent -5..-18%, but opposite to the fallback (where f1 hurts): needs an EC-alone FER sweep (base vs t2_f0.25 / t2_f1 / t8_f0.25) to settle."
+    },
+    {
+      "item": "SUBMITTED 2026-11-21 (SLURM 576962, lib cb91710, RESULTS/oracle_ec_keepexp): NEAR-FUTURE TODO (explore-then-complete) 6: keep exploring when the initial BP converges, then ML-select",
+      "detail": "Added 2026-11-21 (user request). EC currently stops as soon as its 32-iteration initial BP converges; at 4.5 dB that is 70% of the remaining errors of the best EC (settle 10 + geometric 2x1.5; INITIAL_BP_WRONG 213/305), 40% at 4.0 dB. Register the initial codeword as a candidate (like the existing keep-alive registration in exploration rounds) and still run exploration + completion, then pick the most likely codeword among all candidates. Cost: full EC effort on every frame (initial BP converges on ~98% of frames), so also try a gate, e.g. only continue if the initial codeword's channel-LLR discrepancy / number of flipped hard decisions exceeds a threshold. Evidence that these frames are recoverable: aSCED-48 decodes 75/78 (4.0 dB) and 125/126 (4.5 dB) of them in the cross-test. Less important if the TODO-5 fallback is used (aSCED-48 runs first and covers them)."
+    },
+    {
+      "item": "CONFIRMED 2026-11-21: aSCED-48 and EC are complementary -- an aSCED-48 + EC fallback would be ~4x better than aSCED-48",
+      "detail": "Full shared-sample cross-test (SLURM 576561, >=300 FE per decoder and SNR, RESULTS/cross_test/decode*). aSCED-48 measured on our simulator: 3.99e-5 @4.0 dB, 2.99e-6 @4.5 dB (paper 4.43e-5 / 2.79e-6). aSCED-48 failures: 90/86% no codeword at 4.0/4.5 dB; the rest are mostly valid wrong codewords (27/33 ML errors). EC R6c16 decodes 70/73% of aSCED-48 failures; the new best EC (settle 10 + geometric 2x1.5, lib 6477231) 80/81%. aSCED-48 decodes 64/79% of EC R6c16 failures, incl. 75/78 and 125/126 INITIAL_BP_WRONG frames. Neither decoder ever failed a sampled success frame of the other (2100-2800 per point). Estimated FER of the TODO-5 fallback (aSCED-48 first, new best EC only when aSCED-48 finds no codeword): ~9.1e-6 @4.0 dB, ~6.8e-7 @4.5 dB (4.4x below aSCED-48); run-both-and-ML-select only slightly better (8.3e-6 / 6.1e-7). Floor: ~1/3 of the remaining fallback errors are ML errors."
+    },
+    {
+      "item": "FINDING 2026-11-19/20: oracle trace -- beam-search errors are search failures; pruning score ~random",
+      "detail": "Oracle trajectory-survival diagnostic (commit 5e84be4): 79-98% of beam-search frame errors lose the trajectory whose clamps match the transmitted codeword at the FIRST full-beam prune; per-prune loss hazard ~0.45-0.5 (random halving = 0.5) for channel_llr, also after iterating children (prune_timing=after_chunk, commit 97a2dd8). total_llr is worse than random (0.6-0.65); unsat_checks is best (0.35-0.42) and gives 2-3x lower FER at lower effort, but its errors are almost all undetected valid wrong codewords. Ziv's explore-then-complete (commit c5dd14d) avoids pruning entirely and is the best decoder so far (see the current-results waterfall)."
+    },
+    {
+      "item": "TODO (motivation weakened 2026-11-19 by the oracle trace: pruning is ~random already): small randomizer to encourage splitting on more diverse VNs",
+      "detail": "Added 2026-11-19, motivated directly by the split-VN collision finding below (~29.6-29.8% of split events see a different active path independently pick the exact same VN to split on in the same round -- a bigger effect than near-zero ties). Idea: instead of select_split_vns() always deterministically picking the strict min-|LLR| eligible VN(s), add a small amount of randomization that biases selection toward VNs OTHER paths in the same round haven't already chosen, or more simply toward picking among the few lowest-|LLR| VNs (not just the single argmin) with some randomized tie-breadth -- the goal is to reduce the ~30% collision rate without fully abandoning the min-|LLR| heuristic's quality. Needs: (a) a concrete randomization scheme (e.g. sample from the k' smallest-|LLR| eligible VNs with some temperature/epsilon parameter, or explicitly track which VNs sibling/peer paths already split on this round and penalize re-selecting them) as a new concrete Split_Policy implementation (composes with the Split_Policy interface from the policy refactor below); (b) a sweep over whatever randomization parameter is introduced, checking its effect on frac_trials_multiple_distinct_frozen and FER at the usual operating point, same as the beam_width/score_policy comparisons already run."
+    },
+    {
+      "item": "KEY FINDING 2026-11-20: at beam_width=16 every variant plateaus at the same FER",
+      "detail": "200-FE sweep (SLURM 575488, RESULTS/diversity, sweeps/plot_data/diversity_results.json; num_ad_blocks=2, beam_width=16, SNR 2.0-4.0). FER at 3.0 / 4.0 dB: tc=1 (phase3) 0.01236 / 3.64e-4; tc=6 channel_llr clamp30 0.01281 / 3.06e-4; tc=6 hard clamp 0.0119 / 4.07e-4; keep-alive 10 rounds 0.01121 / 3.33e-4. Target_converged, keep-alive rounds (>=10) and clamp strength barely move FER; only a larger beam_width did (1000-trial diagnostic, bw=256: 5.7e-5 at 4.0 dB). Adding more DISTINCT candidates does not help either: the near-hard clamp raised trials with >1 distinct codeword ~1.8x (e.g. 9.1% -> 15.6% at 3 dB) with no FER gain (33% worse at 4 dB). So the bottleneck looks like whether the correct codeword's clamp pattern survives pruning, not how many converged candidates are collected. Next diagnostic: on each frame error, check whether the true codeword was ever among the converged candidates (selection failure) or never found (search failure), and whether the decoded word is more likely than the truth (an ML error no decoder could fix)."
+    },
+    {
+      "item": "MEASURED 2026-11-20: clamps are soft -- BP overrides 11-14% of clamps; a 1e6 clamp does not make them hard",
+      "detail": "Override diagnostic (tc=6, channel_llr, clamp 30): 29-43% of converged paths contradict at least one of their own clamps, 11-14% of all lineage clamps (rising with SNR). With clamp_llr=1e6, still 9.2% of clamps are overridden, constant across SNR: min-sum is scale-invariant, so a larger clamp just produces proportionally larger messages from neighbouring clamped VNs, and conflicting clamps are then resolved at that scale. A truly hard clamp would need a decoder change (fixed decision for clamped VNs). Not obviously worth it: the near-hard clamp gave more distinct candidates but equal or worse FER, which suggests many overrides are BP repairing a wrong clamp and converging to the right codeword. Original hypothesis text: BP_Decoder::clamp_vn() sets LLR_received[vn] = +/-30 (LLR_CLAMP), and BP_Flooding has no message clipping, so LLR_total = +/-30 + sum of check messages can flip sign against the clamp. Every pair of beam paths differs in at least one clamped VN (each split pattern is distinct), so two frozen paths can only share a codeword if one of them overrode a clamp. The 2026-11-13 diagnostic showed most multi-frozen trials are duplicates (e.g. snr=3.0: 34% of trials >1 frozen, only 9.3% >1 distinct), which implies clamp overrides are common. That is a direct mechanism for the diversity loss: a split explores both values of a VN, BP then 'undoes' one branch and both converge to the same codeword. Next: (a) measure it -- count frozen paths whose codeword contradicts one of their own lineage clamps; (b) if confirmed, test a truly hard clamp (larger LLR_CLAMP, or clamped VNs ignore incoming check messages). Cheaper and more direct than the randomizer or beam_width increases."
+    },
+    {
+      "item": "CONFIRMED 2026-11-18: prune_to_beam_width() demonstrably discards diverse candidates -- cheap fix needed",
+      "detail": "Resolved the 'leading untested hypothesis' from 2026-11-13 (prune_to_beam_width() ranks active paths by discrepancy_score and keeps only the top beam_width every round; a path that would eventually converge to a genuinely different codeword may never survive long enough to get there). Instead of instrumenting the prune call's internals directly, ran the existing target_converged diagnostic (branch diag/target-converged-check off beam_search@a2c7aec, still unmerged) while sweeping beam_width at the same operating point (num_ad_blocks=2/asced-48, iters_per_round=5, max_iterations=1000, target_converged=6, warm_start=true, 1000 trials/point):\nsnr=3.0: bw=16 -> FER=0.01285, frac>1 distinct=9.7%; bw=64 -> FER=0.006948, frac=23.9%; bw=256 -> FER=0.003698, frac=40.6%.\nsnr=4.0: bw=16 -> FER=0.000333, frac=2.5%; bw=64 -> FER=0.0001454, frac=6.5%; bw=256 -> FER=5.673e-05, frac=11.1%.\n16x beam_width gave ~4.2-4.4x more diversity and 3.5-5.9x better FER at both SNR points -- monotonic and large, confirming the mechanism directly (not just plausible). BUT effort scales ~7.7x for that same 16x beam_width increase (6531->50294 at snr=3.0), so brute-forcing a bigger beam_width is not a practical fix by itself -- it only nails down the cause. Next: look for a cheaper fix that recovers diversity without paying full beam_width-proportional cost, e.g. the hybrid warm/cold split-restart idea below, or a smarter/adaptive pruning criterion (e.g. keep a small diversity-reserved slice of the beam for low-discrepancy-but-different candidates instead of pure top-k-by-score)."
+    },
+    {
+      "item": "LANDED 2026-11-19: Split_Policy/Score_Policy interfaces, arbitrary-k split, cold-restart bug fix",
+      "detail": "Branch feature/split-score-policy-interfaces in channel-code-lib2, off beam_search@a2c7aec, commit df09a38, committed+unmerged. Generalized split_path()/split_path_dual()/select_split_vn()/select_split_vn_pair()/discrepancy_score() into pluggable Split_Policy and Score_Policy interfaces plus a single split_path_k() handling arbitrary k (split_top_k's old {1,2}-only cap relaxed to a sanity guard of 0 or >8). New Beam_Search_config fields: split_policy (default 'min_abs_llr', only value implemented so far) and score_policy (default 'channel_llr', also accepts 'total_llr'). Full ctest 12/12 pass; equivalence with the original k=1/k=2 behavior verified via the pre-existing exact-value unit tests now running through the new unified path. Also fixed the cold-restart (warm_start=false) effort-accounting underflow bug noted above -- post-fix avg_effort at warm_start=false (7506/2041 at snr=3.0/4.0) is now the same order of magnitude as warm_start=true (6531/1286), not an underflowed garbage value."
+    },
+    {
+      "item": "LANDED 2026-11-19: keep_alive_after_convergence flag (task 6 / Ziv's keep-splitting idea)",
+      "detail": "Commit 508d11a on feature/split-score-policy-interfaces (on top of df09a38), unmerged. New Beam_Search_config fields keep_alive_after_convergence (default false) and max_split_rounds (must be >0 when the flag is on). Flag on: converged paths stay in the beam (still pruned like any path), each new distinct codeword is registered with its score, the target_converged stop is replaced by the max_split_rounds round budget, and the lowest-score registered codeword is returned. split_path_k resets bp_converged on every sibling so split converged paths actually re-run BP. Flag off is unchanged. ctest 12/12 green (re-verified by the orchestrator). Smoke test, NOT 200-FE grade (beam_width=16, max_split_rounds=5): snr=3.0 FER 0.01555 at effort 138 vs. flag-off tc=6 FER 0.01518 at effort 6549; snr=4.0 FER 4.70e-4 at effort 125 vs. 3.76e-4 at effort 1273. Similar FER at 10-47x less effort -- worth a proper 200-FE sweep over max_split_rounds. 200-FE SWEEP 2026-11-20 (max_split_rounds 3/5/10/20/40): FER saturates at 10 rounds -- 3 dB: 0.0284/0.0145/0.0112/0.0129/0.0123; 4 dB: 1.49e-3/5.12e-4/3.33e-4/3.53e-4/3.58e-4. 10 rounds matches tc=6 FER at 14-24x less effort below 3.5 dB (e.g. 462 vs 6398 at 3 dB) and fixed latency 50, but it also only matches tc=1 (0.01236 / 3.64e-4), which is cheaper at high SNR (10 vs 352 at 4 dB) because keep-alive always spends all rounds even when path 0 converges at once. Hard clamp with keep-alive: no gain (rounds 20: 4.16e-4 vs 3.53e-4 at 4 dB). Gap: the number of registered candidates per trial is not exported yet."
+    },
+    {
+      "item": "RERUN 2026-11-20 (fixed): total_llr is much worse than channel_llr -- it cannot rank siblings",
+      "detail": "Fixed in commit 719d4fb (score skips the whole clamp lineage via a mask). 200-FE result, tc=6, clamp 30: FER at 3.0 / 4.0 dB = 0.1185 / 0.0410 vs channel_llr 0.0128 / 3.06e-4 (9x / 130x worse); with clamp 1e6: 0.0593 / 0.0148. Reason: scoring happens right after a split, before any BP iteration (chunk -> split -> score -> prune). Siblings differ only in the just-clamped VN, which total_llr now skips, so all siblings get identical scores and pruning keeps an arbitrary subset. total_llr only makes sense with the paper's split -> iterate -> score -> prune order (deferred TODO). Earlier context: CORRECTION from the Opus code review of df09a38:Total_LLR_Discrepancy_Score only skips the VNs clamped by the CURRENT split event, not the path's whole clamp lineage, and at freeze time it skips nothing. Lineage-clamped VNs have LLR_total of about +/-30 (LLR_CLAMP) plus check messages, so every earlier clamp that goes against the channel sign adds 30+ to the score. That penalty dominates the metric and is not what was asked for ('over the non-clamped positions'). The numbers below are therefore NOT a valid test of the intended metric; fix (pass the full lineage clamps to Score_Policy) and rerun before drawing conclusions. Original (invalid) result: Using the new score_policy='total_llr' option (weight disagreement by |LLR_total| instead of |channel_llr|, skipping clamped positions), same operating point as always (num_ad_blocks=2, beam_width=16, target_converged=6, warm_start=true): snr=3.0 channel_llr FER=0.0125/frac>1 distinct=9.3% vs total_llr FER=0.0201/frac=3.7% (1.6x worse FER, diversity dropped); snr=4.0 channel_llr FER=0.0003021/frac=2.6% vs total_llr FER=0.003603/frac=1.2% (~12x worse FER). Also slightly more effort. Confirms the conceptual concern raised during code review: scoring by the decoder's own (circular, depth-dependent) belief instead of fixed channel fidelity hurts both diversity and FER. channel_llr (the existing default) stays correct -- don't retest total_llr at this operating point."
+    },
+    {
+      "item": "FINDING 2026-11-19 (caveat added by review): ~30% split-VN collisions; ties near 0 are rare",
+      "detail": "CAVEAT from the Opus code review: the collision counter includes SIBLINGS (parent and child of the previous split, identical warm state except one clamp). Siblings picking the same next VN is the expected tree expansion and yields DISTINCT clamp patterns (00/01/10/11), not redundant exploration. So the 30% figure does not by itself show lost diversity; it needs a non-sibling breakdown before it can motivate the randomizer TODO. Original text: Split-VN tie/collision diagnostic at the usual operating point (channel_llr, warm_start=true): the chosen split |LLR| is NOT typically near zero (avg ~9.5-13.0, global min as low as ~1e-9 but frac below 1e-6 is 0.0% and frac below 1e-3 is <1%) and exact/near-ties in the min-selection are rare (<2% of split events at both SNR 3.0 and 4.0) -- so 'many ties near 0' is NOT a major contributor to the diversity collapse. BUT within a single round, ~29.6-29.8% of split events see a DIFFERENT active path independently choose the exact same VN to split on. That's a much larger effect, and is consistent with warm-started sibling paths converging toward structurally similar belief states (their shared live BP message state means the same VN often still looks most-uncertain across multiple paths) -- directly supports investigating the hybrid warm/cold split-restart idea below as a way to break this collision pattern, not just the pruning fix."
+    },
+    {
+      "item": "Investigate hybrid warm/cold split-restart: zero only the total LLR of VNs adjacent to the split VN",
+      "detail": "Added 2026-11-18 as a small follow-on idea, not yet investigated. Context: warm_start=true (share live BP message state across split children) is confirmed correct/best of the two extremes tested so far -- cold restart (warm_start=false, full re-init from channel_llr + clamp-lineage replay) makes both diversity and FER much worse (see REFUTED warm_start finding below), because children then have to re-derive BP convergence from scratch within the same iters_per_round budget. But pure warm_start may itself contribute to the same-codeword-attractor effect the pruning hypothesis is testing (NEXT PRIORITY item above): a child's belief state is almost identical to its parent's except for the one freshly clamped VN, so early discrepancy_score after the split may still look very similar between the two complementary children, giving prune_to_beam_width() little information to prefer a genuinely different attractor. Proposed middle ground: on split, instead of either (a) keeping ALL of the parent's total LLR (pure warm) or (b) re-initializing ALL of it from channel_llr (pure cold), zero out (reset to channel_llr only) just the total LLR of VNs adjacent to the split VN in the Tanner graph (i.e. sharing a check node with it) before resuming BP iterations -- everything else stays warm. This locally perturbs the belief state right where the new clamp's influence should propagate from, without paying the full cost of re-deriving the whole decoder's convergence from scratch. Worth checking whether this increases frac_trials_multiple_distinct_frozen relative to pure warm_start, and at what effort/FER cost, using the same diagnostic instrumentation (branch diag/target-converged-check)."
+    },
+    {
+      "item": "Why is independent multi-path convergence so rare? (mechanism check + warm_start test, both done)",
+      "detail": "UPDATE 2026-11-13: ran an initial check of whether target_converged is correctly executed -- added temporary diagnostic instrumentation (num_frozen_last_trial / distinct-codeword counting, branch diag/target-converged-check off beam_search@a2c7aec, unmerged) and ran 4000 trials at the flagged operating point (beam_width=16, max_iterations=1000, asced-48 code). Answer: the mechanism itself is correctly wired (confirmed by both this run and the existing 'harvest picks lowest-prune_score' unit test) -- but at this operating point, raising target_converged=6 almost never actually reaches 6 frozen paths (average stays near 1.0-1.8, vs. target 6) and the handful of 'extra' frozen paths it does find are overwhelmingly DUPLICATES of the already-found codeword, not new diverse candidates (only 2.6-9.3% of trials ever freeze >1 DISTINCT codeword, vs. 12-34% that freeze >1 path at all). So the ~35-125x extra effort and ~7-14x extra latency tc=6 pays is mostly spent waiting for additional convergences that rarely materialize and rarely help when they do -- NOT a broken no-op, but a path-diversity bottleneck. TESTED AND REFUTED: the warm_start=true hypothesis (shared live BP state suppressing diversity). Rerunning the same diagnostic with warm_start=false made diversity WORSE, not better (frac >1 distinct codeword dropped from 9.3%->0.8% at SNR=3.0 and 2.6%->0.4% at SNR=4.0), and collapsed overall FER by 16-58x, because cold-restarted children simply converge far less often at all within the same iters_per_round budget. warm_start=true (the existing default) is confirmed correct and ruled out as the bottleneck -- see the pruning TODO above for the current leading hypothesis. For context: the existing sequential/mpg=16 ensemble decoder (no beam/split/prune at all) reaches FER=4.377e-5 at SNR=4.0, essentially matching the asced-48 reference (4.434e-5), which is the bar beam search still needs to clear."
+    },
+    {
+      "item": "STARTED 2026-11-21 (CCSDS(256,128) EC alone: SLURM 576963, RESULTS/ccsds_ec; (128,64) not yet): TODO: investigate CCSDS(128,64) and CCSDS(256,128) codes as additional benchmarks",
+      "detail": "Added 2026-11-19, confirmed by user. 2026-11-21: 20 rows = {R6 settle10+geo2x1.5 SPA, same MSA 0.75, geo 1x2 SPA, c16 SPA} x 2.0-4.0 dB, >=300 FE; baselines on disk (RESULTS/fig_4_random_cw, main checkout): aSCED31 0.19/0.044/6.6e-3/5.5e-4 at 2.0-3.5 dB; EC smoke 3.5 dB 8.5e-5 (103 FE, ~6.5x below aSCED31). Evaluate the beam-search decoder (and its planned extensions -- split/score policy interfaces, Ziv's architecture below, 5G-IR-VN ideas below) on CCSDS-standardized LDPC codes, as a benchmark distinct from the asced-48/5G IR-VN code family used throughout this investigation so far. Scope confirmed by user: start with CCSDS(128,64) and CCSDS(256,128), whose parity-check matrices are already present in the repo (locate them before building any new sweep infrastructure)."
+    },
+    {
+      "item": "LANDED 2026-11-20 (commit c5dd14d, swept): Ziv's explore-then-complete (BP-guided-decimation list decoding) architecture",
+      "detail": "Added 2026-11-19, confirmed by user, not yet started. Pipeline: (1) run an initial fixed BP budget (e.g. 32 iterations); stop if converged. (2) If not converged, run a fixed number of UNPRUNED min-|LLR| split rounds (exploration phase) -- this is where the keep-alive flag (see the 'keep converged paths splitting' item above/below, design confirmed by user 2026-11-19: paths still compete for beam_width pruning, but a registered estimate is added to the candidate/ML list regardless of later pruning; run_chunk() keeps running on them; dedupe re-registration of the same codeword) matters: converging mid-exploration must not stop a path from continuing to split. (3) Each resulting path then enters a completion phase doing belief-propagation-guided decimation over its remaining unclamped VNs, in `chunks` steps -- each step hard-clamps the most-reliable (highest |LLR|) `(n - num_clamped_from_exploration) / chunks` still-unclamped VNs by their current sign, then runs more BP. (4) Any path reaching a valid codeword joins the final candidate list. (5) If none do, return to right after the exploration phase and split one more round (doubling the path count), then repeat the completion phase. Open tunables to expose: initial-BP budget, exploration round count (sets branching factor via split_top_k), decimation `chunks`, and a cap on doubling retries. Depends on the split/score Policy interfaces and the keep-alive flag (both in progress as of 2026-11-19, branch feature/split-score-policy-interfaces) and should be built as a composable combination of those pieces, not a parallel implementation."
+    },
+    {
+      "item": "TODO: 5G IR-VN-specific split policy and soft-reinforcement ideas",
+      "detail": "Added 2026-11-19, confirmed by user, not yet started. (a) Check whether splitting on the MOST-reliable (max-|LLR|) IR VNs -- rather than the existing default min-|LLR| policy -- helps specifically for IR VNs; implement as a new concrete Split_Policy (e.g. Max_Abs_LLR_Split_Policy) and a VN-type-dependent dispatcher that applies it only to IR VNs while other VN types keep the default min-|LLR| policy, composing with the Split_Policy interface (branch feature/split-score-policy-interfaces). (b) Soft-reinforcement idea: after the first CN-update round, any IR VN whose |LLR_total| exceeds a threshold gets a small additional fixed LLR nudge (sign-matched to its current belief), as if it were extra weak side-information -- not a hard clamp. The nudge magnitude (LLR_assign) and the threshold are both free parameters to tune via a sweep; needs its own config fields and a sweep script once implemented."
+    }
+  ],
+  "main_setting": {
+    "xlabel": "Eb/N0 [dB]",
+    "xlog": false,
+    "ylabel": "FER",
+    "curves": [
+      {
+        "name": "beam bw=16 max_it=32",
+        "group": "Beam search",
+        "visible": true,
+        "pts": [
+          [
+            2.0,
+            0.12325941206807632,
+            239,
+            1.7351455688476562
+          ],
+          [
+            2.5,
+            0.04681610791509621,
+            236,
+            2.0103816986083984
+          ],
+          [
+            3.0,
+            0.013782264401861815,
+            228,
+            3.3272933959960938
+          ],
+          [
+            3.5,
+            0.0026464693441406724,
+            239,
+            10.18337631225586
+          ],
+          [
+            4.0,
+            0.00044918160790223793,
+            214,
+            37.66765594482422
+          ]
+        ]
+      },
+      {
+        "name": "beam bw=32 max_it=32",
+        "group": "Beam search",
+        "visible": true,
+        "pts": [
+          [
+            2.0,
+            0.12087353986795328,
+            238,
+            2.777446746826172
+          ],
+          [
+            2.5,
+            0.037812398571892246,
+            233,
+            2.919431686401367
+          ],
+          [
+            3.0,
+            0.010492901860506129,
+            238,
+            4.9912109375
+          ],
+          [
+            3.5,
+            0.0021812827760458796,
+            240,
+            13.165966033935547
+          ],
+          [
+            4.0,
+            0.0003724826381703653,
+            225,
+            48.57604789733887
+          ]
+        ]
+      },
+      {
+        "name": "beam bw=48 max_it=32",
+        "group": "Beam search",
+        "visible": true,
+        "pts": [
+          [
+            2.0,
+            0.13159325720500273,
+            242,
+            2.685649871826172
+          ],
+          [
+            2.5,
+            0.04025351147653306,
+            235,
+            2.9544849395751953
+          ],
+          [
+            3.0,
+            0.010047160139429977,
+            245,
+            5.479461669921875
+          ],
+          [
+            3.5,
+            0.0020728643216080403,
+            231,
+            13.370342254638672
+          ],
+          [
+            4.0,
+            0.00031366516380140357,
+            230,
+            58.7142333984375
+          ]
+        ]
+      },
+      {
+        "name": "beam bw=16 max_it=1000",
+        "group": "Beam search",
+        "visible": true,
+        "pts": [
+          [
+            2.0,
+            0.13924050632911392,
+            242,
+            53.10030555725098
+          ],
+          [
+            2.5,
+            0.04601871300362803,
+            241,
+            53.9882926940918
+          ],
+          [
+            3.0,
+            0.013489508160319751,
+            243,
+            56.45887756347656
+          ],
+          [
+            3.5,
+            0.002635612752395761,
+            239,
+            59.6645622253418
+          ],
+          [
+            4.0,
+            0.0003858977774548508,
+            239,
+            99.48748970031738
+          ]
+        ]
+      },
+      {
+        "name": "beam bw=32 max_it=1000",
+        "group": "Beam search",
+        "visible": true,
+        "pts": [
+          [
+            2.0,
+            0.10405117270788912,
+            244,
+            101.98374366760254
+          ],
+          [
+            2.5,
+            0.03577235772357724,
+            242,
+            106.94283866882324
+          ],
+          [
+            3.0,
+            0.009428920445869599,
+            247,
+            109.27570724487305
+          ],
+          [
+            3.5,
+            0.0018469307439935786,
+            237,
+            108.91238212585449
+          ],
+          [
+            4.0,
+            0.00023849416594967472,
+            237,
+            169.26145553588867
+          ]
+        ]
+      },
+      {
+        "name": "beam bw=48 max_it=1000",
+        "group": "Beam search",
+        "visible": true,
+        "pts": [
+          [
+            2.0,
+            0.1062992125984252,
+            243,
+            156.54341316223145
+          ],
+          [
+            2.5,
+            0.03589899604502586,
+            236,
+            148.42870140075684
+          ],
+          [
+            3.0,
+            0.009140625,
+            234,
+            151.4210662841797
+          ],
+          [
+            3.5,
+            0.0017571930626589332,
+            246,
+            158.06661987304688
+          ],
+          [
+            4.0,
+            0.0001925595008857737,
+            240,
+            239.57576370239258
+          ]
+        ]
+      },
+      {
+        "name": "NMSA-32 (fresh)",
+        "group": "Baseline",
+        "visible": true,
+        "pts": [
+          [
+            2.0,
+            0.17405318291700242,
+            216,
+            0.2624797821044922
+          ],
+          [
+            2.5,
+            0.07234575634199812,
+            231,
+            0.4273509979248047
+          ],
+          [
+            3.0,
+            0.02101495824538864,
+            229,
+            0.9853782653808594
+          ],
+          [
+            3.5,
+            0.004368422022745286,
+            237,
+            3.789712905883789
+          ],
+          [
+            4.0,
+            0.0008596820292961772,
+            231,
+            15.914302825927734
+          ]
+        ]
+      },
+      {
+        "name": "beam bw=16 max_it=32 tc=6 (new)",
+        "group": "Beam search",
+        "visible": true,
+        "pts": [
+          [
+            2.0,
+            0.13539723983588214,
+            363,
+            0.7759919166564941
+          ],
+          [
+            2.5,
+            0.044761773994233145,
+            326,
+            1.2599599361419678
+          ],
+          [
+            3.0,
+            0.01243021957573502,
+            334,
+            2.5365192890167236
+          ],
+          [
+            3.5,
+            0.002919072786445349,
+            322,
+            5.744738578796387
+          ],
+          [
+            4.0,
+            0.0004280335787974877,
+            343,
+            21.67982769012451
+          ]
+        ]
+      },
+      {
+        "name": "beam bw=16 max_it=1000 tc=6 (new)",
+        "group": "Beam search",
+        "visible": true,
+        "pts": [
+          [
+            2.0,
+            0.1282712863988205,
+            348,
+            37.02952575683594
+          ],
+          [
+            2.5,
+            0.045408163265306126,
+            356,
+            84.9177975654602
+          ],
+          [
+            3.0,
+            0.011643424301060919,
+            349,
+            193.02099061012268
+          ],
+          [
+            3.5,
+            0.002504451554062857,
+            346,
+            486.83472418785095
+          ],
+          [
+            4.0,
+            0.0003335722610838319,
+            336,
+            1301.374568939209
+          ]
+        ]
+      },
+      {
+        "name": "sequential mpg=16 tc=1 (new)",
+        "group": "Ensemble sequential",
+        "visible": true,
+        "pts": [
+          [
+            2.0,
+            0.07230965546575925,
+            340,
+            2.0210394859313965
+          ],
+          [
+            2.5,
+            0.021836693683434924,
+            326,
+            3.96364426612854
+          ],
+          [
+            3.0,
+            0.0038969499555818773,
+            329,
+            21.117941856384277
+          ],
+          [
+            3.5,
+            0.0005090162132205667,
+            338,
+            203.62411975860596
+          ],
+          [
+            4.0,
+            6.0549675901359003e-05,
+            326,
+            1599.0
+          ]
+        ]
+      },
+      {
+        "name": "sequential mpg=16 tc=6 (new)",
+        "group": "Ensemble sequential",
+        "visible": true,
+        "pts": [
+          [
+            2.0,
+            0.0572737686139748,
+            350,
+            6.146346092224121
+          ],
+          [
+            2.5,
+            0.019610145608266794,
+            334,
+            12.395973443984985
+          ],
+          [
+            3.0,
+            0.004004648929988125,
+            317,
+            51.07682919502258
+          ],
+          [
+            3.5,
+            0.0004654185503347324,
+            328,
+            404.8627722263336
+          ],
+          [
+            4.0,
+            4.3767958540488644e-05,
+            280,
+            2104.0
+          ]
+        ]
+      },
+      {
+        "name": "beam bw=16 stk=1 tc=1 (new)",
+        "group": "Beam search",
+        "visible": false,
+        "pts": [
+          [
+            2.0,
+            0.1260102865540044,
+            343,
+            5.796295166015625
+          ],
+          [
+            2.5,
+            0.045278137128072445,
+            350,
+            4.660332441329956
+          ],
+          [
+            3.0,
+            0.01288659793814433,
+            340,
+            6.145443439483643
+          ],
+          [
+            3.5,
+            0.002536248148314405,
+            339,
+            4.563070774078369
+          ],
+          [
+            4.0,
+            0.00035833881668559647,
+            342,
+            6.358452320098877
+          ]
+        ]
+      },
+      {
+        "name": "beam bw=16 stk=2 tc=1 (new)",
+        "group": "Beam search",
+        "visible": false,
+        "pts": [
+          [
+            2.0,
+            0.19826086956521738,
+            342,
+            5.970175743103027
+          ],
+          [
+            2.5,
+            0.07663176654043216,
+            344,
+            4.971150875091553
+          ],
+          [
+            3.0,
+            0.023124115148655026,
+            343,
+            6.122544050216675
+          ],
+          [
+            3.5,
+            0.005658974965370452,
+            335,
+            6.3881309032440186
+          ],
+          [
+            4.0,
+            0.0010354751923919163,
+            331,
+            4.906667232513428
+          ]
+        ]
+      },
+      {
+        "name": "beam bw=32 stk=1 tc=1 (new)",
+        "group": "Beam search",
+        "visible": false,
+        "pts": [
+          [
+            2.0,
+            0.10141987829614604,
+            350,
+            8.004376888275146
+          ],
+          [
+            2.5,
+            0.036088354246603754,
+            348,
+            12.334766387939453
+          ],
+          [
+            3.0,
+            0.00919960830799361,
+            357,
+            8.293531656265259
+          ],
+          [
+            3.5,
+            0.001724225109976235,
+            341,
+            13.340538501739502
+          ],
+          [
+            4.0,
+            0.00022581092098882536,
+            339,
+            11.553606033325195
+          ]
+        ]
+      },
+      {
+        "name": "beam bw=32 stk=2 tc=1 (new)",
+        "group": "Beam search",
+        "visible": false,
+        "pts": [
+          [
+            2.0,
+            0.1691468253968254,
+            341,
+            7.29728889465332
+          ],
+          [
+            2.5,
+            0.06855886468119128,
+            343,
+            10.286932706832886
+          ],
+          [
+            3.0,
+            0.020384047267355983,
+            345,
+            13.833937644958496
+          ],
+          [
+            3.5,
+            0.004835152406265905,
+            342,
+            10.800083637237549
+          ],
+          [
+            4.0,
+            0.0007786623545463316,
+            339,
+            11.946433067321777
+          ]
+        ]
+      },
+      {
+        "name": "beam bw=16 stk=1 tc=6 (new)",
+        "group": "Beam search",
+        "visible": false,
+        "pts": [
+          [
+            2.0,
+            0.1349144634525661,
+            347,
+            35.929856061935425
+          ],
+          [
+            2.5,
+            0.04407354283478941,
+            338,
+            84.63996028900146
+          ],
+          [
+            3.0,
+            0.012736173793314464,
+            333,
+            177.78984904289246
+          ],
+          [
+            3.5,
+            0.0023334587881068875,
+            341,
+            407.54728078842163
+          ],
+          [
+            4.0,
+            0.00033441759814281576,
+            344,
+            926.3560476303101
+          ]
+        ]
+      },
+      {
+        "name": "beam bw=16 stk=2 tc=6 (new)",
+        "group": "Beam search",
+        "visible": false,
+        "pts": [
+          [
+            2.0,
+            0.19940298507462687,
+            334,
+            14.723225116729736
+          ],
+          [
+            2.5,
+            0.0740242261103634,
+            330,
+            25.96731734275818
+          ],
+          [
+            3.0,
+            0.02352081811541271,
+            322,
+            70.61084508895874
+          ],
+          [
+            3.5,
+            0.00534423137378183,
+            357,
+            205.8777720928192
+          ],
+          [
+            4.0,
+            0.0009293112741388603,
+            350,
+            372.9840404987335
+          ]
+        ]
+      },
+      {
+        "name": "beam bw=32 stk=1 tc=6 (new)",
+        "group": "Beam search",
+        "visible": false,
+        "pts": [
+          [
+            2.0,
+            0.10904712762297901,
+            317,
+            81.59294104576111
+          ],
+          [
+            2.5,
+            0.03602586472339115,
+            351,
+            169.87094354629517
+          ],
+          [
+            3.0,
+            0.008968033713639634,
+            349,
+            470.76623582839966
+          ],
+          [
+            3.5,
+            0.0017701808221957343,
+            349,
+            879.6486594676971
+          ],
+          [
+            4.0,
+            0.00021515234944403719,
+            329,
+            2817.8724858760834
+          ]
+        ]
+      },
+      {
+        "name": "beam bw=32 stk=2 tc=6 (new)",
+        "group": "Beam search",
+        "visible": false,
+        "pts": [
+          [
+            2.0,
+            0.1875968992248062,
+            363,
+            54.8207311630249
+          ],
+          [
+            2.5,
+            0.07244473626614138,
+            331,
+            76.16796231269836
+          ],
+          [
+            3.0,
+            0.01970794253828802,
+            332,
+            213.455397605896
+          ],
+          [
+            3.5,
+            0.004282712923557614,
+            318,
+            403.72347688674927
+          ],
+          [
+            4.0,
+            0.000867765009235499,
+            350,
+            663.0658752918243
+          ]
+        ]
+      }
+    ],
+    "reference": null,
+    "paper": {
+      "asced-48": [
+        [
+          1.0,
+          0.3571035747021082
+        ],
+        [
+          1.5,
+          0.18488151184881513
+        ],
+        [
+          2.0,
+          0.07217806041335453
+        ],
+        [
+          2.5,
+          0.01900787648010015
+        ],
+        [
+          3.0,
+          0.0037458227762859958
+        ],
+        [
+          3.5,
+          0.0004873602297237668
+        ],
+        [
+          4.0,
+          4.43381937864156e-05
+        ],
+        [
+          4.5,
+          2.791839949165659e-06
+        ],
+        [
+          5.0,
+          1.3379296624288492e-07
+        ]
+      ]
+    }
+  },
+  "current_setting": {
+    "xlabel": "Eb/N0 [dB]",
+    "xlog": false,
+    "ylabel": "FER",
+    "curves": [
+      {
+        "name": "fallback: aSCED-48 \u2192 best explore-complete (shared-sample estimate)",
+        "group": "Fallback estimate",
+        "visible": true,
+        "pts": [
+          [
+            4.0,
+            9.069574267928985e-06,
+            87,
+            0.0
+          ],
+          [
+            4.5,
+            6.776438877690259e-07,
+            80,
+            0.0
+          ]
+        ]
+      },
+      {
+        "name": "explore-complete R=6 \u00b7 settle 10 + geometric 2\u00d71.5 (new)",
+        "group": "Explore-then-complete",
+        "visible": true,
+        "pts": [
+          [
+            3.0,
+            0.001130397314707932,
+            425,
+            668.5541839599609
+          ],
+          [
+            3.5,
+            0.00015758619217689495,
+            443,
+            1178.227928161621
+          ],
+          [
+            4.0,
+            1.9307561624363376e-05,
+            318,
+            2213.9019165039062
+          ],
+          [
+            4.5,
+            2.4494576105780333e-06,
+            305,
+            15486.577323913574
+          ]
+        ],
+        "effort": [
+          [
+            3.0,
+            90.78740551208328,
+            8.312657258214664
+          ],
+          [
+            3.5,
+            22.743055180068016,
+            5.531697591030038
+          ],
+          [
+            4.0,
+            7.257430633486561,
+            4.410061826090963
+          ],
+          [
+            4.5,
+            4.210584946378803,
+            3.8324120776024793
+          ]
+        ]
+      },
+      {
+        "name": "explore-complete R=6 \u00b7 geometric 1\u00d72 (new)",
+        "group": "Explore-then-complete",
+        "visible": true,
+        "pts": [
+          [
+            3.0,
+            0.0012372731425003324,
+            428,
+            909.0239486694336
+          ],
+          [
+            3.5,
+            0.00016706827579647803,
+            397,
+            901.9333267211914
+          ],
+          [
+            4.0,
+            2.1055764787238683e-05,
+            337,
+            2009.5804901123047
+          ],
+          [
+            4.5,
+            2.778519523439954e-06,
+            306,
+            13731.47110748291
+          ]
+        ],
+        "effort": [
+          [
+            3.0,
+            68.93906429773186,
+            7.915631269476934
+          ],
+          [
+            3.5,
+            17.82542080584983,
+            5.446072717203488
+          ],
+          [
+            4.0,
+            6.382559878658814,
+            4.395584462420083
+          ],
+          [
+            4.5,
+            4.092619433118093,
+            3.830497551488691
+          ]
+        ]
+      },
+      {
+        "name": "explore-complete R=6 \u00b7 16 equal decim. steps",
+        "group": "Explore-then-complete",
+        "visible": true,
+        "pts": [
+          [
+            2.5,
+            0.008934381100155164,
+            357,
+            401.0242614746094
+          ],
+          [
+            3.0,
+            0.0018085195180991068,
+            325,
+            515.9698104858398
+          ],
+          [
+            3.5,
+            0.0002575153053483633,
+            314,
+            865.9617385864258
+          ],
+          [
+            4.0,
+            3.2316977527089114e-05,
+            287,
+            2038.3072891235352
+          ],
+          [
+            4.5,
+            3.7032724998158397e-06,
+            203,
+            5097.0201416015625
+          ]
+        ],
+        "effort": [
+          [
+            2.5,
+            350.7405525802092,
+            16.23900095099855
+          ],
+          [
+            3.0,
+            105.82905317047383,
+            8.63812915611697
+          ],
+          [
+            3.5,
+            26.751051589172874,
+            5.6089211830942025
+          ],
+          [
+            4.0,
+            8.024810993537617,
+            4.4255564910338405
+          ],
+          [
+            4.5,
+            4.325090590619425,
+            3.834607672574961
+          ]
+        ]
+      },
+      {
+        "name": "explore-complete R=6 \u00b7 geometric 1\u00d71.3 (new)",
+        "group": "Explore-then-complete",
+        "visible": false,
+        "pts": [
+          [
+            3.0,
+            0.001232854718106335,
+            430,
+            760.3364868164062
+          ],
+          [
+            3.5,
+            0.00016244268993891595,
+            464,
+            1555.8527221679688
+          ],
+          [
+            4.0,
+            1.9083720034340877e-05,
+            311,
+            2580.6944885253906
+          ],
+          [
+            4.5,
+            2.5799637924147215e-06,
+            304,
+            14944.370681762695
+          ]
+        ],
+        "effort": [
+          [
+            3.0,
+            111.88722819854122,
+            8.669678081563374
+          ],
+          [
+            3.5,
+            28.24380372161804,
+            5.625360594764304
+          ],
+          [
+            4.0,
+            8.172113616491966,
+            4.42647929358082
+          ],
+          [
+            4.5,
+            4.328581939620344,
+            3.834480106022254
+          ]
+        ]
+      },
+      {
+        "name": "explore-complete R=6 \u00b7 geometric 2\u00d71.5 (new)",
+        "group": "Explore-then-complete",
+        "visible": false,
+        "pts": [
+          [
+            3.0,
+            0.00129797668340528,
+            442,
+            542.7542572021484
+          ],
+          [
+            3.5,
+            0.0001798615191496181,
+            431,
+            972.1548080444336
+          ],
+          [
+            4.0,
+            1.9950446539022396e-05,
+            324,
+            2267.7705841064453
+          ],
+          [
+            4.5,
+            2.9381670803497095e-06,
+            306,
+            13283.414932250977
+          ]
+        ],
+        "effort": [
+          [
+            3.0,
+            77.16615863506887,
+            8.089821748450944
+          ],
+          [
+            3.5,
+            19.858721906548794,
+            5.482635225815929
+          ],
+          [
+            4.0,
+            6.803887172096863,
+            4.403303387548877
+          ],
+          [
+            4.5,
+            4.138939103913963,
+            3.830954150939711
+          ]
+        ]
+      },
+      {
+        "name": "explore-complete R=6 \u00b7 16 steps + settle 20 (new)",
+        "group": "Explore-then-complete",
+        "visible": false,
+        "pts": [
+          [
+            3.0,
+            0.001389744214613391,
+            422,
+            1355.678466796875
+          ],
+          [
+            3.5,
+            0.00017918828993782553,
+            417,
+            2461.081230163574
+          ],
+          [
+            4.0,
+            2.1873943928193454e-05,
+            347,
+            4598.67887878418
+          ]
+        ],
+        "effort": [
+          [
+            3.0,
+            131.51829884769788,
+            9.058293512660834
+          ],
+          [
+            3.5,
+            32.38527373052402,
+            5.700659301182857
+          ],
+          [
+            4.0,
+            9.022669474684314,
+            4.4418621143480275
+          ]
+        ]
+      },
+      {
+        "name": "explore-complete R=6 \u00b7 16 steps + settle 10 (new)",
+        "group": "Explore-then-complete",
+        "visible": false,
+        "pts": [
+          [
+            3.0,
+            0.0014091831770370246,
+            420,
+            618.8518981933594
+          ],
+          [
+            3.5,
+            0.00021100726976085518,
+            433,
+            1081.7484588623047
+          ],
+          [
+            4.0,
+            2.4568821065508693e-05,
+            317,
+            3863.758041381836
+          ]
+        ],
+        "effort": [
+          [
+            3.0,
+            118.76994078075458,
+            8.863638041235385
+          ],
+          [
+            3.5,
+            29.788627731520783,
+            5.66076073724868
+          ],
+          [
+            4.0,
+            8.575878207471217,
+            4.434970128343801
+          ]
+        ]
+      },
+      {
+        "name": "explore-complete R=6 \u00b7 16 steps + settle 5 (new)",
+        "group": "Explore-then-complete",
+        "visible": false,
+        "pts": [
+          [
+            3.0,
+            0.0016922395929223645,
+            432,
+            609.702880859375
+          ],
+          [
+            3.5,
+            0.00023505135655503532,
+            434,
+            940.1578216552734
+          ],
+          [
+            4.0,
+            2.789100164771456e-05,
+            351,
+            1877.4786376953125
+          ]
+        ],
+        "effort": [
+          [
+            3.0,
+            109.97846703462432,
+            8.683237818421125
+          ],
+          [
+            3.5,
+            28.65125527714667,
+            5.643478543439819
+          ],
+          [
+            4.0,
+            8.267170050245124,
+            4.42967844138408
+          ]
+        ]
+      },
+      {
+        "name": "explore-complete R=4 \u00b7 4 decim. steps",
+        "group": "Explore-then-complete",
+        "visible": false,
+        "pts": [
+          [
+            2.5,
+            0.01610211094747177,
+            328,
+            44.24082946777344
+          ],
+          [
+            3.0,
+            0.004155432981275817,
+            336,
+            54.74964904785156
+          ],
+          [
+            3.5,
+            0.000728144851130029,
+            337,
+            102.45230102539062
+          ],
+          [
+            4.0,
+            8.870691737799968e-05,
+            282,
+            427.9632339477539
+          ]
+        ],
+        "effort": [
+          [
+            2.5,
+            59.50176730486009,
+            12.094550810014727
+          ],
+          [
+            3.0,
+            20.709391773232085,
+            7.45069133542754
+          ],
+          [
+            3.5,
+            7.769964565057689,
+            5.3354846376561085
+          ],
+          [
+            4.0,
+            4.7572101108270255,
+            4.375782634079562
+          ]
+        ]
+      },
+      {
+        "name": "explore-complete R=6 \u00b7 4 decim. steps (new)",
+        "group": "Explore-then-complete",
+        "visible": false,
+        "pts": [
+          [
+            2.5,
+            0.012770024851844771,
+            334,
+            165.47701263427734
+          ],
+          [
+            3.0,
+            0.002657650573989621,
+            338,
+            214.5372085571289
+          ],
+          [
+            3.5,
+            0.0003983975306363028,
+            341,
+            354.3308868408203
+          ],
+          [
+            4.0,
+            5.0159888588262553e-05,
+            318,
+            1123.2568054199219
+          ],
+          [
+            4.5,
+            5.714579606951215e-06,
+            202,
+            3089.4705200195312
+          ]
+        ],
+        "effort": [
+          [
+            2.5,
+            136.02878990632766,
+            12.29952207990824
+          ],
+          [
+            3.0,
+            40.49980342821198,
+            7.493560308224564
+          ],
+          [
+            3.5,
+            11.780282009372273,
+            5.342580985105073
+          ],
+          [
+            4.0,
+            5.418207124691647,
+            4.378364399602696
+          ],
+          [
+            4.5,
+            3.9608946791096638,
+            3.8280385961575054
+          ]
+        ]
+      },
+      {
+        "name": "explore-complete R=4 \u00b7 16 decim. steps (new)",
+        "group": "Explore-then-complete",
+        "visible": false,
+        "pts": [
+          [
+            2.5,
+            0.013845339414423586,
+            340,
+            61.225616455078125
+          ],
+          [
+            3.0,
+            0.003194262086264673,
+            326,
+            81.56256103515625
+          ],
+          [
+            3.5,
+            0.000640833230517657,
+            348,
+            187.90506744384766
+          ],
+          [
+            4.0,
+            7.453297271234383e-05,
+            243,
+            551.0853500366211
+          ]
+        ],
+        "effort": [
+          [
+            2.5,
+            105.90809137924013,
+            15.740522050739097
+          ],
+          [
+            3.0,
+            34.70700973955986,
+            8.566560191263791
+          ],
+          [
+            3.5,
+            11.19084492388264,
+            5.609128558880236
+          ],
+          [
+            4.0,
+            5.297479190578051,
+            4.418512150101432
+          ]
+        ]
+      },
+      {
+        "name": "beam bw=64 \u00b7 prune after chunk \u00b7 unsat_checks (new)",
+        "group": "Beam search",
+        "visible": true,
+        "pts": [
+          [
+            2.5,
+            0.01517957985091484,
+            336,
+            123.64006805419922
+          ],
+          [
+            3.0,
+            0.0033891922425155338,
+            360,
+            155.08082580566406
+          ],
+          [
+            3.5,
+            0.0005568787514226385,
+            343,
+            256.5576705932617
+          ],
+          [
+            4.0,
+            7.938824714148252e-05,
+            257,
+            548.3537216186523
+          ]
+        ],
+        "effort": [
+          [
+            2.5,
+            109.86550711542806,
+            10.926812740004518
+          ],
+          [
+            3.0,
+            33.1751176802862,
+            8.133731877235926
+          ],
+          [
+            3.5,
+            11.069663421183797,
+            6.554706437226127
+          ],
+          [
+            4.0,
+            5.655300864466963,
+            5.678967211418316
+          ]
+        ]
+      },
+      {
+        "name": "beam bw=16 \u00b7 prune after chunk \u00b7 unsat_checks (new)",
+        "group": "Beam search",
+        "visible": false,
+        "pts": [
+          [
+            2.5,
+            0.02144038681766128,
+            337,
+            54.5447998046875
+          ],
+          [
+            3.0,
+            0.005071570108221209,
+            366,
+            98.1075668334961
+          ],
+          [
+            3.5,
+            0.0008731330021094275,
+            339,
+            153.19708251953125
+          ],
+          [
+            4.0,
+            0.00011552793394504586,
+            342,
+            568.1805648803711
+          ]
+        ],
+        "effort": [
+          [
+            2.5,
+            78.64881028120627,
+            11.684692708996055
+          ],
+          [
+            3.0,
+            31.950753114304323,
+            8.536450178059225
+          ],
+          [
+            3.5,
+            10.703845648629645,
+            6.624284945281089
+          ],
+          [
+            4.0,
+            5.554004411005151,
+            5.685217457689583
+          ]
+        ]
+      },
+      {
+        "name": "beam bw=16 \u00b7 prune at split \u00b7 channel_llr",
+        "group": "Beam search",
+        "visible": true,
+        "pts": [
+          [
+            2.5,
+            0.046985334057577405,
+            346,
+            151.02203369140625
+          ],
+          [
+            3.0,
+            0.012221784165442099,
+            341,
+            149.74693298339844
+          ],
+          [
+            3.5,
+            0.0021068557210197933,
+            337,
+            166.73390197753906
+          ],
+          [
+            4.0,
+            0.00037304722365897534,
+            326,
+            251.20706176757812
+          ]
+        ],
+        "effort": [
+          [
+            2.5,
+            705.077267789245,
+            52.62629005975013
+          ],
+          [
+            3.0,
+            188.08383212071251,
+            18.865811261245117
+          ],
+          [
+            3.5,
+            37.06033609662778,
+            8.369312427322855
+          ],
+          [
+            4.0,
+            10.39501695877256,
+            6.003033583404663
+          ]
+        ]
+      },
+      {
+        "name": "beam bw=64 \u00b7 prune at split \u00b7 channel_llr",
+        "group": "Beam search",
+        "visible": false,
+        "pts": [
+          [
+            2.5,
+            0.028489116517285532,
+            356,
+            599.1962738037109
+          ],
+          [
+            3.0,
+            0.00763811154276684,
+            348,
+            587.6652679443359
+          ],
+          [
+            3.5,
+            0.001338199985260406,
+            345,
+            696.5326461791992
+          ],
+          [
+            4.0,
+            0.00014696749372973685,
+            350,
+            965.9891662597656
+          ]
+        ],
+        "effort": [
+          [
+            2.5,
+            1430.507842509603,
+            32.054257362355955
+          ],
+          [
+            3.0,
+            389.259125128948,
+            13.830139812558986
+          ],
+          [
+            3.5,
+            72.7514749291142,
+            7.550454018284854
+          ],
+          [
+            4.0,
+            11.687109985013514,
+            5.777676393535278
+          ]
+        ]
+      },
+      {
+        "name": "beam bw=16 \u00b7 prune after chunk \u00b7 channel_llr (new)",
+        "group": "Beam search",
+        "visible": false,
+        "pts": [
+          [
+            2.5,
+            0.03587304869223612,
+            347,
+            258.5480422973633
+          ],
+          [
+            3.0,
+            0.009696494128856878,
+            346,
+            273.4384765625
+          ],
+          [
+            3.5,
+            0.001884567486251474,
+            342,
+            279.19554138183594
+          ],
+          [
+            4.0,
+            0.00024341427048590525,
+            319,
+            401.3833541870117
+          ]
+        ],
+        "effort": [
+          [
+            2.5,
+            928.7676005375788,
+            39.78083324718288
+          ],
+          [
+            3.0,
+            260.491046156433,
+            16.079365524199197
+          ],
+          [
+            3.5,
+            54.31302004694887,
+            8.066665197218335
+          ],
+          [
+            4.0,
+            11.168933318987916,
+            5.869698585984374
+          ]
+        ]
+      },
+      {
+        "name": "beam bw=64 \u00b7 prune after chunk \u00b7 channel_llr (new)",
+        "group": "Beam search",
+        "visible": false,
+        "pts": [
+          [
+            2.5,
+            0.023350186269292177,
+            351,
+            916.5791625976562
+          ],
+          [
+            3.0,
+            0.005858096609503862,
+            358,
+            1243.5974502563477
+          ],
+          [
+            3.5,
+            0.0010207299463909313,
+            369,
+            1274.2434539794922
+          ],
+          [
+            4.0,
+            0.00012057880759653818,
+            329,
+            1444.5758361816406
+          ]
+        ],
+        "effort": [
+          [
+            2.5,
+            1830.2673629590208,
+            24.74354709952102
+          ],
+          [
+            3.0,
+            470.6069184448226,
+            11.703266134310773
+          ],
+          [
+            3.5,
+            82.07324359761664,
+            7.136479062588172
+          ],
+          [
+            4.0,
+            13.188121264897347,
+            5.743117295692222
+          ]
+        ]
+      },
+      {
+        "name": "beam bw=16 \u00b7 prune after chunk \u00b7 total_llr (new)",
+        "group": "Beam search",
+        "visible": false,
+        "pts": [
+          [
+            2.5,
+            0.038232701630674305,
+            347,
+            364.2627410888672
+          ],
+          [
+            3.0,
+            0.011038635223281485,
+            352,
+            373.86077880859375
+          ],
+          [
+            3.5,
+            0.0020166164478067823,
+            342,
+            374.0675277709961
+          ],
+          [
+            4.0,
+            0.0003232716613406076,
+            340,
+            493.39772033691406
+          ]
+        ],
+        "effort": [
+          [
+            2.5,
+            1006.0368003525782,
+            41.91604230938739
+          ],
+          [
+            3.0,
+            287.9894317611641,
+            16.87735198193678
+          ],
+          [
+            3.5,
+            56.59738429515717,
+            8.112871555683968
+          ],
+          [
+            4.0,
+            12.382093792518543,
+            5.903553801437037
+          ]
+        ]
+      },
+      {
+        "name": "beam bw=64 \u00b7 prune after chunk \u00b7 total_llr (new)",
+        "group": "Beam search",
+        "visible": false,
+        "pts": [
+          [
+            2.5,
+            0.024803724032515805,
+            357,
+            1065.6489639282227
+          ],
+          [
+            3.0,
+            0.006184401173269251,
+            350,
+            1011.1872329711914
+          ],
+          [
+            3.5,
+            0.0012411170741266626,
+            361,
+            951.4611968994141
+          ],
+          [
+            4.0,
+            0.00017261079911506577,
+            355,
+            1050.8253173828125
+          ]
+        ],
+        "effort": [
+          [
+            2.5,
+            1813.6447578684083,
+            24.209337872576945
+          ],
+          [
+            3.0,
+            436.4275894971198,
+            11.316393964024455
+          ],
+          [
+            3.5,
+            85.10379314257031,
+            7.148851536956753
+          ],
+          [
+            4.0,
+            14.42366566990008,
+            5.7485911555198985
+          ]
+        ]
+      },
+      {
+        "name": "BP: NMSA-32",
+        "group": "Baseline",
+        "visible": true,
+        "pts": [
+          [
+            2.0,
+            0.17405318291700242,
+            216,
+            0.2624797821044922
+          ],
+          [
+            2.5,
+            0.07234575634199812,
+            231,
+            0.4273509979248047
+          ],
+          [
+            3.0,
+            0.02101495824538864,
+            229,
+            0.9853782653808594
+          ],
+          [
+            3.5,
+            0.004368422022745286,
+            237,
+            3.789712905883789
+          ],
+          [
+            4.0,
+            0.0008596820292961772,
+            231,
+            15.914302825927734
+          ]
+        ]
+      },
+      {
+        "name": "sequential ensemble mpg=16 \u00b7 tc=6",
+        "group": "Baseline",
+        "visible": true,
+        "pts": [
+          [
+            2.0,
+            0.0572737686139748,
+            350,
+            6.146346092224121
+          ],
+          [
+            2.5,
+            0.019610145608266794,
+            334,
+            12.395973443984985
+          ],
+          [
+            3.0,
+            0.004004648929988125,
+            317,
+            51.07682919502258
+          ],
+          [
+            3.5,
+            0.0004654185503347324,
+            328,
+            404.8627722263336
+          ],
+          [
+            4.0,
+            4.3767958540488644e-05,
+            280,
+            2104.0
+          ]
+        ]
+      },
+      {
+        "name": "sequential ensemble mpg=16 \u00b7 tc=1",
+        "group": "Baseline",
+        "visible": false,
+        "pts": [
+          [
+            2.0,
+            0.07230965546575925,
+            340,
+            2.0210394859313965
+          ],
+          [
+            2.5,
+            0.021836693683434924,
+            326,
+            3.96364426612854
+          ],
+          [
+            3.0,
+            0.0038969499555818773,
+            329,
+            21.117941856384277
+          ],
+          [
+            3.5,
+            0.0005090162132205667,
+            338,
+            203.62411975860596
+          ],
+          [
+            4.0,
+            6.0549675901359003e-05,
+            326,
+            1599.0
+          ]
+        ]
+      }
+    ],
+    "reference": null,
+    "special_baseline": {
+      "name": "aSCED-48 (TCOM paper)",
+      "pts": [
+        [
+          1.0,
+          0.3571035747021082
+        ],
+        [
+          1.5,
+          0.18488151184881513
+        ],
+        [
+          2.0,
+          0.07217806041335453
+        ],
+        [
+          2.5,
+          0.01900787648010015
+        ],
+        [
+          3.0,
+          0.0037458227762859958
+        ],
+        [
+          3.5,
+          0.0004873602297237668
+        ],
+        [
+          4.0,
+          4.43381937864156e-05
+        ],
+        [
+          4.5,
+          2.791839949165659e-06
+        ],
+        [
+          5.0,
+          1.3379296624288492e-07
+        ]
+      ]
+    },
+    "operating_points": [
+      4.0,
+      4.5
+    ]
+  },
+  "current_table": [
+    {
+      "name": "fallback: aSCED-48 \u2192 best explore-complete (shared-sample estimate)",
+      "snr": 4.0,
+      "fer": 9.069574267928985e-06,
+      "errors": 87,
+      "fer_lo": 7.353502589758335e-06,
+      "fer_hi": 1.1186117561688462e-05,
+      "ratio_asced48": 0.20455443700793546,
+      "ratio_lo": 0.16585029659037018,
+      "ratio_hi": 0.2522907815228973,
+      "cpu_ms": null,
+      "effort": null,
+      "latency": null
+    },
+    {
+      "name": "fallback: aSCED-48 \u2192 best explore-complete (shared-sample estimate)",
+      "snr": 4.5,
+      "fer": 6.776438877690259e-07,
+      "errors": 80,
+      "fer_lo": 5.445302020269849e-07,
+      "fer_hi": 8.432979878411686e-07,
+      "ratio_asced48": 0.2427230429063599,
+      "ratio_lo": 0.19504348814469744,
+      "ratio_hi": 0.30205814201247033,
+      "cpu_ms": null,
+      "effort": null,
+      "latency": null
+    },
+    {
+      "name": "explore-complete R=6 \u00b7 settle 10 + geometric 2\u00d71.5 (new)",
+      "snr": 3.5,
+      "fer": 0.00015758619217689495,
+      "errors": 443,
+      "fer_lo": 0.00014357972316754772,
+      "fer_hi": 0.00017295878192845495,
+      "ratio_asced48": 0.32334643363537063,
+      "ratio_lo": 0.29460697531460034,
+      "ratio_hi": 0.3548889945872011,
+      "cpu_ms": 0.4191251754299368,
+      "effort": 22.743055180068016,
+      "latency": 5.531697591030038
+    },
+    {
+      "name": "explore-complete R=6 \u00b7 settle 10 + geometric 2\u00d71.5 (new)",
+      "snr": 4.0,
+      "fer": 1.9307561624363376e-05,
+      "errors": 318,
+      "fer_lo": 1.729887844306809e-05,
+      "fer_hi": 2.154948080338955e-05,
+      "ratio_asced48": 0.43546116734865403,
+      "ratio_lo": 0.39015749099748276,
+      "ratio_hi": 0.4860252293360654,
+      "cpu_ms": 0.13441838894086588,
+      "effort": 7.257430633486561,
+      "latency": 4.410061826090963
+    },
+    {
+      "name": "explore-complete R=6 \u00b7 settle 10 + geometric 2\u00d71.5 (new)",
+      "snr": 4.5,
+      "fer": 2.4494576105780333e-06,
+      "errors": 305,
+      "fer_lo": 2.1895505213238153e-06,
+      "fer_hi": 2.7402164702207616e-06,
+      "ratio_asced48": 0.8773631924387547,
+      "ratio_lo": 0.7842679240900476,
+      "ratio_hi": 0.981509155293689,
+      "cpu_ms": 0.1243728350421813,
+      "effort": 4.210584946378803,
+      "latency": 3.8324120776024793
+    },
+    {
+      "name": "explore-complete R=6 \u00b7 geometric 1\u00d72 (new)",
+      "snr": 3.5,
+      "fer": 0.00016706827579647803,
+      "errors": 397,
+      "fer_lo": 0.00015142342375047175,
+      "fer_hi": 0.00018432923363356367,
+      "ratio_asced48": 0.3428024397706219,
+      "ratio_lo": 0.3107012318922653,
+      "ratio_hi": 0.3782196871871152,
+      "cpu_ms": 0.3795577979312114,
+      "effort": 17.82542080584983,
+      "latency": 5.446072717203488
+    },
+    {
+      "name": "explore-complete R=6 \u00b7 geometric 1\u00d72 (new)",
+      "snr": 4.0,
+      "fer": 2.1055764787238683e-05,
+      "errors": 337,
+      "fer_lo": 1.892451245496977e-05,
+      "fer_hi": 2.3427030176725527e-05,
+      "ratio_asced48": 0.47488999864694037,
+      "ratio_lo": 0.42682190767924083,
+      "ratio_hi": 0.52837132449683,
+      "cpu_ms": 0.1255586175692241,
+      "effort": 6.382559878658814,
+      "latency": 4.395584462420083
+    },
+    {
+      "name": "explore-complete R=6 \u00b7 geometric 1\u00d72 (new)",
+      "snr": 4.5,
+      "fer": 2.778519523439954e-06,
+      "errors": 306,
+      "fer_lo": 2.484151530378816e-06,
+      "fer_hi": 3.1077695456295285e-06,
+      "ratio_asced48": 0.9952288003724261,
+      "ratio_lo": 0.8897900938487553,
+      "ratio_hi": 1.113161786569565,
+      "cpu_ms": 0.12468353123429057,
+      "effort": 4.092619433118093,
+      "latency": 3.830497551488691
+    },
+    {
+      "name": "explore-complete R=6 \u00b7 16 equal decim. steps",
+      "snr": 3.5,
+      "fer": 0.0002575153053483633,
+      "errors": 314,
+      "fer_lo": 0.00023056642473274857,
+      "fer_hi": 0.00028761309735619915,
+      "ratio_asced48": 0.5283880169999132,
+      "ratio_lo": 0.47309240818322906,
+      "ratio_hi": 0.5901447837038667,
+      "cpu_ms": 0.7101859921403916,
+      "effort": 26.751051589172874,
+      "latency": 5.6089211830942025
+    },
+    {
+      "name": "explore-complete R=6 \u00b7 16 equal decim. steps",
+      "snr": 4.0,
+      "fer": 3.2316977527089114e-05,
+      "errors": 287,
+      "fer_lo": 2.878814475054281e-05,
+      "fer_hi": 3.627835672500623e-05,
+      "ratio_asced48": 0.7288744706824398,
+      "ratio_lo": 0.6492854645640292,
+      "ratio_hi": 0.818219093447177,
+      "cpu_ms": 0.2295189228428823,
+      "effort": 8.024810993537617,
+      "latency": 4.4255564910338405
+    },
+    {
+      "name": "explore-complete R=6 \u00b7 16 equal decim. steps",
+      "snr": 4.5,
+      "fer": 3.7032724998158397e-06,
+      "errors": 203,
+      "fer_lo": 3.2276693668408992e-06,
+      "fer_hi": 4.248956348402305e-06,
+      "ratio_asced48": 1.3264630377262716,
+      "ratio_lo": 1.1561083105088055,
+      "ratio_hi": 1.5219197467505632,
+      "cpu_ms": 0.0929835198098547,
+      "effort": 4.325090590619425,
+      "latency": 3.834607672574961
+    },
+    {
+      "name": "beam bw=64 \u00b7 prune after chunk \u00b7 unsat_checks (new)",
+      "snr": 3.5,
+      "fer": 0.0005568787514226385,
+      "errors": 343,
+      "fer_lo": 0.0005009935786476921,
+      "fer_hi": 0.0006189939808040529,
+      "ratio_asced48": 1.1426429927166493,
+      "ratio_lo": 1.0279738642844383,
+      "ratio_hi": 1.270095389512795,
+      "cpu_ms": 0.416535029935499,
+      "effort": 11.069663421183797,
+      "latency": 6.554706437226127
+    },
+    {
+      "name": "beam bw=64 \u00b7 prune after chunk \u00b7 unsat_checks (new)",
+      "snr": 4.0,
+      "fer": 7.938824714148252e-05,
+      "errors": 257,
+      "fer_lo": 7.025765024272859e-05,
+      "fer_hi": 8.970533861239161e-05,
+      "ratio_asced48": 1.7905160396002782,
+      "ratio_lo": 1.58458530316258,
+      "ratio_hi": 2.0232068776756456,
+      "cpu_ms": 0.16938848549732793,
+      "effort": 5.655300864466963,
+      "latency": 5.678967211418316
+    },
+    {
+      "name": "beam bw=16 \u00b7 prune at split \u00b7 channel_llr",
+      "snr": 3.5,
+      "fer": 0.0021068557210197933,
+      "errors": 337,
+      "fer_lo": 0.0018937903608884949,
+      "fer_hi": 0.002343836211337021,
+      "ratio_asced48": 4.322994763470848,
+      "ratio_lo": 3.885812270652214,
+      "ratio_hi": 4.809248002582186,
+      "cpu_ms": 1.0423865734995004,
+      "effort": 37.06033609662778,
+      "latency": 8.369312427322855
+    },
+    {
+      "name": "beam bw=16 \u00b7 prune at split \u00b7 channel_llr",
+      "snr": 4.0,
+      "fer": 0.00037304722365897534,
+      "errors": 326,
+      "fer_lo": 0.00033469578930520364,
+      "fer_hi": 0.0004157913656587796,
+      "ratio_asced48": 8.413676602524799,
+      "ratio_lo": 7.548701485619566,
+      "ratio_hi": 9.37772448877181,
+      "cpu_ms": 0.28746042011019557,
+      "effort": 10.39501695877256,
+      "latency": 6.003033583404663
+    },
+    {
+      "name": "BP: NMSA-32",
+      "snr": 3.5,
+      "fer": 0.004368422022745286,
+      "errors": 237,
+      "fer_lo": 0.0038474733646310694,
+      "fer_hi": 0.004959556051544901,
+      "ratio_asced48": 8.963435578691524,
+      "ratio_lo": 7.8945164787282645,
+      "ratio_hi": 10.176365959027782,
+      "cpu_ms": 0.06985259627824801,
+      "effort": null,
+      "latency": null
+    },
+    {
+      "name": "BP: NMSA-32",
+      "snr": 4.0,
+      "fer": 0.0008596820292961772,
+      "errors": 231,
+      "fer_lo": 0.0007557736205611882,
+      "fer_hi": 0.0009778624252876505,
+      "ratio_asced48": 19.389198248295983,
+      "ratio_lo": 17.045656487539265,
+      "ratio_hi": 22.054629243540575,
+      "cpu_ms": 0.05922614782782442,
+      "effort": null,
+      "latency": null
+    },
+    {
+      "name": "sequential ensemble mpg=16 \u00b7 tc=6",
+      "snr": 3.5,
+      "fer": 0.0004654185503347324,
+      "errors": 328,
+      "fer_lo": 0.0004177108847333587,
+      "fer_hi": 0.0005185721850637573,
+      "ratio_asced48": 0.954978518863817,
+      "ratio_lo": 0.8570885748517375,
+      "ratio_hi": 1.0640428853985096,
+      "cpu_ms": 0.5744836723600035,
+      "effort": null,
+      "latency": null
+    },
+    {
+      "name": "sequential ensemble mpg=16 \u00b7 tc=6",
+      "snr": 4.0,
+      "fer": 4.3767958540488644e-05,
+      "errors": 280,
+      "fer_lo": 3.893286449641411e-05,
+      "fer_hi": 4.9203496050172235e-05,
+      "ratio_asced48": 0.9871389608545204,
+      "ratio_lo": 0.8780886448365521,
+      "ratio_hi": 1.1097316297365112,
+      "cpu_ms": 0.32888494560424325,
+      "effort": null,
+      "latency": null
+    }
+  ],
+  "cross_test": [
+    {
+      "a": "asced48_tc6",
+      "b": "ec_R6_c16",
+      "snr": 4.0,
+      "a_errors": 383,
+      "a_trials": 9592512,
+      "a_no_codeword": 344,
+      "a_valid_wrong": 39,
+      "a_ml": 27,
+      "b_fixes": 270,
+      "combo_fail": 116,
+      "a_success_sample": 2776,
+      "b_fail_on_success_sample": 0,
+      "b_oracle_class_on_a_failures": {
+        "CONS_DECIMATION_WRONG": 85,
+        "SUCCESS": 270,
+        "ML_ERROR": 25,
+        "INITIAL_BP_WRONG": 3
+      }
+    },
+    {
+      "a": "ec_R6_c16",
+      "b": "asced48_tc6",
+      "snr": 4.0,
+      "a_errors": 314,
+      "a_trials": 10028364,
+      "a_no_codeword": 0,
+      "a_valid_wrong": 314,
+      "a_ml": 23,
+      "b_fixes": 200,
+      "combo_fail": 114,
+      "a_success_sample": 2180,
+      "b_fail_on_success_sample": 0,
+      "b_oracle_class_on_a_failures": null
+    },
+    {
+      "a": "asced48_tc6",
+      "b": "ec_R6_c16",
+      "snr": 4.5,
+      "a_errors": 353,
+      "a_trials": 118056108,
+      "a_no_codeword": 304,
+      "a_valid_wrong": 49,
+      "a_ml": 33,
+      "b_fixes": 257,
+      "combo_fail": 100,
+      "a_success_sample": 2245,
+      "b_fail_on_success_sample": 0,
+      "b_oracle_class_on_a_failures": {
+        "SUCCESS": 257,
+        "ML_ERROR": 29,
+        "CONS_DECIMATION_WRONG": 61,
+        "INITIAL_BP_WRONG": 6
+      }
+    },
+    {
+      "a": "ec_R6_c16",
+      "b": "asced48_tc6",
+      "snr": 4.5,
+      "a_errors": 305,
+      "a_trials": 86485058,
+      "a_no_codeword": 0,
+      "a_valid_wrong": 305,
+      "a_ml": 18,
+      "b_fixes": 240,
+      "combo_fail": 65,
+      "a_success_sample": 2114,
+      "b_fail_on_success_sample": 0,
+      "b_oracle_class_on_a_failures": null
+    },
+    {
+      "a": "asced48_tc6",
+      "b": "ec_R6_s10_geo_f2_g1.5",
+      "snr": 4.0,
+      "a_errors": 383,
+      "a_trials": 9592512,
+      "a_no_codeword": 344,
+      "a_valid_wrong": 39,
+      "a_ml": 27,
+      "b_fixes": 306,
+      "combo_fail": 80,
+      "a_success_sample": 2776,
+      "b_fail_on_success_sample": 0,
+      "b_oracle_class_on_a_failures": {
+        "SUCCESS": 306,
+        "CONS_DECIMATION_WRONG": 50,
+        "ML_ERROR": 24,
+        "INITIAL_BP_WRONG": 3
+      }
+    },
+    {
+      "a": "asced48_tc6",
+      "b": "ec_R6_s10_geo_f2_g1.5",
+      "snr": 4.5,
+      "a_errors": 353,
+      "a_trials": 118056108,
+      "a_no_codeword": 304,
+      "a_valid_wrong": 49,
+      "a_ml": 33,
+      "b_fixes": 285,
+      "combo_fail": 72,
+      "a_success_sample": 2245,
+      "b_fail_on_success_sample": 0,
+      "b_oracle_class_on_a_failures": {
+        "SUCCESS": 285,
+        "ML_ERROR": 29,
+        "CONS_DECIMATION_WRONG": 32,
+        "INITIAL_BP_WRONG": 6,
+        "CONS_CONVERGED_WRONG": 1
+      }
+    }
+  ],
+  "num_ad_blocks_sweep": {
+    "x_values": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "by_snr": {
+      "2": [
+        [
+          2.0,
+          0.10301062573789846,
+          349,
+          8.29858922958374
+        ],
+        [
+          2.0,
+          0.10067508071617258,
+          343,
+          9.308941125869751
+        ],
+        [
+          2.0,
+          0.11300708306503542,
+          351,
+          9.197514295578003
+        ],
+        [
+          2.0,
+          0.1108263933376041,
+          346,
+          13.402692794799805
+        ],
+        [
+          2.0,
+          0.1098556183301946,
+          350,
+          16.5299289226532
+        ],
+        [
+          2.0,
+          0.11293499671700591,
+          344,
+          18.072564125061035
+        ],
+        [
+          2.0,
+          0.11196417146513116,
+          350,
+          17.463860034942627
+        ],
+        [
+          2.0,
+          0.10357142857142858,
+          348,
+          11.874342203140259
+        ],
+        [
+          2.0,
+          0.12504453152832204,
+          351,
+          17.32159996032715
+        ],
+        [
+          2.0,
+          0.11332007952286283,
+          342,
+          20.667750120162964
+        ]
+      ],
+      "2.5": [
+        [
+          2.5,
+          0.03708864830099689,
+          346,
+          8.291000366210938
+        ],
+        [
+          2.5,
+          0.035626029654036245,
+          346,
+          8.510986089706421
+        ],
+        [
+          2.5,
+          0.037257824143070044,
+          350,
+          9.183542251586914
+        ],
+        [
+          2.5,
+          0.03581156057702008,
+          355,
+          15.121002912521362
+        ],
+        [
+          2.5,
+          0.03477134601972701,
+          349,
+          16.496376037597656
+        ],
+        [
+          2.5,
+          0.03600790925174316,
+          346,
+          18.154757738113403
+        ],
+        [
+          2.5,
+          0.04318353000251067,
+          344,
+          15.25329327583313
+        ],
+        [
+          2.5,
+          0.04224502112251056,
+          350,
+          21.143327474594116
+        ],
+        [
+          2.5,
+          0.03458676855017092,
+          344,
+          17.567991733551025
+        ],
+        [
+          2.5,
+          0.04062463308676764,
+          346,
+          18.491100072860718
+        ]
+      ],
+      "3": [
+        [
+          3.0,
+          0.008630479218714513,
+          342,
+          8.27545714378357
+        ],
+        [
+          3.0,
+          0.009871946747898685,
+          350,
+          8.734201908111572
+        ],
+        [
+          3.0,
+          0.008900010318852543,
+          345,
+          8.949740886688232
+        ],
+        [
+          3.0,
+          0.00935441370223979,
+          355,
+          15.397632360458374
+        ],
+        [
+          3.0,
+          0.009596442843473855,
+          341,
+          16.549762964248657
+        ],
+        [
+          3.0,
+          0.009719104199748125,
+          355,
+          18.20286226272583
+        ],
+        [
+          3.0,
+          0.01040650406504065,
+          352,
+          14.815872430801392
+        ],
+        [
+          3.0,
+          0.009438541610484871,
+          350,
+          19.15380311012268
+        ],
+        [
+          3.0,
+          0.00942416958041958,
+          345,
+          17.7733793258667
+        ],
+        [
+          3.0,
+          0.010065826371874724,
+          341,
+          15.474505424499512
+        ]
+      ],
+      "3.5": [
+        [
+          3.5,
+          0.0015068397421338598,
+          345,
+          9.11215591430664
+        ],
+        [
+          3.5,
+          0.0017273458590584484,
+          350,
+          8.951290845870972
+        ],
+        [
+          3.5,
+          0.0017838507528672703,
+          347,
+          9.614731788635254
+        ],
+        [
+          3.5,
+          0.0018534623328622676,
+          341,
+          15.45029330253601
+        ],
+        [
+          3.5,
+          0.0019024220550506589,
+          350,
+          17.749328136444092
+        ],
+        [
+          3.5,
+          0.0017195002388194775,
+          342,
+          18.030434131622314
+        ],
+        [
+          3.5,
+          0.001881111555947987,
+          343,
+          15.644501686096191
+        ],
+        [
+          3.5,
+          0.001739630290745167,
+          345,
+          20.262545824050903
+        ],
+        [
+          3.5,
+          0.0019096790575390003,
+          361,
+          13.327881574630737
+        ],
+        [
+          3.5,
+          0.0017489133214011762,
+          342,
+          19.646762371063232
+        ]
+      ],
+      "4": [
+        [
+          4.0,
+          0.00021941917995479577,
+          339,
+          12.451428890228271
+        ],
+        [
+          4.0,
+          0.0002570066147358452,
+          343,
+          11.421391248703003
+        ],
+        [
+          4.0,
+          0.00023602755186513986,
+          339,
+          18.386371850967407
+        ],
+        [
+          4.0,
+          0.00023759768700083015,
+          332,
+          20.66309118270874
+        ],
+        [
+          4.0,
+          0.0002584952945093847,
+          354,
+          23.31274676322937
+        ],
+        [
+          4.0,
+          0.00026645138455297807,
+          335,
+          23.904685735702515
+        ],
+        [
+          4.0,
+          0.00026356664325590055,
+          337,
+          20.528132438659668
+        ],
+        [
+          4.0,
+          0.0002729270710137086,
+          342,
+          22.990134239196777
+        ],
+        [
+          4.0,
+          0.0002526970998975386,
+          329,
+          30.05489158630371
+        ],
+        [
+          4.0,
+          0.00024125298284478422,
+          340,
+          26.71580410003662
+        ]
+      ]
+    },
+    "missing_x_values": []
+  },
+  "mpg_timing_table": [
+    {
+      "label": "beam bw=16 max_it=32 tc=1",
+      "kind": "beam",
+      "config": {
+        "kind": "beam",
+        "group": "mpg_comparison",
+        "tag": "mpg_beam16_max32_tc1",
+        "num_ad_blocks": 2,
+        "beam_width": 16,
+        "max_iterations": 32,
+        "target_converged": 1,
+        "split_top_k": 1
+      },
+      "rows": [
+        {
+          "snr": 2.0,
+          "fer": 0.13234200743494423,
+          "errors": 356,
+          "wall_seconds": 0.3132321834564209,
+          "effort": 54.39925650557621,
+          "latency": 13.506691449814127
+        },
+        {
+          "snr": 2.5,
+          "fer": 0.04521877909296449,
+          "errors": 340,
+          "wall_seconds": 0.22468161582946777,
+          "effort": 26.489293789067695,
+          "latency": 10.190982843463226
+        },
+        {
+          "snr": 3.0,
+          "fer": 0.012595293337752734,
+          "errors": 342,
+          "wall_seconds": 0.4770164489746094,
+          "effort": 13.449710897506721,
+          "latency": 7.976871800537694
+        },
+        {
+          "snr": 3.5,
+          "fer": 0.002640215766556184,
+          "errors": 325,
+          "wall_seconds": 0.8950250148773193,
+          "effort": 7.636820042893351,
+          "latency": 6.530285305777604
+        },
+        {
+          "snr": 4.0,
+          "fer": 0.0004328514773493891,
+          "errors": 333,
+          "wall_seconds": 3.7928779125213623,
+          "effort": 5.1986242342233435,
+          "latency": 5.675162514282149
+        }
+      ]
+    },
+    {
+      "label": "beam bw=16 max_it=1000 tc=1",
+      "kind": "beam",
+      "config": {
+        "kind": "beam",
+        "group": "mpg_comparison",
+        "tag": "mpg_beam16_max1000_tc1",
+        "num_ad_blocks": 2,
+        "beam_width": 16,
+        "max_iterations": 1000,
+        "target_converged": 1,
+        "split_top_k": 1
+      },
+      "rows": [
+        {
+          "snr": 2.0,
+          "fer": 0.12215099715099716,
+          "errors": 343,
+          "wall_seconds": 4.481942892074585,
+          "effort": 1798.8789173789173,
+          "latency": 122.61574074074075
+        },
+        {
+          "snr": 2.5,
+          "fer": 0.04423748544819558,
+          "errors": 342,
+          "wall_seconds": 4.308223485946655,
+          "effort": 671.7653602380028,
+          "latency": 50.52839218729789
+        },
+        {
+          "snr": 3.0,
+          "fer": 0.012359791383867972,
+          "errors": 346,
+          "wall_seconds": 4.390745401382446,
+          "effort": 191.14610273630063,
+          "latency": 19.088733299992857
+        },
+        {
+          "snr": 3.5,
+          "fer": 0.002358737447399457,
+          "errors": 338,
+          "wall_seconds": 4.3969197273254395,
+          "effort": 41.75582182460205,
+          "latency": 8.658834448732353
+        },
+        {
+          "snr": 4.0,
+          "fer": 0.00036363878251961763,
+          "errors": 328,
+          "wall_seconds": 5.915132999420166,
+          "effort": 10.21459011922474,
+          "latency": 5.989463344545529
+        }
+      ]
+    },
+    {
+      "label": "sequential mpg=16 tc=1",
+      "kind": "sequential",
+      "config": {
+        "kind": "sequential",
+        "group": "mpg_comparison",
+        "tag": "mpg_sequential_tc1",
+        "members_per_group": 16,
+        "target_num_converged": 1
+      },
+      "rows": [
+        {
+          "snr": 2.0,
+          "fer": 0.07230965546575925,
+          "errors": 340,
+          "wall_seconds": 2.0210394859313965,
+          "effort": 535.7347937048065,
+          "latency": 15.758613356018715
+        },
+        {
+          "snr": 2.5,
+          "fer": 0.021836693683434924,
+          "errors": 326,
+          "wall_seconds": 3.96364426612854,
+          "effort": 458.5484627235582,
+          "latency": 8.952709491593543
+        },
+        {
+          "snr": 3.0,
+          "fer": 0.0038969499555818773,
+          "errors": 329,
+          "wall_seconds": 21.117941856384277,
+          "effort": 425.4989872668049,
+          "latency": 5.73608528279538
+        },
+        {
+          "snr": 3.5,
+          "fer": 0.0005090162132205667,
+          "errors": 338,
+          "wall_seconds": 203.62411975860596,
+          "effort": 415.5112480535401,
+          "latency": 4.445422317800809
+        },
+        {
+          "snr": 4.0,
+          "fer": 6.0549675901359003e-05,
+          "errors": 326,
+          "wall_seconds": 1599.0,
+          "effort": 411.82561730487447,
+          "latency": 3.7886933324219925
+        }
+      ]
+    },
+    {
+      "label": "beam bw=16 max_it=32 tc=6",
+      "kind": "beam",
+      "config": {
+        "kind": "beam",
+        "group": "mpg_comparison",
+        "tag": "mpg_beam16_max32_tc6",
+        "num_ad_blocks": 2,
+        "beam_width": 16,
+        "max_iterations": 32,
+        "target_converged": 6,
+        "split_top_k": 1
+      },
+      "rows": [
+        {
+          "snr": 2.0,
+          "fer": 0.13539723983588214,
+          "errors": 363,
+          "wall_seconds": 0.7759919166564941,
+          "effort": 179.89630734800448,
+          "latency": 27.07534502051473
+        },
+        {
+          "snr": 2.5,
+          "fer": 0.044761773994233145,
+          "errors": 326,
+          "wall_seconds": 1.2599599361419678,
+          "effort": 138.16476726623645,
+          "latency": 22.86530275985171
+        },
+        {
+          "snr": 3.0,
+          "fer": 0.01243021957573502,
+          "errors": 334,
+          "wall_seconds": 2.5365192890167236,
+          "effort": 94.05485671752884,
+          "latency": 17.530703386676592
+        },
+        {
+          "snr": 3.5,
+          "fer": 0.002919072786445349,
+          "errors": 322,
+          "wall_seconds": 5.744738578796387,
+          "effort": 53.9550807277738,
+          "latency": 12.258473923251955
+        },
+        {
+          "snr": 4.0,
+          "fer": 0.0004280335787974877,
+          "errors": 343,
+          "wall_seconds": 21.67982769012451,
+          "effort": 26.39764069888025,
+          "latency": 8.460259640426836
+        }
+      ]
+    },
+    {
+      "label": "beam bw=16 max_it=1000 tc=6",
+      "kind": "beam",
+      "config": {
+        "kind": "beam",
+        "group": "mpg_comparison",
+        "tag": "mpg_beam16_max1000_tc6",
+        "num_ad_blocks": 2,
+        "beam_width": 16,
+        "max_iterations": 1000,
+        "target_converged": 6,
+        "split_top_k": 1
+      },
+      "rows": [
+        {
+          "snr": 2.0,
+          "fer": 0.1282712863988205,
+          "errors": 348,
+          "wall_seconds": 37.02952575683594,
+          "effort": 12561.65241430151,
+          "latency": 801.054183560634
+        },
+        {
+          "snr": 2.5,
+          "fer": 0.045408163265306126,
+          "errors": 356,
+          "wall_seconds": 84.9177975654602,
+          "effort": 9807.078061224489,
+          "latency": 627.188137755102
+        },
+        {
+          "snr": 3.0,
+          "fer": 0.011643424301060919,
+          "errors": 349,
+          "wall_seconds": 193.02099061012268,
+          "effort": 6466.912490825382,
+          "latency": 415.87926202709014
+        },
+        {
+          "snr": 3.5,
+          "fer": 0.002504451554062857,
+          "errors": 346,
+          "wall_seconds": 486.83472418785095,
+          "effort": 3356.2547808966806,
+          "latency": 218.74665228657875
+        },
+        {
+          "snr": 4.0,
+          "fer": 0.0003335722610838319,
+          "errors": 336,
+          "wall_seconds": 1301.374568939209,
+          "effort": 1283.5079064568074,
+          "latency": 87.06218640732747
+        }
+      ]
+    },
+    {
+      "label": "sequential mpg=16 tc=6",
+      "kind": "sequential",
+      "config": {
+        "kind": "sequential",
+        "group": "mpg_comparison",
+        "tag": "mpg_sequential_tc6",
+        "members_per_group": 16,
+        "target_num_converged": 6
+      },
+      "rows": [
+        {
+          "snr": 2.0,
+          "fer": 0.0572737686139748,
+          "errors": 350,
+          "wall_seconds": 6.146346092224121,
+          "effort": 982.7563410243822,
+          "latency": 49.24104074619539
+        },
+        {
+          "snr": 2.5,
+          "fer": 0.019610145608266794,
+          "errors": 334,
+          "wall_seconds": 12.395973443984985,
+          "effort": 911.7150657585721,
+          "latency": 42.898426491310474
+        },
+        {
+          "snr": 3.0,
+          "fer": 0.004004648929988125,
+          "errors": 317,
+          "wall_seconds": 51.07682919502258,
+          "effort": 875.237663912681,
+          "latency": 39.44488238712449
+        },
+        {
+          "snr": 3.5,
+          "fer": 0.0004654185503347324,
+          "errors": 328,
+          "wall_seconds": 404.8627722263336,
+          "effort": 859.146728873829,
+          "latency": 37.754986931387656
+        },
+        {
+          "snr": 4.0,
+          "fer": 4.3767958540488644e-05,
+          "errors": 280,
+          "wall_seconds": 2104.0,
+          "effort": 852.5569418014329,
+          "latency": 36.942717902689445
+        }
+      ]
+    }
+  ],
+  "quadsplit_bars": {
+    "operating_point_snr": 3.0,
+    "bars": [
+      {
+        "label": "bw=16, tc=1",
+        "bw": 16,
+        "tc": 1,
+        "fer_stk1": 0.01288659793814433,
+        "errors_stk1": 340,
+        "fer_stk2": 0.023124115148655026,
+        "errors_stk2": 343,
+        "ratio": 1.79443133553563
+      },
+      {
+        "label": "bw=16, tc=6",
+        "bw": 16,
+        "tc": 6,
+        "fer_stk1": 0.012736173793314464,
+        "errors_stk1": 333,
+        "fer_stk2": 0.02352081811541271,
+        "errors_stk2": 322,
+        "ratio": 1.8467727040407829
+      },
+      {
+        "label": "bw=32, tc=1",
+        "bw": 32,
+        "tc": 1,
+        "fer_stk1": 0.00919960830799361,
+        "errors_stk1": 357,
+        "fer_stk2": 0.020384047267355983,
+        "errors_stk2": 345,
+        "ratio": 2.215751647778757
+      },
+      {
+        "label": "bw=32, tc=6",
+        "bw": 32,
+        "tc": 6,
+        "fer_stk1": 0.008968033713639634,
+        "errors_stk1": 349,
+        "fer_stk2": 0.01970794253828802,
+        "errors_stk2": 332,
+        "ratio": 2.1975767673925977
+      }
+    ]
+  },
+  "known_issues": {
+    "num_ad_blocks_7_8_9": "RESOLVED 2026-11-13: two separate bugs caused this. (1) GF2::Vector_::slice() heap-buffer-overflow on certain unaligned bit ranges, hit via PCM_based_Encoder::preprocess()'s T_inv = H_ALT.slice(...).inverse(); fixed and merged (channel-code-lib2 MR !3). (2) a thread_local TrialContext stale-sizing hazard in Simulation_Env::simulate_errors() -- construct-once-per-OS-thread semantics let a later, differently-sized Simulation_Env silently reuse a stale buffer from an earlier one on the same OpenMP worker thread, producing a second, non-deterministic crash signature even after fix (1); fixed and merged (MR !4). Both independently re-verified end-to-end (full ctest suite + 5/5 clean vs. 3/3 crash negative-control reruns) before merging into beam_search. num_ad_blocks 1-10 are now all present in the sweep below.",
+    "mpg_sequential_snr4_rerun": "RESOLVED 2026-11-11: original SNR=4.0dB points for both target_num_converged values fell short of the 200-FE policy (193, 122) due to the sequential script's own transmission cap (max_transmissions=2e6). Reran both with ASCED_MAX_TRANSMISSIONS=6e6 (SLURM jobs 562854/562855); tc=1 now has 326 FE, tc=6 now has 280 FE (both >=200). Updated FER: tc=1 6.055e-5 (was 6.03e-5, ~unchanged), tc=6 4.377e-5 (was 3.79e-5) -- tc=6 now lands within ~1.3x of the asced-48 TCOM reference (4.434e-5) at this SNR."
+  }
+}

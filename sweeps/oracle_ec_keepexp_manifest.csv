@@ -1,0 +1,13 @@
+tag,architecture,beam_width,split_top_k,ec_explore_rounds,ec_chunks,ec_decim_iters,ec_initial_iters,ec_max_retries,ec_hard_decimation,ec_settle_iters,ec_decim_schedule,ec_decim_first_step,ec_decim_growth,ec_explore_after_initial,ec_initial_gate,ec_initial_gate_threshold,ec_explore_start,snr
+ec_s10geo_never,explore_complete,,1,6,16,5,32,2,1,10,geometric,2,1.5,never,,,,3.5
+ec_s10geo_never,explore_complete,,1,6,16,5,32,2,1,10,geometric,2,1.5,never,,,,4.0
+ec_s10geo_never,explore_complete,,1,6,16,5,32,2,1,10,geometric,2,1.5,never,,,,4.5
+ec_s10geo_always,explore_complete,,1,6,16,5,32,2,1,10,geometric,2,1.5,always,,,channel,3.5
+ec_s10geo_always,explore_complete,,1,6,16,5,32,2,1,10,geometric,2,1.5,always,,,channel,4.0
+ec_s10geo_always,explore_complete,,1,6,16,5,32,2,1,10,geometric,2,1.5,always,,,channel,4.5
+ec_s10geo_gi6,explore_complete,,1,6,16,5,32,2,1,10,geometric,2,1.5,gated,iterations,6,channel,3.5
+ec_s10geo_gi6,explore_complete,,1,6,16,5,32,2,1,10,geometric,2,1.5,gated,iterations,6,channel,4.0
+ec_s10geo_gi6,explore_complete,,1,6,16,5,32,2,1,10,geometric,2,1.5,gated,iterations,6,channel,4.5
+ec_s10geo_gi8,explore_complete,,1,6,16,5,32,2,1,10,geometric,2,1.5,gated,iterations,8,channel,3.5
+ec_s10geo_gi8,explore_complete,,1,6,16,5,32,2,1,10,geometric,2,1.5,gated,iterations,8,channel,4.0
+ec_s10geo_gi8,explore_complete,,1,6,16,5,32,2,1,10,geometric,2,1.5,gated,iterations,8,channel,4.5

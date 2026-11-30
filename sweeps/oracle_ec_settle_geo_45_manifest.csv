@@ -1,0 +1,6 @@
+tag,architecture,beam_width,split_top_k,ec_explore_rounds,ec_chunks,ec_decim_iters,ec_initial_iters,ec_max_retries,ec_hard_decimation,ec_settle_iters,ec_decim_schedule,ec_decim_first_step,ec_decim_growth,snr
+ec_R6_c16,explore_complete,,1,6,16,5,32,2,1,0,uniform,,,4.5
+ec_R6_geo_f1_g2,explore_complete,,1,6,16,5,32,2,1,0,geometric,1,2.0,4.5
+ec_R6_geo_f2_g1.5,explore_complete,,1,6,16,5,32,2,1,0,geometric,2,1.5,4.5
+ec_R6_geo_f1_g1.3,explore_complete,,1,6,16,5,32,2,1,0,geometric,1,1.3,4.5
+ec_R6_s10_geo_f2_g1.5,explore_complete,,1,6,16,5,32,2,1,10,geometric,2,1.5,4.5

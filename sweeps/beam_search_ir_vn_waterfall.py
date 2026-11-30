@@ -29,13 +29,15 @@ reproduce_fig3_RL_zc11_asced_5G_LDPC.py (`use_all_zero = False` there --
 confirmed by reading that script), i.e. `sim.init(enc_cfg, cfg, False)`,
 NOT the all-zero-codeword mode.
 
-PRELIMINARY STATISTICAL BUDGET, NOT matched to the asced-48 reference's
-much larger one (target_errors=1000, essentially uncapped transmissions):
-this script uses `target_errors=200` with `max_transmissions` CAPPED at a
-few thousand per SNR point (see TARGET_ERRORS/MAX_TRANSMISSIONS below) so
-the whole sweep completes in minutes rather than hours -- high-SNR points
-may show noisier (or zero) error counts as a result; this is expected and
-reported as such (hollow/flagged points, per PLOTTING_STYLE.md).
+STATISTICAL BUDGET, NOT matched to the asced-48 reference's much larger one
+(target_errors=1000): per project policy (owner instruction, 2026-11-09),
+every SNR point must collect AT LEAST target_errors=200 frame errors --
+`max_transmissions` is set high enough (see MAX_TRANSMISSIONS below) that it
+is never the actual stopping criterion for any config/SNR combination in this
+sweep; only `target_errors` ever triggers early stopping. (An earlier version
+of this script capped `max_transmissions` at 3000, which silently cut off
+several high-SNR points well short of 200 errors -- e.g. beam48_generous at
+4.0dB stopped at 67/200. Fixed here.)
 
 SNR grid: 2.0-4.0 dB in 0.5 dB steps (5 points), overlapping the asced-48
 reference's own 1.0-5.0 dB / 0.5 dB grid.
@@ -115,8 +117,10 @@ ASCED48_FER_PATH = Path(
 # worktree-local RESULTS/ dir (read-only; never rerun, never modified).
 
 SNR_GRID = [2.0, 2.5, 3.0, 3.5, 4.0]
-TARGET_ERRORS = 200          # modest/preliminary -- NOT the asced-48 reference's target_errors=1000
-MAX_TRANSMISSIONS = 3000     # capped per SNR point so the whole sweep finishes in minutes, not hours
+TARGET_ERRORS = 200          # minimum per project policy (2026-11-09) -- NOT the asced-48 reference's target_errors=1000
+MAX_TRANSMISSIONS = 3_000_000  # generous ceiling, never the actual stopping criterion here (see docstring) --
+                                # target_errors is what actually stops each point; worst-case observed FER in
+                                # this sweep (~1.7e-4) needs ~1.2M trials for 200 errors, so this leaves margin
 NUM_THREADS = 8
 NUM_AD_BLOCKS = 2            # mirrors asced-48's own num_used_blocks=2 candidate-row footprint 1:1
 BLOCK_OFFSET = 0
@@ -251,8 +255,10 @@ def load_asced48_reference():
 BEAM_CONFIGS = [
     ("beam16_capped32", 16, 32),
     ("beam32_capped32", 32, 32),
+    ("beam48_capped32", 48, 32),
     ("beam16_generous", 16, 1000),
     ("beam32_generous", 32, 1000),
+    ("beam48_generous", 48, 1000),
 ]
 ALL_RUN_NAMES = [name for name, _, _ in BEAM_CONFIGS] + ["nmsa_fresh"]
 

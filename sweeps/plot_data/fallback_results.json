@@ -1,0 +1,291 @@
+{
+  "source": "RESULTS/fallback",
+  "min_fe": 200,
+  "points": {
+    "asced48@3": {
+      "row_type": "asced48",
+      "snr": 3.0,
+      "shards": 1,
+      "num_shards_expected": 1,
+      "missing_shards": [],
+      "errors": 477,
+      "trials": 133115,
+      "fer": 0.0035833677647147204,
+      "fer_lo": 0.003276381327472014,
+      "fer_hi": 0.003919004752544279,
+      "cpu_seconds": 2930.0326614379883,
+      "cpu_ms_per_frame": 22.011288445614607,
+      "max_shard_wall_hours": 0.02543431129720476,
+      "frames_per_second_per_shard": [
+        1453.7994937945346
+      ],
+      "hosts": [
+        "insrk8"
+      ],
+      "below_200_fe": false,
+      "dirs": [
+        "0023_asced48_snr3_s0"
+      ]
+    },
+    "fallback@3": {
+      "row_type": "fallback",
+      "snr": 3.0,
+      "shards": 1,
+      "num_shards_expected": 1,
+      "missing_shards": [],
+      "errors": 467,
+      "trials": 460700,
+      "fer": 0.0010136748426307792,
+      "fer_lo": 0.0009258517799098561,
+      "fer_hi": 0.0011098192400039676,
+      "cpu_seconds": 6567.2767333984375,
+      "cpu_ms_per_frame": 14.254996165397086,
+      "max_shard_wall_hours": 0.05700761053297255,
+      "frames_per_second_per_shard": [
+        2244.8269805696305
+      ],
+      "hosts": [
+        "gpu-sim03-01"
+      ],
+      "below_200_fe": false,
+      "dirs": [
+        "0001_fallback_snr3_s0"
+      ],
+      "fallback": {
+        "frames": 460700,
+        "triggered": 1662,
+        "triggered_fraction": 0.0036075537225960493,
+        "valid": 1657,
+        "valid_fraction_of_triggered": 0.9969915764139591,
+        "truncation_invalid": 0,
+        "primary_cpu_seconds": 6359.537197605001,
+        "secondary_cpu_seconds": 196.917261473,
+        "secondary_cpu_share": 0.030034108023178647,
+        "secondary_cpu_ms_per_triggered_frame": 118.48210678279182
+      }
+    },
+    "asced48@3.5": {
+      "row_type": "asced48",
+      "snr": 3.5,
+      "shards": 1,
+      "num_shards_expected": 1,
+      "missing_shards": [],
+      "errors": 397,
+      "trials": 848349,
+      "fer": 0.00046796778212740273,
+      "fer_lo": 0.000424152107151877,
+      "fer_hi": 0.0005163073571539563,
+      "cpu_seconds": 16014.525688171387,
+      "cpu_ms_per_frame": 18.877284806337233,
+      "max_shard_wall_hours": 0.1390149799320433,
+      "frames_per_second_per_shard": [
+        1695.1590405235281
+      ],
+      "hosts": [
+        "insrk8"
+      ],
+      "below_200_fe": false,
+      "dirs": [
+        "0024_asced48_snr3.5_s0"
+      ]
+    },
+    "fallback@3.5": {
+      "row_type": "fallback",
+      "snr": 3.5,
+      "shards": 1,
+      "num_shards_expected": 1,
+      "missing_shards": [],
+      "errors": 383,
+      "trials": 3207309,
+      "fer": 0.00011941474924929278,
+      "fer_lo": 0.00010803988345806011,
+      "fer_hi": 0.00013198704776905954,
+      "cpu_seconds": 51498.69719696045,
+      "cpu_ms_per_frame": 16.056668439791878,
+      "max_shard_wall_hours": 0.44703730205694836,
+      "frames_per_second_per_shard": [
+        1992.9414448577088
+      ],
+      "hosts": [
+        "cluster1"
+      ],
+      "below_200_fe": false,
+      "dirs": [
+        "0002_fallback_snr3.5_s0"
+      ],
+      "fallback": {
+        "frames": 3207309,
+        "triggered": 1480,
+        "triggered_fraction": 0.00046144602843068756,
+        "valid": 1476,
+        "valid_fraction_of_triggered": 0.9972972972972973,
+        "truncation_invalid": 0,
+        "primary_cpu_seconds": 51243.09082930105,
+        "secondary_cpu_seconds": 190.77034602000003,
+        "secondary_cpu_share": 0.0037090418969271412,
+        "secondary_cpu_ms_per_triggered_frame": 128.89888244594596
+      }
+    },
+    "asced48@4": {
+      "row_type": "asced48",
+      "snr": 4.0,
+      "shards": 1,
+      "num_shards_expected": 1,
+      "missing_shards": [],
+      "errors": 307,
+      "trials": 6410779,
+      "fer": 4.7888095970864075e-05,
+      "fer_lo": 4.282262278407843e-05,
+      "fer_hi": 5.355273013305452e-05,
+      "cpu_seconds": 116948.78283691406,
+      "cpu_ms_per_frame": 18.242522919120134,
+      "max_shard_wall_hours": 1.0151804065704346,
+      "frames_per_second_per_shard": [
+        1754.143335429802
+      ],
+      "hosts": [
+        "mixed-sim03-01"
+      ],
+      "below_200_fe": false,
+      "dirs": [
+        "0025_asced48_snr4_s0"
+      ]
+    },
+    "fallback@4": {
+      "row_type": "fallback",
+      "snr": 4.0,
+      "shards": 4,
+      "num_shards_expected": 4,
+      "missing_shards": [],
+      "errors": 378,
+      "trials": 38365360,
+      "fer": 9.852637900439354e-06,
+      "fer_lo": 8.908203944178394e-06,
+      "fer_hi": 1.0897198187824468e-05,
+      "cpu_seconds": 605879.774230957,
+      "cpu_ms_per_frame": 15.792365149993563,
+      "max_shard_wall_hours": 1.3266062198082607,
+      "frames_per_second_per_shard": [
+        2033.257209780256,
+        2009.323544025278,
+        2029.9563310259175,
+        2032.8485186575012
+      ],
+      "hosts": [
+        "cluster2",
+        "cluster3",
+        "cluster4",
+        "cluster5"
+      ],
+      "below_200_fe": false,
+      "dirs": [
+        "0003_fallback_snr4_s0",
+        "0004_fallback_snr4_s1",
+        "0005_fallback_snr4_s2",
+        "0006_fallback_snr4_s3"
+      ],
+      "fallback": {
+        "frames": 38365360,
+        "triggered": 1528,
+        "triggered_fraction": 3.982759447585009e-05,
+        "valid": 1525,
+        "valid_fraction_of_triggered": 0.9980366492146597,
+        "truncation_invalid": 0,
+        "primary_cpu_seconds": 604935.7254256036,
+        "secondary_cpu_seconds": 188.197388585,
+        "secondary_cpu_share": 0.00031100636000270734,
+        "secondary_cpu_ms_per_triggered_frame": 123.16583022578534
+      }
+    },
+    "fallback@4.5": {
+      "row_type": "fallback",
+      "snr": 4.5,
+      "shards": 16,
+      "num_shards_expected": 16,
+      "missing_shards": [],
+      "errors": 326,
+      "trials": 409432107,
+      "fer": 7.962248060824404e-07,
+      "fer_lo": 7.143567347174428e-07,
+      "fer_hi": 8.874752697944128e-07,
+      "cpu_seconds": 8270942.24836731,
+      "cpu_ms_per_frame": 20.201010392102223,
+      "max_shard_wall_hours": 6.138743563493093,
+      "frames_per_second_per_shard": [
+        2020.1070082467565,
+        1698.753713302681,
+        1720.2468446472535,
+        1540.3536396637305,
+        1509.1380982488827,
+        1604.0564794802685,
+        1501.7888944122772,
+        1562.7505320636628,
+        1508.9486351365974,
+        1512.9333558443927,
+        1580.5274740292557,
+        1542.3310296656814,
+        1519.045494591715,
+        1520.1305365241994,
+        1549.0409750370561,
+        1770.4793678899969
+      ],
+      "hosts": [
+        "cluster6",
+        "insrk4",
+        "insrk5",
+        "insrk6",
+        "insrk7",
+        "insrk8",
+        "mixed-sim04-01"
+      ],
+      "below_200_fe": false,
+      "dirs": [
+        "0007_fallback_snr4.5_s0",
+        "0008_fallback_snr4.5_s1",
+        "0009_fallback_snr4.5_s2",
+        "0010_fallback_snr4.5_s3",
+        "0011_fallback_snr4.5_s4",
+        "0012_fallback_snr4.5_s5",
+        "0013_fallback_snr4.5_s6",
+        "0014_fallback_snr4.5_s7",
+        "0015_fallback_snr4.5_s8",
+        "0016_fallback_snr4.5_s9",
+        "0017_fallback_snr4.5_s10",
+        "0018_fallback_snr4.5_s11",
+        "0019_fallback_snr4.5_s12",
+        "0020_fallback_snr4.5_s13",
+        "0021_fallback_snr4.5_s14",
+        "0022_fallback_snr4.5_s15"
+      ],
+      "fallback": {
+        "frames": 409432107,
+        "triggered": 1002,
+        "triggered_fraction": 2.447292195382225e-06,
+        "valid": 1002,
+        "valid_fraction_of_triggered": 1.0,
+        "truncation_invalid": 0,
+        "primary_cpu_seconds": 8260680.130109203,
+        "secondary_cpu_seconds": 182.240648964,
+        "secondary_cpu_share": 2.206072935061794e-05,
+        "secondary_cpu_ms_per_triggered_frame": 181.87689517365268
+      }
+    }
+  },
+  "ratios": {
+    "3": {
+      "fer_ratio": 0.2828832844377278,
+      "cpu_ms_per_frame_ratio": 0.6476220690405411,
+      "note": "same-sweep asced48 reference; CPU comparable only on the same node class (see hosts)"
+    },
+    "3.5": {
+      "fer_ratio": 0.25517728743296797,
+      "cpu_ms_per_frame_ratio": 0.8505814583250629,
+      "note": "same-sweep asced48 reference; CPU comparable only on the same node class (see hosts)"
+    },
+    "4": {
+      "fer_ratio": 0.2057429451033899,
+      "cpu_ms_per_frame_ratio": 0.8656897524542211,
+      "note": "same-sweep asced48 reference; CPU comparable only on the same node class (see hosts)"
+    }
+  }
+}

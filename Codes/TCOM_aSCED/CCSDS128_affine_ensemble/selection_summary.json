@@ -1,0 +1,228 @@
+{
+ "code": "Codes/CCSDS/CCSDS_ldpc_n128_k64.alist.txt",
+ "n": 128,
+ "k": 64,
+ "rank_H": 64,
+ "delta": 1,
+ "M": 1000,
+ "L_large": 1000,
+ "design_snr_db": 3.5,
+ "L_target": 15,
+ "seed": 11,
+ "row_weights_sampled": [
+  2,
+  3,
+  4,
+  5
+ ],
+ "selection_codeword": "all-zero (selection only; FER runs use random codewords)",
+ "coverage_rule": "failure covered if the correct-coset path (offset 0 under AZ) on [H; r] converges to the all-zero word; with random codewords exactly one of the two coset paths has the correct guess, so this == 'either coset path decodes it'",
+ "path_layout": "CCSDS128_path_0.npy = plain H (64x128, one path, NOT H + extra row as in the (256,128) ensemble); CCSDS128_path_i.npy (i=1..15) = [H; selected row i] (65x128), two paths each (affine_offset[-1] = 0 and 1) -> 31 paths",
+ "bp": {
+  "early_stopping": true,
+  "max_iterations": 32,
+  "cn_update_type": "spa",
+  "scheduling_type": "flooding"
+ },
+ "bp_frames": 50494,
+ "bp_fer_design": 0.019804333188101556,
+ "plain_bp_covered": 0,
+ "greedy": [
+  {
+   "index": 186,
+   "weight": 5,
+   "alone": 291,
+   "cumulative": 291
+  },
+  {
+   "index": 211,
+   "weight": 3,
+   "alone": 280,
+   "cumulative": 433
+  },
+  {
+   "index": 684,
+   "weight": 2,
+   "alone": 232,
+   "cumulative": 522
+  },
+  {
+   "index": 41,
+   "weight": 3,
+   "alone": 234,
+   "cumulative": 584
+  },
+  {
+   "index": 101,
+   "weight": 2,
+   "alone": 218,
+   "cumulative": 632
+  },
+  {
+   "index": 15,
+   "weight": 3,
+   "alone": 226,
+   "cumulative": 668
+  },
+  {
+   "index": 66,
+   "weight": 2,
+   "alone": 238,
+   "cumulative": 697
+  },
+  {
+   "index": 246,
+   "weight": 3,
+   "alone": 233,
+   "cumulative": 722
+  },
+  {
+   "index": 293,
+   "weight": 2,
+   "alone": 218,
+   "cumulative": 745
+  },
+  {
+   "index": 853,
+   "weight": 3,
+   "alone": 234,
+   "cumulative": 764
+  },
+  {
+   "index": 441,
+   "weight": 2,
+   "alone": 235,
+   "cumulative": 779
+  },
+  {
+   "index": 97,
+   "weight": 4,
+   "alone": 248,
+   "cumulative": 791
+  },
+  {
+   "index": 608,
+   "weight": 2,
+   "alone": 232,
+   "cumulative": 802
+  },
+  {
+   "index": 998,
+   "weight": 3,
+   "alone": 252,
+   "cumulative": 812
+  },
+  {
+   "index": 289,
+   "weight": 2,
+   "alone": 229,
+   "cumulative": 822
+  }
+ ],
+ "covered": 822,
+ "coverage_fraction": 0.822,
+ "chosen_row_weights": [
+  5,
+  3,
+  2,
+  3,
+  2,
+  3,
+  2,
+  3,
+  2,
+  3,
+  2,
+  4,
+  2,
+  3,
+  2
+ ],
+ "chosen_row_supports": [
+  [
+   24,
+   27,
+   33,
+   48,
+   100
+  ],
+  [
+   16,
+   45,
+   104
+  ],
+  [
+   40,
+   47
+  ],
+  [
+   0,
+   86,
+   88
+  ],
+  [
+   49,
+   56
+  ],
+  [
+   12,
+   23,
+   81
+  ],
+  [
+   7,
+   53
+  ],
+  [
+   3,
+   58,
+   73
+  ],
+  [
+   51,
+   63
+  ],
+  [
+   44,
+   85,
+   114
+  ],
+  [
+   15,
+   37
+  ],
+  [
+   19,
+   76,
+   112,
+   121
+  ],
+  [
+   4,
+   92
+  ],
+  [
+   32,
+   34,
+   62
+  ],
+  [
+   16,
+   18
+  ]
+ ],
+ "single_candidate_coverage_top10": [
+  291,
+  289,
+  285,
+  284,
+  282,
+  281,
+  280,
+  280,
+  279,
+  279
+ ],
+ "single_candidate_coverage_median": 236.0,
+ "seconds": 51.4625301361084
+}

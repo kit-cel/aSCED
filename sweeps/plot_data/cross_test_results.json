@@ -1,0 +1,387 @@
+{
+  "points": {
+    "asced48_tc6@4": {
+      "tag": "asced48_tc6",
+      "snr": 4.0,
+      "fer": 3.992697637490576e-05,
+      "errors": 383,
+      "trials": 9592512,
+      "shards": 1,
+      "reference_fer": 4.43e-05,
+      "max_shard_wall_seconds": 6623.078083753586,
+      "frames_per_second_per_shard": [
+        1448.3465057629983
+      ],
+      "average_ensemble_effort": 852.5632078437848
+    },
+    "asced48_tc6@4.5": {
+      "tag": "asced48_tc6",
+      "snr": 4.5,
+      "fer": 2.9901036547808266e-06,
+      "errors": 353,
+      "trials": 118056108,
+      "shards": 8,
+      "reference_fer": 2.79e-06,
+      "max_shard_wall_seconds": 12457.162587404251,
+      "frames_per_second_per_shard": [
+        1282.8235874643015,
+        1286.6154213617165,
+        1259.1555677119682,
+        1389.8173667050087,
+        1410.1858954732547,
+        2757.104246118447,
+        2763.324897402186,
+        2865.9106006904094
+      ],
+      "average_ensemble_effort": 848.8882828943066
+    },
+    "ec_R6_c16@4": {
+      "tag": "ec_R6_c16",
+      "snr": 4.0,
+      "fer": 3.1311188943680145e-05,
+      "errors": 314,
+      "trials": 10028364,
+      "shards": 1,
+      "reference_fer": 3.23e-05,
+      "max_shard_wall_seconds": 93.59053444862366,
+      "frames_per_second_per_shard": [
+        107151.4770065241
+      ],
+      "average_beam_search_effort": 8.063693439926992
+    },
+    "ec_R6_c16@4.5": {
+      "tag": "ec_R6_c16",
+      "snr": 4.5,
+      "fer": 3.5266207487540797e-06,
+      "errors": 305,
+      "trials": 86485058,
+      "shards": 1,
+      "reference_fer": 3.7e-06,
+      "max_shard_wall_seconds": 453.75670528411865,
+      "frames_per_second_per_shard": [
+        190597.86223070268
+      ],
+      "average_beam_search_effort": 4.324863758546592
+    }
+  },
+  "pairs": {
+    "4": {
+      "snr": 4.0,
+      "fer": {
+        "ec_R6_c16": 3.1311188943680145e-05,
+        "asced48_tc6": 3.992697637490576e-05
+      },
+      "ec_R6_c16_success_sample": {
+        "n": 2180,
+        "other_fails": 0,
+        "other_fail_rate": 0.0
+      },
+      "asced48_tc6_success_sample": {
+        "n": 2776,
+        "other_fails": 0,
+        "other_fail_rate": 0.0
+      },
+      "p_both_fail_estimates": {
+        "ec_R6_c16": {
+          "value": 1.136775649547623e-05,
+          "count": 114,
+          "n": 314,
+          "stderr": 1.0646879443178678e-06
+        },
+        "asced48_tc6": {
+          "value": 1.1780021750298566e-05,
+          "count": 113,
+          "n": 383,
+          "stderr": 1.108171229051853e-06
+        }
+      },
+      "p_both_fail": 1.1565642168239005e-05,
+      "p_both_fail_stderr": 7.677603489077416e-07,
+      "combo_fer_split_on_ec_R6_c16": {
+        "value": 1.1680500435749643e-05,
+        "stderr": 1.0798904309396643e-06,
+        "term_A_fails": {
+          "value": 1.136775649547623e-05,
+          "count": 114,
+          "n": 314,
+          "stderr": 1.0646879443178678e-06
+        },
+        "term_A_ok_B_fails": {
+          "value": 3.1274394027341327e-07,
+          "count": 3,
+          "n": 383,
+          "stderr": 1.8056279810427937e-07
+        }
+      },
+      "combo_fer_split_on_asced48_tc6": {
+        "value": 1.209276569057198e-05,
+        "stderr": 1.122785107203307e-06,
+        "term_A_fails": {
+          "value": 1.209276569057198e-05,
+          "count": 116,
+          "n": 383,
+          "stderr": 1.122785107203307e-06
+        },
+        "term_A_ok_B_fails": {
+          "value": 0.0,
+          "count": 0,
+          "n": 314,
+          "upper95": 2.9915148672305874e-07
+        }
+      },
+      "combo_fer": 1.1680500435749643e-05,
+      "ec_R6_c16_failures_other_decodes": 0.6369426751592357,
+      "asced48_tc6_failures_other_decodes": 0.7049608355091384,
+      "ec_R6_c16_as_A": {
+        "a_failures": {
+          "n": 314,
+          "a_valid_wrong": 314,
+          "a_no_codeword": 0,
+          "a_ml_error": 23,
+          "b_correct": 200,
+          "b_fail_valid_wrong": 28,
+          "b_fail_no_codeword": 86,
+          "b_ml_error": 23,
+          "combo_fail": 114,
+          "combo_ties": 0
+        },
+        "only_a_fails": {
+          "n": 200,
+          "a_valid_more_likely_than_truth": 0,
+          "a_valid_less_likely_than_truth": 200,
+          "a_no_codeword": 0
+        },
+        "both_fail": {
+          "n": 114,
+          "same_output_base": 27,
+          "a_ml_error": 23,
+          "b_ml_error": 23
+        },
+        "a_success_sample": {
+          "n": 2180,
+          "b_correct": 2180,
+          "b_fail_valid_wrong": 0,
+          "b_fail_no_codeword": 0,
+          "b_valid_more_likely_than_truth": 0,
+          "combo_fail": 0
+        },
+        "a_failures_by_a_oracle_class": {
+          "CONS_DECIMATION_WRONG": {
+            "n": 213,
+            "b_correct": 125,
+            "combo_fail": 88
+          },
+          "INITIAL_BP_WRONG": {
+            "n": 78,
+            "b_correct": 75,
+            "combo_fail": 3
+          },
+          "ML_ERROR": {
+            "n": 23,
+            "b_correct": 0,
+            "combo_fail": 23
+          }
+        }
+      },
+      "asced48_tc6_as_A": {
+        "a_failures": {
+          "n": 383,
+          "a_valid_wrong": 39,
+          "a_no_codeword": 344,
+          "a_ml_error": 27,
+          "b_correct": 270,
+          "b_fail_valid_wrong": 113,
+          "b_fail_no_codeword": 0,
+          "b_ml_error": 25,
+          "combo_fail": 116,
+          "combo_ties": 0
+        },
+        "only_a_fails": {
+          "n": 270,
+          "a_valid_more_likely_than_truth": 3,
+          "a_valid_less_likely_than_truth": 7,
+          "a_no_codeword": 260
+        },
+        "both_fail": {
+          "n": 113,
+          "same_output_base": 29,
+          "a_ml_error": 24,
+          "b_ml_error": 25
+        },
+        "a_success_sample": {
+          "n": 2776,
+          "b_correct": 2776,
+          "b_fail_valid_wrong": 0,
+          "b_fail_no_codeword": 0,
+          "b_valid_more_likely_than_truth": 0,
+          "combo_fail": 0
+        },
+        "b_oracle_class_on_a_failures": {
+          "CONS_DECIMATION_WRONG": 85,
+          "SUCCESS": 270,
+          "ML_ERROR": 25,
+          "INITIAL_BP_WRONG": 3
+        }
+      }
+    },
+    "4.5": {
+      "snr": 4.5,
+      "fer": {
+        "ec_R6_c16": 3.5266207487540797e-06,
+        "asced48_tc6": 2.9901036547808266e-06
+      },
+      "ec_R6_c16_success_sample": {
+        "n": 2114,
+        "other_fails": 0,
+        "other_fail_rate": 0.0
+      },
+      "asced48_tc6_success_sample": {
+        "n": 2245,
+        "other_fails": 0,
+        "other_fail_rate": 0.0
+      },
+      "p_both_fail_estimates": {
+        "ec_R6_c16": {
+          "value": 7.515749136689022e-07,
+          "count": 65,
+          "n": 305,
+          "stderr": 9.322139494082955e-08
+        },
+        "asced48_tc6": {
+          "value": 8.131726653228311e-07,
+          "count": 96,
+          "n": 353,
+          "stderr": 8.29940876174972e-08
+        }
+      },
+      "p_both_fail": 7.859368372884075e-07,
+      "p_both_fail_stderr": 6.198740543534488e-08,
+      "combo_fer_split_on_ec_R6_c16": {
+        "value": 7.854571080573535e-07,
+        "stderr": 9.474824140245729e-08,
+        "term_A_fails": {
+          "value": 7.515749136689022e-07,
+          "count": 65,
+          "n": 305,
+          "stderr": 9.322139494082955e-08
+        },
+        "term_A_ok_B_fails": {
+          "value": 3.3882194388451296e-08,
+          "count": 4,
+          "n": 353,
+          "stderr": 1.6941097194225648e-08
+        }
+      },
+      "combo_fer_split_on_asced48_tc6": {
+        "value": 8.470548597112823e-07,
+        "stderr": 8.470548597112824e-08,
+        "term_A_fails": {
+          "value": 8.470548597112823e-07,
+          "count": 100,
+          "n": 353,
+          "stderr": 8.470548597112824e-08
+        },
+        "term_A_ok_B_fails": {
+          "value": 0.0,
+          "count": 0,
+          "n": 305,
+          "upper95": 3.468807293856472e-08
+        }
+      },
+      "combo_fer": 7.854571080573535e-07,
+      "ec_R6_c16_failures_other_decodes": 0.7868852459016393,
+      "asced48_tc6_failures_other_decodes": 0.7280453257790368,
+      "ec_R6_c16_as_A": {
+        "a_failures": {
+          "n": 305,
+          "a_valid_wrong": 305,
+          "a_no_codeword": 0,
+          "a_ml_error": 18,
+          "b_correct": 240,
+          "b_fail_valid_wrong": 18,
+          "b_fail_no_codeword": 47,
+          "b_ml_error": 17,
+          "combo_fail": 65,
+          "combo_ties": 0
+        },
+        "only_a_fails": {
+          "n": 240,
+          "a_valid_more_likely_than_truth": 0,
+          "a_valid_less_likely_than_truth": 240,
+          "a_no_codeword": 0
+        },
+        "both_fail": {
+          "n": 65,
+          "same_output_base": 18,
+          "a_ml_error": 18,
+          "b_ml_error": 17
+        },
+        "a_success_sample": {
+          "n": 2114,
+          "b_correct": 2114,
+          "b_fail_valid_wrong": 0,
+          "b_fail_no_codeword": 0,
+          "b_valid_more_likely_than_truth": 0,
+          "combo_fail": 0
+        },
+        "a_failures_by_a_oracle_class": {
+          "CONS_DECIMATION_WRONG": {
+            "n": 161,
+            "b_correct": 115,
+            "combo_fail": 46
+          },
+          "INITIAL_BP_WRONG": {
+            "n": 126,
+            "b_correct": 125,
+            "combo_fail": 1
+          },
+          "ML_ERROR": {
+            "n": 18,
+            "b_correct": 0,
+            "combo_fail": 18
+          }
+        }
+      },
+      "asced48_tc6_as_A": {
+        "a_failures": {
+          "n": 353,
+          "a_valid_wrong": 49,
+          "a_no_codeword": 304,
+          "a_ml_error": 33,
+          "b_correct": 257,
+          "b_fail_valid_wrong": 96,
+          "b_fail_no_codeword": 0,
+          "b_ml_error": 29,
+          "combo_fail": 100,
+          "combo_ties": 0
+        },
+        "only_a_fails": {
+          "n": 257,
+          "a_valid_more_likely_than_truth": 4,
+          "a_valid_less_likely_than_truth": 7,
+          "a_no_codeword": 246
+        },
+        "both_fail": {
+          "n": 96,
+          "same_output_base": 36,
+          "a_ml_error": 29,
+          "b_ml_error": 29
+        },
+        "a_success_sample": {
+          "n": 2245,
+          "b_correct": 2245,
+          "b_fail_valid_wrong": 0,
+          "b_fail_no_codeword": 0,
+          "b_valid_more_likely_than_truth": 0,
+          "combo_fail": 0
+        },
+        "b_oracle_class_on_a_failures": {
+          "SUCCESS": 257,
+          "ML_ERROR": 29,
+          "CONS_DECIMATION_WRONG": 61,
+          "INITIAL_BP_WRONG": 6
+        }
+      }
+    }
+  }
+}

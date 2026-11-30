@@ -1,0 +1,16 @@
+tag,architecture,beam_width,split_top_k,ec_explore_rounds,ec_chunks,ec_decim_iters,ec_initial_iters,ec_max_retries,ec_hard_decimation,ec_settle_iters,ec_decim_schedule,ec_decim_first_step,ec_decim_growth,decimation_policy,ec_decim_ir_min_abs_llr,snr
+ec_R6_s10_geo_f2_g1.5,explore_complete,,1,6,16,5,32,2,1,10,geometric,2,1.5,max_abs_llr,,3.5
+ec_R6_s10_geo_f2_g1.5,explore_complete,,1,6,16,5,32,2,1,10,geometric,2,1.5,max_abs_llr,,4.0
+ec_R6_s10_geo_f2_g1.5,explore_complete,,1,6,16,5,32,2,1,10,geometric,2,1.5,max_abs_llr,,4.5
+ec_R6_s10_geo_f2_g1.5_irf4,explore_complete,,1,6,16,5,32,2,1,10,geometric,2,1.5,ir_first,4,3.5
+ec_R6_s10_geo_f2_g1.5_irf4,explore_complete,,1,6,16,5,32,2,1,10,geometric,2,1.5,ir_first,4,4.0
+ec_R6_s10_geo_f2_g1.5_irf4,explore_complete,,1,6,16,5,32,2,1,10,geometric,2,1.5,ir_first,4,4.5
+ec_R6_s10_geo_f2_g1.5_irf6,explore_complete,,1,6,16,5,32,2,1,10,geometric,2,1.5,ir_first,6,3.5
+ec_R6_s10_geo_f2_g1.5_irf6,explore_complete,,1,6,16,5,32,2,1,10,geometric,2,1.5,ir_first,6,4.0
+ec_R6_s10_geo_f2_g1.5_irf6,explore_complete,,1,6,16,5,32,2,1,10,geometric,2,1.5,ir_first,6,4.5
+ec_R6_s10_geo_f2_g1.5_irf8,explore_complete,,1,6,16,5,32,2,1,10,geometric,2,1.5,ir_first,8,3.5
+ec_R6_s10_geo_f2_g1.5_irf8,explore_complete,,1,6,16,5,32,2,1,10,geometric,2,1.5,ir_first,8,4.0
+ec_R6_s10_geo_f2_g1.5_irf8,explore_complete,,1,6,16,5,32,2,1,10,geometric,2,1.5,ir_first,8,4.5
+ec_R6_c16_irf6,explore_complete,,1,6,16,5,32,2,1,0,uniform,,,ir_first,6,3.5
+ec_R6_c16_irf6,explore_complete,,1,6,16,5,32,2,1,0,uniform,,,ir_first,6,4.0
+ec_R6_c16_irf6,explore_complete,,1,6,16,5,32,2,1,0,uniform,,,ir_first,6,4.5
