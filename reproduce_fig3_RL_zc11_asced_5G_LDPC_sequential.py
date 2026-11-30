@@ -191,7 +191,7 @@ def run_asced(save_dir_name, split_pattern, num_used_blocks):
     # max_transmissions bounds per-task worst-case runtime; low-FER points will
     # simply collect fewer than target_errors FEs.
     sim.target_errors = 200
-    sim.max_transmissions = int(2e6)
+    sim.max_transmissions = int(os.environ.get("ASCED_MAX_TRANSMISSIONS", int(2e6)))
     slurm_cpus = os.environ.get("SLURM_CPUS_PER_TASK")
     if slurm_cpus is not None:
         sim.num_threads = int(slurm_cpus)

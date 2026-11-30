@@ -13,7 +13,7 @@ resolution-markers = [
 [[package]]
 name = "channel-code-lib2"
 version = "0.1.0"
-source = { git = "ssh://git@gitlab.kit.edu/kit/cel/projects/cc/channel-code-lib2?branch=claude_sequential#64884c15a2168cd6ea293699a00a2fcdf4260caf" }
+source = { git = "ssh://git@gitlab.kit.edu/kit/cel/projects/cc/channel-code-lib2?branch=beam_search#a2c7aecb56008d871df628333bae9732d841cc7b" }
 dependencies = [
     { name = "galois" },
     { name = "matplotlib" },
@@ -619,7 +619,7 @@ dependencies = [
 ]
 
 [package.metadata]
-requires-dist = [{ name = "channel-code-lib2", git = "ssh://git@gitlab.kit.edu/kit/cel/projects/cc/channel-code-lib2?branch=claude_sequential" }]
+requires-dist = [{ name = "channel-code-lib2", git = "ssh://git@gitlab.kit.edu/kit/cel/projects/cc/channel-code-lib2?branch=beam_search" }]
 
 [[package]]
 name = "six"

@@ -212,6 +212,21 @@ def build_combined_puncturing(Zc, ir_vn_indices):
     )
 
 
+VN_TYPE_NORMAL, VN_TYPE_STATE, VN_TYPE_IR = 0, 1, 2
+VN_TYPE_NAMES = ("normal", "state", "ir")
+
+
+def vn_type_array(result):
+    """Per-column VN type of ``result["H_ext"]`` (``result`` = a
+    ``build_ir_vn_code`` dict): 0 = normal, 1 = state (punctured
+    systematic), 2 = IR VN. Length ``n_ext``; the format
+    ``Beam_Search_config.vn_type`` expects."""
+    vt = np.full(result["n_ext"], VN_TYPE_NORMAL, dtype=np.int64)
+    vt[result["state_vn_indices"]] = VN_TYPE_STATE
+    vt[result["ir_vn_indices"]] = VN_TYPE_IR
+    return vt
+
+
 def build_ir_vn_code(
     num_ad_blocks,
     block_offset=0,
@@ -246,7 +261,15 @@ def build_ir_vn_code(
         n_ext=n_ext,
         Delta=Delta,
         ir_vn_indices=ir_vn_indices,
-        state_vn_indices=np.arange(number_vns),  # original (pre-extension) VN columns
+        # VN categories of H_ext (see vn_type_array()):
+        #   state  = the 2*Zc punctured systematic columns,
+        #   normal = the remaining original (transmitted) columns,
+        #   IR     = ir_vn_indices (appended degree-1 columns, also punctured).
+        # NOTE: state_vn_indices used to mean ALL original columns; that
+        # meaning now lives in original_vn_indices.
+        state_vn_indices=np.arange(2 * Zc),
+        normal_vn_indices=np.arange(2 * Zc, number_vns),
+        original_vn_indices=np.arange(number_vns),  # original (pre-extension) VN columns
         combined_puncturing=combined_puncturing,
         n_transmitted=n_transmitted,
         Zc=Zc,
@@ -267,6 +290,8 @@ if __name__ == "__main__":
     print(f"ir_vn_indices:         {result['ir_vn_indices']}")
     print(f"combined_puncturing:   {result['combined_puncturing']}")
     print(f"n_transmitted:         {result['n_transmitted']}")
+    vt = vn_type_array(result)
+    print(f"vn_type counts:        " + ", ".join(f"{name}={int((vt == t).sum())}" for t, name in enumerate(VN_TYPE_NAMES)))
 
     # ---- Sanity checks ----
     check = np.array(gf2(H_ext) @ gf2(G).T)
@@ -275,6 +300,11 @@ if __name__ == "__main__":
     assert n_ext == result["number_vns"] + Delta
     # Combined puncturing set must be non-contiguous for a non-trivial Delta>0
     # (this is the exact scenario that needed fix/noncontiguous-puncturing).
+    # VN categories partition the columns; state + IR == the punctured set.
+    assert len(vt) == n_ext
+    assert np.array_equal(np.sort(np.concatenate([result["state_vn_indices"], result["normal_vn_indices"],
+                                                  result["ir_vn_indices"]])), np.arange(n_ext))
+    assert np.array_equal(np.sort(np.flatnonzero(vt != VN_TYPE_NORMAL)), np.sort(result["combined_puncturing"]))
     gaps = np.diff(result["combined_puncturing"])
     assert np.any(gaps > 1), "expected a non-contiguous combined puncturing set"
     print("\nAll sanity checks passed.")
