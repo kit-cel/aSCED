@@ -482,7 +482,7 @@ Negatives (for the discussion):
 - Plain SCL path metric (`pm_tot`): AUC 0.46–0.61 (0.48 at F64, 3.0 dB), worse than #unsat: the split VNs are the
   least reliable ones, L_j ≈ 0 after 5 iterations, so the PM is ≈ ln 2 per clamp. The channel-LLR version
   `pm_ch` is useful only in combination with the Bethe term.
-- channel_llr / total_llr: AUC 0.51–0.70; unsat trend features weak (`unsat_min` enters S2 with weight 0.097 only).
+- channel_llr: AUC 0.51–0.70; total_llr: AUC 0.29–0.40 (worse than chance); unsat trend features weak (`unsat_min` enters S2 with weight 0.097 only).
 - Hard-decision dedup ("diversity": skip candidates whose hard decision equals a kept one): a no-op — candidates
   differ in their clamped bits, identical hard decisions never occur (`lost_dedup == lost` everywhere).
 - S1 at the first prune only (S1F): 7.01e-4 / 9.44e-5 at 3.0 / 3.5 dB ≈ genie-first-only; later prunes must be scored.
