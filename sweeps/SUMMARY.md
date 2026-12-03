@@ -95,7 +95,7 @@ with 22 degree-1 IR VNs. All points ≥ 300 FE (±~8% one sigma on a ratio). Res
 | Beam bw16 | H_ext | 1.22e-2 · 189 | 2.49e-3 · 43 | 3.48e-4 · 10 | 4.17e-5 · 4.6 |
 | EC R8 + gate | plain H | 9.65e-4 · 1537 | 1.22e-4 · 514 | 1.06e-5 · 130 | 1.04e-6 · 26 |
 | EC R8 + gate | H_ext | **6.86e-4** · 1855 | **7.34e-5** · 635 | **6.24e-6** · 164 | **7.58e-7** · 34 |
-| EC R8 + gate + degree norm | plain H | 5.98e-4 · 1673 | 6.80e-5 · 558 | 6.78e-6 · 140 | 7.08e-7 · 28 |
+| EC R8 + gate + normal only + degree norm | plain H | 5.98e-4 · 1673 | 6.80e-5 · 558 | 6.78e-6 · 140 | 7.08e-7 · 28 |
 | EC R8 + gate + normal only + degree norm | H_ext | 6.17e-4 · 1845 | 6.64e-5 · 633 | 5.45e-6 · 164 | 6.48e-7 · 34 |
 
 - Beam search: IR VNs hurt, 1.16–1.45× worse and 15–30% more effort (min-|L| splitting picks
@@ -103,6 +103,11 @@ with 22 degree-1 IR VNs. All points ≥ 300 FE (±~8% one sigma on a ratio). Res
 - EC without degree norm: IR VNs help, 1.4–1.7× lower FER at 20–30% more effort.
 - EC with degree norm (recommended): plain H within 0.97–1.24× of H_ext (only 4.0 dB outside two
   sigma) at 9–16% fewer iterations. The IR-VN gain holds only without degree normalization.
+- Mechanism (oracle counters, 3.5 dB): IR VNs act in exploration splits (54% of splits on the
+  correct leaf), hardly in completion (1.4% of decimation clamps, 4.2% wrong vs 1.8% for normal
+  VNs). Their gain in plain R8 + gate is fewer completion failures on the correct leaf (9.7e-5 →
+  4.8e-5 per frame); normal-only + degree norm removes the same failures (4.1e-5 with or without
+  IR VNs), so the two fixes do not stack.
 - Split percentile q ∈ {0, .01, .02, .05, .075, .1, .2}, beam and EC, 5G (3.5/4.0 dB),
   CCSDS(256,128) 3.5 dB, (128,64) 4.0 dB: q ≤ 0.05 ties q = 0 everywhere (0.92–1.13×); at
   q = 0.2, 5G EC 1.5–2.3×, CCSDS EC 3.5×, CCSDS beam 1.2–1.4× worse; 5G beam flat. Keep
@@ -151,7 +156,7 @@ with 22 degree-1 IR VNs. All points ≥ 300 FE (±~8% one sigma on a ratio). Res
 | cold restart after a split | 16–58× worse FER |
 | quad-split (k=2) | not beneficial |
 | IR-first decimation | IR VNs rarely clamped while correct; forced earlier they are worse calibrated (13% wrong at \|LLR\| 6–8) |
-| belief-matched IR prior (TODO 7) in the fallback | no gain at t_erase 0–5; LLR_fix ≥ 1 hurts. EC-alone part still open |
+| belief-matched IR prior (TODO 7) | no gain in the fallback (t_erase 0–5; LLR_fix ≥ 1 hurts). Dropped 2026-12-03: IR VNs add nothing once EC splits on max_unsat (RESULTS/ec_split) |
 | retries at R ≥ 7 | no FER gain, 2–3× worst-case time |
 | IR VNs (H_ext) in beam search | 1.16–1.45× worse than plain H |
 | IR VNs in EC with degree norm | within noise of plain H, 9–16% more effort |
@@ -169,7 +174,7 @@ Next, by expected value:
    EC alone 5–25× cheaper.
 2. Calibrate the decimation score from per-degree data instead of guessing α.
 3. Large-ensemble fallback check (384 ensemble, Δ sweep).
-4. TODO 3 (reliability metric); TODO 7 for EC alone.
+4. TODO 3 (reliability metric): offline checks done (RESULTS/reliability_diag): decimation ranking is a dead end; a discrepancy test in the initial-BP gate predicts 0.75x FER at 4.5 dB (6-task sweep proposed). TODO 7 dropped.
 
 Lib branches to merge (channel-code-lib2): `feature/ec-combined` @ 03f759c (= split-score-policy
 @ f575a35 + ec-keep-exploring @ cb91710), `feature/ir-prior-reinforcement` @ 538f45e,

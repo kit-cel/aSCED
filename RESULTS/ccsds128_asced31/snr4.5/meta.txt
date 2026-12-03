@@ -1,0 +1,23 @@
+CCL2 Simulation 24.11.2026 20:16:42
+==================================
+
+Code
+----------------------------------
+n: 128
+k: 64
+
+Decoder
+----------------------------------
+n: ensemble
+Stopping policy: no
+Ensemble stops after executing all paths
+Selector type: full_parallel
+All paths are executed in parallel
+(Ensemble) ensemble_size: 31
+(Ensemble) processing ensemble size: 1
+(Ensemble) decoder ensemble size: 31
+(Ensemble) path 0-0 bp
+Simulation
+----------------------------------
+target_errors: 300
+max_trials: 100000000000

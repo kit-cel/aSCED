@@ -1,0 +1,22 @@
+{
+  "group": "score_clamp",
+  "tag": "sc_channel_llr_clamp30_tc6",
+  "snr": 4.0,
+  "score_policy": "channel_llr",
+  "clamp_llr": "30.0",
+  "target_converged": "6",
+  "keep_alive": "0",
+  "max_split_rounds": "0",
+  "fer": 0.00030615719312033314,
+  "errors": 321,
+  "trials": 1048481,
+  "wall_seconds": 1550.143565416336,
+  "average_beam_search_effort": 1275.7914716623382,
+  "average_beam_search_latency": 86.57155446784444,
+  "average_num_frozen_paths": 1.427045411409458,
+  "frac_trials_multiple_frozen": 0.1196483293450239,
+  "frac_trials_multiple_distinct_frozen": 0.02546636515110908,
+  "frac_converged_with_clamp_override": 0.2885532304525374,
+  "frac_lineage_clamps_overridden": 0.13480638748503174,
+  "avg_lineage_clamps_per_converged": 6.621725269510703
+}

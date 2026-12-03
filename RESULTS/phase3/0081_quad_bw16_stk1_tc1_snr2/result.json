@@ -1,0 +1,17 @@
+{
+  "kind": "beam",
+  "group": "quadsplit_ablation",
+  "tag": "quad_bw16_stk1_tc1",
+  "snr": 2.0,
+  "num_ad_blocks": 2,
+  "beam_width": 16,
+  "max_iterations": 1000,
+  "target_converged": 1,
+  "split_top_k": 1,
+  "fer": 0.1260102865540044,
+  "errors": 343,
+  "trials": 2722,
+  "wall_seconds": 5.796295166015625,
+  "average_beam_search_effort": 1832.642174871418,
+  "average_beam_search_latency": 124.64548126377663
+}

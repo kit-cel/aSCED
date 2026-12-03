@@ -1,0 +1,1079 @@
+{
+  "tag": "ec_R6_sg_deg_a0.5_total",
+  "architecture": "explore_complete",
+  "beam_width": 16,
+  "split_top_k": 1,
+  "ec_explore_rounds": 6,
+  "ec_chunks": 16,
+  "ec_decim_iters": 5,
+  "ec_initial_iters": 32,
+  "ec_max_retries": 2,
+  "ec_hard_decimation": true,
+  "ec_settle_iters": 10,
+  "ec_decim_schedule": "geometric",
+  "ec_decim_first_step": 2,
+  "ec_decim_growth": 1.5,
+  "decimation_policy": "max_abs_llr",
+  "ec_decim_ir_min_abs_llr": "",
+  "ec_decim_degree_alpha": 0.5,
+  "ec_decim_degree_norm": "total",
+  "snr": 3.5,
+  "prune_timing": "split_time",
+  "score_policy": "channel_llr",
+  "fer": 0.0001514045256323073,
+  "errors": 411,
+  "trials": 2714582,
+  "wall_seconds": 41.643683195114136,
+  "target_errors": 300,
+  "max_transmissions": 2000000000,
+  "num_threads": 32,
+  "average_beam_search_effort": 23.91233898994394,
+  "average_beam_search_latency": 5.537541691501675,
+  "average_num_frozen_paths": 0.0,
+  "frac_converged_with_clamp_override": 0.02384123482436397,
+  "frac_lineage_clamps_overridden": 0.01206242864435077,
+  "oracle": {
+    "all_splits_by_vn_type": [
+      467673,
+      94326,
+      265398
+    ],
+    "architecture": "explore_complete",
+    "beam_width": 16,
+    "consistent_prunes_by_vn_type": [
+      0,
+      0,
+      0
+    ],
+    "consistent_prunes_faced": 0,
+    "consistent_prunes_lost": 0,
+    "consistent_splits_by_vn_type": [
+      36500,
+      5977,
+      32530
+    ],
+    "ec": {
+      "completion_stages": 12952,
+      "cons_leaf_count_violations": 0,
+      "cons_leaf_result_counts": {
+        "error": {
+          "none": 0,
+          "not_converged": 253,
+          "oracle": 17,
+          "wrong_codeword": 4
+        },
+        "success": {
+          "none": 0,
+          "not_converged": 759,
+          "oracle": 11374,
+          "wrong_codeword": 4
+        }
+      },
+      "cons_result_names": [
+        "none",
+        "oracle",
+        "wrong_codeword",
+        "not_converged"
+      ],
+      "decim_abs_llr_hist_bin_lower_edges": [
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        6.0,
+        8.0,
+        12.0,
+        16.0,
+        24.0,
+        32.0,
+        64.0,
+        1000.0,
+        1000000.0
+      ],
+      "decim_abs_llr_hist_until_first_wrong": {
+        "error": {
+          "correct": [
+            [
+              3,
+              26,
+              133,
+              448,
+              2964,
+              5208,
+              8111,
+              2344,
+              944,
+              284,
+              172,
+              30,
+              0,
+              516
+            ],
+            [
+              0,
+              0,
+              1,
+              2,
+              9,
+              20,
+              94,
+              71,
+              146,
+              115,
+              95,
+              30,
+              0,
+              368
+            ],
+            [
+              1,
+              8,
+              46,
+              87,
+              167,
+              128,
+              96,
+              29,
+              24,
+              4,
+              0,
+              1,
+              0,
+              52
+            ]
+          ],
+          "wrong": [
+            [
+              4,
+              8,
+              43,
+              74,
+              223,
+              155,
+              107,
+              30,
+              16,
+              3,
+              2,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              3,
+              2,
+              7,
+              10,
+              33,
+              13,
+              7,
+              5,
+              5,
+              0,
+              0,
+              0
+            ],
+            [
+              4,
+              14,
+              34,
+              46,
+              73,
+              32,
+              20,
+              12,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "success": {
+          "correct": [
+            [
+              3,
+              22,
+              268,
+              1274,
+              8844,
+              17401,
+              30493,
+              9717,
+              3506,
+              835,
+              569,
+              21,
+              0,
+              773
+            ],
+            [
+              0,
+              0,
+              1,
+              1,
+              26,
+              90,
+              319,
+              334,
+              594,
+              392,
+              374,
+              28,
+              0,
+              887
+            ],
+            [
+              1,
+              21,
+              109,
+              239,
+              626,
+              394,
+              288,
+              60,
+              51,
+              8,
+              6,
+              0,
+              0,
+              56
+            ]
+          ],
+          "wrong": [
+            [
+              3,
+              12,
+              43,
+              151,
+              369,
+              347,
+              230,
+              67,
+              50,
+              18,
+              11,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              0,
+              19,
+              23,
+              49,
+              41,
+              24,
+              11,
+              13,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              15,
+              57,
+              98,
+              181,
+              72,
+              40,
+              10,
+              6,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "decim_clamps_by_step_vn_type": {
+        "error": [
+          [
+            960,
+            0,
+            0
+          ],
+          [
+            1433,
+            2,
+            2
+          ],
+          [
+            2374,
+            6,
+            10
+          ],
+          [
+            3289,
+            28,
+            22
+          ],
+          [
+            4586,
+            98,
+            86
+          ],
+          [
+            6617,
+            316,
+            222
+          ],
+          [
+            9127,
+            1109,
+            735
+          ],
+          [
+            11085,
+            3209,
+            1890
+          ],
+          [
+            15411,
+            4663,
+            4202
+          ],
+          [
+            6287,
+            650,
+            2233
+          ]
+        ],
+        "success": [
+          [
+            5417,
+            1,
+            4
+          ],
+          [
+            6519,
+            1,
+            8
+          ],
+          [
+            8966,
+            15,
+            29
+          ],
+          [
+            10811,
+            83,
+            75
+          ],
+          [
+            13771,
+            262,
+            217
+          ],
+          [
+            18280,
+            907,
+            598
+          ],
+          [
+            23970,
+            2810,
+            1694
+          ],
+          [
+            26487,
+            7788,
+            4621
+          ],
+          [
+            34998,
+            10896,
+            9492
+          ],
+          [
+            14537,
+            1640,
+            5178
+          ]
+        ]
+      },
+      "decim_clamps_by_vn_type": {
+        "error": [
+          61169,
+          10081,
+          9402
+        ],
+        "success": [
+          163756,
+          24403,
+          21916
+        ]
+      },
+      "decim_clamps_until_first_wrong_by_vn_type": {
+        "error": [
+          21848,
+          1036,
+          879
+        ],
+        "success": [
+          75027,
+          3227,
+          2338
+        ]
+      },
+      "decim_clamps_until_first_wrong_by_vn_type_degree": {
+        "error": [
+          [
+            0,
+            11514,
+            1878,
+            5367,
+            954,
+            1169,
+            0,
+            966,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            560,
+            476,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            879,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "success": [
+          [
+            0,
+            41880,
+            5950,
+            16823,
+            3155,
+            3929,
+            0,
+            3290,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1776,
+            1451,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            2338,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "decim_degree_cap": 15,
+      "decim_mean_abs_llr_correct_by_vn_type": {
+        "error": [
+          166416979.09493735,
+          701699446.6251123,
+          241497306.3329986
+        ],
+        "success": [
+          145252092.14359,
+          710781084.5704302,
+          244160445.59548518
+        ]
+      },
+      "decim_mean_abs_llr_correct_until_first_wrong_by_vn_type": {
+        "error": [
+          18822695.23626754,
+          350792360.72883695,
+          42036238.34419221
+        ],
+        "success": [
+          6956457.996348627,
+          229924703.81836417,
+          13928235.888949502
+        ]
+      },
+      "decim_mean_abs_llr_wrong_by_vn_type": {
+        "error": [
+          423735098.16137546,
+          784822293.6908208,
+          270772680.9301076
+        ],
+        "success": [
+          441840906.21308285,
+          768615409.5903183,
+          277936554.9746501
+        ]
+      },
+      "decim_wrong_by_step_vn_type": {
+        "error": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            3,
+            0,
+            0
+          ],
+          [
+            17,
+            0,
+            2
+          ],
+          [
+            41,
+            3,
+            3
+          ],
+          [
+            101,
+            5,
+            24
+          ],
+          [
+            210,
+            36,
+            69
+          ],
+          [
+            603,
+            222,
+            261
+          ],
+          [
+            1606,
+            908,
+            725
+          ],
+          [
+            5280,
+            1896,
+            1810
+          ],
+          [
+            2812,
+            313,
+            1039
+          ]
+        ],
+        "success": [
+          [
+            3,
+            0,
+            1
+          ],
+          [
+            9,
+            0,
+            1
+          ],
+          [
+            33,
+            1,
+            5
+          ],
+          [
+            64,
+            7,
+            11
+          ],
+          [
+            194,
+            35,
+            52
+          ],
+          [
+            442,
+            146,
+            155
+          ],
+          [
+            1240,
+            536,
+            507
+          ],
+          [
+            3307,
+            2179,
+            1657
+          ],
+          [
+            11423,
+            4283,
+            4084
+          ],
+          [
+            6442,
+            726,
+            2388
+          ]
+        ]
+      },
+      "decim_wrong_by_vn_type": {
+        "error": [
+          10673,
+          3383,
+          3933
+        ],
+        "success": [
+          23157,
+          7913,
+          8861
+        ]
+      },
+      "decim_wrong_until_first_wrong_by_vn_type": {
+        "error": [
+          665,
+          85,
+          236
+        ],
+        "success": [
+          1301,
+          181,
+          479
+        ]
+      },
+      "decim_wrong_until_first_wrong_by_vn_type_degree": {
+        "error": [
+          [
+            0,
+            385,
+            59,
+            101,
+            26,
+            44,
+            0,
+            50,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            50,
+            35,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            236,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "success": [
+          [
+            0,
+            730,
+            83,
+            224,
+            40,
+            109,
+            0,
+            115,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            114,
+            67,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            479,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "first_wrong_count": {
+        "error": 256,
+        "success": 762
+      },
+      "first_wrong_mean_abs_llr": {
+        "error": 7.74101382684169,
+        "success": 8.473553151508062
+      },
+      "first_wrong_rank_decile_hist": {
+        "error": [
+          37,
+          29,
+          25,
+          27,
+          29,
+          14,
+          31,
+          26,
+          15,
+          23
+        ],
+        "success": [
+          86,
+          47,
+          100,
+          69,
+          92,
+          64,
+          92,
+          67,
+          92,
+          53
+        ]
+      },
+      "first_wrong_step_hist": {
+        "error": [
+          0,
+          0,
+          14,
+          21,
+          45,
+          74,
+          70,
+          16,
+          15,
+          1
+        ],
+        "success": [
+          4,
+          7,
+          25,
+          43,
+          127,
+          226,
+          263,
+          62,
+          5
+        ]
+      },
+      "first_wrong_vn_type": {
+        "error": [
+          196,
+          8,
+          52
+        ],
+        "success": [
+          548,
+          37,
+          177
+        ]
+      },
+      "oracle_found": {
+        "error": 18,
+        "success": 2714171
+      },
+      "output_is_codeword": {
+        "error": 346,
+        "success": 2714171
+      },
+      "resolved_stage_counts": {
+        "error": [
+          137,
+          31,
+          114,
+          37,
+          27,
+          65
+        ],
+        "success": [
+          2702034,
+          7930,
+          3965,
+          164,
+          78,
+          0
+        ]
+      },
+      "stage_names": [
+        "initial",
+        "exploration",
+        "completion",
+        "retry_1",
+        "retry_2",
+        "unresolved"
+      ]
+    },
+    "error_records_truncated": false,
+    "frame_errors": 411,
+    "invalid_oracle_codewords": 0,
+    "loss_cause_counts": {
+      "error": {
+        "frozen_wrong": 0,
+        "max_iter_or_termination": 0,
+        "none": 411,
+        "prune": 0
+      },
+      "success": {
+        "frozen_wrong": 0,
+        "max_iter_or_termination": 0,
+        "none": 2714171,
+        "prune": 0
+      }
+    },
+    "loss_round_hist": {
+      "error": {
+        "frozen_wrong": [],
+        "max_iter_or_termination": [],
+        "prune": []
+      },
+      "success": {
+        "frozen_wrong": [],
+        "max_iter_or_termination": [],
+        "prune": []
+      }
+    },
+    "max_consistent_paths_seen": 0,
+    "num_error_records_saved": 411,
+    "oracle_found_by_inconsistent_path_only": 2714189,
+    "outcome_counts": {
+      "CONSISTENT_CONVERGED_WRONG": 1,
+      "CONSISTENT_DECIMATION_WRONG": 247,
+      "CONSISTENT_NOT_CONVERGED": 0,
+      "EC_OTHER": 0,
+      "FOUND_NOT_SELECTED": 0,
+      "INITIAL_BP_WRONG": 111,
+      "ML_ERROR": 52,
+      "PRUNED": 0,
+      "SUCCESS": 2714171,
+      "SURVIVED_NOT_FOUND": 0
+    },
+    "prune_loss_by_vn_type": {
+      "error": [
+        0,
+        0,
+        0
+      ],
+      "success": [
+        0,
+        0,
+        0
+      ]
+    },
+    "prune_timing": "split_time",
+    "rank_at_prune_loss": {
+      "error": [],
+      "success": []
+    },
+    "rank_at_prune_survival": [],
+    "round_alive_after_prune": {
+      "error": [],
+      "success": []
+    },
+    "round_alive_before_split": {
+      "error": [],
+      "success": []
+    },
+    "round_reached": {
+      "error": [],
+      "success": []
+    },
+    "score_policy": "channel_llr",
+    "sim_trials": 2714582,
+    "split_invariant_violations": 0,
+    "survived_not_found_subcause_counts": {
+      "alive_at_convergence_stop": 0,
+      "frozen_wrong": 0,
+      "max_iter": 0,
+      "other": 0
+    },
+    "trials": 2714582,
+    "trials_round0_one_consistent": 0,
+    "trials_with_round0": 0,
+    "trials_without_oracle": 0,
+    "vn_type_names": [
+      "normal",
+      "state",
+      "ir"
+    ]
+  },
+  "explore_complete": {
+    "avg_candidates_per_trial": 1.0029183130220416,
+    "avg_completion_latency": 0.26241977586236115,
+    "avg_decim_steps_per_leaf": 9.56732880611581,
+    "avg_leaves_completed_per_trial": 0.3261319790671271,
+    "avg_retries_per_trial": 0.00019929403495639477,
+    "config": {
+      "decimation_policy": "max_abs_llr",
+      "ec_chunks": 16,
+      "ec_decim_clamp_llr": 30.0,
+      "ec_decim_degree_alpha": 0.5,
+      "ec_decim_degree_norm": "total",
+      "ec_decim_first_step": 2,
+      "ec_decim_growth": 1.5,
+      "ec_decim_iters": 5,
+      "ec_decim_schedule": "geometric",
+      "ec_explore_rounds": 6,
+      "ec_hard_decimation": true,
+      "ec_initial_iters": 32,
+      "ec_max_retries": 2,
+      "ec_settle_iters": 10,
+      "iters_per_round": 5,
+      "split_top_k": 1
+    },
+    "decim_clamp_override_rate": 0.0,
+    "frac_converged_leaves_with_decim_override": 0.0,
+    "frac_leaf_codewords_from_forced_hd": 0.0,
+    "frac_leaf_codewords_from_settle": 0.3045371459175001,
+    "frac_leaves_with_codeword": 0.09701777452468734,
+    "frac_trials_resolved": [
+      0.9954280253829134,
+      0.0029326798748389254,
+      0.0015026254502534828,
+      7.404454903185832e-05,
+      3.867998830022449e-05,
+      2.3944754662043732e-05
+    ],
+    "resolved_counts": [
+      2702171,
+      7961,
+      4079,
+      201,
+      105,
+      65
+    ],
+    "stage_names": [
+      "initial",
+      "exploration",
+      "completion",
+      "retry_1",
+      "retry_2",
+      "unresolved"
+    ],
+    "trials": 2714582
+  }
+}

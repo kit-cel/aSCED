@@ -1,0 +1,17 @@
+{
+  "kind": "beam",
+  "group": "mpg_comparison",
+  "tag": "mpg_beam16_max1000_tc6",
+  "snr": 2.0,
+  "num_ad_blocks": 2,
+  "beam_width": 16,
+  "max_iterations": 1000,
+  "target_converged": 6,
+  "split_top_k": 1,
+  "fer": 0.1282712863988205,
+  "errors": 348,
+  "trials": 2713,
+  "wall_seconds": 37.02952575683594,
+  "average_beam_search_effort": 12561.65241430151,
+  "average_beam_search_latency": 801.054183560634
+}

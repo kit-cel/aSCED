@@ -1,0 +1,54 @@
+{
+  "tag": "ec_R6_c16",
+  "snr": 4.5,
+  "shard": "0",
+  "num_shards": "1",
+  "seed": "2000051",
+  "target_errors": 300,
+  "max_transmissions": 2000000000,
+  "success_prob": 2.46667e-05,
+  "success_max": 6100,
+  "ref_fer": "3.7e-06",
+  "fer": 3.5266207487540797e-06,
+  "errors": 305,
+  "trials": 86485058,
+  "wall_seconds": 453.75670528411865,
+  "num_threads": 32,
+  "frames_per_second": 190597.86223070268,
+  "dump": {
+    "num_frames": 2419,
+    "num_errors": 305,
+    "num_successes": 2114,
+    "errors_dropped_by_cap": 0,
+    "successes_dropped_by_cap": 0,
+    "L_c": 5.636765862528907,
+    "sigma_awgn": 0.5956621435290105,
+    "rate": 0.5
+  },
+  "decoder_meta": {
+    "params": {
+      "split_top_k": 1,
+      "ec_explore_rounds": 6,
+      "ec_chunks": 16,
+      "ec_decim_iters": 5,
+      "ec_initial_iters": 32,
+      "ec_max_retries": 2,
+      "ec_hard_decimation": true
+    },
+    "base": "oracle_task_runner.make_config (MSA 0.75 flooding, warm start, clamp 30, max_iterations 1000, iters_per_round 5)"
+  },
+  "average_beam_search_effort": 4.324863758546592,
+  "average_beam_search_latency": 3.834999740648841,
+  "oracle_outcome_counts": {
+    "CONSISTENT_CONVERGED_WRONG": 0,
+    "CONSISTENT_DECIMATION_WRONG": 161,
+    "CONSISTENT_NOT_CONVERGED": 0,
+    "EC_OTHER": 0,
+    "FOUND_NOT_SELECTED": 0,
+    "INITIAL_BP_WRONG": 126,
+    "ML_ERROR": 18,
+    "PRUNED": 0,
+    "SUCCESS": 86484753,
+    "SURVIVED_NOT_FOUND": 0
+  }
+}

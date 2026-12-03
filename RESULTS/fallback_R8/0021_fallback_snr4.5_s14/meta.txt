@@ -1,0 +1,32 @@
+CCL2 Simulation 21.11.2026 21:28:17
+==================================
+
+Code
+----------------------------------
+n: 154
+k: 66
+
+Decoder
+----------------------------------
+decoder: fallback (cascade)
+H_primary: 88 x 154
+H_secondary: 110 x 176
+punctured_llr_magnitude: 1e-10
+punctured_random_sign: 1
+punctured_sign_seed: 25000068
+--- primary ---
+n: ensemble
+Stopping policy: m_converged
+(Ensemble) emulates stopping after: 6
+Selector type: fixed_sequential
+Fixed sequential with 16
+(Ensemble) ensemble_size: 48
+(Ensemble) processing ensemble size: 1
+(Ensemble) decoder ensemble size: 48
+(Ensemble) path 0-0 bp--- secondary ---
+n: beam_search
+
+Simulation
+----------------------------------
+target_errors: 19
+max_trials: 2000000000

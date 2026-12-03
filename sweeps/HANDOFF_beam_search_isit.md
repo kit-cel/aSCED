@@ -1,0 +1,808 @@
+# Handoff: ISIT paper on beam-search BP decoding of short classical LDPC codes
+
+Written 2026-12-03 for the writing/theory agent; **updated the same day with the prune-score study
+([PS], new headline configuration) and the EC gate sweep ([ECG])**. Documentation only: every number below
+was copied from the listed result files and re-checked against `result.json` / `*.json` (or is marked otherwise).
+All paths are relative to the aSCED worktree `/home/pj9034/aSCED/.claude/worktrees/beam_search/`
+unless they start with `/`.
+
+**Source tags** (used throughout; "0021" = task directory prefix inside the RESULTS dir):
+
+| Tag | Source |
+|---|---|
+| [BR] | `RESULTS/beam_rules/<task>/result.json` (split rules, bw16, job 593156) |
+| [BS] | `RESULTS/beam_scan/<task>/result.json` (beam width × fpw, 5G + CCSDS, job 593562) |
+| [TC] | `RESULTS/beam_tc/<task>/result.json` + `README.md` (target_converged, early stop; jobs 593702, 593760) |
+| [ES] | `RESULTS/beam_earlystop/README.md` (offline replay of stop rules, job 593756) |
+| [FPW] | `RESULTS/beam_fpw/<task>/result.json`, `fpw_scan.json`, `README.md` (job 593950) |
+| [OR] / [OPT] | `RESULTS/oracle` (lib 5e84be4, job 575652) / `RESULTS/oracle_prune_timing` (lib 97a2dd8, job 575781) |
+| [ECS] | `RESULTS/ec_split/<task>/result.json` (EC split rules, job 593666) |
+| [OSD] | `RESULTS/osd4_5g/README.md` (OSD-4 ≈ ML; jobs 593996 validation, 594005 production) |
+| [REL] | `RESULTS/reliability_diag/README.md` (offline EC reliability checks, job 593997) |
+| [REF] | `sweeps/plot_data/beam_results.json` → `references` (aSCED-48 pooled, plain BP) |
+| [GATED] | `/home/pj9034/aSCED/.claude/worktrees/hungry-benz-b765c0/RESULTS/soft_asced_gated/{5g/asced48_b0,ccsds/asced31_b0}/snrX.json` |
+| [CT] / [FB] | `RESULTS/cross_test/*/summary.json` / `RESULTS/fallback_R8/*/result.json` |
+| [PS] | `RESULTS/prune_scores/` — `README.md`, `tables.md`, `prune_scores.json` (FER points `fer_points`, baseline fpw points `baseline_points` copied from [FPW], OSD-4), `offline_pooled.json` (offline losses + fitted weights), `<task>/result.json` (prune-score study; jobs 594148 dumps, 594159 offline analysis, 594161 FER) |
+| [ECG] | `RESULTS/ec_gate/<task>/result.json` + `README.md` (EC initial-BP gate FER sweep, job 594152) |
+| [SUM] | `sweeps/SUMMARY.md` (project history; **stale for beam search**, last beam update 2026-11-22) |
+| [PAGE] | Beam Search Study page https://claude.ai/artifact/NP5MaZ11ZLdYdKwJ7XrDf2 (source `build_page.py`, `template.html` in a session scratchpad, see §7) |
+| [HC] | **computed for this handoff** from fields of the listed result.json files; not in any README. Re-derive before quoting. |
+
+Ratios are FER_a / FER_b at equal Eb/N0 with ±1σ = ratio·√(1/FE_a + 1/FE_b) (Poisson). At 300 FE per point one
+sigma on a ratio is ≈ 8%; treat |ratio − 1| < ~0.15 as a tie.
+
+---
+
+## 1. Pitch and candidate contributions
+
+**Pitch.** Beam search over BP (run BP, split on one variable node by clamping it to 0/1, keep the best W
+partial paths) was proposed for decoding quantum LDPC codes [LIT-PLACEHOLDER: QEC beam-search / BP+branching
+references, collected by the literature agent]. We ask what it takes to make the same idea work for short
+classical LDPC codes, where plain BP is far from ML and the strongest practical competitors are
+ensemble decoders (aSCED-48 / AED) and OSD. We decompose the decoder into five design decisions — the BP
+gate before the first split, the split variable, when pruning starts, how candidates are pruned and
+when to stop — and quantify each with a genie (oracle) trace that attributes every frame error to
+"correct path pruned", "correct path alive but not found", or "ML error". The genie bound shows that
+**pruning quality, not beam width, is the bottleneck**: keeping the correct path at every prune at a first-prune
+width of only 64 beats the standard (#unsatisfied-checks) score at width 1024. A training-free prune score
+from the BP state — Bethe free energy of the messages + 2 × channel path metric of the clamped bits (S1) —
+recovers most of that gap. The resulting decoder on the 5G NR BG2 (132,66) code (W 64, W0 128, S1, early
+stop) reaches **0.12–0.35× the FER of aSCED-48** at 3.0–4.5 dB (0.41 / 0.29 dB gain at FER 1e-4 / 1e-5) and is
+within **2.0–3.2× of OSD-4 (≈ ML)** with a peak of 256 parallel BP paths (2048 for the old score at W0 1024,
+which it matches within 3–25%). It is plain BP on 60–97% of frames (average 3.9–114 BP iterations per frame
+= 1.1–3.1× the effort of aSCED-48 behind a BP-fail gate and 0.47–0.71× behind EC's 8-iteration gate).
+It still trails our explore-then-complete (EC) decoder by 1.4–1.7× on 5G (at 7–19× lower average effort
+than EC) and by 2.4–8.9× on CCSDS (tc1 beam with the old score only).
+
+**Candidate contributions** (pick 3–4 for ISIT):
+- C1. Oracle-trace methodology: per-error attribution (PRUNED / SURVIVED_NOT_FOUND / ML_ERROR), per-prune
+  loss hazard, an exact offline replay of the first prune for every first-prune width (one unpruned run), and
+  a genie-pruning bound. Shows the QEC/SCL-style scores rank the correct path barely better than chance
+  (within-stage AUC 0.46–0.61 for the SCL path metric, 0.51–0.70 for channel_llr; #unsat 0.63–0.72 [PS tables.md]);
+  "coin flip" is literally true only for split-time pruning and for error frames (§4.3 qualifier).
+- C2. Split rule: split on the VN in the most unsatisfied checks (`max_unsat`) instead of min |LLR|;
+  0.41–0.68× FER, and punctured state VNs are the most useful split candidates (§4.2).
+- C3. Pruning after one BP chunk on the children, scored by #unsatisfied checks: 0.34–0.49× FER at lower
+  effort; combined with C2 0.19–0.36× (§4.3–4.4).
+- C4. Prune score from the BP state + genie bound (§4.4): pruning quality, not width, is the bottleneck
+  (genie at W0 64 = 0.73–1.07× the old score at W0 1024). S1 = Bethe −log Z (messages) + 2·channel path
+  metric of the clamped bits, applied at every prune, cuts correct-path losses 4× at the first and 9× at later
+  prunes (AUC 0.72 → 0.88) and reaches the W0 1024 FER within 3–25% at W0 128 (peak 256 vs 2048 paths,
+  0.56× effort at 3.0 dB). The old remedy — decoupling W0 from W (FER set by W0, not W, at the cost of a
+  rare 2·W0 peak, §4.3) — becomes the comparison point.
+- C5. Discrepancy-based early stop (accept a codeword with D/L_c ≤ 5 within K = 5 extra rounds): gets the
+  gain of collecting 8 distinct codewords at 1–8× instead of 67–204× the tc=1 effort (§4.5).
+- C6 (discussion / outlook). Explore-then-complete (no pruning + decimation) as the limit of the design
+  space, and complementarity with aSCED (shown for EC, **not** for beam search) (§4.6).
+
+---
+
+## 2. The final beam decoder (precise)
+
+Implementation: `Beam_Search_Decoder` in channel-code-lib2 (`src/Decoder/Ensemble/Beam_Search/
+Beam_Search_Decoder.cpp`, `Score_Policy.cpp`, `Split_Policy.cpp`; option reference
+`/home/pj9034/channel-code-lib2/.claude/worktrees/beam-prune-stats/BEAM_OPTIONS.md`). Pseudocode verified
+against the code at d691277 (`decode()` loop, `freeze_converged()`, `prune_stage()`, `split_path_k()`).
+
+**Final configuration** ("acu · max_unsat · S1 · esD5K5", plain H; [PS] rows 0005–0008): `architecture=beam`,
+`beam_width` W = 64, `first_prune_width` W0 = **128**, `prune_timing=after_chunk`, **`prune_score=linear`,
+`prune_score_weights` = {bethe_msg: 1, pm_ch: 2} (= S1), `prune_score_stages=all`**, `score_policy=unsat_checks`
+(with `prune_score` set it only ranks frozen codewords / the failure output), `split_policy=max_unsat`,
+`split_top_k=1`, `eligible_vns=[]` (all VNs incl. punctured state VNs), `iters_per_round` I = 5,
+`beam_initial_iters=0` (root chunk = 5), `max_iterations` T = 1000 (latency budget = 200 rounds),
+`warm_start=true`, `clamp_llr` = 30, BP = NMSA (MSA, norm 0.75), flooding, early stopping on syndrome;
+`target_converged=64`, `target_converged_distinct=true` (never binding), `stop_extra_rounds` K = 5,
+`accept_max_discrepancy` τ = 5·L_c. Lib `feature/prune-scores` @2b0c7a3 (docs 8c49aa0; default options
+bit-identical to d691277). Equivalent alternative: S2 (`prune_score_weights` pm_ch 0.641, bethe_msg 0.292,
+unsat_min 0.097) at W0 = 64 (peak 128) [PS 0017–0020]. **Old headline** (kept as the "old score needs a huge
+first prune" comparison point): same decoder with `prune_score=""` (prune by unsat_checks) and W0 = 1024
+[FPW 0017–0020] (page leaderboard: W0 256 [TC 0057–0060]).
+
+```
+input : channel LLRs L_ch (length n of the decoder PCM; punctured VNs: ±1e-10), H (m×n)
+P ← {root BP state from L_ch, no clamps};  F ← ∅ (frozen codewords);  t ← 0;  E ← 0;  r ← 0;  r1 ← ⊥
+first_prune_done ← false;  accept ← false
+while t < T:
+    r ← r + 1;  c ← min(I, T − t)                       # round 1 uses beam_initial_iters if > 0
+    for p in P: run ≤ c flooding NMSA iterations, warm (resumes p's messages);
+                p stops inside the chunk as soon as H·x̂_p = 0;  E ← E + (iterations p actually ran)
+    t ← t + c                                            # latency counts the FULL chunk
+    for p in P with H·x̂_p = 0:                           # freeze: leaves the beam, never split/pruned
+        move p to F;  r1 ← r if r1 = ⊥
+        D(p) ← Σ_{i : x̂_p,i ≠ sign L_ch,i} |L_ch,i|      # channel discrepancy (pristine L_ch)
+        if D(p) ≤ τ: accept ← true
+    if #distinct(F) ≥ tc  or  accept  or  (K > 0 and r1 ≠ ⊥ and r ≥ r1 + K): break
+    for p in P: s(p) ← U(x̂_p)·2^e + D(x̂_p)             # U = #unsatisfied checks; 2^e > Σ|L_ch| (U dominates)
+                ρ(p) ← B(p) + 2·PM_ch(p)                 # S1 prune score; old decoder (prune_score=""): ρ = s
+    if t ≥ T: break
+    Wcur ← (first_prune_done ? W : max(W0, W))
+    if |P| > Wcur: keep the W (not Wcur) lowest ρ(p);  first_prune_done ← true   # nth_element, ties arbitrary
+    for p in P:                                          # every unconverged path splits every round
+        v* ← argmax_{v unclamped} #{checks of v unsatisfied under x̂_p}; ties → smaller |L_tot,v|, then index
+        child q ← copy of p's live BP messages (warm start)
+        prior of v*: p ← +clamp_llr (bit 0), q ← −clamp_llr (bit 1)   # replaces the channel prior; BP may override
+        P ← P ∪ {q}
+output: argmin_{p∈F} D(p)  (= ML among the found codewords);  if F = ∅: argmin_{p∈P} s(p), declared failure
+```
+
+S1 terms (all on p's post-chunk BP state, `BEAM_OPTIONS.md` §7 of the prune-scores worktree):
+- B(p) = `bethe_msg` = −log Z_Bethe from the messages = −[Σ_c log Z_c + Σ_v log Z_v − Σ_(v,c) log Z_vc], priors =
+  channel LLRs with ±clamp_llr on the clamped VNs.
+- PM_ch(p) = `pm_ch` = Σ_{j ∈ clamps(p)} ln(1 + exp(−(1−2u_j)·L_ch,j)): SCL-style path metric of the lineage
+  clamps u_j, evaluated with the channel LLR of the clamped VN (= ln 2 for a punctured VN).
+- Rationale [PS README]: the ±30 clamp prior absorbs the clamped bits' channel likelihood into the normalised
+  Bethe factors, so −log P(y, x_J = u_J) ≈ B + PM_ch (weight 1); the free 2-feature conditional-logit fit on
+  MSA messages gives the ratio pm_ch / bethe_msg = 0.586 / 0.310 = 1.9 [PS `offline_pooled.json` → clogit_2];
+  2 is used. One fitted scalar, no other training.
+- Cost: the features (Bethe terms over all edges) cost ≈ one BP iteration per candidate per prune; this is
+  **not** included in the effort E below (wall time +~20% at 3.0 dB in a bw16 W0 64 quick check [PS README]).
+  No extra BP iterations, no extra memory. Decoding is otherwise identical (the chunk runs iteration by
+  iteration to record `unsat_it1..5`, same result).
+
+Notes for the text:
+- With after_chunk the prune at round r acts on the children created at round r−1 **after** they ran one
+  chunk; the beam therefore runs up to 2·W0 paths in the round before the first prune and 2·W per round
+  afterwards. The first prune cuts 2·W0 → W (not to W0). Without W0 the beam is unpruned for log2(W)
+  split rounds (W = 64: 1, 2, …, 64, first prune 128 → 64 at split round 7).
+- "BP gate": the root path is exactly plain NMSA BP for 5 iterations; the frame enters the tree only if
+  it has not converged by then.
+- The early stop never alters the trajectory before it fires (so offline replays are exact, [ES]).
+- D/L_c normalisation: the sweep passes τ = t·L_c with L_c = 2·10^(Eb/N0/10) (= 4R·Eb/N0 at R = 1/2;
+  `sweeps/generate_beamtc_manifest.py`). Since L_ch,i = L_c·y_i, the rule is Σ_{flipped i} |y_i| ≤ t in BPSK
+  amplitude units (SNR-free). For other rates use L_c = 4R·Eb/N0.
+- Clamp: `clamp_vn` writes ±30 into the VN's prior (replaces L_ch,i for BP; scores always use the pristine
+  L_ch). Under min-sum this is not a hard clamp (even 1e6 is not; MSA is scale-invariant).
+
+**Effort and latency (as counted in the lib):**
+- Effort E = BP iterations summed over every path that ran in the frame (pruned paths included; a path
+  that converges inside a chunk counts only the iterations it ran); reported as the frame average
+  `average_beam_search_effort` = Σ_frames E / frames. Same definition for EC (initial BP + exploration +
+  completion + retries) and aSCED-48 (sum over ensemble members).
+- Latency = `iterations_used` = Σ_rounds c, i.e. sequential BP depth assuming all paths of a round run in
+  parallel; reported as frame average. **Caveat:** the beam counts the full chunk even when all paths
+  converged early (e.g. 5.17 at 4.5 dB though effort is 4.04; `beam_initial_iters=20` gives latency 20.0
+  at effort 3.5 [BR 0036]), whereas EC counts the actual max iterations per stage (EC latency 3.6 at
+  4.5 dB [ECS 0009]). Either fix the accounting or state it.
+- Peak parallelism (oracle `prune_stats.peak_active_paths_*`, lib d691277): max #paths that ran one chunk.
+
+---
+
+## 3. Setup
+
+| Item | Setting | Source |
+|---|---|---|
+| Main code | 5G NR BG2, Zc = 11: H 88×154, VNs 0–21 = punctured state VNs, k = 66, n_tx = 132, R = 1/2 (`build_ir_vn_code(num_ad_blocks=2)['H']`) | [OSD], [PAGE] |
+| H_ext (ablation only) | 110×176 = H + 22 punctured degree-1 IR VNs; **not** used by the final decoder (plain H) | [PAGE] |
+| CCSDS | (128,64) and (256,128), no puncturing, plain H | [BS] 0081–0104 |
+| Channel | BPSK over AWGN, random codewords (beam/EC); σ² = 1/(2R·Eb/N0), R = k/n_tx | [OSD], [PAGE] |
+| FER definition | error if any of the decoder's n positions is wrong (incl. punctured) → can only overestimate info-bit FER | [PAGE] |
+| FE policy | target 300 FE/point; all beam_rules/scan/tc/fpw/ec_split points have 300–478 FE; older oracle runs 257–369 FE; plain-BP fresh run 229–237 FE | result.json |
+| BP everywhere | NMSA 0.75, flooding, early stop | runners |
+
+**Baselines (5G, 3.0 / 3.5 / 4.0 / 4.5 dB):**
+
+| Decoder | FER (FE) | Effort (BP it/frame) | Source |
+|---|---|---|---|
+| Plain BP, NMSA 0.75, 32 it | 2.10e-2 (229) / 4.37e-3 (237) / 8.60e-4 (231) / 1.14e-4 (1507, TCOM run) | 6.21 / 4.82 / 4.01 / 3.48 | [REF] `beam_search_ir_vn_waterfall/nmsa_fresh`; 4.5 dB `/home/pj9034/aSCED/RESULTS/fig_x_zc11_r4n=132/nmsa` |
+| aSCED-48 (fixed_sequential, mpg16, tc6), ungated, pooled — **FER reference**; its ungated effort is never used for effort comparisons (use the gated rows) | 3.74e-3 (794) / 4.67e-4 (725) / 4.33e-5 (970) / 2.99e-6 (353) | 875 / 859 / 853 / 849 (latency ≈ 39 / 38 / 37 / 36) | [REF] phase3 0078–0080 + fallback 0023–0025 + cross_test 0003–0011 |
+| aSCED-48 behind BP-32, ensemble iff BP fails | ≈ ungated (not measured to 200 FE) | 36.8 / 11.4 / 5.14 / 3.64 | [GATED] mean_bp_iters + ens_effort_bpfail/frames |
+| aSCED-48 behind BP-32, ensemble iff BP fails or > 8 it (EC's gate) | ≈ ungated; 2/0/1/3 quick-wrong frames | 160 / 56.5 / 16.9 / 5.87 | [GATED] gated_cost |
+| EC best (plain H, R8, gate > 8 it, settle 10, geometric 2×1.5, normal-only α 0.5 extrinsic, max_unsat split) | – / 5.18e-5 (336) / 5.65e-6 (308) / 6.31e-7 (302) | – / 557 / 140 / 28.1 | [ECS] 0007–0009 |
+| EC (H_ext, min-|L| split; only EC with a 3.0 dB point) | 6.17e-4 (396) / 6.64e-5 / 5.45e-6 / 6.48e-7 | 1845 / 633 / 164 / 33.7 | [PAGE] leaderboard, [SUM] §2c |
+| OSD-4 (≈ ML; exact order 4) | 2.245e-4 (301) / 2.855e-5 (300) / 2.957e-6 (300) / 3.580e-7 (300) | – | [OSD] |
+| ML lower bound (OSD output more likely than sent) | 1.954e-4 / 2.636e-5 / 2.839e-6 / 3.473e-7 | – | [OSD] |
+
+CCSDS baselines (EC R8 + gate, aSCED-31, AED-16, ML from a TikZ figure with 50 FE/point) are in [SUM] §2b and
+[PAGE] "CCSDS"; the (128,64) aSCED-31 is *constructed* (no published ensemble exists, [SUM] §2b).
+
+---
+
+## 4. Results by storyline point
+
+### 4.0 Headline (Fig. 1 of the paper)
+
+**Recommended ISIT configuration** = plain H, W 64, **W0 128, prune score S1 at every prune**, acu + max_unsat
++ esD5K5 [PS 0005–0008] (§2) — training-free up to one scalar. Alternatives: S2 at W0 64 [PS 0017–0020] (peak 128;
+fitted 3-feature score; S2 W0 64 / S1 W0 128 = 1.14 / 0.87 / 0.95 / 1.13, a tie at ±8–10%) and S1 at W0 64
+[PS 0001–0004] (peak 128, 1.10–1.36× the old W0 1024). Comparison point = **old headline**, unsat_checks pruning at
+W0 1024 [FPW 0017–0020] ("the old score needs a huge first prune"). Bound = genie at every prune, W0 64 [PS 0029–0032].
+
+FER (FE) · effort (BP it/frame) [PS `tables.md` / `prune_scores.json`; old W0 1024 = FPW rows copied in
+`prune_scores.json` → `baseline_points`; OSD-4 = [OSD] `snr*/result.json`]:
+
+| Eb/N0 | **S1, W0 128** (peak 256) | S2, W0 64 (peak 128) | S1, W0 64 (peak 128) | old: unsat, W0 1024 (peak 2048) | genie every prune, W0 64 (peak 128) | OSD-4 |
+|---|---|---|---|---|---|---|
+| 3.0 | 4.44e-4 (432) · 114 | 5.07e-4 (407) · 105 | 4.89e-4 (423) · 104 | 4.25e-4 (422) · 205 | 3.09e-4 (437) · 104 | 2.245e-4 (301) |
+| 3.5 | 7.28e-5 (447) · 29.1 | 6.34e-5 (403) · 27.1 | 7.70e-5 (459) · 27.1 | 5.84e-5 (378) · 43.6 | 4.87e-5 (319) · 27.1 | 2.855e-5 (300) |
+| 4.0 | 9.43e-6 (319) · 7.84 | 8.95e-6 (314) · 7.63 | 1.12e-5 (321) · 7.62 | 8.22e-6 (309) · 9.44 | 7.78e-6 (302) · 7.62 | 2.957e-6 (300) |
+| 4.5 | 1.06e-6 (300) · 3.94 | 1.20e-6 (301) · 3.92 | 1.12e-6 (301) · 3.92 | 1.02e-6 (305) · 4.04 | 1.09e-6 (302) · 3.91 | 3.580e-7 (300) |
+
+Peak = `peak_active_max` (max #paths running one chunk; = 2·W0, reached only on frames that reach the first
+prune: 1.2e-2 / 2.1e-3 / 2.4e-4 / 1.8e-5 of frames at W0 128 vs 2.3e-3 … 1.6e-6 at W0 1024, `frac_trials_pruned`).
+Average #active paths per round is 10.2 / 3.2 / 1.4 / 1.06 (W0 128) vs 20.8 / 4.9 / 1.6 / 1.07 (W0 1024)
+(`peak_active_avg`). Latency (full-chunk counting, §2) is 10.3 / 6.95 / 5.62 / 5.17 for all of them.
+
+Ratios [HC from the FER/FE above, ±1σ Poisson; aSCED-48 = pooled §3 values; EC best = [ECS 0007–0009];
+gated aSCED-48 efforts from [GATED] (BP-fail gate 36.8 / 11.4 / 5.14 / 3.64, 8-it gate 160 / 56.5 / 16.9 / 5.87)]:
+
+| Eb/N0 | S1 W0 128 / aSCED-48 | S1 W0 128 / OSD-4 | S1 W0 128 / EC best | S1 W0 128 / old W0 1024 | S2 W0 64 / OSD-4 | old W0 1024 / OSD-4 | genie W0 64 / old W0 1024 | eff. S1 W0 128 / gated aSCED-48 (BP-fail ; 8-it) |
+|---|---|---|---|---|---|---|---|---|
+| 3.0 | 0.119 ± 0.007 | 1.98 ± 0.15 | – | 1.05 ± 0.07 | 2.26 ± 0.17 | 1.89 ± 0.14 | 0.73 ± 0.05 | 3.09 ; 0.71 |
+| 3.5 | 0.156 ± 0.009 | 2.55 ± 0.19 | 1.41 ± 0.10 | 1.25 ± 0.09 | 2.22 ± 0.17 | 2.05 ± 0.16 | 0.83 ± 0.06 | 2.55 ; 0.51 |
+| 4.0 | 0.218 ± 0.014 | 3.19 ± 0.26 | 1.67 ± 0.13 | 1.15 ± 0.09 | 3.03 ± 0.24 | 2.78 ± 0.23 | 0.95 ± 0.08 | 1.53 ; 0.47 |
+| 4.5 | 0.353 ± 0.028 | 2.95 ± 0.24 | 1.67 ± 0.14 | 1.03 ± 0.08 | 3.35 ± 0.27 | 2.85 ± 0.23 | 1.07 ± 0.09 | 1.08 ; 0.67 |
+
+S2 W0 64 / old W0 1024 = 1.19 / 1.08 / 1.09 / 1.18 (±0.08–0.10); S1 W0 64 / old = 1.15 / 1.32 / 1.36 / 1.10 [HC].
+SNR gain over aSCED-48 (log-FER interpolation as in `sweeps/beamfpw_collect.py` `snr_gain`, with that file's
+aSCED-48 values, see §8.1) [HC]: S1 W0 128 0.41 / 0.29 dB at FER 1e-4 / 1e-5; S2 W0 64 0.44 / 0.30; S1 W0 64
+0.40 / 0.25; old W0 1024 0.46 / 0.33 (= FPW README); genie W0 64 0.52 / 0.34. Gap to OSD-4 at the same FERs:
+0.22 / 0.25 dB (S1 W0 128), 0.19 / 0.24 (S2), 0.17 / 0.22 (old W0 1024), 0.11 / 0.20 (genie) [HC].
+EC best is 1.81 / 1.91 / 1.76× OSD-4 at 3.5–4.5 dB ([ECG README] reference rows; [REL] has 1.82 / 1.91 / 1.76).
+
+**Genie-bound argument (pruning quality, not width, is the bottleneck).** With the correct path kept at every
+prune, W0 64 (peak 128) is 0.73 / 0.83 / 0.95 / 1.07× the old score at W0 1024 (peak 2048); widening W0 under
+the old score is therefore a workaround for bad ranking. Genie at the *first* prune only (G1) is 1.51–1.78×
+the old W0 1024 at W0 64 and 1.31–1.60× at W0 128 [PS 0021–0028; HC]: at small W0 the later prunes matter as
+much as the first. S1 / S2 close 56–95% / 55–83% of the log-FER gap between the old score and the genie at
+W0 64 [HC]. Under the genie no error is PRUNED; the remaining non-ML errors are SURVIVED_NOT_FOUND (186 / 167 /
+188 / 203 of 437 / 319 / 302 / 302 FE, [PS] GA `oracle_outcomes`; the rest are ML errors), i.e. the residual
+1.4–3.1× gap of genie W0 64 to OSD-4 is mostly the early-stop rule (correct path alive, not found before the stop),
+not pruning.
+**Figure:** FER vs Eb/N0 with plain BP, aSCED-48, default beam (std · min|L| · bw16, [BR] 0001–0004), old
+beam (W0 1024, dashed), S1 W0 128 (and/or S2 W0 64), genie W0 64 (dotted bound), EC best, OSD-4; effort panel
+with the two gated aSCED-48 lines (never the ungated ensemble). Existing plot: `RESULTS/prune_scores/fer_vs_ebn0.png`.
+**Caveat:** the gain over aSCED-48 shrinks with SNR (0.12 → 0.35); at 4.0–4.5 dB the PRUNED share of S1 W0 128
+errors is 25% / 10% and SURVIVED_NOT_FOUND is 136 / 183 of 319 / 300 FE [PS 0007–0008 `oracle_outcomes`], and
+at 4.5 dB tc8 is still 0.66× the early-stop FER (§4.5): the stop rule, not the search, limits the high-SNR end.
+
+### 4.1 BP as gate (beam = plain BP until the first split)
+
+Claim: the beam is plain BP on most frames, so its average effort sits next to plain BP at high SNR; how
+long the root BP runs before the first split barely matters for FER.
+- Fraction of frames that ever split (root not converged after 5 it), W 64 W0 256: 0.398 / 0.215 / 0.092 /
+  0.031 at 3.0–4.5 dB [HC: `oracle.trials_with_round0 / trials`, BS 0021–0024; identical in FPW 0017–0020].
+  Compare BP-32 failure rate 2.0e-2 / 4.4e-3 / 7.6e-4 / 1.1e-4 [GATED]: the 5-iteration gate sends 20–280×
+  more frames into the tree than BP-32 would fail; most of them converge within a few rounds.
+- Average effort of the headline beam (S1, W0 128): 114 / 29.1 / 7.84 / 3.94 (old W0 1024: 205 / 43.6 / 9.44 /
+  4.04) vs plain BP 6.21 / 4.82 / 4.01 / 3.48. The split fraction above does not depend on W0 or on the prune
+  score (the trajectory is identical until the first prune).
+- Longer root BP, `beam_initial_iters` 20 vs 5 (acu · min|L|, bw16): FER ratio 0.95±0.06 / 0.92±0.06 /
+  1.07±0.08 / 1.02±0.08 (H) and 1.03 / 1.05 / 0.92 / 0.90 (±0.06–0.07, H_ext), effort ×0.84–0.98
+  [BR 0033–36 vs 0017–20, 0081–84 vs 0057–60; HC ratios, match PAGE]. Latency rises to ~20 (accounting caveat §2).
+- Caveat / gap: the gate was varied only for acu · min|L| at bw16; never with max_unsat + W0 + early
+  stop, and never as a 32-iteration BP stage shared with the gated aSCED baseline ("gated beam", §6).
+- Figure: none needed; one sentence + the split-fraction numbers. Optional: bar of split fraction vs SNR.
+
+### 4.2 Where to split (unsatisfied checks vs |LLR|)
+
+Claim: splitting on the VN with the most unsatisfied checks (`max_unsat`) beats the QEC-style min |LLR|
+rule under both pruning schemes, and punctured state VNs are good split candidates.
+
+bw16, tc1, T 1000; ratio vs std · min|L| · all VNs on the same PCM, 3.0 / 3.5 / 4.0 / 4.5 dB [BR; HC ratios = PAGE]:
+
+| Variant (H, plain) | FER ratio | eff × | Source rows |
+|---|---|---|---|
+| std · max_unsat | 0.68 / 0.63 / 0.52 / 0.53 (±0.04–0.05) | 0.44 / 0.50 / 0.69 / 0.94 | BR 0009–12 vs 0001–04 |
+| acu · min|L| | 0.44 / 0.45 / 0.40 / 0.49 | 0.14 / 0.28 / 0.61 / 0.92 | BR 0017–20 |
+| acu · max_unsat | 0.27 / 0.23 / 0.21 / 0.36 (±0.01–0.03) | 0.10 / 0.23 / 0.57 / 0.92 | BR 0025–28 |
+| acu · max_unsat vs acu · min|L| | 0.62 / 0.50 / 0.52 / 0.73 | 0.73–0.99 | BR 0025–28 vs 0017–20 |
+| H_ext: std · max_unsat | 0.65 / 0.49 / 0.52 / 0.41 | 0.39–0.91 | BR 0049–52 vs 0041–44 |
+| H_ext: acu · max_unsat | 0.22 / 0.19 / 0.19 / 0.23 | 0.09–0.89 | BR 0065–68 |
+
+Absolute FER, H, std · min|L| → acu · max_unsat: 1.03e-2 → 2.83e-3, 1.91e-3 → 4.34e-4, 2.75e-4 → 5.74e-5,
+2.70e-5 → 9.72e-6 (FE 311–472). The two gains roughly multiply ([PAGE]: product of single ratios
+0.30 / 0.29 / 0.21 / 0.26 on H).
+- State VNs: max_unsat puts 38% (H, acu, 3.5 dB) of its splits on the 22 state VNs (14% of VNs), min|L|
+  12–15%; with W 64 W0 1024 + early stop 53% [HC: `split_counts_by_vn_type`, BR 0018/0026, FPW 0018].
+  Forbidding them (normal-only mask) costs 1.35 / 1.61 / 1.80 / 1.29× under acu · max_unsat [BR 0029–32 vs 0025–28].
+- |LLR| percentile instead of the minimum: q ≤ 0.05 ties q = 0; q = 0.2 is 1.2–1.4× worse on CCSDS beam,
+  flat on 5G beam [SUM §2c, `RESULTS/split_pct`, job 589092]. Smallest-|L| VN is wrong w.p. 0.47–0.50.
+- `max_unsat_ratio` (÷ degree): smoke run only (100k frames, 109–299 FE), 2.45e-3 vs 2.07e-3 for min|L|
+  at 3.5 dB, H [PAGE "Smoke run"] — mention only as "not better".
+- Same direction on CCSDS (tc1): acu · max_unsat bw16 / std · min|L| bw16 = 0.49 / 0.38 / 0.25 / 0.21
+  ((256,128), 2.5–4.0 dB) and 0.54 / 0.48 / 0.41 / 0.45 ((128,64), 3.0–4.5 dB) [BS 0081–0100; PAGE].
+- Figure: grouped bars (FER ratio vs std · min|L|) at 3.5 and 4.0 dB for {std, acu} × {min|L|, max_unsat}
+  on H; data [BR] 0001–0028.
+- Mechanistic remark for the text: with split_time + channel_llr, splitting a punctured VN gives two
+  siblings whose scores differ by |L_ch| = 1e-10, so the prune is decided by the parent's hard decision
+  [BEAM_OPTIONS.md §0] — part of why the old rule is a coin flip.
+
+### 4.3 When to start pruning (first_prune_width; split_time vs after_chunk)
+
+Claim A (timing): pruning the children *after* they ran one BP chunk is better than pruning right after
+the split, and makes unsat_checks a usable score. Oracle-trace runs, tc1, min|L|, H_ext, 2.5 / 3.0 / 3.5 / 4.0 dB [OR, OPT; HC ratios]:
+
+| Comparison | bw16 FER ratio (eff×) | bw64 FER ratio (eff×) |
+|---|---|---|
+| after_chunk + channel_llr / split_time + channel_llr | 0.76 / 0.79 / 0.89 / 0.65 (1.07–1.47) | 0.82 / 0.77 / 0.76 / 0.82 (1.13–1.28) |
+| after_chunk + unsat_checks / after_chunk + channel_llr | 0.60 / 0.52 / 0.46 / 0.47 (0.08–0.50) | 0.65 / 0.58 / 0.55 / 0.66 (0.06–0.43) |
+
+(σ ≈ ±0.05–0.07 each; OPT 0001–0024, OR 0001–0008.) split_time + total_llr is 9.3× (3.0 dB) to 134× (4.0 dB) worse than
+channel_llr (tc6 runs) [PAGE, RESULTS/diversity]; unsat_checks was never run at split_time.
+
+Claim B (pruning is the bottleneck, and the first prune is near random). Errors with the correct path
+pruned (PRUNED share of FE) under split_time + channel_llr: 0.93–0.98 (bw16), 0.79–0.93 (bw64) [OR]. Loss
+hazard at the first full prune (2W → W, uniform random = 0.5) over all frames whose correct path is alive
+before that split round [HC from `loss_round_hist.*.prune` / `round_alive_before_split` at the first loss
+round]. **Exact for split_time; for after_chunk rows it is a lower bound** (the denominator includes frames
+whose correct path converged in the chunk between split and prune and never faced it). The last row uses
+the exact lib counter `prune_stats.first_prune_cons_faced` (d691277) and its own random baseline:
+
+| Config | hazard at first prune, 2.5 / 3.0 / 3.5 / 4.0 dB |
+|---|---|
+| split_time + channel_llr, bw16 / bw64 (exact) | 0.51 / 0.50 / 0.45 / 0.47 ; 0.50 / 0.44 / 0.40 / 0.35 |
+| after_chunk + channel_llr, bw16 / bw64 (lower bound) | ≥ 0.41 / 0.35 / 0.32 / 0.27 ; ≥ 0.33 / 0.34 / 0.28 / 0.23 |
+| after_chunk + unsat_checks, bw16 / bw64 (lower bound) | ≥ 0.28 / 0.27 / 0.27 / 0.26 ; ≥ 0.26 / 0.26 / 0.27 / 0.24 |
+| acu + max_unsat, W 16 = W0, 3.0–4.5 dB (lib prune_stats, FPW 0021–24) | 0.25 / 0.24 / 0.28 / 0.30 (random 0.38–0.40) |
+
+Conditioned on frames that end in error the hazard is 0.46–0.66 under every score [HC].
+**Qualifier for any "coin flip" wording** (the [SUM] §4.2 phrase): it is literally true only (a) for
+split_time + channel_llr (exact hazard 0.35–0.51 vs random 0.5) and (b) for the hazard conditioned on error
+frames. For the decoder's own after_chunk + unsat_checks the unconditional first-prune hazard is 0.22–0.30 vs
+random 0.38–0.46 (FPW lib counters above; offline 227/1046 = 0.22, 114/466 = 0.24, 44/171 = 0.26 at F64 bw64,
+3.0 / 3.5 / 4.0 dB [PS tables.md]) — better than random but weak (within-stage AUC 0.63–0.72). The after-chunk
+scores that *rank* near chance are channel_llr (AUC 0.51–0.70) and the SCL path metric pm_tot (0.46–0.61;
+0.48 at F64, 3.0 dB) [PS tables.md]. Safe wording: "the standard scores rank the correct path barely better
+than chance". The prune-score study (§4.4) supersedes the need to rerun the old configs for a hazard figure:
+`RESULTS/prune_scores/recall_vs_fpw.png` (offline first-prune loss vs F per score) is that figure.
+
+Claim C (first_prune_width): FER falls monotonically with W0 at every SNR; the steady-state width W hardly
+matters once W0 is large. Plain H, acu · max_unsat, esD5K5 [FPW; README tables, numbers re-checked]:
+
+| W / W0 | 3.0 | 3.5 | 4.0 | 4.5 dB | effort 3.0 / 4.5 dB |
+|---|---|---|---|---|---|
+| 16 / 16 | 2.18e-3 (429) | 3.75e-4 (416) | 5.18e-5 (334) | 5.77e-6 (313) | 62.8 / 3.85 |
+| 16 / 256 | 7.10e-4 (415) | 1.06e-4 (361) | 1.30e-5 (329) | 1.29e-6 (300) | 131 / 3.96 |
+| 64 / 64 | 9.21e-4 (435) | 1.37e-4 (419) | 1.78e-5 (337) | 1.93e-6 (303) | 104 / 3.92 |
+| 64 / 256 | 6.32e-4 (445) | 8.70e-5 (457) | 1.12e-5 (321) | 1.35e-6 (302) | 136 / 3.97 |
+| 64 / 1024 | 4.25e-4 (422) | 5.84e-5 (378) | 8.22e-6 (309) | 1.02e-6 (305) | 205 / 4.04 |
+
+- W 64: W0 64 → 1024 gives 0.46 / 0.43 / 0.46 / 0.53× FER at 1.97 / 1.60 / 1.24 / 1.03× effort [HC].
+- W 16 W0 256 vs W 64 W0 256: 1.12 / 1.22 / 1.16 / 0.96 (±0.08–0.09) at equal effort [HC] — "W0, not W".
+- P(correct path pruned) is dominated by the first prune from W0 ≥ 4W on; the later-prune part falls
+  2–4× per W0 doubling. At 4.0/4.5 dB W0 saturates at 512 (PRUNED share of errors 14% / 5% at 1024); at
+  3.0/3.5 dB 1024 still helps (PRUNED 30% / 28%) [FPW README].
+- **With a better prune score the large W0 is unnecessary** (§4.4): S1 at W0 128 is within 3–25% of the old
+  score at W0 1024, S2 at W0 64 within 8–19% [PS; HC].
+- Without early stop (tc1) W0 is irrelevant (3.5 dB: 2.7e-4 → 2.5e-4; PRUNED ≤ 12%): errors are wrong
+  first-frozen codewords, so W0 and the stop rule must be designed together [FPW README, FPW 0041–0046].
+- tc1 width scan (beam_scan, W0 = W or 4W, W 16…256): gain saturates around W 64 W0 256 (0.53–0.67× of W 16)
+  [PAGE "Next"; BS 0001–0080]; W 128/256 add little.
+- Figures (existing): `RESULTS/beam_fpw/fer_vs_fpw.png`, `p_elim_vs_fpw.png` (FER and P(correct path pruned),
+  split first/later prune, vs W0 for W 16/64 × 4 SNRs — the best single figure for this point),
+  `effort_vs_fpw.png`. Data `RESULTS/beam_fpw/fpw_scan.json`.
+
+### 4.4 How to prune: prune score from the BP state (prune-score study) [PS]
+
+Claim: the large W0 of §4.3 is a workaround for a weak ranking score; a principled score computed from the BP
+state of each candidate (Bethe free energy of the messages + channel path metric of the clamped bits) removes it.
+
+Background (old scores, unchanged):
+- Scores tried before: channel_llr (D of the hard decision), total_llr (same with posterior |LLR|), unsat_checks
+  (U lexicographic, D tie-break). Ranking at after_chunk: unsat_checks < channel_llr < total_llr (§4.3 table A;
+  total_llr / channel_llr = 1.06–1.43 [OPT 0009–16 vs 0001–08]).
+- Under unsat_checks the correct path is lost at the first prune (2·W0 → W) with hazard 0.22–0.27 (W0 = 64,
+  random 0.45), 0.63–0.67 (W0 = 256, random 0.87), 0.53–0.89 (W0 = 1024, random 0.97) for W 64 [HC:
+  `prune_stats.prune_loss_first_stage / first_prune_cons_faced`, random = 1 − W/avg candidates; FPW 0001–0020].
+  The FER gain from W0 comes from frames converging before the first prune, not from good ranking at it.
+- Cost of that workaround: 2·W0 paths in one round (2048 at W0 1024) and ≈ 1.01e4 BP iterations on each frame
+  that reaches the first prune (590 at W0 64, 1227 at W0 128, `first_prune_round_effort_per_pruned_frame` [PS
+  `prune_scores.json`]); only 2.3e-3 / 3.0e-4 / 2.8e-5 / 1.6e-6 of frames reach it at W0 1024 [FPW README].
+
+**Study setup** [PS README]: same decoder as [FPW] (plain H, acu · max_unsat, esD5K5, W 64 / 16). Lib
+channel-code-lib2 `feature/prune-scores` @2b0c7a3 (code) + 8c49aa0 (docs), local branch off
+`feature/beam-prune-stats` @d691277, worktree `/home/pj9034/channel-code-lib2/.claude/worktrees/prune-scores`,
+venv `.venv-psc`; defaults bit-identical to d691277 (decode_batch outputs, 4 esD5K5 configs × 4000 frames, with
+and without the dump). New options (lib `BEAM_OPTIONS.md` §7): `prune_score` (`""` = rank by score_policy;
+a feature name; or `linear` + `prune_score_weights`), `prune_score_stages` (`first` / `all`), `prune_genie`
+(oracle bound: keep every correct-path candidate first), `prune_dump_max_records` / `prune_dump_all_stages`.
+Jobs 594148 (offline dumps), 594159 (offline analysis), 594161 (FER, 38 tasks, all ≥ 300 FE, none capped).
+
+**Offline method (exact replay).** With W0 = 1024 nothing is pruned before the first prune, so one unpruned run
+contains the first-prune candidate set of every W0 = F ≤ 1024. Per candidate the lib dumps 26 post-chunk features
++ the oracle label (all lineage clamps agree with the sent codeword); 600k / 2M / 6M frames at 3.0 / 3.5 / 4.0 dB,
+plus a real bw64 W0 64 run at 3.0 dB (300k frames) dumping every prune. Event = frame reaches the first prune
+with the correct path active and the sent codeword not yet found; loss = correct path not in the kept top-W
+(same quantity as the lib hazard above, up to the event definition; the baseline reproduces the FPW
+"P(elim) first" column within noise). Learned scores are 2-fold cross-fitted by frame on the pooled dumps
+(conditional logit = softmax over each stage's candidates); deployed linear weights are the full-data fits
+[PS `offline_pooled.json` → `clogit_weights`].
+
+**Scores** (lower = better; definitions §2 and lib §7): unsat_checks (baseline), channel_llr, total_llr;
+`pm_tot` / `pm_ch` (SCL path metric of the lineage clamps with the total / channel LLR of the split VN at split
+time), `pm_ext`; soft syndromes `ss_minabs`, `soft_syn`, `ss_v2c` (−Σ_c log Z_c from v2c messages); `bethe`
+(belief form), `bethe_msg` (−log Z_Bethe from the messages); unsat trend (`unsat_min`, unsat − unsat right after
+the split, slope it5 − it3). **S1 = bethe_msg + 2·pm_ch** (one fitted scalar); **S2** = clogit_3 = 0.641·pm_ch +
+0.292·bethe_msg + 0.097·unsat_min; **S3** = clogit on 24 features. **GBT** (gradient-boosted trees) and **MLP**
+(32-16) on features + within-stage relative features are **offline-only upper references** ("what the features
+can still do"); they were not implemented in C++ and are not part of any decoder.
+
+Offline: correct path lost at the first prune, lost / events (within-stage AUC) [PS `tables.md`]:
+
+| score | 3.0 dB F16 bw16 | 3.0 dB F64 bw64 | 3.0 dB F128 bw64 | 3.0 dB F1024 bw64 | AUC F64, 3.0 / 3.5 / 4.0 dB |
+|---|---|---|---|---|---|
+| unsat_checks (baseline) | 677/2946 | 227/1046 | 266/616 | 98/117 | 0.719 / 0.697 / 0.673 |
+| channel_llr | 1451 | 497 | 419 | 110 | 0.538 / 0.541 / 0.574 |
+| pm_tot (plain SCL PM) | 1646 | 559 | 469 | 112 | 0.480 / 0.499 / 0.546 |
+| pm_ch | 894 | 264 | 273 | 91 | 0.687 / 0.710 / 0.768 |
+| ss_v2c (soft syndrome) | 504 | 159 | 208 | 83 | 0.787 / 0.751 / 0.715 |
+| bethe_msg | 473 | 146 | 173 | 65 | 0.808 / 0.772 / 0.721 |
+| **S1** bethe_msg + 2 pm_ch | 283 | 59 | 106 | 45 | 0.883 / 0.865 / 0.844 |
+| S2 clogit_3 | 261 | 42 | 65 | 37 | 0.898 / 0.887 / 0.877 |
+| S3 clogit (24 feat.) | 190 | 27 | 51 | 41 | 0.916 / 0.901 / 0.893 |
+| GBT (offline only) | 151 | 23 | 52 | 35 | 0.933 / 0.913 / 0.921 |
+| MLP (offline only) | 152 | 25 | 50 | 35 | 0.927 / 0.921 / 0.928 |
+| genie | 0 | 0 | 0 | 0 | 1 |
+
+Same ordering at 3.5 / 4.0 dB (`tables.md`). Later prunes (real bw64 W0 64 run, 3.0 dB, 300k frames), lost /
+events at first | later prunes: unsat_checks 106/506 | 104/304, S1 26 | 11, S2 16 | 11, S3 12 | 11, GBT 7 | 5,
+MLP 7 | 7 [PS tables.md]. S1 cuts first-prune losses 227 → 59 (4×) and later-prune losses 104 → 11 (9×), so it
+is applied at every prune.
+
+FER [PS `tables.md`, `<task>/result.json`; baseline = [FPW]; all points 300–459 FE; ±11% at 95% per point]:
+
+| config | 3.0 | 3.5 | 4.0 | 4.5 dB | = old-score W0 (3.0/3.5/4.0/4.5) | peak | effort 3.0 / 4.5 |
+|---|---|---|---|---|---|---|---|
+| old: unsat, bw64 W0 64 | 9.21e-4 | 1.37e-4 | 1.78e-5 | 1.93e-6 | 64 | 128 | 104 / 3.9 |
+| old: unsat, bw64 W0 256 | 6.32e-4 | 8.70e-5 | 1.12e-5 | 1.35e-6 | 256 | 512 | 136 / 4.0 |
+| old: unsat, bw64 W0 1024 | 4.25e-4 | 5.84e-5 | 8.22e-6 | 1.02e-6 | 1024 | 2048 | 205 / 4.0 |
+| **S1 bw64 W0 64** | 4.89e-4 | 7.70e-5 | 1.12e-5 | 1.12e-6 | 498 / 463 / 259 / 433 | 128 | 104 / 3.9 |
+| **S1 bw64 W0 128** | 4.44e-4 | 7.28e-5 | 9.43e-6 | 1.06e-6 | 807 / 565 / 398 / 540 | 256 | 114 / 3.9 |
+| S2 bw64 W0 64 | 5.07e-4 | 6.34e-5 | 8.95e-6 | 1.20e-6 | 454 / 823 / 455 / 357 | 128 | 105 / 3.9 |
+| S1 bw64 W0 64, first prune only (S1F) | 7.01e-4 | 9.44e-5 | – | – | 129 / 209 | 128 | 105 / – |
+| genie first prune, bw64 W0 64 (G1) | 7.58e-4 | 9.80e-5 | 1.40e-5 | 1.54e-6 | 105 / 191 / 127 / 123 | 128 | 104 / 3.9 |
+| genie first prune, bw64 W0 128 (G1) | 6.81e-4 | 8.52e-5 | 1.12e-5 | 1.33e-6 | 156 / 283 / 253 / 266 | 256 | 116 / 3.9 |
+| **genie every prune, bw64 W0 64 (GA)** | 3.09e-4 | 4.87e-5 | 7.78e-6 | 1.09e-6 | ≥ 1024 (4.5: 466) | 128 | 104 / 3.9 |
+| old: unsat, bw16 W0 16 | 2.18e-3 | 3.75e-4 | 5.18e-5 | 5.77e-6 | – | 32 | 62.8 / 3.85 |
+| S1 bw16 W0 16 | 1.14e-3 | 1.68e-4 | 2.25e-5 | 2.14e-6 | (≤ 64) | 32 | 62 / 3.8 |
+| S3 clogit-24 bw16 W0 16 | 1.06e-3 | 1.66e-4 | 2.08e-5 | 1.98e-6 | (≤ 64) | 32 | 61 / 3.8 |
+| S1 bw16 W0 64 | 9.34e-4 | 1.14e-4 | 1.50e-5 | 1.73e-6 | ≤ 64 / 130 / 105 / 87 | 128 | 83 / 3.9 |
+| OSD-4 (≈ ML) | 2.25e-4 | 2.86e-5 | 2.96e-6 | 3.58e-7 | | | |
+
+("= old-score W0" = bw64 W0 of the unsat_checks decoder with the same FER, log-log interpolation, [PS].)
+FE: S1 W0 128 432 / 447 / 319 / 300; S2 W0 64 407 / 403 / 314 / 301; GA 437 / 319 / 302 / 302 (`tables.md`).
+
+Findings:
+- S1 at W0 64 is 1.6–1.9× below the old score at the same W0 (= old score at W0 ≈ 260–500); S1 at W0 128 is within
+  3–25% of the old W0 1024 (1.05 / 1.25 / 1.15 / 1.03×) at 1/8 of its peak (256 vs 2048) and 0.56 / 0.67 / 0.83 /
+  0.97× its effort; S2 at W0 64 is within 8–19% (1.19 / 1.08 / 1.09 / 1.18×, within ~1σ at 3.5–4.0 dB) at 1/16 of
+  the peak [HC ratios].
+- bw16 W0 16 (peak 32) halves its FER with S1 (1.9 / 2.2 / 2.3 / 2.7×) and beats the old bw16 W0 64.
+- PRUNED share of errors: S1 W0 128 0.42 / 0.36 / 0.25 / 0.10, old W0 1024 0.30 / 0.28 / 0.14 / 0.05, old W0 64
+  0.74 / 0.72 / 0.60 / 0.43 (`pruned_share_of_errors`).
+- Effort is unchanged by the score (trajectory identical until a prune; S1 / old at equal W0 differ ≤ 1.5%); the
+  effort saving vs the old headline comes entirely from the smaller W0.
+- Genie-bound argument: see §4.0 (GA W0 64 = 0.73–1.07× the old W0 1024; G1 < S1 at every prune; the residual
+  is SURVIVED_NOT_FOUND = stop rule).
+- Learned scores: S3 in the decoder (bw16 W0 16) is 0.93 / 0.99 / 0.92 / 0.93× S1 (within the ±11% noise).
+  GBT/MLP reach ~2× fewer offline losses than S1 (F64 bw64, 3.0 dB: 23 / 25 vs 59), but the FER headroom is
+  bounded by the genie: GA W0 64 / S2 W0 64 = 0.61 / 0.77 / 0.87 / 0.91 [HC] — worth at most ~0.05–0.1 dB.
+
+Negatives (for the discussion):
+- Plain SCL path metric (`pm_tot`): AUC 0.46–0.61 (0.48 at F64, 3.0 dB), worse than #unsat: the split VNs are the
+  least reliable ones, L_j ≈ 0 after 5 iterations, so the PM is ≈ ln 2 per clamp. The channel-LLR version
+  `pm_ch` is useful only in combination with the Bethe term.
+- channel_llr / total_llr: AUC 0.51–0.70; unsat trend features weak (`unsat_min` enters S2 with weight 0.097 only).
+- Hard-decision dedup ("diversity": skip candidates whose hard decision equals a kept one): a no-op — candidates
+  differ in their clamped bits, identical hard decisions never occur (`lost_dedup == lost` everywhere).
+- S1 at the first prune only (S1F): 7.01e-4 / 9.44e-5 at 3.0 / 3.5 dB ≈ genie-first-only; later prunes must be scored.
+- One-chunk look-ahead before the first prune: not run (costs the same peak/effort as doubling W0).
+
+Caveats:
+- **Scoring cost is not in the effort metric**: ≈ 1 BP-iteration-equivalent per candidate per prune (Bethe terms
+  over all edges); ~+20% wall time at 3.0 dB in a bw16 W0 64 quick check [PS README]. The FER sweep's
+  `wall_seconds` per frame of S1 W0 64 are 1.42 / 1.62 / 1.40 / 1.17× those of the old W0 64 tasks of job 593950
+  [HC], but those are different jobs/nodes, not a controlled timing. State the extra cost in the paper.
+- The weight 2 in S1 and all S2/S3 weights were fitted on dumps of this code at 3.0–4.0 dB (4.5 dB is outside
+  the fitting range; the FER runs use fresh frames, so no train/test overlap in the FER numbers). No CCSDS test.
+- The four `RESULTS/prune_scores/dump_*.npz` files (197 + 491 + 893 + 161 MB ≈ 1.7 GB) must stay out of git.
+- Figures: `RESULTS/prune_scores/recall_vs_fpw.png` (offline first-prune loss vs F per score — the figure for C1/C4),
+  `fer_vs_fpw.png`, `fer_vs_ebn0.png`.
+
+### 4.5 When to stop (early stop on channel discrepancy vs collecting more codewords)
+
+Claim: with tc1 most errors at W 64 are "correct path still alive when the first (wrong) codeword froze";
+collecting more codewords fixes them but is very expensive; accepting by discrepancy is nearly free.
+
+Plain H, W 64, W0 256, acu · max_unsat [TC; BS for tc1; HC ratios]:
+
+| Rule | 3.0 | 3.5 | 4.0 | 4.5 dB | Effort 3.0 / 3.5 / 4.0 / 4.5 |
+|---|---|---|---|---|---|
+| tc1 (first codeword) [BS 0021–24] | 1.33e-3 (419) | 2.72e-4 (451) | 4.23e-5 (401) | 6.23e-6 (307) | 18.1 / 7.63 / 4.70 / 3.65 |
+| tc8 distinct [TC 0021–24] | 6.02e-4 (449) | 8.68e-5 (436) | 9.11e-6 (321) | 8.96e-7 (304) | 2799 / 1555 / 697 / 245 |
+| esD5K5 [TC 0057–60] | 6.16e-4 (412) | 9.17e-5 (449) | 1.06e-5 (329) | 1.36e-6 (301) | 137 / 32.9 / 8.30 / 3.97 |
+| tc8 / tc1 | 0.45±0.03 | 0.32±0.02 | 0.22±0.02 | 0.14±0.01 | ×154 / 204 / 148 / 67 |
+| esD5K5 / tc8 | 1.02±0.07 | 1.06±0.07 | 1.16±0.09 | 1.52±0.12 | ×0.05 / 0.02 / 0.01 / 0.02 |
+| esD5K5 / tc1 | 0.46±0.03 | 0.34±0.02 | 0.25±0.02 | 0.22±0.02 | ×7.6 / 4.3 / 1.8 / 1.1 |
+
+- Oracle outcomes (tc1, W 64 plain H): SURVIVED_NOT_FOUND = 79–95% of FE (mostly "alive at convergence
+  stop"), PRUNED 0–8%; tc8 converts them into PRUNED and ML_ERROR [TC README, BS 0021–24 outcome counts].
+  At W 16 PRUNED is already 9–50% of tc1 errors, so tc > 1 gains less (tc8/tc1 = 0.37–0.67) [PAGE].
+- Feature AUC for "first codeword is wrong" (400–489 wrong first selections per column) [ES]: D/L_c
+  0.983–0.991, D/Σ|L| 0.984–0.993, effort to first freeze 0.974–0.983, round/depth/#active 0.916–0.960,
+  posterior min/mean |LLR| 0.22–0.43 (weak), rounds_since_split 0.500 (always 1). Median D/L_c ≈ 3.3–3.7
+  (correct) vs ≈ 9–10 (wrong). The Taipale–Pursley ML certificate never fires (~10 flips in the first codeword).
+- Offline replay (exact): "K extra rounds" alone reaches the tc8 gain with K = 5 at 7.5–12× tc1 effort;
+  adding the D test cuts this to 1.1–1.8× [ES rule table]. Lib run of D/L_c ≤ 5, K = 5 on 20k frames
+  reproduced the replay exactly (28 FE, effort 84.7) [ES].
+- Threshold 6 vs 5 (H_ext W 64): FER 1.04 / 1.01 / 1.02 / 1.18× at 0.62 / 0.54 / 0.69 / 0.94× effort [TC 0061–64 vs 0053–56].
+- Caveat: at 4.5 dB the fixed threshold accepts the first codeword almost always (effort 1.09× tc1) and
+  leaves 1.52× on the table vs tc8 → an SNR-scaled / rate-aware threshold (or a test calibrated on
+  D/Σ|L|) is open. Early stop was run on 5G only (plain H W 16/64 in FPW 0001–0040, H_ext in TC); never on CCSDS.
+- Figure: FER vs effort at fixed SNR (3.5 and 4.0 dB): tc1 → tc2 → tc4 → tc8 line + esD star per config
+  ([TC] 0001–0064 + [BS] tc1); second panel: histograms of D/L_c for correct/wrong first codewords from
+  `RESULTS/beam_earlystop/diag_*_K10.npz` (no plot exists yet).
+
+### 4.6 Improvements: completion phase (EC) and complementarity with aSCED
+
+EC = explore-then-complete (Ziv's architecture): 32-iteration initial BP; if not converged (or converged
+after > 8 iterations: the "gate"), R = 8 unpruned split rounds (2^8 leaves, 5 BP it per round, max_unsat
+split), then each leaf is completed by BP-guided hard decimation (settle 10 it, geometric step sizes
+2, 3, 4.5, …, normal VNs only, degree-normalised ranking |L_ch + E/d^0.5|, 5 BP it per step), ML selection
+among all codewords (min D), up to 2 doubling retries. I.e. **no pruning; decimation replaces the
+remaining search** [SUM §3, `sweeps/generate_ecgate_manifest.py` BASE dict = ecsplit rows 7–9].
+
+- EC vs headline beam (5G): S1 W0 128 / EC = 1.41 / 1.67 / 1.67 (±0.10–0.14) at 3.5–4.5 dB, EC using 19.2 / 17.9 /
+  7.1× the beam's average effort [HC: PS 0006–08 vs ECS 0007–09]; old W0 1024 beam / EC = 1.13 / 1.45 / 1.62 at
+  12.8 / 14.8 / 7.0× [HC: FPW 0018–20]. CCSDS (W 64 W0 256, tc1 only): beam / EC R8 + gate
+  = 2.4 / 3.0 / 3.3 / 4.7 ((256,128), 2.5–4.0 dB) and 2.9 / 3.2 / 5.2 / 8.9 ((128,64), 3.0–4.5 dB) at
+  0.07–0.46× EC's effort; beam / aSCED-31 = 0.36 / 0.24 / 0.12 and 0.27 / 0.18 / 0.13 / 0.09 [BS 0089–0104,
+  EC/aSCED values from SUM §2b; ratios re-checked]. (128,64) beam is still ~49× / 80× above ML at 3.0 / 3.5 dB
+  (ML from TikZ, 50 FE). Note: on CCSDS **all** beam errors are PRUNED (oracle), unlike 5G (mostly SNF).
+- EC error budget (best EC, 300 FE/pt): ML errors 45 / 51 / 49% of FE at 3.5 / 4.0 / 4.5 dB; wrong
+  decimation clamp on the correct leaf 48 / 30 / 12%; initial BP converged wrong and accepted 7 / 19 / 38% [REL];
+  the same split from the [ECG README] oracle counts of the reference rows: 160 / 25 / 150 (336 FE), 91 / 60 / 156
+  (308), 37 / 116 / 149 (302) (+1 / 1 / 0 other). **EC is close to ML-limited**: its ML-error rate alone
+  (FER × ML share = 2.3e-5 / 2.9e-6 / 3.1e-7) is 0.81 / 0.97 / 0.87× OSD-4 [HC], i.e. its 1.8–1.9× distance to
+  OSD-4 is the non-ML half of its errors, and the class the gate can address (accepted wrong initial
+  codeword) is a sizeable part of it only at 4.5 dB.
+- Gate improvement predicted offline (TODO 3 Check B): "iters > 8 OR Dnorm > 6" → 0.96 / 0.89 / 0.75× FER
+  at 1.22 / 1.20 / 1.14× effort; "Dnorm > 5.5" alone → 0.98 / 0.94 / 0.89× at 1.14 / 1.03 / 0.84× [REL]; FER test below.
+- Complementarity **EC vs aSCED-48** (shared noise, cross-test, 4.0 / 4.5 dB): EC (settle + geometric, R6)
+  decodes 306/383 (80%) and 285/353 (81%) of aSCED-48's failures; aSCED-48 decodes 75/78 and 125/126 of EC's
+  "initial BP converged wrong" frames [CT `decode_ec_s10_geo_f2_g1.5/summary.json`, `decode/summary.json`].
+  Fallback aSCED-48 → EC R8 (EC only if aSCED-48 finds no codeword): 7.27e-4 (407) / 8.22e-5 (487) /
+  6.55e-6 (355) / 6.43e-7 (315) [FB pooled seeds, HC] = 0.19 / 0.18 / 0.15 / 0.21× aSCED-48 at ≈ 930 / 866 / 853 /
+  849 it/frame [SUM §2].
+- **Complementarity beam vs aSCED: NOT done.** No cross-test or fallback with the beam decoder exists.
+  Do not claim it; at most "expected by analogy with EC" (the beam's dominant 5G failure mode — wrong
+  first codeword / not found — is of the same type aSCED fixes for EC, but this is untested).
+
+**EC gate FER test** [ECG] (secondary point; modest effect). Lib channel-code-lib2 `feature/ec-initial-gate-or`
+@04f3137 (local, not pushed) = `feature/reliability-diag` @75dd2c4 + `ec_initial_gate2` / `ec_initial_gate2_threshold`:
+explore the converged initial BP codeword iff stat1 > thr1 **OR** stat2 > thr2 (`""`/`"none"` = off); bit-identical
+to 75dd2c4 at defaults and with gate2 = none, nd5.5 bit-identical to the old build, gi8_or_nd6 explores exactly
+the predicted frames (decode_batch equivalence, 20k frames at 2.5 dB + 100k at 3.5 dB). Statistic
+`norm_discrepancy` = D·n / Σ|L_ch,i| (n = 154). venv `.venv-ecg`, job 594152, 300–354 FE per point; reference =
+best EC [ECS 0007–0009] (gate: iterations > 8).
+
+| gate | 3.5 dB FER (FE) · eff | 4.0 dB | 4.5 dB | FER × ref (offline pred.) | effort × ref | × OSD-4 |
+|---|---|---|---|---|---|---|
+| ref: it > 8 | 5.18e-5 (336) · 557 | 5.65e-6 (308) · 140 | 6.31e-7 (302) · 28.1 | 1 | 1 | 1.81 / 1.91 / 1.76 |
+| nd > 5.5 | 5.51e-5 (354) · 633 | 5.54e-6 (304) · 143 | 6.36e-7 (301) · 23.7 | 1.06 / 0.98 / 1.01 (0.98 / 0.94 / 0.89) | 1.14 / 1.02 / 0.84 | 1.93 / 1.87 / 1.78 |
+| it > 8 OR nd > 6 | 4.87e-5 (316) · 679 | 4.99e-6 (304) · 168 | 6.32e-7 (300) · 32.0 | 0.94 / 0.88 / 1.00 (0.96 / 0.89 / 0.75) | 1.22 / 1.20 / 1.14 | 1.70 / 1.69 / 1.77 |
+
+(±0.07–0.08 on each FER ratio; FER/FE/effort re-checked in the six `result.json`.) Oracle error classes, wrong
+decimation clamp / initial BP converged wrong and accepted / ML (+ other):
+
+| Eb/N0 | ref | nd5.5 | it8 OR nd6 |
+|---|---|---|---|
+| 3.5 | 160 / 25 / 150 (+1) | 163 / 9 / 177 (+5) | 141 / 9 / 162 (+4) |
+| 4.0 | 91 / 60 / 156 (+1) | 103 / 47 / 149 (+5) | 112 / 20 / 169 (+3) |
+| 4.5 | 37 / 116 / 149 | 43 / 104 / 153 (+1) | 39 / 68 / 192 (+1) |
+
+- Effort and explored fraction match the offline prediction exactly (1.14 / 1.02 / 0.84 and 1.22 / 1.20 / 1.14).
+- nd5.5 alone is FER-neutral (all within 1σ) at 1.14 / 1.02 / 0.84× effort: a cheaper gate at high SNR, no FER gain.
+- it8 OR nd6 removes the targeted class as predicted (accepted wrong initial codewords 116 → 68 at 4.5 dB, 60 → 20
+  at 4.0 dB; non-ML error rate 0.83 / 0.80 / 0.71×) and matches the prediction at 3.5 / 4.0 dB (0.94 / 0.88 vs
+  0.96 / 0.89). At 4.5 dB the FER stays 1.00× because of an ML-error excess (192 vs 149 ref / 153 nd5.5; 125 of
+  the 192 are ML-type wrong initial codewords that the gate cannot affect, ≈ +2.4σ channel noise). With the ML
+  rate pooled over the three runs per SNR: 0.91 / 0.90 / 0.86× [ECG README]. Resolving 0.75 vs 0.9 at 4.5 dB needs
+  ~1000 FE (open item).
+- Net: best EC stays ~1.7–1.9× OSD-4. For the paper at most one sentence ("a discrepancy test on the initial BP
+  codeword removes 40–70% of the accepted-wrong errors at +14–22% effort; the FER effect is ≤ 10–15% because EC
+  is close to ML-limited").
+
+
+---
+
+## 5. Complexity
+
+Effort (BP iterations per frame, average) at 3.0 / 3.5 / 4.0 / 4.5 dB:
+
+| Decoder | Effort | Latency (avg, BP it) | Peak parallel BP paths |
+|---|---|---|---|
+| Plain BP-32 | 6.21 / 4.82 / 4.01 / 3.48 | = effort | 1 |
+| **Headline beam: S1, W 64, W0 128, esD5K5** [PS 0005–08] | 114 / 29.1 / 7.84 / 3.94 (+ S1 scoring ≈ 1 BP-it-equiv. per candidate per prune, not counted) | 10.3 / 6.95 / 5.62 / 5.17 (full-chunk counting) | 256 (= 2·W0) on 1.2e-2…1.8e-5 of frames; then 128 |
+| S2, W 64, W0 64, esD5K5 [PS 0017–20] | 105 / 27.1 / 7.63 / 3.92 (+ scoring, not counted) | 10.3 / 6.96 / 5.62 / 5.17 | 128 |
+| Old best beam: unsat_checks, W 64, W0 1024, esD5K5 [FPW 0017–20] | 205 / 43.6 / 9.44 / 4.04 | 10.3 / 6.96 / 5.62 / 5.17 (full-chunk counting) | 2048 (= 2·W0) on 2.3e-3…1.6e-6 of frames; then 128 |
+| Beam W 64, W0 256, esD5K5 [TC 0057–60] | 137 / 32.9 / 8.30 / 3.97 | 10.3 / 6.96 / 5.62 / 5.17 | 512 |
+| aSCED-48 ungated [REF] — **not used for effort comparisons** | 875 / 859 / 853 / 849 | ≈ 39 / 38 / 37 / 36 | 16 (fixed_sequential, groups of mpg = 16) |
+| aSCED-48, BP-fail gate [GATED] (= `mean_bp_iters + ens_effort_bpfail / frames`) | 36.8 / 11.4 / 5.14 / 3.64 | – | – |
+| aSCED-48, 8-it gate [GATED] (= `gated_cost`) | 160 / 56.5 / 16.9 / 5.87 | – | – |
+| EC best [ECS 0007–09] | – / 557 / 140 / 28.1 | – / 8.4 / 4.9 / 3.6 (actual-iteration counting) | 2^8 = 256 leaves (retries more) |
+
+- Fair-effort argument: the beam (and EC) have a plain-BP first stage; ungated aSCED-48 runs its ensemble on
+  every frame, so **compare only with the measured gated aSCED-48 efforts** (never the ungated 849–875).
+  Headline beam (S1 W0 128) = 3.09 / 2.55 / 1.53 / 1.08× the BP-fail-gated and 0.71 / 0.51 / 0.47 / 0.67× the
+  8-it-gated aSCED-48 [HC]; S2 W0 64: 2.85 / 2.38 / 1.48 / 1.08× and 0.65 / 0.48 / 0.45 / 0.67×; old W0 1024 beam:
+  5.6 / 3.8 / 1.8 / 1.1× and 1.28 / 0.77 / 0.56 / 0.69×; W0 256 beam: 3.7 / 2.9 / 1.6 / 1.1× and
+  0.86 / 0.58 / 0.49 / 0.68× [PAGE, re-checked]. The S1 scoring cost (not in these numbers) would add at most
+  ~20% to the beam's effort in rounds that prune (one equivalent iteration per 5-iteration chunk per candidate)
+  [estimate].
+- Per BP-failed frame the beam is far more expensive than aSCED-48: (beam effort − BP effort) / BP failure
+  rate ≈ 5300 / 5600 / 5000 / 3900 extra iterations for S1 W0 128, 4900 / 5100 / 4700 / 3900 for S2 W0 64,
+  9800 / 8900 / 7100 / 5100 for the old W0 1024 (estimate, [HC] with `mean_bp_iters`, `bp_fer_est` of [GATED]) vs
+  ≈ 1360–1390 iterations per gated frame (1460–1510 per BP-failed frame) for the aSCED-48 ensemble (measured
+  `mean_ens_effort_given_gate`, `ens_effort_bpfail / bp_fail`). The beam is cheap on average only because it is
+  BP on almost every frame. Say this explicitly.
+- Gated-aSCED caveats: FER of the gated runs was not measured to 200 FE (each run stops after 5024 gated
+  frames); under the 8-it gate BP converged to a wrong codeword in 2 / 0 / 1 / 3 frames (rate 1.1e-6 at
+  4.5 dB vs aSCED-48 FER 3.0e-6) — the "FER ≈ ungated" assumption is weakest at 4.5 dB [PAGE "How effort is counted"].
+- Latency definitions differ and must be stated: beam latency = Σ_rounds (full chunk c) = number of rounds × 5
+  (+ root chunk), counted even when every path converged early inside the chunk; EC latency = Σ_stages (actual max
+  #iterations of any path in that stage) (`average_beam_search_latency` in both, different code paths; §2).
+- Worst case: latency budget 1000 iterations (200 rounds); frames that find no codeword run to it. The
+  latency *distribution* (p99, max) is not recorded — TODO if the paper claims latency.
+- Memory/hardware: the first-prune round of the headline (W0 = 128) runs 256 BP decoders (S2 W0 64: 128),
+  vs 2048 for the old W0 = 1024 decoder; average #active paths per round 10.2 / 3.2 / 1.4 / 1.06 (W0 128).
+
+---
+
+## 6. Open items before submission
+
+Done since the first version of this handoff: small-W0 pruning (prune-score study, §4.4) and the EC gate sweep (§4.6).
+
+1. **Complementarity beam vs aSCED** — not done. Needs a cross-test on shared noise (template:
+   `RESULTS/cross_test`, `sweeps/` cross-test scripts) or a fallback run with the headline (S1 W0 128) beam;
+   otherwise drop from claims.
+2. **CCSDS with early stop / W0 / prune score** — not done (CCSDS beam has only tc1 with the old score at 3
+   configs, [BS] 0081–0104). CCSDS errors are all PRUNED, so the prune score may matter more there and early stop less.
+3. **Gated beam**: run the beam behind the same 32-it BP stage as the gated aSCED-48 so both share the first
+   stage; and run gated aSCED-48 to ≥ 200 FE at 4.0–4.5 dB [PAGE "Next"].
+4. **Latency**: record the latency distribution (p99, max) and unify / state the beam (full chunk) vs EC
+   (actual iterations) counting.
+5. **SNR-scaled acceptance threshold** for the early stop (4.5 dB loses 1.52× vs tc8). More important now: with
+   S1 the dominant non-ML error at 4.0–4.5 dB is SURVIVED_NOT_FOUND (183 of 300 FE at 4.5 dB, S1 W0 128), and the
+   genie-pruning bound shows the residual gap to OSD-4 is the stop rule.
+6. **EC gate at 4.5 dB to ~1000 FE** (it8 OR nd6) to resolve 0.75 vs 0.9× — only if the EC gate is shown.
+7. (Optional) **NN / GBT prune score in the decoder**: offline ~2× fewer correct-path losses than S1, but the
+   FER headroom is bounded by the genie (GA W0 64 / S2 W0 64 = 0.61–0.91) — at most ~0.05–0.1 dB.
+8. (Optional) Controlled timing of the S1 feature cost (same node, same frames) if the paper quotes wall time.
+9. **aSCED-48 reference values**: use the pooled values of §3 everywhere (see §8.1).
+10. **Literature**: placeholder only — the literature agent supplies QEC beam search, BP with decimation /
+    guessing (e.g. BP-OSD, BPGD, "information set"/list BP for classical codes), AED/aSCED, OSD-4 reference
+    curves (`sweeps/fig3_literature_data.tex` already has a literature OSD-4 curve for 1.0–3.0 dB [OSD]).
+11. Statistical: the two independent runs of acu · max_unsat bw16 on plain H ([BS] 0001–04 vs [BR] 0025–28,
+    same config and lib) differ by 0.84±0.06 at 3.0 dB and 1.25±0.09 at 4.0 dB (2.7σ each) — check seeds /
+    hidden config differences before pooling or quoting either as "the" bw16 result.
+12. Reproducibility hygiene (§7): nothing is committed — RESULTS/ is gitignored, most sweep scripts are untracked,
+    lib feature branches are local only.
+
+**What did not work** (for the discussion; source in brackets):
+
+| Idea | Outcome |
+|---|---|
+| target_converged 6 at bw16 (old rules) | ×1.02 / 1.00 / 0.91 of tc1 at 35–127× effort [PAGE, 3 pooled runs] |
+| keep-alive (converged paths stay in beam), R split rounds | R = 3: 4.19×, R = 5: 1.44× worse; R ≥ 10 back to tc1 FER at 2.5–35× effort [PAGE, RESULTS/diversity] |
+| hard clamp 1e6 instead of 30 | 0.93 / 1.33× (3.0/4.0 dB, tc6) — no help [PAGE] |
+| total_llr score | 1.06–1.43× worse than channel_llr after the chunk; 9–134× worse at split time [OPT, PAGE] |
+| cold restart of children (no warm start) | "16–58× worse FER" — text only, 1000-trial check, no files [PAGE "Text-only"] |
+| splitting 2 VNs at once (split_top_k 2) | 1.57× (2.0 dB) – 2.89× (4.0 dB) worse, bw32 up to 3.45× [PAGE] |
+| IR VNs (H_ext) under old rules | plain H 0.69–0.86× of H_ext [PAGE, RESULTS/noir]; neutral under acu · max_unsat (H/H_ext 0.89–1.23) |
+| IR-first splitting (+20 initial it) | 1.14–1.39× worse than all VNs with min|L|; 1.9–2.6× worse than acu · max_unsat [BR 0073–80] |
+| forbidding state VNs as split candidates | 1.03–1.80× worse [BR] |
+| |LLR| percentile q > 0.05 | up to 1.4× worse (beam) [SUM §2c] |
+| more BP before the first split (20 it) | no change [BR] |
+| plain SCL path metric as prune score (pm_tot) | AUC 0.46–0.61, worse than #unsat [PS] |
+| hard-decision dedup of prune candidates | no-op (candidates never share a hard decision) [PS] |
+| prune score at the first prune only | 7.0e-4 vs 4.9e-4 (every prune) at 3.0 dB, ≈ genie-first-only [PS] |
+| EC gate nd > 5.5 alone | FER-neutral (0.98–1.06×) [ECG] |
+| max_iterations 32 cap | 1.01–1.23× (bw16), 1.55–1.63× (bw32/48) worse at 4.0 dB [PAGE] |
+| wider beam beyond 64 (tc1) | W 128/256 add little over W 64 W0 256 [PAGE, BS] |
+| posterior |LLR| / "fast convergence after a split" as stop features | AUC 0.22–0.43 / undefined (always 1 round) [ES] |
+| Taipale–Pursley ML certificate | never fires [ES] |
+| (EC) better decimation reliability features | no gain; calibrated ranking FER-tested without gain [REL] |
+
+---
+
+## 7. Reproducibility
+
+**Lib (channel-code-lib2, `/home/pj9034/channel-code-lib2`, worktrees under `.claude/worktrees/`).** Chain:
+`feature/beam-split-rules` @5bfd6e1 (max_unsat, split masks, beam_initial_iters, first_prune_width)
+→ `feature/beam-tc-earlystop` @435ac87 (target_converged_distinct, stop_extra_rounds,
+accept_max_discrepancy, freeze dump) → @2d1379e (Taipale–Pursley sums in the dump)
+→ `feature/beam-prune-stats` @d691277 (oracle prune_stats; decoding bit-identical to 2d1379e)
+→ `feature/prune-scores` @2b0c7a3 (code: prune features, `prune_score`, `prune_score_weights`, `prune_score_stages`,
+`prune_genie`, prune dump) + @8c49aa0 (docs: `BEAM_OPTIONS.md` §7); worktree `.claude/worktrees/prune-scores`;
+defaults bit-identical to d691277. **Headline decoder = 2b0c7a3.**
+Older: oracle runs 5e84be4, oracle_prune_timing 97a2dd8 (adds after_chunk, unsat_checks), EC split 5bfd6e1,
+reliability diag `feature/reliability-diag` @75dd2c4 (local); EC gate `feature/ec-initial-gate-or` @04f3137
+(= 75dd2c4 + `ec_initial_gate2` / `ec_initial_gate2_threshold`, committed locally; worktree
+`.claude/worktrees/ec-initial-gate-or`). **Only `origin/beam_search` exists on the remote; none of these feature
+branches is pushed.**
+
+**Venvs** (aSCED beam_search worktree; not `uv run`): `.venv-bsr` (5bfd6e1), `.venv-tce` (435ac87),
+`.venv-tce2` (2d1379e), `.venv-fps` (d691277), `.venv-rel` (75dd2c4), `.venv-ecg` (04f3137), `.venv-psc` (2b0c7a3).
+
+| Result | Runner / manifest / sbatch (in `sweeps/`) | Venv | Job |
+|---|---|---|---|
+| beam_rules | beamrules_task_runner.py, generate_beamrules_manifest.py, beamrules_manifest.csv, beamrules_array.sbatch (88 tasks) | .venv-bsr | 593156 |
+| beam_scan | beamscan_task_runner.py, generate_beamscan_manifest.py, beamscan_manifest.csv, beamscan_array.sbatch (104) | .venv-bsr | 593562 |
+| beam_tc | beamtc_task_runner.py, generate_beamtc_manifest.py, beamtc_manifest.csv, beamtc_array.sbatch, beamtc_collect.py | .venv-tce | 593702 (rows 1–48), 593760 (49–64) |
+| beam_earlystop | beam_earlystop_diag.py / .sbatch, beam_earlystop_analyze.py | .venv-tce2 | 593756 |
+| beam_fpw | beamfpw_task_runner.py, generate_beamfpw_manifest.py, beamfpw_manifest.csv, beamfpw_array.sbatch (46), beamfpw_collect.py | .venv-fps | 593950 |
+| osd4_5g | osd/{osd.cpp, export_code.py, validate_5g.py, osd4_array.sbatch, validate.sbatch, collect.py} | .venv-tce (export) | 593996, 594005 |
+| ec_split | ecsplit_task_runner.py, ecsplit_manifest.csv, ecsplit_array.sbatch (24) | .venv-bsr | 593666 |
+| reliability_diag | reliability_diag.py / _analyze.py / _plot.py / .sbatch | .venv-rel | 593997 |
+| ec_gate | ecgate_task_runner.py, generate_ecgate_manifest.py, ecgate_manifest.csv, ecgate_array.sbatch (6) | .venv-ecg | 594152 |
+| prune_scores | prunescore_{common,equiv,dump,analyze,quick,task_runner,collect}.py, generate_prunescore_manifest.py, prunescore_{dump,analyze,array}.sbatch, prunescore_manifest.csv (38) | .venv-psc | 594148 (dumps), 594159 (offline), 594161 (FER) |
+| oracle / oracle_prune_timing | oracle_task_runner.py, oracle_array.sbatch / oracle_prune_timing_{manifest.csv,array.sbatch} | (old) | 575652 / 575781 |
+| aSCED-48 refs | phase3, fallback, cross_test (pooled in sweeps/plot_data/beam_results.json) | – | phase3, 576561 (cross-test), 576846/576996 (fallback) |
+| gated aSCED-48 / -31 | hungry-benz-b765c0 worktree, branch soft_asced_hamming, RESULTS/soft_asced_gated | – | (see that worktree) |
+
+All runs: `--target-errors 300 --max-transmissions 10000000000`, 32 CPUs per task. Beam runner defaults
+(`beamrules_task_runner.py` docstring): MSA 0.75, flooding, early stopping, max_iterations 1000,
+iters_per_round 5, warm start, target_converged 1, clamp_llr 30, oracle_trace on.
+
+**Hygiene warnings (no action taken, docs-only task):**
+- **Nothing is committed.** In the beam_search worktree `RESULTS/` is gitignored as a whole (`.gitignore:146`,
+  `git ls-files RESULTS` is empty), so result dirs need `git add -f`; all beam / prune-score / EC-gate sweep
+  scripts are untracked (`git status`); `sweeps/SUMMARY.md` has an uncommitted modification. When committing,
+  **exclude `RESULTS/prune_scores/dump_*.npz` (≈ 1.7 GB)** and the `RESULTS/beam_earlystop/diag_*.npz` dumps.
+- The Beam Search Study page source now also exists in `sweeps/beam_page/` (`build_page.py`, `template.html`,
+  `build_md.py`, `build_beam_inventory.py`; untracked); the original is in a session scratchpad
+  (`/tmp/claude-246141/-home-pj9034-aSCED--claude-worktrees-sim-orchestrator-6e0478/0163943c-e55c-4373-
+  a2ee-a365a4d28256/scratchpad/beam/`), which can be wiped. The page does not contain the prune-score / EC-gate results.
+- `RESULTS/beam_tc/0048_Hext_bw64_acu_maxunsat_fpw256_tc8d_snr4.5` has only `meta.txt` (no result.json); not used above.
+
+---
+
+## 8. Inconsistencies found between sources, and data caveats
+
+1. **aSCED-48 reference values differ between files.** Used in this handoff: the pooled values of §3,
+   3.74e-3 (794 FE) / 4.67e-4 (725) / 4.33e-5 (970) / 2.99e-6 (353) [HC: all phase3 + fallback + cross_test runs of
+   the identical config listed in [REF] `references`, pooled by FE / frames] — chosen because they use every
+   available run (most FE) and no file holds a better single value. Other files: `sweeps/beamfpw_collect.py:26`
+   `ASCED48` (also `prune_scores.json` → `asced48_fer`, the FPW and PS READMEs and plots) = 3.74e-3 / 4.65e-4 /
+   4.38e-5 / 2.99e-6, a hybrid of pooled (3.0, 4.5 dB) and single phase3 runs (3.5, 4.0 dB) — ≤ 1.2% from the
+   pooled values, irrelevant for every ratio and dB number here (the first version of this handoff wrongly said
+   FPW uses the pooled values); [TC README] header 4.0e-3 / 4.65e-4 / 4.38e-5 / 2.99e-6 (3.0 dB = single phase3
+   run 0078, 317 FE, 7% above pooled); [SUM] 3.6e-3 / 4.7e-4 / 4.8e-5 / 3.0e-6 (single fallback runs); [OSD]
+   column 3.620e-3 / 4.911e-4 / 4.433e-5 / 2.966e-6 (source not stated; matches no single file I found).
+2. [TC README] marks H bw16 and H_ext bw16 tc8d at 4.5 dB as "(running)", but both are done (2.56e-6, 308 FE,
+   eff 772 [TC 0012]; 2.76e-6, 302 FE, eff 1293 [TC 0036]); TC 0048 has no result.json. [TC README] is stale.
+3. "Best beam" has changed twice: [PAGE] leaderboard = W 64 W0 256 + esD5K5; [FPW] = W0 1024 (1.3–1.5× better at
+   3.0–3.5 dB); now [PS] = S1 W0 128 (or S2 W0 64), within 3–25% of W0 1024 at 1/8–1/16 of the peak. The [OSD
+   README] "beam best" column is the W0 256 [TC] decoder. Use §4.0 for the paper.
+4. Two runs of the same config (acu · max_unsat bw16 plain H: [BS] 0001–04 vs [BR] 0025–28) differ by
+   2.7σ at 3.0 and 4.0 dB (0.84±0.06, 1.25±0.09); [PAGE] treats them as repeats. (H_ext pair: 1.13 / 0.88 / 0.99 /
+   1.01, fine.) Unresolved (seeds / hidden config difference not checked).
+5. "Coin flip" ([SUM] §4.2, loss hazard 0.45–0.5) holds for split_time + channel_llr and for error-conditioned
+   hazards only; for after_chunk + unsat_checks the exact first-prune hazard is 0.22–0.30 vs random 0.38–0.46
+   (AUC 0.63–0.72), and the near-chance rankers are channel_llr / the SCL path metric (AUC 0.46–0.70) [§4.3 qualifier, PS].
+6. Latency semantics differ: beam = Σ_rounds full chunk (rounds × 5), EC = Σ_stages actual max iterations (§2, §5).
+7. [SUM] is stale for beam search (says beam "plateaus ~7× above aSCED-48 at 4.0 dB" and "Nothing running"; no
+   W0, early-stop, prune-score or EC-gate results); the later results reverse that verdict.
+8. BEAM_OPTIONS.md header says "Branch `feature/beam-split-rules`" in both the beam-prune-stats (d691277) and the
+   prune-scores (8c49aa0) worktrees, although the files cover all later branches (§7 = prune scores) — cosmetic.
+9. EC-best × OSD-4: [REL] 1.82 / 1.91 / 1.76, [ECG README] 1.81 / 1.91 / 1.76 (rounding).
+
+### Data caveats (cannot be fixed by editing this handoff)
+
+- aSCED-48 reference values are inconsistent across READMEs / collectors (item 1); a single pooled reference
+  should be written into `sweeps/beamfpw_collect.py`, `sweeps/prunescore_collect.py`, [TC README], [OSD README],
+  [SUM] and the plots before figures are regenerated.
+- beam_scan vs beam_rules repeats disagree by ~2.7σ (item 4); not explained.
+- Latency is counted differently in beam (rounds × chunk) and EC (actual iterations) (item 6); no latency
+  distribution recorded. Fix in the lib or state both definitions in the paper.
+- Stale documents: `RESULTS/beam_tc/README.md` (item 2), `sweeps/SUMMARY.md` (item 7), BEAM_OPTIONS.md header
+  (item 8), [PAGE] / [OSD README] "best beam" (item 3).
+- Prune-score feature cost (≈ 1 BP-it-equiv. per candidate per prune, ~+20% wall) is not in the effort metric;
+  no controlled timing exists.
+- Gated aSCED-48 FER not measured to 200 FE (§5); "gated FER ≈ ungated" is an assumption, weakest at 4.5 dB.
+- EC gate at 4.5 dB unresolved at 300 FE (0.75 vs ~0.86–1.0×).
+- **Reproducibility risk: nothing is committed** — RESULTS/ gitignored, sweep scripts untracked, lib branches
+  `feature/beam-split-rules` @5bfd6e1, `feature/beam-tc-earlystop` @435ac87 / 2d1379e, `feature/beam-prune-stats`
+  @d691277, `feature/prune-scores` @2b0c7a3 (+ 8c49aa0), `feature/reliability-diag` @75dd2c4,
+  `feature/ec-initial-gate-or` @04f3137 are local only; venvs `.venv-{bsr,tce,tce2,fps,rel,ecg,psc}` (§7).

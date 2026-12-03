@@ -1,0 +1,22 @@
+ml-test k=12 n=24 order=1 snr=0.00 frames=20000: OSD==bruteforce-ML 19474/20000, ML errors 5311, OSD errors 5416, pruned!=unpruned 0, genie!=plain 0
+ml-test k=12 n=24 order=1 snr=1.00 frames=20000: OSD==bruteforce-ML 19699/20000, ML errors 2672, OSD errors 2755, pruned!=unpruned 0, genie!=plain 0
+ml-test k=12 n=24 order=1 snr=3.00 frames=20000: OSD==bruteforce-ML 19956/20000, ML errors 275, OSD errors 299, pruned!=unpruned 0, genie!=plain 0
+ml-test k=12 n=24 order=2 snr=0.00 frames=20000: OSD==bruteforce-ML 19998/20000, ML errors 5311, OSD errors 5311, pruned!=unpruned 0, genie!=plain 0
+ml-test k=12 n=24 order=2 snr=1.00 frames=20000: OSD==bruteforce-ML 19998/20000, ML errors 2672, OSD errors 2673, pruned!=unpruned 0, genie!=plain 0
+ml-test k=12 n=24 order=2 snr=3.00 frames=20000: OSD==bruteforce-ML 20000/20000, ML errors 275, OSD errors 275, pruned!=unpruned 0, genie!=plain 0
+ml-test k=12 n=24 order=3 snr=0.00 frames=20000: OSD==bruteforce-ML 20000/20000, ML errors 5311, OSD errors 5311, pruned!=unpruned 0, genie!=plain 0
+ml-test k=12 n=24 order=3 snr=1.00 frames=20000: OSD==bruteforce-ML 20000/20000, ML errors 2672, OSD errors 2672, pruned!=unpruned 0, genie!=plain 0
+ml-test k=12 n=24 order=3 snr=3.00 frames=20000: OSD==bruteforce-ML 20000/20000, ML errors 275, OSD errors 275, pruned!=unpruned 0, genie!=plain 0
+ml-test k=12 n=24 order=4 snr=0.00 frames=20000: OSD==bruteforce-ML 20000/20000, ML errors 5311, OSD errors 5311, pruned!=unpruned 0, genie!=plain 0
+ml-test k=12 n=24 order=4 snr=1.00 frames=20000: OSD==bruteforce-ML 20000/20000, ML errors 2672, OSD errors 2672, pruned!=unpruned 0, genie!=plain 0
+ml-test k=12 n=24 order=4 snr=3.00 frames=20000: OSD==bruteforce-ML 20000/20000, ML errors 275, OSD errors 275, pruned!=unpruned 0, genie!=plain 0
+ml-test k=12 n=24 order=12 snr=0.00 frames=20000: OSD==bruteforce-ML 20000/20000, ML errors 5311, OSD errors 5311, pruned!=unpruned 0, genie!=plain 0
+ml-test k=12 n=24 order=12 snr=1.00 frames=20000: OSD==bruteforce-ML 20000/20000, ML errors 2672, OSD errors 2672, pruned!=unpruned 0, genie!=plain 0
+ml-test k=12 n=24 order=12 snr=3.00 frames=20000: OSD==bruteforce-ML 20000/20000, ML errors 275, OSD errors 275, pruned!=unpruned 0, genie!=plain 0
+ml-test k=66 n=132 order=4 snr=2.00 frames=1000: OSD output valid codeword & consistent 1000/1000, ML errors -1, OSD errors 8, pruned!=unpruned 0, genie!=plain 0
+ml-test k=66 n=132 order=4 snr=3.00 frames=1000: OSD output valid codeword & consistent 1000/1000, ML errors -1, OSD errors 0, pruned!=unpruned 0, genie!=plain 0
+OSD-4 Eb/N0=2.00 frames=17000 errors=164 FER=9.6471e-03 ml_lb_errors=153 ML-LB FER=9.0000e-03 non_ml=11 skips=0 avg_patterns=213468.8 wall=16.0s core_us/frame=7533.42 CHECK: genie-vs-plain mismatches=0 invalid=0
+OSD-4 Eb/N0=3.00 frames=450100 errors=100 FER=2.2217e-04 ml_lb_errors=91 ML-LB FER=2.0218e-04 non_ml=9 skips=9 avg_patterns=41695.6 wall=65.5s core_us/frame=1164.28 CHECK: genie-vs-plain mismatches=0 invalid=0
+OSD-4 Eb/N0=4.00 frames=30737600 errors=100 FER=3.2533e-06 ml_lb_errors=95 ML-LB FER=3.0907e-06 non_ml=5 skips=14455 avg_patterns=3294.6 wall=512.1s core_us/frame=133.27 CHECK: genie-vs-plain mismatches=0 invalid=0
+OSD-4 Eb/N0=2.00 frames=8700 errors=112 FER=1.2874e-02 ml_lb_errors=105 ML-LB FER=1.2069e-02 non_ml=7 skips=0 avg_patterns=212881.1 wall=3.5s core_us/frame=3205.81
+{'frames': 8000, 'errors': 100, 'ml_certain': np.int64(95), 'non_ml': np.int64(5), 'bad_codeword': 0, 'bad_full': 0, 'bad_D': 0, 'bad_class': 0}

@@ -1,0 +1,159 @@
+{
+  "row_type": "fallback",
+  "snr": 4.5,
+  "shard": "14",
+  "num_shards": "16",
+  "seed": "25000068",
+  "target_errors": 19,
+  "ref_fer": "6.8e-07",
+  "est_frames": "2.79e+07",
+  "est_hours_32cpu_at_1300fps": "5.97",
+  "fer": 3.7040357672610844e-07,
+  "errors": 19,
+  "trials": 51295401,
+  "wall_seconds": 19391.474443912506,
+  "num_threads": 32,
+  "frames_per_second": 2645.2553233311755,
+  "cpu_ms_per_frame": 12.09713093392525,
+  "max_transmissions": 2000000000,
+  "hostname": "cpu-sim01-03",
+  "slurm_job": "577017",
+  "slurm_array_task": "21",
+  "config": {
+    "k": 66,
+    "n": 154,
+    "puncturing": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21
+    ],
+    "bit_comparison_scope": "all",
+    "encoder": "PCM_Encoder_config(H, 66, 154)",
+    "primary": {
+      "tag": "asced48_tc6",
+      "script": "reproduce_fig3_RL_zc11_asced_5G_LDPC_sequential.py",
+      "members_per_group": 16,
+      "target_num_converged": 6,
+      "selector": "fixed_sequential",
+      "reference_sim_settings": {
+        "target_errors": 200,
+        "max_transmissions": 2000000
+      }
+    },
+    "decoder": "Fallback_config",
+    "punctured_llr_magnitude": 1e-10,
+    "punctured_random_sign": true,
+    "punctured_sign_seed": 25000068,
+    "secondary": {
+      "tag": "ec_R6_c16",
+      "H_shape": [
+        110,
+        176
+      ],
+      "oracle_trace": false,
+      "ec_override": {
+        "ec_settle_iters": 10,
+        "ec_decim_schedule": "geometric",
+        "ec_decim_first_step": 2,
+        "ec_decim_growth": 1.5,
+        "ec_explore_rounds": 8,
+        "ec_max_retries": 0
+      },
+      "params": {
+        "split_top_k": 1,
+        "ec_explore_rounds": 8,
+        "ec_chunks": 16,
+        "ec_decim_iters": 5,
+        "ec_initial_iters": 32,
+        "ec_max_retries": 0,
+        "ec_hard_decimation": true,
+        "ec_settle_iters": 10,
+        "ec_decim_schedule": "geometric",
+        "ec_decim_first_step": 2,
+        "ec_decim_growth": 1.5
+      },
+      "base": "oracle_task_runner.make_config (MSA 0.75 flooding, warm start, clamp 30, max_iterations 1000, iters_per_round 5)"
+    }
+  },
+  "fallback": {
+    "fallback_triggered": 107,
+    "fallback_triggered_fraction": 2.085956984720716e-06,
+    "fallback_valid": 106,
+    "fallback_valid_fraction_of_triggered": 0.9906542056074766,
+    "frames": 51295401,
+    "primary_cpu_seconds": 619665.9880831991,
+    "secondary_cpu_seconds": 33.54401008999999,
+    "secondary_stats_averaged_over": "triggered frames",
+    "trials": 51295401,
+    "truncation_invalid": 0
+  },
+  "primary_average_ensemble_effort": 848.8841667891435,
+  "primary_average_ensemble_latency": 36.4351852907827,
+  "secondary_average_beam_search_effort_per_triggered_frame": 15217.897196261682,
+  "secondary_average_beam_search_latency_per_triggered_frame": 127.0,
+  "secondary_explore_complete": {
+    "avg_candidates_per_trial": 3.878504672897196,
+    "avg_completion_latency": 55.0,
+    "avg_decim_steps_per_leaf": 9.85565128504673,
+    "avg_leaves_completed_per_trial": 256.0,
+    "avg_retries_per_trial": 0.0,
+    "config": {
+      "ec_chunks": 16,
+      "ec_decim_clamp_llr": 30.0,
+      "ec_decim_first_step": 2,
+      "ec_decim_growth": 1.5,
+      "ec_decim_iters": 5,
+      "ec_decim_schedule": "geometric",
+      "ec_explore_rounds": 8,
+      "ec_hard_decimation": true,
+      "ec_initial_iters": 32,
+      "ec_max_retries": 0,
+      "ec_settle_iters": 10,
+      "iters_per_round": 5,
+      "split_top_k": 1
+    },
+    "decim_clamp_override_rate": 0.0,
+    "frac_converged_leaves_with_decim_override": 0.0,
+    "frac_leaf_codewords_from_forced_hd": 0.0,
+    "frac_leaf_codewords_from_settle": 0.20274240940254654,
+    "frac_leaves_with_codeword": 0.037273656542056076,
+    "frac_trials_resolved": [
+      0.0,
+      0.3644859813084112,
+      0.6261682242990654,
+      0.009345794392523364
+    ],
+    "resolved_counts": [
+      0,
+      39,
+      67,
+      1
+    ],
+    "stage_names": [
+      "initial",
+      "exploration",
+      "completion",
+      "unresolved"
+    ],
+    "trials": 107
+  }
+}

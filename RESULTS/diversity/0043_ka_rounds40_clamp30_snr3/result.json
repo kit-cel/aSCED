@@ -1,0 +1,22 @@
+{
+  "group": "keepalive",
+  "tag": "ka_rounds40_clamp30",
+  "snr": 3.0,
+  "score_policy": "channel_llr",
+  "clamp_llr": "30.0",
+  "target_converged": "1",
+  "keep_alive": "1",
+  "max_split_rounds": "40",
+  "fer": 0.012327083911371835,
+  "errors": 311,
+  "trials": 25229,
+  "wall_seconds": 31.79628610610962,
+  "average_beam_search_effort": 1569.2669943319197,
+  "average_beam_search_latency": 200.0,
+  "average_num_frozen_paths": 0.0,
+  "frac_trials_multiple_frozen": 0.0,
+  "frac_trials_multiple_distinct_frozen": 0.0,
+  "frac_converged_with_clamp_override": 0.0014734393175649476,
+  "frac_lineage_clamps_overridden": 0.0034285129464742604,
+  "avg_lineage_clamps_per_converged": 0.757735556417216
+}

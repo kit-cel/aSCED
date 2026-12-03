@@ -1,0 +1,40 @@
+{
+  "tag": "asced48_tc6",
+  "snr": 4.5,
+  "shard": "2",
+  "num_shards": "8",
+  "seed": "6015901",
+  "target_errors": 38,
+  "max_transmissions": 2000000000,
+  "success_prob": 1.86e-05,
+  "success_max": 850,
+  "ref_fer": "2.79e-06",
+  "fer": 3.045256018187206e-06,
+  "errors": 39,
+  "trials": 12806805,
+  "wall_seconds": 10170.947362184525,
+  "num_threads": 32,
+  "frames_per_second": 1259.1555677119682,
+  "dump": {
+    "num_frames": 280,
+    "num_errors": 39,
+    "num_successes": 241,
+    "errors_dropped_by_cap": 0,
+    "successes_dropped_by_cap": 0,
+    "L_c": 5.636765862528907,
+    "sigma_awgn": 0.5956621435290105,
+    "rate": 0.5
+  },
+  "decoder_meta": {
+    "script": "reproduce_fig3_RL_zc11_asced_5G_LDPC_sequential.py",
+    "members_per_group": 16,
+    "target_num_converged": 6,
+    "selector": "fixed_sequential",
+    "reference_sim_settings": {
+      "target_errors": 200,
+      "max_transmissions": 2000000
+    }
+  },
+  "average_ensemble_effort": 848.8883189054569,
+  "average_ensemble_latency": 36.43552267720169
+}

@@ -1,0 +1,1950 @@
+{
+    "average_beam_search_effort": {
+        "2.5": 4583.265725573756
+    },
+    "average_beam_search_latency": {
+        "2.5": 37.235169648273924
+    },
+    "average_num_frozen_paths": {
+        "2.5": 0.0
+    },
+    "avg_chosen_split_abs_llr": {
+        "2.5": 0.0
+    },
+    "avg_lineage_clamps_per_converged": {
+        "2.5": 23.42935373550476
+    },
+    "explore_complete": {
+        "2.5": {
+            "avg_candidates_per_trial": 0.9935040913866323,
+            "avg_completion_latency": 19.10571018481526,
+            "avg_decim_steps_per_leaf": 12.306637600831627,
+            "avg_explore_after_initial_extra_effort": 11717.118716689309,
+            "avg_leaves_completed_per_trial": 75.84048771104304,
+            "avg_retries_per_trial": 0.021011822849617497,
+            "config": {
+                "decimation_policy": "max_abs_llr",
+                "ec_chunks": 16,
+                "ec_decim_clamp_llr": 30.0,
+                "ec_decim_degree_alpha": 0.0,
+                "ec_decim_degree_norm": "total",
+                "ec_decim_first_step": 1,
+                "ec_decim_growth": 2.0,
+                "ec_decim_iters": 5,
+                "ec_decim_schedule": "uniform",
+                "ec_explore_after_initial": "gated",
+                "ec_explore_rounds": 8,
+                "ec_explore_start": "channel",
+                "ec_hard_decimation": true,
+                "ec_initial_gate": "iterations",
+                "ec_initial_gate_threshold": 8.0,
+                "ec_initial_iters": 32,
+                "ec_max_retries": 2,
+                "ec_settle_iters": 0,
+                "iters_per_round": 5,
+                "split_top_k": 1
+            },
+            "decim_clamp_override_rate": 0.0,
+            "explored_after_initial_overruled": 0,
+            "explored_after_initial_trials": 9569,
+            "frac_converged_leaves_with_decim_override": 0.0,
+            "frac_leaf_codewords_from_forced_hd": 0.010692266777944008,
+            "frac_leaf_codewords_from_settle": 0.0,
+            "frac_leaves_with_codeword": 0.246871058825733,
+            "frac_trials_explored_after_initial": 0.1415930513014013,
+            "frac_trials_initial_converged": 0.9048253207262397,
+            "frac_trials_resolved": [
+                0.9048253207262397,
+                0.06003166570485787,
+                0.02286145514271763,
+                0.003551294002752253,
+                0.002189964635030556,
+                0.006540299788402065
+            ],
+            "resolved_counts": [
+                61149,
+                4057,
+                1545,
+                240,
+                148,
+                442
+            ],
+            "stage_names": [
+                "initial",
+                "exploration",
+                "completion",
+                "retry_1",
+                "retry_2",
+                "unresolved"
+            ],
+            "trials": 67581
+        }
+    },
+    "frac_chosen_split_llr_below_1e3": {
+        "2.5": 0.0
+    },
+    "frac_chosen_split_llr_below_1e6": {
+        "2.5": 0.0
+    },
+    "frac_converged_with_clamp_override": {
+        "2.5": 0.9496318861884426
+    },
+    "frac_lineage_clamps_overridden": {
+        "2.5": 0.13834979837363678
+    },
+    "frac_split_events_collision": {
+        "2.5": 0.0
+    },
+    "frac_split_events_exact_tie": {
+        "2.5": 0.0
+    },
+    "frac_split_events_near_tie_1e3": {
+        "2.5": 0.0
+    },
+    "frac_trials_multiple_distinct_frozen": {
+        "2.5": 0.0
+    },
+    "frac_trials_multiple_frozen": {
+        "2.5": 0.0
+    },
+    "global_min_chosen_split_abs_llr": {
+        "2.5": null
+    },
+    "oracle_trace": {
+        "2.5": {
+            "all_splits_by_vn_type": [
+                4594815,
+                0,
+                0
+            ],
+            "architecture": "explore_complete",
+            "beam_width": 16,
+            "consistent_prunes_by_vn_type": [
+                0,
+                0,
+                0
+            ],
+            "consistent_prunes_faced": 0,
+            "consistent_prunes_lost": 0,
+            "consistent_splits_by_vn_type": [
+                129428,
+                0,
+                0
+            ],
+            "ec": {
+                "completion_stages": 17421,
+                "cons_leaf_count_violations": 0,
+                "cons_leaf_result_counts": {
+                    "error": {
+                        "none": 0,
+                        "not_converged": 442,
+                        "oracle": 0,
+                        "wrong_codeword": 0
+                    },
+                    "success": {
+                        "none": 0,
+                        "not_converged": 251,
+                        "oracle": 15308,
+                        "wrong_codeword": 0
+                    }
+                },
+                "cons_result_names": [
+                    "none",
+                    "oracle",
+                    "wrong_codeword",
+                    "not_converged"
+                ],
+                "decim_abs_llr_hist_bin_lower_edges": [
+                    0.0,
+                    1.0,
+                    2.0,
+                    3.0,
+                    4.0,
+                    6.0,
+                    8.0,
+                    12.0,
+                    16.0,
+                    24.0,
+                    32.0,
+                    64.0,
+                    1000.0,
+                    1000000.0
+                ],
+                "decim_abs_llr_hist_until_first_wrong": {
+                    "error": {
+                        "correct": [
+                            [
+                                0,
+                                0,
+                                207,
+                                2495,
+                                17903,
+                                29833,
+                                53906,
+                                16797,
+                                6161,
+                                6908,
+                                2333,
+                                78,
+                                0,
+                                0
+                            ],
+                            [
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0
+                            ],
+                            [
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0
+                            ]
+                        ],
+                        "wrong": [
+                            [
+                                0,
+                                0,
+                                28,
+                                145,
+                                416,
+                                356,
+                                547,
+                                201,
+                                104,
+                                25,
+                                16,
+                                5,
+                                0,
+                                0
+                            ],
+                            [
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0
+                            ],
+                            [
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0
+                            ]
+                        ]
+                    },
+                    "success": {
+                        "correct": [
+                            [
+                                0,
+                                11,
+                                303,
+                                1769,
+                                10390,
+                                23634,
+                                80895,
+                                43023,
+                                27278,
+                                18310,
+                                22412,
+                                192023,
+                                0,
+                                0
+                            ],
+                            [
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0
+                            ],
+                            [
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0
+                            ]
+                        ],
+                        "wrong": [
+                            [
+                                0,
+                                3,
+                                15,
+                                51,
+                                127,
+                                167,
+                                358,
+                                177,
+                                123,
+                                24,
+                                22,
+                                5,
+                                0,
+                                0
+                            ],
+                            [
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0
+                            ],
+                            [
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0
+                            ]
+                        ]
+                    }
+                },
+                "decim_clamps_by_step_vn_type": {
+                    "error": [
+                        [
+                            21216,
+                            0,
+                            0
+                        ],
+                        [
+                            21216,
+                            0,
+                            0
+                        ],
+                        [
+                            21216,
+                            0,
+                            0
+                        ],
+                        [
+                            21216,
+                            0,
+                            0
+                        ],
+                        [
+                            21216,
+                            0,
+                            0
+                        ],
+                        [
+                            21216,
+                            0,
+                            0
+                        ],
+                        [
+                            21216,
+                            0,
+                            0
+                        ],
+                        [
+                            21216,
+                            0,
+                            0
+                        ],
+                        [
+                            21216,
+                            0,
+                            0
+                        ],
+                        [
+                            21216,
+                            0,
+                            0
+                        ],
+                        [
+                            21216,
+                            0,
+                            0
+                        ],
+                        [
+                            21216,
+                            0,
+                            0
+                        ],
+                        [
+                            21216,
+                            0,
+                            0
+                        ],
+                        [
+                            21216,
+                            0,
+                            0
+                        ],
+                        [
+                            21216,
+                            0,
+                            0
+                        ],
+                        [
+                            9282,
+                            0,
+                            0
+                        ]
+                    ],
+                    "success": [
+                        [
+                            257520,
+                            0,
+                            0
+                        ],
+                        [
+                            34000,
+                            0,
+                            0
+                        ],
+                        [
+                            28352,
+                            0,
+                            0
+                        ],
+                        [
+                            24208,
+                            0,
+                            0
+                        ],
+                        [
+                            21648,
+                            0,
+                            0
+                        ],
+                        [
+                            19744,
+                            0,
+                            0
+                        ],
+                        [
+                            18368,
+                            0,
+                            0
+                        ],
+                        [
+                            17376,
+                            0,
+                            0
+                        ],
+                        [
+                            16448,
+                            0,
+                            0
+                        ],
+                        [
+                            15552,
+                            0,
+                            0
+                        ],
+                        [
+                            14480,
+                            0,
+                            0
+                        ],
+                        [
+                            13664,
+                            0,
+                            0
+                        ],
+                        [
+                            12720,
+                            0,
+                            0
+                        ],
+                        [
+                            12592,
+                            0,
+                            0
+                        ],
+                        [
+                            12592,
+                            0,
+                            0
+                        ],
+                        [
+                            6016,
+                            0,
+                            0
+                        ]
+                    ]
+                },
+                "decim_clamps_by_vn_type": {
+                    "error": [
+                        327522,
+                        0,
+                        0
+                    ],
+                    "success": [
+                        525280,
+                        0,
+                        0
+                    ]
+                },
+                "decim_clamps_until_first_wrong_by_vn_type": {
+                    "error": [
+                        138464,
+                        0,
+                        0
+                    ],
+                    "success": [
+                        421120,
+                        0,
+                        0
+                    ]
+                },
+                "decim_clamps_until_first_wrong_by_vn_type_degree": {
+                    "error": [
+                        [
+                            0,
+                            0,
+                            0,
+                            61248,
+                            0,
+                            77216,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0
+                        ],
+                        [
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0
+                        ],
+                        [
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0
+                        ]
+                    ],
+                    "success": [
+                        [
+                            0,
+                            0,
+                            0,
+                            84047,
+                            0,
+                            337073,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0
+                        ],
+                        [
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0
+                        ],
+                        [
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0
+                        ]
+                    ]
+                },
+                "decim_degree_cap": 15,
+                "decim_mean_abs_llr_correct_by_vn_type": {
+                    "error": [
+                        18.96127686516083,
+                        0.0,
+                        0.0
+                    ],
+                    "success": [
+                        61.120752421035924,
+                        0.0,
+                        0.0
+                    ]
+                },
+                "decim_mean_abs_llr_correct_until_first_wrong_by_vn_type": {
+                    "error": [
+                        10.746375805836031,
+                        0.0,
+                        0.0
+                    ],
+                    "success": [
+                        66.93438655542631,
+                        0.0,
+                        0.0
+                    ]
+                },
+                "decim_mean_abs_llr_wrong_by_vn_type": {
+                    "error": [
+                        36.15755000481938,
+                        0.0,
+                        0.0
+                    ],
+                    "success": [
+                        37.24094714170493,
+                        0.0,
+                        0.0
+                    ]
+                },
+                "decim_wrong_by_step_vn_type": {
+                    "error": [
+                        [
+                            39,
+                            0,
+                            0
+                        ],
+                        [
+                            65,
+                            0,
+                            0
+                        ],
+                        [
+                            118,
+                            0,
+                            0
+                        ],
+                        [
+                            201,
+                            0,
+                            0
+                        ],
+                        [
+                            317,
+                            0,
+                            0
+                        ],
+                        [
+                            561,
+                            0,
+                            0
+                        ],
+                        [
+                            833,
+                            0,
+                            0
+                        ],
+                        [
+                            1266,
+                            0,
+                            0
+                        ],
+                        [
+                            1849,
+                            0,
+                            0
+                        ],
+                        [
+                            2766,
+                            0,
+                            0
+                        ],
+                        [
+                            3995,
+                            0,
+                            0
+                        ],
+                        [
+                            5755,
+                            0,
+                            0
+                        ],
+                        [
+                            7800,
+                            0,
+                            0
+                        ],
+                        [
+                            8628,
+                            0,
+                            0
+                        ],
+                        [
+                            9316,
+                            0,
+                            0
+                        ],
+                        [
+                            4433,
+                            0,
+                            0
+                        ]
+                    ],
+                    "success": [
+                        [
+                            25,
+                            0,
+                            0
+                        ],
+                        [
+                            31,
+                            0,
+                            0
+                        ],
+                        [
+                            61,
+                            0,
+                            0
+                        ],
+                        [
+                            72,
+                            0,
+                            0
+                        ],
+                        [
+                            134,
+                            0,
+                            0
+                        ],
+                        [
+                            217,
+                            0,
+                            0
+                        ],
+                        [
+                            334,
+                            0,
+                            0
+                        ],
+                        [
+                            548,
+                            0,
+                            0
+                        ],
+                        [
+                            818,
+                            0,
+                            0
+                        ],
+                        [
+                            1329,
+                            0,
+                            0
+                        ],
+                        [
+                            2080,
+                            0,
+                            0
+                        ],
+                        [
+                            3064,
+                            0,
+                            0
+                        ],
+                        [
+                            4160,
+                            0,
+                            0
+                        ],
+                        [
+                            4746,
+                            0,
+                            0
+                        ],
+                        [
+                            5175,
+                            0,
+                            0
+                        ],
+                        [
+                            2755,
+                            0,
+                            0
+                        ]
+                    ]
+                },
+                "decim_wrong_by_vn_type": {
+                    "error": [
+                        47942,
+                        0,
+                        0
+                    ],
+                    "success": [
+                        25549,
+                        0,
+                        0
+                    ]
+                },
+                "decim_wrong_until_first_wrong_by_vn_type": {
+                    "error": [
+                        1843,
+                        0,
+                        0
+                    ],
+                    "success": [
+                        1072,
+                        0,
+                        0
+                    ]
+                },
+                "decim_wrong_until_first_wrong_by_vn_type_degree": {
+                    "error": [
+                        [
+                            0,
+                            0,
+                            0,
+                            681,
+                            0,
+                            1162,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0
+                        ],
+                        [
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0
+                        ],
+                        [
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0
+                        ]
+                    ],
+                    "success": [
+                        [
+                            0,
+                            0,
+                            0,
+                            391,
+                            0,
+                            681,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0
+                        ],
+                        [
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0
+                        ],
+                        [
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0
+                        ]
+                    ]
+                },
+                "first_wrong_count": {
+                    "error": 442,
+                    "success": 251
+                },
+                "first_wrong_mean_abs_llr": {
+                    "error": 9.568548311912036,
+                    "success": 11.74398351358005
+                },
+                "first_wrong_rank_decile_hist": {
+                    "error": [
+                        19,
+                        36,
+                        25,
+                        60,
+                        33,
+                        60,
+                        65,
+                        41,
+                        66,
+                        37
+                    ],
+                    "success": [
+                        4,
+                        17,
+                        15,
+                        40,
+                        15,
+                        44,
+                        34,
+                        18,
+                        42,
+                        22
+                    ]
+                },
+                "first_wrong_step_hist": {
+                    "error": [
+                        15,
+                        16,
+                        22,
+                        41,
+                        51,
+                        67,
+                        58,
+                        58,
+                        50,
+                        33,
+                        19,
+                        11,
+                        1
+                    ],
+                    "success": [
+                        12,
+                        14,
+                        18,
+                        19,
+                        29,
+                        33,
+                        28,
+                        38,
+                        22,
+                        22,
+                        11,
+                        5
+                    ]
+                },
+                "first_wrong_vn_type": {
+                    "error": [
+                        442,
+                        0,
+                        0
+                    ],
+                    "success": [
+                        251,
+                        0,
+                        0
+                    ]
+                },
+                "initial_gate": {
+                    "bin_widths": {
+                        "discrepancy": 0.5,
+                        "iterations": 1.0,
+                        "norm_discrepancy": 0.05
+                    },
+                    "explored": {
+                        "initial_correct": 9569,
+                        "initial_wrong": 0
+                    },
+                    "hist": {
+                        "initial_correct": {
+                            "discrepancy": [
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                2,
+                                4,
+                                2,
+                                3,
+                                2,
+                                7,
+                                9,
+                                13,
+                                16,
+                                19,
+                                34,
+                                29,
+                                70,
+                                79,
+                                92,
+                                103,
+                                140,
+                                171,
+                                200,
+                                258,
+                                280,
+                                352,
+                                384,
+                                450,
+                                502,
+                                581,
+                                648,
+                                750,
+                                827,
+                                916,
+                                1014,
+                                1069,
+                                1113,
+                                1222,
+                                1314,
+                                1361,
+                                1506,
+                                1443,
+                                1562,
+                                1612,
+                                1623,
+                                1759,
+                                1699,
+                                1703,
+                                1757,
+                                1770,
+                                1818,
+                                1674,
+                                1665,
+                                1614,
+                                1670,
+                                1587,
+                                1605,
+                                1512,
+                                1414,
+                                1404,
+                                1334,
+                                1225,
+                                1218,
+                                1114,
+                                1060,
+                                988,
+                                927,
+                                855,
+                                745,
+                                678,
+                                626,
+                                520,
+                                513,
+                                432,
+                                404,
+                                327,
+                                286,
+                                280,
+                                184,
+                                173,
+                                161,
+                                106,
+                                126,
+                                95,
+                                69,
+                                54,
+                                50,
+                                46,
+                                24,
+                                20,
+                                15,
+                                13,
+                                10,
+                                12,
+                                6,
+                                3,
+                                5,
+                                5,
+                                3,
+                                2,
+                                2
+                            ],
+                            "iterations": [
+                                0,
+                                2,
+                                1078,
+                                8102,
+                                13488,
+                                11936,
+                                8388,
+                                5260,
+                                3326,
+                                2235,
+                                1657,
+                                1094,
+                                840,
+                                646,
+                                461,
+                                358,
+                                315,
+                                261,
+                                226,
+                                199,
+                                165,
+                                147,
+                                156,
+                                119,
+                                105,
+                                92,
+                                95,
+                                77,
+                                70,
+                                77,
+                                63,
+                                63,
+                                48
+                            ],
+                            "norm_discrepancy": [
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                2,
+                                0,
+                                0,
+                                2,
+                                2,
+                                2,
+                                0,
+                                1,
+                                1,
+                                0,
+                                2,
+                                2,
+                                4,
+                                3,
+                                4,
+                                3,
+                                2,
+                                4,
+                                5,
+                                5,
+                                8,
+                                5,
+                                7,
+                                9,
+                                10,
+                                8,
+                                9,
+                                9,
+                                20,
+                                18,
+                                15,
+                                26,
+                                26,
+                                32,
+                                33,
+                                32,
+                                33,
+                                41,
+                                29,
+                                40,
+                                34,
+                                54,
+                                63,
+                                52,
+                                64,
+                                77,
+                                80,
+                                70,
+                                78,
+                                107,
+                                89,
+                                91,
+                                112,
+                                107,
+                                135,
+                                122,
+                                129,
+                                144,
+                                147,
+                                164,
+                                156,
+                                186,
+                                180,
+                                187,
+                                220,
+                                205,
+                                210,
+                                245,
+                                246,
+                                264,
+                                262,
+                                292,
+                                285,
+                                304,
+                                301,
+                                332,
+                                339,
+                                354,
+                                351,
+                                384,
+                                382,
+                                357,
+                                376,
+                                409,
+                                434,
+                                436,
+                                462,
+                                462,
+                                444,
+                                494,
+                                489,
+                                493,
+                                490,
+                                539,
+                                561,
+                                573,
+                                497,
+                                579,
+                                535,
+                                566,
+                                567,
+                                580,
+                                553,
+                                581,
+                                614,
+                                582,
+                                630,
+                                609,
+                                595,
+                                609,
+                                661,
+                                643,
+                                633,
+                                643,
+                                573,
+                                673,
+                                626,
+                                642,
+                                662,
+                                622,
+                                649,
+                                617,
+                                608,
+                                608,
+                                643,
+                                657,
+                                636,
+                                633,
+                                644,
+                                646,
+                                593,
+                                612,
+                                597,
+                                605,
+                                613,
+                                608,
+                                568,
+                                576,
+                                585,
+                                557,
+                                590,
+                                542,
+                                555,
+                                549,
+                                573,
+                                523,
+                                508,
+                                532,
+                                519,
+                                485,
+                                474,
+                                447,
+                                430,
+                                480,
+                                460,
+                                405,
+                                408,
+                                421,
+                                455,
+                                408,
+                                400,
+                                380,
+                                380,
+                                369,
+                                339,
+                                354,
+                                361,
+                                307,
+                                312,
+                                306,
+                                299,
+                                279,
+                                251,
+                                266,
+                                268,
+                                261,
+                                248,
+                                246,
+                                219,
+                                209,
+                                187,
+                                201,
+                                173,
+                                171,
+                                159,
+                                143,
+                                146,
+                                154,
+                                155,
+                                114,
+                                116,
+                                132,
+                                107,
+                                100,
+                                102,
+                                113,
+                                84,
+                                69,
+                                97,
+                                61,
+                                75,
+                                58,
+                                65,
+                                55,
+                                50,
+                                46,
+                                47,
+                                57,
+                                46,
+                                39,
+                                34,
+                                32,
+                                28,
+                                29,
+                                23,
+                                27,
+                                17,
+                                20,
+                                20,
+                                17,
+                                19,
+                                12,
+                                7,
+                                6,
+                                8,
+                                13,
+                                9,
+                                8,
+                                8,
+                                6,
+                                11,
+                                10,
+                                3,
+                                5,
+                                4,
+                                3,
+                                1,
+                                1,
+                                2,
+                                3,
+                                2,
+                                2,
+                                2,
+                                1,
+                                1,
+                                2,
+                                0,
+                                1,
+                                1,
+                                0,
+                                0,
+                                1,
+                                0,
+                                1,
+                                1,
+                                0,
+                                1
+                            ]
+                        },
+                        "initial_wrong": {
+                            "discrepancy": [],
+                            "iterations": [],
+                            "norm_discrepancy": []
+                        }
+                    },
+                    "initial_converged": {
+                        "initial_correct": 61149,
+                        "initial_wrong": 0
+                    },
+                    "max_bins": 2000,
+                    "output_correct": {
+                        "initial_correct": 61149,
+                        "initial_wrong": 0
+                    },
+                    "stat_names": [
+                        "discrepancy",
+                        "norm_discrepancy",
+                        "iterations"
+                    ]
+                },
+                "oracle_found": {
+                    "error": 0,
+                    "success": 67139
+                },
+                "output_is_codeword": {
+                    "error": 0,
+                    "success": 67139
+                },
+                "resolved_stage_counts": {
+                    "error": [
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        442
+                    ],
+                    "success": [
+                        61149,
+                        4057,
+                        1545,
+                        240,
+                        148,
+                        0
+                    ]
+                },
+                "stage_names": [
+                    "initial",
+                    "exploration",
+                    "completion",
+                    "retry_1",
+                    "retry_2",
+                    "unresolved"
+                ]
+            },
+            "error_records_truncated": false,
+            "frame_errors": 442,
+            "invalid_oracle_codewords": 0,
+            "loss_cause_counts": {
+                "error": {
+                    "frozen_wrong": 0,
+                    "max_iter_or_termination": 0,
+                    "none": 442,
+                    "prune": 0
+                },
+                "success": {
+                    "frozen_wrong": 0,
+                    "max_iter_or_termination": 0,
+                    "none": 67139,
+                    "prune": 0
+                }
+            },
+            "loss_round_hist": {
+                "error": {
+                    "frozen_wrong": [],
+                    "max_iter_or_termination": [],
+                    "prune": []
+                },
+                "success": {
+                    "frozen_wrong": [],
+                    "max_iter_or_termination": [],
+                    "prune": []
+                }
+            },
+            "max_consistent_paths_seen": 0,
+            "num_error_records_saved": 442,
+            "oracle_found_by_inconsistent_path_only": 67139,
+            "outcome_counts": {
+                "CONSISTENT_CONVERGED_WRONG": 0,
+                "CONSISTENT_DECIMATION_WRONG": 442,
+                "CONSISTENT_NOT_CONVERGED": 0,
+                "EC_OTHER": 0,
+                "FOUND_NOT_SELECTED": 0,
+                "INITIAL_BP_WRONG": 0,
+                "ML_ERROR": 0,
+                "PRUNED": 0,
+                "SUCCESS": 67139,
+                "SURVIVED_NOT_FOUND": 0
+            },
+            "prune_loss_by_vn_type": {
+                "error": [
+                    0,
+                    0,
+                    0
+                ],
+                "success": [
+                    0,
+                    0,
+                    0
+                ]
+            },
+            "prune_timing": "split_time",
+            "rank_at_prune_loss": {
+                "error": [],
+                "success": []
+            },
+            "rank_at_prune_survival": [],
+            "round_alive_after_prune": {
+                "error": [],
+                "success": []
+            },
+            "round_alive_before_split": {
+                "error": [],
+                "success": []
+            },
+            "round_reached": {
+                "error": [],
+                "success": []
+            },
+            "score_policy": "channel_llr",
+            "sim_trials": 67581,
+            "split_invariant_violations": 0,
+            "survived_not_found_subcause_counts": {
+                "alive_at_convergence_stop": 0,
+                "frozen_wrong": 0,
+                "max_iter": 0,
+                "other": 0
+            },
+            "trials": 67581,
+            "trials_round0_one_consistent": 0,
+            "trials_with_round0": 0,
+            "trials_without_oracle": 0,
+            "vn_type_names": [
+                "normal",
+                "state",
+                "ir"
+            ]
+        }
+    },
+    "vn_split_counts": {
+        "2.5": [
+            12096,
+            12200,
+            12016,
+            12065,
+            11847,
+            11594,
+            12222,
+            11890,
+            12189,
+            11678,
+            12255,
+            11367,
+            12107,
+            11873,
+            11868,
+            11668,
+            12018,
+            11914,
+            12135,
+            12094,
+            12406,
+            12041,
+            11705,
+            12005,
+            12134,
+            12018,
+            11846,
+            11781,
+            11662,
+            11949,
+            11818,
+            11631,
+            12456,
+            12447,
+            12293,
+            12054,
+            12743,
+            12284,
+            12399,
+            12243,
+            12363,
+            12542,
+            12554,
+            12193,
+            12329,
+            12296,
+            12102,
+            11941,
+            12495,
+            12353,
+            12491,
+            12347,
+            12437,
+            12316,
+            12794,
+            12411,
+            12237,
+            12200,
+            12367,
+            12049,
+            12576,
+            12450,
+            12801,
+            12209,
+            12576,
+            12316,
+            12234,
+            12411,
+            12182,
+            11921,
+            12290,
+            12133,
+            12075,
+            12051,
+            12009,
+            12238,
+            12380,
+            12445,
+            12342,
+            12393,
+            12069,
+            11611,
+            12269,
+            12147,
+            11843,
+            12229,
+            12260,
+            11860,
+            12283,
+            11721,
+            11998,
+            11977,
+            12664,
+            12480,
+            12069,
+            11951,
+            11925,
+            12443,
+            12033,
+            11800,
+            12127,
+            11931,
+            12153,
+            12502,
+            11768,
+            11941,
+            12092,
+            12037,
+            11436,
+            12382,
+            11715,
+            11555,
+            11739,
+            11760,
+            11985,
+            11891,
+            12022,
+            11777,
+            12053,
+            11877,
+            11836,
+            11850,
+            11820,
+            11850,
+            12142,
+            12042,
+            11707,
+            11975,
+            22984,
+            23858,
+            23482,
+            23749,
+            23602,
+            23796,
+            23968,
+            24089,
+            23698,
+            23800,
+            23418,
+            23291,
+            23455,
+            23821,
+            23914,
+            23384,
+            23726,
+            23914,
+            23712,
+            24190,
+            24518,
+            24121,
+            23714,
+            23838,
+            22705,
+            23310,
+            23623,
+            23648,
+            23648,
+            23998,
+            23649,
+            23789,
+            24327,
+            24033,
+            23617,
+            23739,
+            22947,
+            24101,
+            23328,
+            24214,
+            23666,
+            23954,
+            23305,
+            23156,
+            24182,
+            23414,
+            24005,
+            23293,
+            23835,
+            23238,
+            24106,
+            23443,
+            23573,
+            24125,
+            23280,
+            22972,
+            24141,
+            23995,
+            23947,
+            24321,
+            23996,
+            24010,
+            23841,
+            24116,
+            23915,
+            24498,
+            23205,
+            23726,
+            24080,
+            23734,
+            24426,
+            23301,
+            23443,
+            23470,
+            23753,
+            23582,
+            23198,
+            23980,
+            24220,
+            23915,
+            24106,
+            23917,
+            23916,
+            24221,
+            24581,
+            24085,
+            24814,
+            24247,
+            23595,
+            23215,
+            24001,
+            23739,
+            23527,
+            23590,
+            23977,
+            23546,
+            22957,
+            23653,
+            23477,
+            23952,
+            24107,
+            23996,
+            23989,
+            23467,
+            23799,
+            23906,
+            24402,
+            23639,
+            24082,
+            24144,
+            23941,
+            23658,
+            23823,
+            23387,
+            23714,
+            23974,
+            23938,
+            24407,
+            23802,
+            24090,
+            23966,
+            24276,
+            23924,
+            23325,
+            23557,
+            24300,
+            23711,
+            23840
+        ]
+    }
+}

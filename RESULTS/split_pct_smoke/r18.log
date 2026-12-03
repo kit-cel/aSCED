@@ -1,0 +1,8 @@
+Row 18: {'tag': 'ec_R8_sg_gi8_normonly_a0.5_extr_q0.05', 'code': '5g', 'architecture': 'explore_complete', 'beam_width': '', 'cn_update': '', 'split_top_k': '1', 'ec_explore_rounds': '8', 'ec_chunks': '16', 'ec_decim_iters': '5', 'ec_initial_iters': '32', 'ec_max_retries': '2', 'ec_hard_decimation': '1', 'ec_settle_iters': '10', 'ec_decim_schedule': 'geometric', 'ec_decim_first_step': '2', 'ec_decim_growth': '1.5', 'ec_explore_after_initial': 'gated', 'ec_initial_gate': 'iterations', 'ec_initial_gate_threshold': '8', 'ec_explore_start': 'channel', 'decimation_policy': 'normal_only', 'ec_decim_degree_alpha': '0.5', 'ec_decim_degree_norm': 'extrinsic', 'split_policy': 'abs_llr_percentile', 'split_percentile': '0.05', 'snr': '3.5'}
+Using random codeword
+  -> FER=7.054e-05 (155/2197441), wall=1021.1s
+  effort=643.20 latency=9.20
+  oracle outcomes: {'CONSISTENT_CONVERGED_WRONG': 0, 'CONSISTENT_DECIMATION_WRONG': 105, 'CONSISTENT_NOT_CONVERGED': 0, 'EC_OTHER': 0, 'FOUND_NOT_SELECTED': 0, 'INITIAL_BP_WRONG': 4, 'ML_ERROR': 46, 'PRUNED': 0, 'SUCCESS': 2197286, 'SURVIVED_NOT_FOUND': 0}
+  resolved: initial=0.9954, exploration=0.00365, completion=0.0009552, retry_1=2.548e-05, retry_2=5.461e-06, unresolved=3.641e-06
+  initial converged 0.99539, explored after initial 0.03809 (83705 trials, overruled 63, extra effort/explored trial 14883.9)
+  oracle initial gate: converged {'initial_correct': 2187227, 'initial_wrong': 82}, explored {'initial_correct': 83630, 'initial_wrong': 75}, output correct {'initial_correct': 2187224, 'initial_wrong': 60}

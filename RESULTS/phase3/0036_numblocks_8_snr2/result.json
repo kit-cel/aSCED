@@ -1,0 +1,17 @@
+{
+  "kind": "beam",
+  "group": "num_ad_blocks_sweep",
+  "tag": "numblocks_8",
+  "snr": 2.0,
+  "num_ad_blocks": 8,
+  "beam_width": 32,
+  "max_iterations": 1000,
+  "target_converged": 1,
+  "split_top_k": 1,
+  "fer": 0.10357142857142858,
+  "errors": 348,
+  "trials": 3360,
+  "wall_seconds": 11.874342203140259,
+  "average_beam_search_effort": 3018.827083333333,
+  "average_beam_search_latency": 105.69494047619048
+}

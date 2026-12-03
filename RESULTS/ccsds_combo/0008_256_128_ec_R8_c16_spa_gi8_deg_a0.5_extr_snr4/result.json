@@ -1,0 +1,1730 @@
+{
+  "tag": "ec_R8_c16_spa_gi8_deg_a0.5_extr",
+  "cn_update": "spa",
+  "split_top_k": "1",
+  "ec_explore_rounds": "8",
+  "ec_chunks": "16",
+  "ec_decim_iters": "5",
+  "ec_initial_iters": "32",
+  "ec_max_retries": "2",
+  "ec_hard_decimation": "1",
+  "ec_settle_iters": "0",
+  "ec_decim_schedule": "uniform",
+  "ec_decim_first_step": "",
+  "ec_decim_growth": "",
+  "ec_explore_after_initial": "gated",
+  "ec_initial_gate": "iterations",
+  "ec_initial_gate_threshold": "8",
+  "ec_explore_start": "channel",
+  "ec_decim_degree_alpha": "0.5",
+  "ec_decim_degree_norm": "extrinsic",
+  "snr": 4.0,
+  "code": "CCSDS(256,128)",
+  "n": 256,
+  "k": 128,
+  "fer": 9.785982746308067e-07,
+  "errors": 304,
+  "trials": 310648412,
+  "wall_seconds": 24820.590543031693,
+  "num_threads": 32,
+  "target_errors": 300,
+  "max_transmissions": 10000000000,
+  "ec": {
+    "split_top_k": 1,
+    "ec_explore_rounds": 8,
+    "ec_chunks": 16,
+    "ec_decim_iters": 5,
+    "ec_initial_iters": 32,
+    "ec_max_retries": 2,
+    "ec_settle_iters": 0,
+    "ec_initial_gate_threshold": 8.0,
+    "ec_decim_degree_alpha": 0.5,
+    "ec_hard_decimation": true,
+    "ec_decim_schedule": "uniform",
+    "ec_explore_after_initial": "gated",
+    "ec_initial_gate": "iterations",
+    "ec_explore_start": "channel",
+    "ec_decim_degree_norm": "extrinsic"
+  },
+  "average_beam_search_effort": 30.043522932929076,
+  "average_beam_search_latency": 3.001638839859899,
+  "oracle": {
+    "all_splits_by_vn_type": [
+      188456939,
+      0,
+      0
+    ],
+    "architecture": "explore_complete",
+    "beam_width": 16,
+    "consistent_prunes_by_vn_type": [
+      0,
+      0,
+      0
+    ],
+    "consistent_prunes_faced": 0,
+    "consistent_prunes_lost": 0,
+    "consistent_splits_by_vn_type": [
+      5894182,
+      0,
+      0
+    ],
+    "ec": {
+      "completion_stages": 738451,
+      "cons_leaf_count_violations": 0,
+      "cons_leaf_result_counts": {
+        "error": {
+          "none": 0,
+          "not_converged": 304,
+          "oracle": 0,
+          "wrong_codeword": 0
+        },
+        "success": {
+          "none": 0,
+          "not_converged": 1361,
+          "oracle": 734868,
+          "wrong_codeword": 0
+        }
+      },
+      "cons_result_names": [
+        "none",
+        "oracle",
+        "wrong_codeword",
+        "not_converged"
+      ],
+      "decim_abs_llr_hist_bin_lower_edges": [
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        6.0,
+        8.0,
+        12.0,
+        16.0,
+        24.0,
+        32.0,
+        64.0,
+        1000.0,
+        1000000.0
+      ],
+      "decim_abs_llr_hist_until_first_wrong": {
+        "error": {
+          "correct": [
+            [
+              0,
+              0,
+              1,
+              4,
+              133,
+              1178,
+              17843,
+              32330,
+              29236,
+              7915,
+              5003,
+              296,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "wrong": [
+            [
+              0,
+              0,
+              0,
+              0,
+              10,
+              38,
+              297,
+              342,
+              279,
+              63,
+              54,
+              2,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "success": {
+          "correct": [
+            [
+              0,
+              1,
+              1,
+              0,
+              190,
+              3070,
+              79397,
+              230718,
+              374682,
+              176869,
+              282931,
+              11402951,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "wrong": [
+            [
+              0,
+              0,
+              0,
+              0,
+              6,
+              45,
+              555,
+              832,
+              978,
+              408,
+              376,
+              38,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "decim_clamps_by_step_vn_type": {
+        "error": [
+          [
+            14592,
+            0,
+            0
+          ],
+          [
+            14592,
+            0,
+            0
+          ],
+          [
+            14592,
+            0,
+            0
+          ],
+          [
+            14592,
+            0,
+            0
+          ],
+          [
+            14592,
+            0,
+            0
+          ],
+          [
+            14592,
+            0,
+            0
+          ],
+          [
+            14592,
+            0,
+            0
+          ],
+          [
+            14592,
+            0,
+            0
+          ],
+          [
+            14592,
+            0,
+            0
+          ],
+          [
+            14592,
+            0,
+            0
+          ],
+          [
+            14592,
+            0,
+            0
+          ],
+          [
+            14592,
+            0,
+            0
+          ],
+          [
+            14592,
+            0,
+            0
+          ],
+          [
+            14592,
+            0,
+            0
+          ],
+          [
+            14592,
+            0,
+            0
+          ],
+          [
+            6384,
+            0,
+            0
+          ]
+        ],
+        "success": [
+          [
+            11800624,
+            0,
+            0
+          ],
+          [
+            190960,
+            0,
+            0
+          ],
+          [
+            142544,
+            0,
+            0
+          ],
+          [
+            111280,
+            0,
+            0
+          ],
+          [
+            92720,
+            0,
+            0
+          ],
+          [
+            79568,
+            0,
+            0
+          ],
+          [
+            70368,
+            0,
+            0
+          ],
+          [
+            63312,
+            0,
+            0
+          ],
+          [
+            58160,
+            0,
+            0
+          ],
+          [
+            53728,
+            0,
+            0
+          ],
+          [
+            49696,
+            0,
+            0
+          ],
+          [
+            46240,
+            0,
+            0
+          ],
+          [
+            43808,
+            0,
+            0
+          ],
+          [
+            42800,
+            0,
+            0
+          ],
+          [
+            42736,
+            0,
+            0
+          ],
+          [
+            20727,
+            0,
+            0
+          ]
+        ]
+      },
+      "decim_clamps_by_vn_type": {
+        "error": [
+          225264,
+          0,
+          0
+        ],
+        "success": [
+          12909271,
+          0,
+          0
+        ]
+      },
+      "decim_clamps_until_first_wrong_by_vn_type": {
+        "error": [
+          95024,
+          0,
+          0
+        ],
+        "success": [
+          12554048,
+          0,
+          0
+        ]
+      },
+      "decim_clamps_until_first_wrong_by_vn_type_degree": {
+        "error": [
+          [
+            0,
+            0,
+            0,
+            45642,
+            0,
+            49382,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "success": [
+          [
+            0,
+            0,
+            0,
+            570401,
+            0,
+            11983647,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "decim_degree_cap": 15,
+      "decim_mean_abs_llr_correct_by_vn_type": {
+        "error": [
+          26.043544893504805,
+          0.0,
+          0.0
+        ],
+        "success": [
+          118.06821313646695,
+          0.0,
+          0.0
+        ]
+      },
+      "decim_mean_abs_llr_correct_until_first_wrong_by_vn_type": {
+        "error": [
+          17.502273741939796,
+          0.0,
+          0.0
+        ],
+        "success": [
+          119.89689371162491,
+          0.0,
+          0.0
+        ]
+      },
+      "decim_mean_abs_llr_wrong_by_vn_type": {
+        "error": [
+          43.38095030239543,
+          0.0,
+          0.0
+        ],
+        "success": [
+          44.3382012036008,
+          0.0,
+          0.0
+        ]
+      },
+      "decim_wrong_by_step_vn_type": {
+        "error": [
+          [
+            13,
+            0,
+            0
+          ],
+          [
+            47,
+            0,
+            0
+          ],
+          [
+            80,
+            0,
+            0
+          ],
+          [
+            111,
+            0,
+            0
+          ],
+          [
+            142,
+            0,
+            0
+          ],
+          [
+            226,
+            0,
+            0
+          ],
+          [
+            325,
+            0,
+            0
+          ],
+          [
+            499,
+            0,
+            0
+          ],
+          [
+            740,
+            0,
+            0
+          ],
+          [
+            1164,
+            0,
+            0
+          ],
+          [
+            1987,
+            0,
+            0
+          ],
+          [
+            3316,
+            0,
+            0
+          ],
+          [
+            4575,
+            0,
+            0
+          ],
+          [
+            5043,
+            0,
+            0
+          ],
+          [
+            5975,
+            0,
+            0
+          ],
+          [
+            3153,
+            0,
+            0
+          ]
+        ],
+        "success": [
+          [
+            65,
+            0,
+            0
+          ],
+          [
+            98,
+            0,
+            0
+          ],
+          [
+            183,
+            0,
+            0
+          ],
+          [
+            208,
+            0,
+            0
+          ],
+          [
+            336,
+            0,
+            0
+          ],
+          [
+            449,
+            0,
+            0
+          ],
+          [
+            705,
+            0,
+            0
+          ],
+          [
+            1049,
+            0,
+            0
+          ],
+          [
+            1712,
+            0,
+            0
+          ],
+          [
+            2739,
+            0,
+            0
+          ],
+          [
+            4601,
+            0,
+            0
+          ],
+          [
+            7808,
+            0,
+            0
+          ],
+          [
+            11222,
+            0,
+            0
+          ],
+          [
+            13239,
+            0,
+            0
+          ],
+          [
+            15890,
+            0,
+            0
+          ],
+          [
+            9523,
+            0,
+            0
+          ]
+        ]
+      },
+      "decim_wrong_by_vn_type": {
+        "error": [
+          27396,
+          0,
+          0
+        ],
+        "success": [
+          69827,
+          0,
+          0
+        ]
+      },
+      "decim_wrong_until_first_wrong_by_vn_type": {
+        "error": [
+          1085,
+          0,
+          0
+        ],
+        "success": [
+          3238,
+          0,
+          0
+        ]
+      },
+      "decim_wrong_until_first_wrong_by_vn_type_degree": {
+        "error": [
+          [
+            0,
+            0,
+            0,
+            594,
+            0,
+            491,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "success": [
+          [
+            0,
+            0,
+            0,
+            1674,
+            0,
+            1564,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "first_wrong_count": {
+        "error": 304,
+        "success": 1361
+      },
+      "first_wrong_mean_abs_llr": {
+        "error": 16.096715049876543,
+        "success": 22.191622904174064
+      },
+      "first_wrong_rank_decile_hist": {
+        "error": [
+          18,
+          26,
+          14,
+          35,
+          20,
+          48,
+          56,
+          21,
+          45,
+          21
+        ],
+        "success": [
+          50,
+          99,
+          57,
+          149,
+          72,
+          186,
+          264,
+          125,
+          239,
+          120
+        ]
+      },
+      "first_wrong_step_hist": {
+        "error": [
+          5,
+          17,
+          22,
+          29,
+          40,
+          45,
+          39,
+          34,
+          35,
+          16,
+          17,
+          5
+        ],
+        "success": [
+          41,
+          55,
+          86,
+          96,
+          130,
+          121,
+          155,
+          199,
+          156,
+          142,
+          114,
+          55,
+          9,
+          2
+        ]
+      },
+      "first_wrong_vn_type": {
+        "error": [
+          304,
+          0,
+          0
+        ],
+        "success": [
+          1361,
+          0,
+          0
+        ]
+      },
+      "initial_gate": {
+        "bin_widths": {
+          "discrepancy": 0.5,
+          "iterations": 1.0,
+          "norm_discrepancy": 0.05
+        },
+        "explored": {
+          "initial_correct": 645612,
+          "initial_wrong": 0
+        },
+        "hist": {
+          "initial_correct": {
+            "discrepancy": [
+              1515,
+              4698,
+              11480,
+              24398,
+              45566,
+              79683,
+              127781,
+              196567,
+              288580,
+              408670,
+              559059,
+              745652,
+              969161,
+              1233627,
+              1532497,
+              1875841,
+              2255307,
+              2668859,
+              3114993,
+              3590200,
+              4080497,
+              4584880,
+              5098455,
+              5605828,
+              6113786,
+              6599646,
+              7059867,
+              7491660,
+              7892317,
+              8248541,
+              8548625,
+              8808767,
+              9018060,
+              9168998,
+              9271378,
+              9315721,
+              9308633,
+              9250652,
+              9141970,
+              8990222,
+              8794168,
+              8564918,
+              8306440,
+              8010472,
+              7693317,
+              7361972,
+              7015351,
+              6656891,
+              6296498,
+              5920529,
+              5559349,
+              5195935,
+              4843437,
+              4492025,
+              4157597,
+              3837354,
+              3525054,
+              3231182,
+              2954341,
+              2690163,
+              2447475,
+              2212999,
+              1998506,
+              1799758,
+              1616199,
+              1450833,
+              1296651,
+              1154474,
+              1024834,
+              910747,
+              804871,
+              711301,
+              626229,
+              550727,
+              480975,
+              421313,
+              367645,
+              319970,
+              277437,
+              240253,
+              209273,
+              179676,
+              153914,
+              133383,
+              113863,
+              97042,
+              82660,
+              70751,
+              59224,
+              50642,
+              42901,
+              36115,
+              30310,
+              25381,
+              21269,
+              17582,
+              14508,
+              12312,
+              10171,
+              8251,
+              6788,
+              5648,
+              4511,
+              3757,
+              2971,
+              2496,
+              1948,
+              1549,
+              1250,
+              978,
+              796,
+              622,
+              493,
+              359,
+              293,
+              241,
+              180,
+              130,
+              111,
+              89,
+              61,
+              41,
+              30,
+              23,
+              19,
+              12,
+              8,
+              11,
+              6,
+              6,
+              2,
+              0,
+              1,
+              2,
+              0,
+              2,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "iterations": [
+              102,
+              9595827,
+              133724118,
+              119618866,
+              34926209,
+              8430232,
+              2396583,
+              851792,
+              368150,
+              184060,
+              105309,
+              66347,
+              45228,
+              33688,
+              26575,
+              22282,
+              19997,
+              17767,
+              16103,
+              14612,
+              13243,
+              11544,
+              10152,
+              9136,
+              8184,
+              7190,
+              6377,
+              5659,
+              5285,
+              4844,
+              4386,
+              3961,
+              3683
+            ],
+            "norm_discrepancy": [
+              627,
+              1071,
+              2035,
+              3485,
+              5564,
+              8461,
+              12428,
+              17593,
+              24190,
+              32580,
+              43243,
+              56017,
+              70542,
+              88893,
+              110338,
+              135421,
+              163395,
+              196345,
+              232355,
+              273905,
+              319892,
+              372169,
+              427156,
+              490318,
+              554824,
+              628550,
+              706416,
+              788098,
+              878671,
+              970018,
+              1070482,
+              1174644,
+              1282202,
+              1396778,
+              1512561,
+              1633429,
+              1757619,
+              1884890,
+              2014990,
+              2143676,
+              2275823,
+              2414800,
+              2545419,
+              2680540,
+              2810273,
+              2945623,
+              3077863,
+              3205909,
+              3332343,
+              3456078,
+              3574580,
+              3687396,
+              3798179,
+              3905284,
+              4003288,
+              4103304,
+              4190006,
+              4271323,
+              4346527,
+              4415645,
+              4481603,
+              4537901,
+              4584493,
+              4624992,
+              4657783,
+              4688100,
+              4709181,
+              4724161,
+              4730609,
+              4727444,
+              4723075,
+              4703977,
+              4686430,
+              4659304,
+              4625551,
+              4581940,
+              4542613,
+              4490966,
+              4435994,
+              4377066,
+              4314891,
+              4246743,
+              4176392,
+              4099639,
+              4023812,
+              3944438,
+              3859536,
+              3775232,
+              3688089,
+              3599897,
+              3506750,
+              3414013,
+              3321273,
+              3231693,
+              3137475,
+              3041145,
+              2951690,
+              2855556,
+              2764338,
+              2667667,
+              2577633,
+              2487998,
+              2401305,
+              2314253,
+              2224940,
+              2141885,
+              2055890,
+              1977306,
+              1894990,
+              1816501,
+              1740192,
+              1666281,
+              1598083,
+              1524409,
+              1456492,
+              1390256,
+              1325722,
+              1263022,
+              1204551,
+              1146519,
+              1089950,
+              1035284,
+              984244,
+              933139,
+              885089,
+              838743,
+              795456,
+              753251,
+              713558,
+              674731,
+              637896,
+              602828,
+              569397,
+              536576,
+              506305,
+              475947,
+              448175,
+              422445,
+              398044,
+              374341,
+              351577,
+              329289,
+              309782,
+              290939,
+              273734,
+              255250,
+              239026,
+              224302,
+              209655,
+              196301,
+              183417,
+              171213,
+              159747,
+              149315,
+              138677,
+              129520,
+              120746,
+              112998,
+              104832,
+              96910,
+              90401,
+              84096,
+              78675,
+              72756,
+              67623,
+              62985,
+              58372,
+              53747,
+              49930,
+              46367,
+              42474,
+              39726,
+              36238,
+              33485,
+              30855,
+              28667,
+              26104,
+              24290,
+              22481,
+              20626,
+              18825,
+              17298,
+              16156,
+              14656,
+              13409,
+              12377,
+              11332,
+              10522,
+              9417,
+              8670,
+              7916,
+              7219,
+              6605,
+              5995,
+              5486,
+              4998,
+              4612,
+              3996,
+              3758,
+              3468,
+              3118,
+              2804,
+              2413,
+              2282,
+              2149,
+              1875,
+              1672,
+              1546,
+              1352,
+              1259,
+              1087,
+              1010,
+              882,
+              816,
+              738,
+              645,
+              500,
+              495,
+              428,
+              402,
+              347,
+              325,
+              284,
+              243,
+              227,
+              189,
+              177,
+              154,
+              139,
+              134,
+              94,
+              103,
+              85,
+              68,
+              71,
+              44,
+              38,
+              44,
+              31,
+              40,
+              24,
+              23,
+              21,
+              14,
+              19,
+              14,
+              6,
+              9,
+              7,
+              2,
+              9,
+              9,
+              1,
+              5,
+              2,
+              2,
+              1,
+              2,
+              2,
+              2,
+              0,
+              1,
+              0,
+              1,
+              2,
+              0,
+              3,
+              0,
+              1,
+              0,
+              1,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          "initial_wrong": {
+            "discrepancy": [],
+            "iterations": [],
+            "norm_discrepancy": []
+          }
+        },
+        "initial_converged": {
+          "initial_correct": 310557491,
+          "initial_wrong": 0
+        },
+        "max_bins": 2000,
+        "output_correct": {
+          "initial_correct": 310557491,
+          "initial_wrong": 0
+        },
+        "stat_names": [
+          "discrepancy",
+          "norm_discrepancy",
+          "iterations"
+        ]
+      },
+      "oracle_found": {
+        "error": 0,
+        "success": 310648108
+      },
+      "output_is_codeword": {
+        "error": 0,
+        "success": 310648108
+      },
+      "resolved_stage_counts": {
+        "error": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          304
+        ],
+        "success": [
+          310557491,
+          78973,
+          10616,
+          746,
+          282,
+          0
+        ]
+      },
+      "stage_names": [
+        "initial",
+        "exploration",
+        "completion",
+        "retry_1",
+        "retry_2",
+        "unresolved"
+      ]
+    },
+    "error_records_truncated": false,
+    "frame_errors": 304,
+    "invalid_oracle_codewords": 0,
+    "loss_cause_counts": {
+      "error": {
+        "frozen_wrong": 0,
+        "max_iter_or_termination": 0,
+        "none": 304,
+        "prune": 0
+      },
+      "success": {
+        "frozen_wrong": 0,
+        "max_iter_or_termination": 0,
+        "none": 310648108,
+        "prune": 0
+      }
+    },
+    "loss_round_hist": {
+      "error": {
+        "frozen_wrong": [],
+        "max_iter_or_termination": [],
+        "prune": []
+      },
+      "success": {
+        "frozen_wrong": [],
+        "max_iter_or_termination": [],
+        "prune": []
+      }
+    },
+    "max_consistent_paths_seen": 0,
+    "num_error_records_saved": 304,
+    "oracle_found_by_inconsistent_path_only": 310648108,
+    "outcome_counts": {
+      "CONSISTENT_CONVERGED_WRONG": 0,
+      "CONSISTENT_DECIMATION_WRONG": 304,
+      "CONSISTENT_NOT_CONVERGED": 0,
+      "EC_OTHER": 0,
+      "FOUND_NOT_SELECTED": 0,
+      "INITIAL_BP_WRONG": 0,
+      "ML_ERROR": 0,
+      "PRUNED": 0,
+      "SUCCESS": 310648108,
+      "SURVIVED_NOT_FOUND": 0
+    },
+    "prune_loss_by_vn_type": {
+      "error": [
+        0,
+        0,
+        0
+      ],
+      "success": [
+        0,
+        0,
+        0
+      ]
+    },
+    "prune_timing": "split_time",
+    "rank_at_prune_loss": {
+      "error": [],
+      "success": []
+    },
+    "rank_at_prune_survival": [],
+    "round_alive_after_prune": {
+      "error": [],
+      "success": []
+    },
+    "round_alive_before_split": {
+      "error": [],
+      "success": []
+    },
+    "round_reached": {
+      "error": [],
+      "success": []
+    },
+    "score_policy": "channel_llr",
+    "sim_trials": 310648412,
+    "split_invariant_violations": 0,
+    "survived_not_found_subcause_counts": {
+      "alive_at_convergence_stop": 0,
+      "frozen_wrong": 0,
+      "max_iter": 0,
+      "other": 0
+    },
+    "trials": 310648412,
+    "trials_round0_one_consistent": 0,
+    "trials_with_round0": 0,
+    "trials_without_oracle": 0,
+    "vn_type_names": [
+      "normal",
+      "state",
+      "ir"
+    ]
+  },
+  "explore_complete": {
+    "avg_candidates_per_trial": 0.9999991533837295,
+    "avg_completion_latency": 0.1672607359087353,
+    "avg_decim_steps_per_leaf": 9.201936722817754,
+    "avg_explore_after_initial_extra_effort": 11078.574588142723,
+    "avg_leaves_completed_per_trial": 0.6110911521414762,
+    "avg_retries_per_trial": 6.174182535335156e-06,
+    "config": {
+      "decimation_policy": "max_abs_llr",
+      "ec_chunks": 16,
+      "ec_decim_clamp_llr": 30.0,
+      "ec_decim_degree_alpha": 0.5,
+      "ec_decim_degree_norm": "extrinsic",
+      "ec_decim_first_step": 1,
+      "ec_decim_growth": 2.0,
+      "ec_decim_iters": 5,
+      "ec_decim_schedule": "uniform",
+      "ec_explore_after_initial": "gated",
+      "ec_explore_rounds": 8,
+      "ec_explore_start": "channel",
+      "ec_hard_decimation": true,
+      "ec_initial_gate": "iterations",
+      "ec_initial_gate_threshold": 8.0,
+      "ec_initial_iters": 32,
+      "ec_max_retries": 2,
+      "ec_settle_iters": 0,
+      "iters_per_round": 5,
+      "split_top_k": 1
+    },
+    "decim_clamp_override_rate": 0.0,
+    "explored_after_initial_overruled": 0,
+    "explored_after_initial_trials": 645612,
+    "frac_converged_leaves_with_decim_override": 0.0,
+    "frac_leaf_codewords_from_forced_hd": 0.00835066653193106,
+    "frac_leaf_codewords_from_settle": 0.0,
+    "frac_leaves_with_codeword": 0.454931694816942,
+    "frac_trials_explored_after_initial": 0.0020782723331610013,
+    "frac_trials_initial_converged": 0.9997073186390536,
+    "frac_trials_resolved": [
+      0.9997073186390536,
+      0.0002542198734947984,
+      3.417368185355475e-05,
+      2.4014286607716506e-06,
+      9.077786626509457e-07,
+      9.785982746308067e-07
+    ],
+    "resolved_counts": [
+      310557491,
+      78973,
+      10616,
+      746,
+      282,
+      304
+    ],
+    "stage_names": [
+      "initial",
+      "exploration",
+      "completion",
+      "retry_1",
+      "retry_2",
+      "unresolved"
+    ],
+    "trials": 310648412
+  }
+}

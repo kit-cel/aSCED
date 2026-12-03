@@ -1,0 +1,126 @@
+{
+  "L_c": 5.02377286301916,
+  "arrays": [
+    {
+      "dtype": "uint8",
+      "name": "codeword_sent",
+      "offset": 0,
+      "shape": [
+        2494,
+        176
+      ]
+    },
+    {
+      "dtype": "uint8",
+      "name": "codeword_decoded",
+      "offset": 438944,
+      "shape": [
+        2494,
+        176
+      ]
+    },
+    {
+      "dtype": "float64",
+      "name": "llr",
+      "offset": 877888,
+      "shape": [
+        2494,
+        176
+      ]
+    },
+    {
+      "dtype": "uint8",
+      "name": "is_error",
+      "offset": 4389440,
+      "shape": [
+        2494
+      ]
+    },
+    {
+      "dtype": "uint8",
+      "name": "converged",
+      "offset": 4391934,
+      "shape": [
+        2494
+      ]
+    },
+    {
+      "dtype": "int8",
+      "name": "oracle_outcome",
+      "offset": 4394428,
+      "shape": [
+        2494
+      ]
+    }
+  ],
+  "bin_file": "frame_dump_snr4.bin",
+  "bit_comparison_scope": "all",
+  "bits_to_erase": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    154,
+    155,
+    156,
+    157,
+    158,
+    159,
+    160,
+    161,
+    162,
+    163,
+    164,
+    165,
+    166,
+    167,
+    168,
+    169,
+    170,
+    171,
+    172,
+    173,
+    174,
+    175
+  ],
+  "byte_order": "little",
+  "error_cap": 1000000,
+  "errors_dropped_by_cap": 0,
+  "format": "ccl2_frame_dump",
+  "frame_errors": 314,
+  "k": 66,
+  "n": 176,
+  "n_transmitted": 132,
+  "near_zero": 1e-10,
+  "num_errors": 314,
+  "num_frames": 2494,
+  "num_successes": 2180,
+  "rate": 0.5,
+  "seed": 1000043,
+  "sigma_awgn": 0.6309573444801932,
+  "snr": 4.0,
+  "snr_type": "Eb/N0",
+  "success_cap": 6100,
+  "success_prob": 0.000215333,
+  "successes_dropped_by_cap": 0,
+  "trials": 10028364,
+  "version": 1
+}

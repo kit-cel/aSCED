@@ -1,0 +1,13 @@
+tag,pcm,architecture,beam_width,prune_timing,score_policy,split_top_k,ec_explore_rounds,ec_chunks,ec_decim_iters,ec_initial_iters,ec_max_retries,ec_hard_decimation,ec_settle_iters,ec_decim_schedule,ec_decim_first_step,ec_decim_growth,ec_explore_after_initial,ec_initial_gate,ec_initial_gate_threshold,ec_explore_start,decimation_policy,ec_decim_degree_alpha,ec_decim_degree_norm,seed,variant,weights_file,snr
+H_ec_R8_sg_gi8_normmask_const0.2,H,explore_complete,,,,1,8,16,5,32,2,1,10,geometric,2,1.5,gated,iterations,8,channel,max_abs_llr,0,extrinsic,,const0.2,,3.5
+H_ec_R8_sg_gi8_normmask_const0.2,H,explore_complete,,,,1,8,16,5,32,2,1,10,geometric,2,1.5,gated,iterations,8,channel,max_abs_llr,0,extrinsic,,const0.2,,4.0
+H_ec_R8_sg_gi8_normmask_const0.2,H,explore_complete,,,,1,8,16,5,32,2,1,10,geometric,2,1.5,gated,iterations,8,channel,max_abs_llr,0,extrinsic,,const0.2,,4.5
+H_ec_R8_sg_gi8_normmask_calib,H,explore_complete,,,,1,8,16,5,32,2,1,10,geometric,2,1.5,gated,iterations,8,channel,max_abs_llr,0,extrinsic,,calib,RESULTS/decim_calibration/weights_H.npz,3.5
+H_ec_R8_sg_gi8_normmask_calib,H,explore_complete,,,,1,8,16,5,32,2,1,10,geometric,2,1.5,gated,iterations,8,channel,max_abs_llr,0,extrinsic,,calib,RESULTS/decim_calibration/weights_H.npz,4.0
+H_ec_R8_sg_gi8_normmask_calib,H,explore_complete,,,,1,8,16,5,32,2,1,10,geometric,2,1.5,gated,iterations,8,channel,max_abs_llr,0,extrinsic,,calib,RESULTS/decim_calibration/weights_H.npz,4.5
+Hext_ec_R8_sg_gi8_normmask_const0.2,H_ext,explore_complete,,,,1,8,16,5,32,2,1,10,geometric,2,1.5,gated,iterations,8,channel,max_abs_llr,0,extrinsic,,const0.2,,3.5
+Hext_ec_R8_sg_gi8_normmask_const0.2,H_ext,explore_complete,,,,1,8,16,5,32,2,1,10,geometric,2,1.5,gated,iterations,8,channel,max_abs_llr,0,extrinsic,,const0.2,,4.0
+Hext_ec_R8_sg_gi8_normmask_const0.2,H_ext,explore_complete,,,,1,8,16,5,32,2,1,10,geometric,2,1.5,gated,iterations,8,channel,max_abs_llr,0,extrinsic,,const0.2,,4.5
+Hext_ec_R8_sg_gi8_normmask_calib,H_ext,explore_complete,,,,1,8,16,5,32,2,1,10,geometric,2,1.5,gated,iterations,8,channel,max_abs_llr,0,extrinsic,,calib,RESULTS/decim_calibration/weights_H_ext.npz,3.5
+Hext_ec_R8_sg_gi8_normmask_calib,H_ext,explore_complete,,,,1,8,16,5,32,2,1,10,geometric,2,1.5,gated,iterations,8,channel,max_abs_llr,0,extrinsic,,calib,RESULTS/decim_calibration/weights_H_ext.npz,4.0
+Hext_ec_R8_sg_gi8_normmask_calib,H_ext,explore_complete,,,,1,8,16,5,32,2,1,10,geometric,2,1.5,gated,iterations,8,channel,max_abs_llr,0,extrinsic,,calib,RESULTS/decim_calibration/weights_H_ext.npz,4.5

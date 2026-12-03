@@ -1,0 +1,14 @@
+{
+  "kind": "sequential",
+  "group": "mpg_comparison",
+  "tag": "mpg_sequential_tc6",
+  "snr": 2.0,
+  "members_per_group": 16,
+  "target_num_converged": 6,
+  "fer": 0.0572737686139748,
+  "errors": 350,
+  "trials": 6111,
+  "wall_seconds": 6.146346092224121,
+  "average_ensemble_effort": 982.7563410243822,
+  "average_ensemble_latency": 49.24104074619539
+}

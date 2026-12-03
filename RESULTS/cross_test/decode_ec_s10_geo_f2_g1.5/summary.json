@@ -1,0 +1,117 @@
+[
+  {
+    "A": "asced48_tc6",
+    "B": "ec_R6_c16",
+    "a_failures": {
+      "n": 383,
+      "a_valid_wrong": 39,
+      "a_no_codeword": 344,
+      "a_ml_error": 27,
+      "b_correct": 306,
+      "b_fail_valid_wrong": 77,
+      "b_fail_no_codeword": 0,
+      "b_ml_error": 24,
+      "combo_fail": 80,
+      "combo_ties": 0
+    },
+    "only_a_fails": {
+      "n": 306,
+      "a_valid_more_likely_than_truth": 3,
+      "a_valid_less_likely_than_truth": 7,
+      "a_no_codeword": 296
+    },
+    "both_fail": {
+      "n": 77,
+      "same_output_base": 28,
+      "a_ml_error": 24,
+      "b_ml_error": 24
+    },
+    "a_success_sample": {
+      "n": 2776,
+      "b_correct": 2776,
+      "b_fail_valid_wrong": 0,
+      "b_fail_no_codeword": 0,
+      "b_valid_more_likely_than_truth": 0,
+      "combo_fail": 0
+    },
+    "b_oracle_class_on_a_failures": {
+      "SUCCESS": 306,
+      "CONS_DECIMATION_WRONG": 50,
+      "ML_ERROR": 24,
+      "INITIAL_BP_WRONG": 3
+    },
+    "b_oracle_class_on_a_successes": {
+      "SUCCESS": 2776
+    },
+    "snr": 4.0,
+    "a_errors_total": 383,
+    "a_trials_total": 9592512,
+    "replay_wall_seconds": 2.38559627532959,
+    "shards": 1,
+    "num_frames": 3159,
+    "ec_override": {
+      "ec_settle_iters": 10,
+      "ec_decim_schedule": "geometric",
+      "ec_decim_first_step": 2,
+      "ec_decim_growth": 1.5
+    }
+  },
+  {
+    "A": "asced48_tc6",
+    "B": "ec_R6_c16",
+    "a_failures": {
+      "n": 353,
+      "a_valid_wrong": 49,
+      "a_no_codeword": 304,
+      "a_ml_error": 33,
+      "b_correct": 285,
+      "b_fail_valid_wrong": 68,
+      "b_fail_no_codeword": 0,
+      "b_ml_error": 29,
+      "combo_fail": 72,
+      "combo_ties": 0
+    },
+    "only_a_fails": {
+      "n": 285,
+      "a_valid_more_likely_than_truth": 4,
+      "a_valid_less_likely_than_truth": 8,
+      "a_no_codeword": 273
+    },
+    "both_fail": {
+      "n": 68,
+      "same_output_base": 36,
+      "a_ml_error": 29,
+      "b_ml_error": 29
+    },
+    "a_success_sample": {
+      "n": 2245,
+      "b_correct": 2245,
+      "b_fail_valid_wrong": 0,
+      "b_fail_no_codeword": 0,
+      "b_valid_more_likely_than_truth": 0,
+      "combo_fail": 0
+    },
+    "b_oracle_class_on_a_failures": {
+      "SUCCESS": 285,
+      "ML_ERROR": 29,
+      "CONS_DECIMATION_WRONG": 32,
+      "INITIAL_BP_WRONG": 6,
+      "CONS_CONVERGED_WRONG": 1
+    },
+    "b_oracle_class_on_a_successes": {
+      "SUCCESS": 2245
+    },
+    "snr": 4.5,
+    "a_errors_total": 353,
+    "a_trials_total": 118056108,
+    "replay_wall_seconds": 1.7037835121154785,
+    "shards": 8,
+    "num_frames": 2598,
+    "ec_override": {
+      "ec_settle_iters": 10,
+      "ec_decim_schedule": "geometric",
+      "ec_decim_first_step": 2,
+      "ec_decim_growth": 1.5
+    }
+  }
+]

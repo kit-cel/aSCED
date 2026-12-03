@@ -1,0 +1,222 @@
+[
+  {
+    "A": "asced48_tc6",
+    "B": "ec_R6_c16",
+    "a_failures": {
+      "n": 383,
+      "a_valid_wrong": 39,
+      "a_no_codeword": 344,
+      "a_ml_error": 27,
+      "b_correct": 270,
+      "b_fail_valid_wrong": 113,
+      "b_fail_no_codeword": 0,
+      "b_ml_error": 25,
+      "combo_fail": 116,
+      "combo_ties": 0
+    },
+    "only_a_fails": {
+      "n": 270,
+      "a_valid_more_likely_than_truth": 3,
+      "a_valid_less_likely_than_truth": 7,
+      "a_no_codeword": 260
+    },
+    "both_fail": {
+      "n": 113,
+      "same_output_base": 29,
+      "a_ml_error": 24,
+      "b_ml_error": 25
+    },
+    "a_success_sample": {
+      "n": 2776,
+      "b_correct": 2776,
+      "b_fail_valid_wrong": 0,
+      "b_fail_no_codeword": 0,
+      "b_valid_more_likely_than_truth": 0,
+      "combo_fail": 0
+    },
+    "b_oracle_class_on_a_failures": {
+      "CONS_DECIMATION_WRONG": 85,
+      "SUCCESS": 270,
+      "ML_ERROR": 25,
+      "INITIAL_BP_WRONG": 3
+    },
+    "b_oracle_class_on_a_successes": {
+      "SUCCESS": 2776
+    },
+    "snr": 4.0,
+    "a_errors_total": 383,
+    "a_trials_total": 9592512,
+    "replay_wall_seconds": 1.8350105285644531,
+    "shards": 1,
+    "num_frames": 3159
+  },
+  {
+    "A": "ec_R6_c16",
+    "B": "asced48_tc6",
+    "a_failures": {
+      "n": 314,
+      "a_valid_wrong": 314,
+      "a_no_codeword": 0,
+      "a_ml_error": 23,
+      "b_correct": 200,
+      "b_fail_valid_wrong": 28,
+      "b_fail_no_codeword": 86,
+      "b_ml_error": 23,
+      "combo_fail": 114,
+      "combo_ties": 0
+    },
+    "only_a_fails": {
+      "n": 200,
+      "a_valid_more_likely_than_truth": 0,
+      "a_valid_less_likely_than_truth": 200,
+      "a_no_codeword": 0
+    },
+    "both_fail": {
+      "n": 114,
+      "same_output_base": 27,
+      "a_ml_error": 23,
+      "b_ml_error": 23
+    },
+    "a_success_sample": {
+      "n": 2180,
+      "b_correct": 2180,
+      "b_fail_valid_wrong": 0,
+      "b_fail_no_codeword": 0,
+      "b_valid_more_likely_than_truth": 0,
+      "combo_fail": 0
+    },
+    "a_failures_by_a_oracle_class": {
+      "CONS_DECIMATION_WRONG": {
+        "n": 213,
+        "b_correct": 125,
+        "combo_fail": 88
+      },
+      "INITIAL_BP_WRONG": {
+        "n": 78,
+        "b_correct": 75,
+        "combo_fail": 3
+      },
+      "ML_ERROR": {
+        "n": 23,
+        "b_correct": 0,
+        "combo_fail": 23
+      }
+    },
+    "snr": 4.0,
+    "a_errors_total": 314,
+    "a_trials_total": 10028364,
+    "replay_wall_seconds": 1.6117944717407227,
+    "shards": 1,
+    "num_frames": 2494
+  },
+  {
+    "A": "asced48_tc6",
+    "B": "ec_R6_c16",
+    "a_failures": {
+      "n": 353,
+      "a_valid_wrong": 49,
+      "a_no_codeword": 304,
+      "a_ml_error": 33,
+      "b_correct": 257,
+      "b_fail_valid_wrong": 96,
+      "b_fail_no_codeword": 0,
+      "b_ml_error": 29,
+      "combo_fail": 100,
+      "combo_ties": 0
+    },
+    "only_a_fails": {
+      "n": 257,
+      "a_valid_more_likely_than_truth": 4,
+      "a_valid_less_likely_than_truth": 7,
+      "a_no_codeword": 246
+    },
+    "both_fail": {
+      "n": 96,
+      "same_output_base": 36,
+      "a_ml_error": 29,
+      "b_ml_error": 29
+    },
+    "a_success_sample": {
+      "n": 2245,
+      "b_correct": 2245,
+      "b_fail_valid_wrong": 0,
+      "b_fail_no_codeword": 0,
+      "b_valid_more_likely_than_truth": 0,
+      "combo_fail": 0
+    },
+    "b_oracle_class_on_a_failures": {
+      "SUCCESS": 257,
+      "ML_ERROR": 29,
+      "CONS_DECIMATION_WRONG": 61,
+      "INITIAL_BP_WRONG": 6
+    },
+    "b_oracle_class_on_a_successes": {
+      "SUCCESS": 2245
+    },
+    "snr": 4.5,
+    "a_errors_total": 353,
+    "a_trials_total": 118056108,
+    "replay_wall_seconds": 1.3010854721069336,
+    "shards": 8,
+    "num_frames": 2598
+  },
+  {
+    "A": "ec_R6_c16",
+    "B": "asced48_tc6",
+    "a_failures": {
+      "n": 305,
+      "a_valid_wrong": 305,
+      "a_no_codeword": 0,
+      "a_ml_error": 18,
+      "b_correct": 240,
+      "b_fail_valid_wrong": 18,
+      "b_fail_no_codeword": 47,
+      "b_ml_error": 17,
+      "combo_fail": 65,
+      "combo_ties": 0
+    },
+    "only_a_fails": {
+      "n": 240,
+      "a_valid_more_likely_than_truth": 0,
+      "a_valid_less_likely_than_truth": 240,
+      "a_no_codeword": 0
+    },
+    "both_fail": {
+      "n": 65,
+      "same_output_base": 18,
+      "a_ml_error": 18,
+      "b_ml_error": 17
+    },
+    "a_success_sample": {
+      "n": 2114,
+      "b_correct": 2114,
+      "b_fail_valid_wrong": 0,
+      "b_fail_no_codeword": 0,
+      "b_valid_more_likely_than_truth": 0,
+      "combo_fail": 0
+    },
+    "a_failures_by_a_oracle_class": {
+      "CONS_DECIMATION_WRONG": {
+        "n": 161,
+        "b_correct": 115,
+        "combo_fail": 46
+      },
+      "INITIAL_BP_WRONG": {
+        "n": 126,
+        "b_correct": 125,
+        "combo_fail": 1
+      },
+      "ML_ERROR": {
+        "n": 18,
+        "b_correct": 0,
+        "combo_fail": 18
+      }
+    },
+    "snr": 4.5,
+    "a_errors_total": 305,
+    "a_trials_total": 86485058,
+    "replay_wall_seconds": 1.476454496383667,
+    "shards": 1,
+    "num_frames": 2419
+  }
+]

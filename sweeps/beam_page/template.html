@@ -1,0 +1,1225 @@
+<title>Beam Search Study</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Sibling of the "Beam Search Waterfall" page: same tokens (docs/asced/PLOTTING_STYLE.md section 3), plus s1..s8 series colors. */
+:root{
+  --bg:#f6f7f9;--panel:#fff;--ink:#14171c;--ink-2:#4a505a;--ink-3:#737a85;--rule:#dfe2e7;--grid:#e7e9ed;
+  --c-a:#2a78d6;--c-b:#eb6834;--c-base:#1baf7a;--c-extra:#4a3aa7;--c-ref:#14171c;
+  --good:#1baf7a;--warn:#c98500;--bad:#d03b3b;
+  --s1:#2a78d6;--s2:#eb6834;--s3:#4a3aa7;--s4:#c98500;--s5:#d03b3b;--s6:#0f8b9c;--s7:#b4428c;--s8:#6b7a1f;
+  --font-sans:'IBM Plex Sans',system-ui,-apple-system,sans-serif;--font-mono:'IBM Plex Mono',ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#121417;--panel:#1a1d21;
+  --ink:#eef0f3;--ink-2:#b4bac3;--ink-3:#8a909a;--rule:#2c3036;--grid:#262a30;
+  --c-a:#3987e5;--c-b:#d95926;--c-base:#199e70;--c-extra:#9085e9;--c-ref:#eef0f3;
+  --good:#199e70;--warn:#d9a441;--bad:#e66767;
+  --s1:#3987e5;--s2:#d95926;--s3:#9085e9;--s4:#d9a441;--s5:#e66767;--s6:#2bb3c4;--s7:#d76bb0;--s8:#a3b54a}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#121417;--panel:#1a1d21;
+  --ink:#eef0f3;--ink-2:#b4bac3;--ink-3:#8a909a;--rule:#2c3036;--grid:#262a30;
+  --c-a:#3987e5;--c-b:#d95926;--c-base:#199e70;--c-extra:#9085e9;--c-ref:#eef0f3;
+  --good:#199e70;--warn:#d9a441;--bad:#e66767;
+  --s1:#3987e5;--s2:#d95926;--s3:#9085e9;--s4:#d9a441;--s5:#e66767;--s6:#2bb3c4;--s7:#d76bb0;--s8:#a3b54a}
+
+body{background:var(--bg);color:var(--ink);font-family:var(--font-sans);
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));
+  padding-block:24px;max-width:1180px;margin-inline:auto;overflow-x:hidden}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+h1,h2,h3{font-weight:600;text-wrap:balance;margin:0}
+h1{font-size:1.5rem}
+h2{font-size:1.15rem}
+h3{font-size:1rem;margin-top:.6rem}
+p{line-height:1.55;margin:.4rem 0}
+p,li,dd,.exnote{overflow-wrap:anywhere}
+a{color:var(--c-a)}
+code,.mono{font-family:var(--font-mono);font-size:.86em}
+.lede{color:var(--ink-2);max-width:72ch;font-size:.95rem}
+.note{background:color-mix(in srgb, var(--warn) 12%, var(--panel));border:1px solid var(--warn);
+  border-radius:8px;padding:.75rem 1rem;font-size:.9rem;color:var(--ink);margin:1rem 0}
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:1.25rem 1.35rem;
+  margin:1.25rem 0;display:flex;flex-direction:column;gap:.6rem;min-width:0}
+@media (max-width:520px){.card{padding:1rem .85rem}}
+.card header{display:flex;align-items:baseline;gap:.6rem;flex-wrap:wrap}
+.sub{color:var(--ink-3);font-size:.85rem;font-weight:400}
+.pill{font-size:.72rem;font-weight:600;padding:.15rem .55rem;border-radius:999px;text-transform:uppercase;letter-spacing:.03em;white-space:nowrap}
+.pill.good{background:color-mix(in srgb, var(--good) 18%, transparent);color:var(--good)}
+.pill.warn{background:color-mix(in srgb, var(--warn) 18%, transparent);color:var(--warn)}
+.pill.bad{background:color-mix(in srgb, var(--bad) 18%, transparent);color:var(--bad)}
+.verdict{font-size:.95rem;max-width:80ch}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@media (max-width:860px){.pair{grid-template-columns:1fr}}
+.plotcell{min-width:0}
+.plot{min-width:0;min-height:260px;position:relative}
+.plot svg{display:block;max-width:100%}
+.plot-title{font-size:.82rem;font-weight:500;color:var(--ink-2);margin:0 0 .25rem}
+details{font-size:.88rem;color:var(--ink-2)}
+details summary{cursor:pointer;color:var(--ink-2);font-weight:500}
+table{width:100%;border-collapse:collapse;font-size:.85rem;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:.4rem .6rem;border-bottom:1px solid var(--rule);white-space:nowrap;vertical-align:top}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--ink-3);font-weight:500;font-size:.74rem;text-transform:uppercase;letter-spacing:.02em}
+td.wrap{white-space:normal;min-width:14ch;max-width:46ch;text-align:left}
+td.na{color:var(--ink-3)}
+.tablewrap{overflow-x:auto;min-width:0;max-width:100%}
+.smallprint{color:var(--ink-3);font-size:.82rem;max-width:80ch}
+.toc{display:flex;gap:.5rem;flex-wrap:wrap;margin:1rem 0}
+.toc a{font-size:.8rem;color:var(--ink-2);border:1px solid var(--rule);border-radius:999px;padding:.22rem .65rem;text-decoration:none}
+.toc a:hover,.toc a:focus-visible{border-color:var(--c-a);color:var(--c-a)}
+footer{color:var(--ink-3);font-size:.8rem;margin-top:2rem}
+ul.plain{margin:0;padding-left:1.1rem;font-size:.9rem;color:var(--ink-2)}
+ul.plain li{margin:.3rem 0;line-height:1.5}
+dl.defs{display:grid;grid-template-columns:max-content 1fr;gap:.35rem 1rem;margin:.4rem 0;font-size:.92rem}
+dl.defs dt{font-weight:600}
+dl.defs dd{margin:0;color:var(--ink-2);line-height:1.5}
+@media (max-width:620px){dl.defs{grid-template-columns:1fr}dl.defs dd{margin-bottom:.4rem}}
+/* leaderboard */
+table.lb td{vertical-align:top}
+.lbname{font-weight:500}
+.lbsub{color:var(--ink-3);font-size:.74rem;white-space:normal;max-width:34ch}
+.lb .fer{font-family:var(--font-mono);font-size:.84rem}
+.lb .rt{font-family:var(--font-mono);font-size:.78rem;color:var(--ink-2)}
+.lb .rt.good{color:var(--good);font-weight:500}
+.lb .rt.bad{color:var(--bad)}
+.lb .eff{color:var(--ink-3);font-size:.72rem;white-space:normal;max-width:22ch;margin-left:auto}
+tr.hl td{background:color-mix(in srgb, var(--good) 9%, var(--panel))}
+tr.ref td{background:color-mix(in srgb, var(--ink-3) 7%, var(--panel))}
+tr.best td{border-top:2px solid var(--rule)}
+tr.hlrow td{font-weight:500}
+tr.invalid td{color:var(--ink-3)}
+tr.invalid td:first-child{text-decoration:line-through;text-decoration-color:var(--bad)}
+.flag{display:inline-block;font-size:.68rem;font-weight:600;color:var(--warn);border:1px solid var(--warn);border-radius:4px;padding:0 .25rem;margin-left:.2rem}
+/* controls */
+.controls{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center;font-size:.88rem}
+.controls label{display:flex;gap:.4rem;align-items:center;color:var(--ink-2)}
+select,input[type=checkbox]{accent-color:var(--c-a)}
+select{font:inherit;font-size:.88rem;color:var(--ink);background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:.3rem .5rem;max-width:100%}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:8px;overflow:hidden}
+.seg button{font:inherit;font-size:.84rem;background:var(--panel);color:var(--ink-2);border:0;padding:.35rem .75rem;cursor:pointer}
+.seg button+button{border-left:1px solid var(--rule)}
+.seg button[aria-pressed="true"]{background:color-mix(in srgb, var(--c-a) 14%, var(--panel));color:var(--c-a);font-weight:500}
+.btn{font:inherit;font-size:.84rem;background:var(--panel);color:var(--c-a);border:1px solid var(--rule);border-radius:8px;padding:.35rem .8rem;cursor:pointer}
+.btn:hover,.btn:focus-visible{border-color:var(--c-a)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--c-a);outline-offset:2px}
+.legend{display:flex;flex-wrap:wrap;gap:.3rem .5rem;font-size:.78rem}
+.legend button{font:inherit;display:inline-flex;align-items:center;gap:.35rem;background:none;border:1px solid transparent;border-radius:6px;
+  color:var(--ink-2);padding:.15rem .4rem;cursor:pointer;text-align:left}
+.legend button:hover{border-color:var(--rule)}
+.legend button[aria-pressed="false"]{opacity:.4;text-decoration:line-through}
+.legend svg{flex:none}
+.picklist{max-height:340px;overflow:auto;border:1px solid var(--rule);border-radius:8px;padding:.5rem .75rem;font-size:.82rem}
+.picklist fieldset{border:0;margin:0 0 .5rem;padding:0}
+.picklist legend{font-weight:600;color:var(--ink-2);font-size:.78rem;text-transform:uppercase;letter-spacing:.03em;padding:0;margin:.3rem 0}
+.picklist label{display:flex;gap:.4rem;align-items:flex-start;padding:.12rem 0;color:var(--ink);line-height:1.35}
+.picklist .meta{color:var(--ink-3);font-size:.74rem}
+.exnote{font-size:.84rem;color:var(--ink-2);margin:0}
+.ratio-cell .r{font-family:var(--font-mono);font-weight:500}
+.ratio-cell .r.good{color:var(--good)}
+.ratio-cell .r.bad{color:var(--bad)}
+.ratio-cell .m{color:var(--ink-3);font-size:.72rem}
+/* tooltip */
+#tip{position:fixed;z-index:20;max-width:min(440px, calc(100vw - 16px));background:var(--panel);color:var(--ink);border:1px solid var(--rule);
+  border-radius:8px;box-shadow:0 6px 24px color-mix(in srgb, var(--ink) 18%, transparent);padding:.6rem .75rem;font-size:.78rem;
+  pointer-events:none;line-height:1.4}
+#tip h4{margin:0 0 .25rem;font-size:.84rem;font-weight:600}
+#tip .kv{font-family:var(--font-mono);font-size:.72rem;color:var(--ink-2);word-break:break-word}
+#tip .kv b{color:var(--ink);font-weight:500}
+#tip .src{font-family:var(--font-mono);font-size:.72rem;color:var(--ink-3);word-break:break-all;margin-top:.25rem}
+/* split-rule results */
+.resultbox{border:1px solid var(--good);background:color-mix(in srgb, var(--good) 7%, var(--panel));border-radius:10px;padding:.75rem 1rem}
+.resultbox ul.plain{color:var(--ink)}
+.resultbox h3{margin-top:0}
+.btnrow{display:flex;flex-wrap:wrap;gap:.5rem}
+.sharebar{display:flex;width:100%;min-width:90px;max-width:220px;height:10px;border-radius:3px;overflow:hidden;background:var(--grid);margin-left:auto}
+.sharebar span{display:block;height:100%}
+.seg-normal{background:var(--s1)}.seg-state{background:var(--s2)}.seg-ir{background:var(--s3)}
+.sharenum{font-family:var(--font-mono);font-size:.72rem;color:var(--ink-3);margin-top:.15rem}
+.key{display:inline-flex;align-items:center;gap:.25rem;margin-right:.5rem}
+.key .sw{display:inline-block;width:10px;height:10px;border-radius:2px}
+/* inline figures + outcome bars */
+.fig{display:flex;flex-direction:column;gap:.5rem;min-width:0;margin:.4rem 0 .6rem}
+.fig .plot{min-height:240px}
+.fig .seg{flex-wrap:wrap;max-width:100%}
+.pill.next{background:color-mix(in srgb, var(--c-a) 14%, transparent);color:var(--c-a)}
+.seg-ml{background:var(--s3)}.seg-pr{background:var(--s2)}.seg-alive{background:var(--s1)}.seg-fw{background:var(--s6)}.seg-mi{background:var(--s4)}
+table.share td .m{color:var(--ink-3);font-size:.72rem}
+td.auc-hi{font-weight:600;color:var(--ink)}
+td.auc-mid{color:var(--ink-2)}
+details > .tablewrap,details > p{margin-top:.5rem}
+details{margin:.3rem 0}
+svg .mk{cursor:pointer}
+svg .mk:focus{outline:none}
+svg .mk:focus-visible{stroke-width:3px !important;stroke:var(--ink) !important}
+</style>
+
+<header>
+  <h1>Beam search study</h1>
+  <p class="lede">Every beam-search configuration we have run on the aSCED project, on one page: @@NFULL@@ full-run
+    points plus @@NSMOKE@@ smoke points, @@NREFS@@ reference points, regenerated from
+    <code>sweeps/plot_data/beam_results.json</code> (inventory of @@GENERATED@@), plus @@NSCAN@@ CCSDS beam points,
+    the explore-then-complete split-rule runs and @@NTC@@ stopping-rule points (more codewords vs early stop) read
+    directly from <code>RESULTS/beam_scan</code>, <code>RESULTS/ec_split</code> and <code>RESULTS/beam_tc</code>, plus the
+    first-prune width scan, the prune-score study, the EC gate sweep and an OSD-4 (≈ ML) reference read from
+    <code>RESULTS/beam_fpw</code>, <code>RESULTS/prune_scores</code>, <code>RESULTS/ec_gate</code> and
+    <code>RESULTS/osd4_5g</code>. Ratios on this page are computed from those files. A ratio below 1 means the variant has
+    the lower FER. The best beam is now W 64 with a first prune to W0 128 and the S1 prune score (Bethe free energy of the
+    BP messages + channel path metric of the clamped bits) at every prune, plus the early stop; see
+    <a href="#prunescore">Prune scores</a>.</p>
+  <nav class="toc" aria-label="Sections">
+    <a href="#read">How to read</a><a href="#leaderboard">Leaderboard</a><a href="#caveats">Data caveats</a><a href="#earlystop">Stopping rule</a>
+    <a href="#fpw">First-prune width</a><a href="#prunescore">Prune scores</a><a href="#explorer">Explorer</a>
+    <a href="#dimensions">Per-dimension verdicts</a><a href="#scatter">FER vs effort</a><a href="#ccsds">CCSDS</a>
+    <a href="#textonly">Text-only diagnostics</a><a href="#never">Never swept</a><a href="#planned">Split rules + next</a><a href="#ecsplit">EC split rules</a><a href="#ecgate">EC gate</a>
+  </nav>
+</header>
+
+<section class="card" id="read">
+  <header><h2>How to read this page</h2></header>
+  <dl class="defs">
+    <dt>Code</dt>
+    <dd>5G NR LDPC base graph 2, lifting size Zc=11 (the aSCED-48 code). The base PCM H is 88×154 with k=66; its 22
+      state VNs are punctured, so n=132 bits are sent (rate 1/2). H_ext appends 2 IR blocks (num_ad_blocks=2): 22
+      punctured degree-1 IR VNs and 22 checks, 110×176. Beam search runs on H_ext unless a curve says
+      <em>plain H</em>. CCSDS (256,128) and (128,64) appear only in their own section.</dd>
+    <dt>Beam search</dt>
+    <dd>Each path runs a chunk of 5 BP iterations (MSA 0.75, flooding; <code>iters_per_round</code>=5 in every run). Then
+      every path splits on its unclamped VN with the smallest |L| (total posterior LLR): two children, with that VN
+      clamped to ±30 (<code>clamp_llr</code>). Children continue from the parent's messages (warm start). The number
+      of paths doubles each round until it reaches beam_width; from then on every round prunes back to beam_width by
+      score. A path whose hard decision satisfies all checks is frozen and leaves the beam. Decoding stops once
+      target_converged (tc) paths are frozen, returning the lowest-score one, or after max_iterations total depth
+      (1000 unless stated).</dd>
+    <dt>Split rules</dt>
+    <dd>RESULTS/beam_rules (lib 5bfd6e1) also varies which VN is split (<code>max_unsat</code>: the VN in the most
+      unsatisfied checks under the path's hard decision, ties to the smaller |L|), which VNs may be split (mask: all,
+      normal only, no state VNs, IR first), the BP iterations before the first split (<code>beam_initial_iters</code>,
+      default 5) and the width the beam reaches before the first prune (<code>first_prune_width</code>, default
+      beam_width). Short names: <em>std</em> = split_time + channel_llr, <em>acu</em> = after_chunk + unsat_checks.</dd>
+    <dt>prune_timing</dt>
+    <dd><code>split_time</code> prunes right after the split, before the children run any BP on their new clamp.
+      <code>after_chunk</code> lets all children (up to 2×beam_width) run one chunk, re-scores them, and then prunes.</dd>
+    <dt>Score</dt>
+    <dd>Lower is better. <code>channel_llr</code>: sum of |channel LLR| over bits whose hard decision disagrees with
+      the channel sign (the ML metric for codewords). <code>total_llr</code>: the same with the posterior LLRs.
+      <code>unsat_checks</code>: number of unsatisfied checks, ties broken by channel_llr.</dd>
+    <dt>FER</dt>
+    <dd>Frame errors / frames at Eb/N0 (dB, rate k/n = 66/132), random codewords. A frame counts as an error if any of
+      the decoder's n_ext positions is wrong (176 on H_ext, 154 on plain H), punctured and IR bits included, so this
+      can only overestimate an information-bit FER. Every full-run point has at least 200 frame errors (lowest:
+      @@MINFE@@). Smoke points are hidden unless you ask for them; smoke points with fewer than 200 frame errors:
+      @@SMOKELOW@@. Hollow markers and <span class="flag">&lt;200 FE</span> mark points below 200 frame errors.</dd>
+    <dt>Effort</dt>
+    <dd>Average BP iterations per frame, summed over every path that was active in that frame, including paths that
+      were pruned later. It is <code>average_beam_search_effort</code> from the decoder stats
+      (<code>cumulative_beam_search_effort / trials</code> in <code>Beam_Search_Decoder</code>); a path that
+      converges inside a chunk counts only the iterations it ran. The epoch-A waterfall runs (lib 4636e7b) have no
+      effort counter. For aSCED-48 the effort is the total iterations of all ensemble members.</dd>
+    <dt id="effort-counted">How effort is counted</dt>
+    <dd>@@EFFNOTE@@</dd>
+    <dt>Ratios</dt>
+    <dd>Variant FER / baseline FER at the same Eb/N0, ± one sigma from Poisson counts:
+      ratio·√(1/FE<sub>v</sub> + 1/FE<sub>b</sub>). eff× is the effort ratio. A <em>pooled</em> curve sums frame errors
+      and frames over all runs of an identical config (effort weighted by frames). Runs across lib commits
+      4636e7b…5bfd6e1 agree within statistics for the default config, so pooling ignores <code>lib_epoch</code>; it
+      is still listed per row. Pooled curves keep their member runs apart by source in the tooltip.</dd>
+    <dt>Comparable group</dt>
+    <dd>code | PCM (and num_ad_blocks) | check-node update | iters_per_round. The explorer only compares curves of
+      the same group, except where a dimension is marked <span class="pill warn">crosses comparable groups</span>.</dd>
+  </dl>
+</section>
+
+<section class="card" id="leaderboard">
+  <header><h2>Leaderboard: best beam variants vs the references</h2>
+    <span class="sub">5G code · FER, FER / aSCED-48 ± 1σ, effort (BP iterations per frame) and frame errors</span></header>
+  <p class="verdict">@@LBTEXT@@</p>
+  <h3>Where beam search stands (5G, plain H)</h3>
+  <p class="smallprint">Hover or focus a marker for its source; click a legend entry to hide or show a curve.
+    Diamonds are the references (other decoder families); the solid black line is OSD-4, which is near ML for this code
+    (its ML lower bound is within @@OSDLB@@ of it). The dotted circles are a genie bound (the correct path is never
+    pruned), not a decoder. The best EC runs on plain H. The beam effort excludes the prune-score cost (about one
+    BP-iteration equivalent per candidate per prune). The two gated aSCED-48
+    references (hollow square: BP-fail gate; hollow triangle: 8-it gate) appear in the effort panel only: their effort
+    is measured, their FER is taken as the ungated aSCED-48 FER (see <a href="#effort-counted">How effort is counted</a>).</p>
+  <div class="fig" data-fig="headline"></div>
+  <div class="tablewrap">@@LEADERBOARD@@</div>
+  <p class="smallprint">aSCED-48 here is our own simulator's fixed_sequential mpg16 tc6 run, pooled over phase3,
+    fallback and cross_test (the TCOM paper curve agrees within statistics and is in the explorer's pick-any mode).
+    Best EC (H_ext) = explore-then-complete R8 + gate + normal-only + degree norm with the min-|L| exploration split on
+    H_ext; new best EC = the same with the max_unsat split on plain H (RESULTS/ec_split, 3.5–4.5 dB only). Both are a
+    different decoder family shown for scale. OSD-4 = exact order-4 OSD (RESULTS/osd4_5g), ≈ ML. Plain BP = NMSA 0.75, 32 iterations (fresh waterfall run). aSCED-48 runs its
+    ensemble on every frame (no BP first stage); the fair effort references are aSCED-48 behind a plain-BP first stage,
+    BP-fail gate and 8-it gate (measured effort, FER ≈ ungated aSCED-48; their rows show eff, not a FER ratio).</p>
+</section>
+
+<section class="card" id="caveats">
+  <header><h2>Data caveats</h2><span class="sub">from §8 of the ISIT handoff (sweeps/HANDOFF_beam_search_isit.md)</span></header>
+  <div class="note">@@CAVEATS@@</div>
+</section>
+
+<section class="card" id="earlystop">
+  <header><h2>Stopping rule: more codewords vs early stop</h2><span class="pill good">new · jobs 593702 + 593760</span></header>
+  <p class="sub">5G code · acu · max_unsat · all VNs (after_chunk prune + unsat_checks score + max_unsat split) at bw16
+    fpw64 and bw64 fpw256, on plain H and H_ext, 3.0–4.5 dB · stop rules: tc1 = first converged codeword (RESULTS/beam_scan);
+    tcN = collect N distinct converged codewords and output the one with the smallest channel discrepancy D (ML among
+    them), running to the 200-round budget if fewer are found; esDtK5 = after the first convergence run up to K=5 more
+    rounds, stop as soon as a converged codeword has D/L_c ≤ t, output the min-D codeword. D = Σ|channel LLR| over the bits
+    that disagree with the channel hard decision · RESULTS/beam_tc, lib feature/beam-tc-earlystop (new options
+    target_converged_distinct, stop_extra_rounds, accept_max_discrepancy; default-off, bit-identical to 5bfd6e1)</p>
+  @@EARLYSTOP@@
+</section>
+
+<section class="card" id="fpw">
+  <header><h2>First-prune width scan</h2><span class="pill good">new · job 593950</span></header>
+  <p class="sub">5G code, plain H · acu · max_unsat · all VNs · early stop D/L_c ≤ 5 within K = 5 · pruning by
+    unsat_checks (the old score) · W 16 with W0 16–256 and W 64 with W0 64–1024 (W0 = first_prune_width: the beam grows
+    unpruned to W0 and is cut back to W once, then every round) · 3.0–4.5 dB · RESULTS/beam_fpw, lib
+    feature/beam-prune-stats @d691277 (oracle prune statistics; decoding bit-identical to the early-stop lib)</p>
+  @@FPW@@
+</section>
+
+<section class="card" id="prunescore">
+  <header><h2>Prune scores</h2><span class="pill good">new · jobs 594148 + 594159 + 594161</span></header>
+  <p class="sub">5G code, plain H · same decoder as the first-prune width scan (acu · max_unsat · early stop), with the
+    prune ranking replaced by a score computed from each candidate's BP state · offline replay of the first prune on dumped
+    candidates (600k / 2M / 6M frames at 3.0 / 3.5 / 4.0 dB) and FER runs (38 tasks, 300–459 FE) · RESULTS/prune_scores,
+    lib feature/prune-scores @2b0c7a3 (defaults bit-identical to d691277)</p>
+  @@PRUNESCORE@@
+</section>
+
+<section class="card" id="explorer">
+  <header><h2>Comparison explorer</h2>
+    <span class="sub">Hover or focus a marker for its full config, frame errors / frames and source row. Click a legend entry to hide or show a curve.</span></header>
+  <div class="controls">
+    <div class="seg" role="group" aria-label="Explorer mode">
+      <button type="button" data-mode="dim" aria-pressed="true">By dimension</button>
+      <button type="button" data-mode="free" aria-pressed="false">Pick any curves</button>
+    </div>
+  </div>
+  <div class="controls" id="ex-dim-controls">
+    <label>Dimension <select id="ex-dim"></select></label>
+    <span id="ex-view-wrap" class="seg" role="group" aria-label="x axis">
+      <button type="button" data-view="snr" aria-pressed="true">x = Eb/N0</button>
+      <button type="button" data-view="param" aria-pressed="false">x = parameter</button>
+    </span>
+    <label><input type="checkbox" id="ex-refs" checked> references</label>
+  </div>
+  <div id="ex-free-controls" hidden>
+    <div class="controls">
+      <label>Code <select id="fr-code"><option value="5G">5G BG2 Zc=11</option><option value="CCSDS256">CCSDS(256,128)</option><option value="CCSDS128">CCSDS(128,64)</option></select></label>
+      <label>PCM <select id="fr-pcm"><option value="">any</option><option value="H_ext">H_ext</option><option value="H">H</option></select></label>
+      <label><input type="checkbox" id="fr-smoke"> smoke runs</label>
+      <button type="button" class="btn" id="fr-clear">Clear selection</button>
+    </div>
+    <div class="picklist" id="fr-list"></div>
+  </div>
+  <p class="exnote" id="ex-note"></p>
+  <div class="legend" id="ex-legend"></div>
+  <div class="pair">
+    <div class="plotcell"><p class="plot-title" id="ex-fer-title">FER</p><div class="plot" id="ex-fer"></div></div>
+    <div class="plotcell"><p class="plot-title" id="ex-eff-title">Effort (BP iterations per frame)</p><div class="plot" id="ex-eff"></div></div>
+  </div>
+  <div class="tablewrap" id="ex-table"></div>
+</section>
+
+<section id="dimensions" aria-label="Per-dimension verdicts">
+  <nav class="toc" aria-label="Dimensions">@@DIMTOC@@</nav>
+  @@DIMSECTIONS@@
+</section>
+
+<section class="card" id="scatter">
+  <header><h2>FER vs effort at fixed Eb/N0</h2>
+    <span class="sub">every 5G beam run point with an effort counter, plus the references · log-log · lower left is better</span></header>
+  <div class="controls">
+    <div class="seg" role="group" aria-label="Eb/N0" id="sc-snr">
+      <button type="button" data-snr="3.0" aria-pressed="false">3.0 dB</button>
+      <button type="button" data-snr="3.5" aria-pressed="true">3.5 dB</button>
+      <button type="button" data-snr="4.0" aria-pressed="false">4.0 dB</button>
+    </div>
+  </div>
+  <p class="exnote" id="sc-note"></p>
+  <div class="legend" id="sc-legend"></div>
+  <div class="plot" id="sc-plot"></div>
+  <p class="smallprint">Color = family, marker = beam width (circle 16, square 32, triangle 64). The dashed step line
+    is the frontier of the beam points: the lowest FER reached at or below each effort. Points without an effort
+    counter are left out (@@NOEFF@@; all from the epoch-A waterfall). Labelled markers are the references; the hollow
+    square and triangle are aSCED-48 behind a plain-BP first stage (BP-fail gate, 8-it gate: measured effort, drawn at the
+    ungated aSCED-48 FER). Compare beam effort with those, not with aSCED-48 without a BP first stage
+    (<a href="#effort-counted">How effort is counted</a>).</p>
+</section>
+
+<section class="card" id="ccsds">
+  <header><h2>CCSDS points</h2> <span class="pill good">new · job 593562</span>
+    <span class="sub">plain H, MSA 0.75, tc1 · three beam configurations over SNR (RESULTS/beam_scan, lib 5bfd6e1):
+      (256,128) at 2.5–4.0 dB, (128,64) at 3.0–4.5 dB · plus the bw16 split-percentile points at one SNR per code
+      (RESULTS/split_pct, lib 55185f3)</span></header>
+  <p class="verdict">@@CCSDSVERDICT@@</p>
+  @@CCSDS@@
+  <p class="smallprint">std = split_time + channel_llr with the min-|L| split; acu = after_chunk + unsat_checks with the
+    max_unsat split; fpw = first_prune_width. Every beam point here has at least 300 frame errors. No ML reference
+    exists for (256,128), and the (128,64) ML curve (50 frame errors per point) ends at 3.5 dB. The two CCSDS smoke
+    points (q=0 and q=0.05 at 4.0 dB on (128,64)) are left out. Reference
+    curves: EC = best of 4 explore-then-complete settings per SNR; SPA, aSCED31 and AED from RESULTS/fig_4_random_cw;
+    aSCED-31 (128,64) constructed in RESULTS/ccsds128_asced31; BP32, AED-16 and ML from the user's TikZ figure
+    (frame error counts not recorded except ML).</p>
+</section>
+
+<section class="card" id="textonly">
+  <header><h2>Text-only diagnostics</h2><span class="pill warn">no result files</span></header>
+  <p class="verdict">These numbers exist only as text in <code>sweeps/build_plotting_style_data.py</code>. None has
+    200 frame errors and none is plotted anywhere on this page. The two total_llr rows predate the lineage fix
+    (719d4fb) and are invalid.</p>
+  <div class="tablewrap">@@TEXTONLY@@</div>
+</section>
+
+<section class="card" id="never">
+  <header><h2>Never swept</h2><span class="sub">beam-decoder options with no run at 200 frame errors, as of the inventory plus RESULTS/beam_scan and RESULTS/beam_tc</span></header>
+  <ul class="plain">@@NEVER@@</ul>
+</section>
+
+<section class="card" id="planned">
+  <header><h2>Split rules: sweep done, next experiments</h2><span class="pill good">done · job 593156</span></header>
+  <p class="verdict">The split-rule options are on lib branch <code>feature/beam-split-rules</code> @5bfd6e1. With the options off, results are bit-identical to the old decoder; the std · min |L| · all VNs rows of the sweep repeat the earlier default bw16 runs within statistics and are pooled with them. The 88-point sweep is done (job 593156, RESULTS/beam_rules); its results are below and in the new dimensions of the explorer.</p>
+  <div class="resultbox">
+    <h3>Results <span class="pill good">verdict</span></h3>
+    @@BRRESULTS@@
+  </div>
+  <h3>Split share by VN type at 3.5 dB</h3>
+  <p class="smallprint">Share of all split events, on every path and in every frame, by the type of the VN that was split (<code>split_counts_by_vn_type</code>). <span class="key"><span class="sw seg-normal"></span>normal</span> <span class="key"><span class="sw seg-state"></span>state</span> <span class="key"><span class="sw seg-ir"></span>IR</span>. Highlighted: the best configuration on each PCM.</p>
+  <div class="tablewrap">@@SHARETABLE@@</div>
+  <h3>Next</h3>
+  <ul class="plain">@@NEXT@@</ul>
+  <h3>New options (lib 5bfd6e1)</h3>
+  <ul class="plain">
+    <li><code>split_policy = max_unsat</code>: split on the VN in the most unsatisfied checks under the path's hard decision. Ties go to the smaller |L|. <code>max_unsat_ratio</code> divides by the VN degree.</li>
+    <li><code>split_allowed</code>: per-VN 0/1 mask of the VNs that may be split. Every earlier sweep allowed all VNs, state and IR included.</li>
+    <li><code>split_priority</code>: split the lowest class first, e.g. IR before normal.</li>
+    <li><code>beam_initial_iters</code>: BP iterations before the first split. This was always 5 before.</li>
+    <li><code>first_prune_width</code>: grow the beam to W0 &gt; bw before the first prune cuts it to bw.</li>
+  </ul>
+  <p>With standard pruning (split_time, channel_llr), splitting a punctured state or IR VN gives two children whose scores differ only by its channel LLR, ±1e-10. The two are tied, and the survivor is decided by the parent's hard decision. This fits the oracle result that pruning is close to a coin flip.</p>
+  <h3>Smoke run: 100k frames, 3.5 dB, bw16, split_time + channel_llr <span class="pill warn">superseded</span></h3>
+  <p class="smallprint">Superseded by the 300-FE sweep above; kept for the record.</p>
+  <p class="smallprint">109–299 frame errors per configuration, so only differences of about 1.3× or more are meaningful. Split shares (normal / state / IR) are counted over correctly decoded frames. Smoke run only, not part of the plots.</p>
+  <div class="tablewrap"><table><thead><tr><th>PCM</th><th>Configuration</th><th>FER</th><th>Split share N / S / IR</th></tr></thead><tbody><tr><td>H</td><td>standard (min |L|, all VNs)</td><td>2.07e-3</td><td>.91 / .09 / 0</td></tr><tr><td>H</td><td>max_unsat</td><td>1.27e-3</td><td>.65 / .35 / 0</td></tr><tr><td>H</td><td>max_unsat_ratio</td><td>2.45e-3</td><td>.98 / .02 / 0</td></tr><tr><td>H</td><td>normal-only mask</td><td>2.29e-3</td><td>1 / 0 / 0</td></tr><tr><td>H</td><td>max_unsat + normal-only</td><td>1.09e-3</td><td>1 / 0 / 0</td></tr><tr><td>H</td><td>beam_initial_iters 20</td><td>1.60e-3</td><td>.80 / .20 / 0</td></tr><tr><td>H</td><td>first_prune_width 64</td><td>1.17e-3</td><td>.89 / .11 / 0</td></tr><tr><td>H_ext</td><td>standard (min |L|, all VNs)</td><td>2.41e-3</td><td>.52 / .05 / .43</td></tr><tr><td>H_ext</td><td>max_unsat</td><td>1.13e-3</td><td>.45 / .39 / .16</td></tr><tr><td>H_ext</td><td>max_unsat_ratio</td><td>2.68e-3</td><td>.47 / .01 / .52</td></tr><tr><td>H_ext</td><td>normal-only mask</td><td>2.42e-3</td><td>1 / 0 / 0</td></tr><tr><td>H_ext</td><td>normal + IR mask (no state)</td><td>2.56e-3</td><td>.55 / 0 / .45</td></tr><tr><td>H_ext</td><td>IR-only mask</td><td>2.99e-3</td><td>0 / 0 / 1</td></tr><tr><td>H_ext</td><td>IR first, then normal</td><td>2.99e-3</td><td>0 / 0 / 1</td></tr><tr><td>H_ext</td><td>max_unsat + normal + IR</td><td>1.33e-3</td><td>.81 / 0 / .19</td></tr><tr><td>H_ext</td><td>beam_initial_iters 20</td><td>1.86e-3</td><td>.55 / .13 / .32</td></tr><tr><td>H_ext</td><td>first_prune_width 64</td><td>1.29e-3</td><td>.52 / .06 / .42</td></tr></tbody></table></div>
+  <h3>Proposed sweep <span class="pill good">done · job 593156</span></h3>
+  <ul class="plain">
+    <li>bw16, SNR 3.0 / 3.5 / 4.0 / 4.5 dB, 300 frame errors per point, 88 tasks in total. Done: SLURM 593156, RESULTS/beam_rules, all points at 300 FE or more.</li>
+    <li>Main grid, 16 configurations: pruning {split_time + channel_llr, after_chunk + unsat_checks} × split rule {min |L|, max_unsat} × VN set, on H and H_ext. The VN sets are H: {all, normal only} and H_ext: {all, normal + IR without state}.</li>
+    <li>The IR hypothesis on H_ext: IR first, no state VNs, 20 BP iterations before the first split, under after_chunk + unsat, with min |L| and with max_unsat; plus after_chunk + unsat with 20 initial iterations on all VNs as a control.</li>
+    <li>On top of after_chunk + unsat, on both PCMs: 20 BP iterations before the first split, and first_prune_width 64.</li>
+  </ul>
+</section>
+
+<section class="card" id="ecsplit">
+  <header><h2>Explore-then-complete: exploration split rule</h2><span class="pill good">new · job 593666</span></header>
+  <p class="sub">5G code · EC R8 + gate (iterations &gt; 8) + settle 10 + geometric decimation 2 × 1.5, on plain H and
+    H_ext · completion: max |L| (default) or normal-only (normal VNs only, degree-normalized ranking α=0.5, extrinsic) ·
+    exploration split: min |L| (references), max_unsat, or state VNs first · RESULTS/ec_split, lib 5bfd6e1</p>
+  <div class="resultbox">
+    <h3>Results <span class="pill good">verdict</span></h3>
+    @@ECVERDICT@@
+  </div>
+  @@ECFIGS@@
+  <p class="smallprint">Color = exploration split (blue min |L|, the earlier reference; orange max_unsat; red state VNs
+    first). Solid circles = normal-only completion, dashed squares = max |L| completion. Diamonds = aSCED-48 and plain BP.
+    The effort panel shows that the split rule leaves the effort unchanged.</p>
+  <details><summary>Table: all 12 EC configurations with ratios, effort and split shares</summary>
+  <div class="tablewrap">@@ECTABLE@@</div></details>
+  <p class="smallprint">Cell: FER, FER / reference ± 1σ (same PCM and completion, min-|L| split; green or red = more than
+    1σ below or above 1) and frame errors. Effort = BP iterations per frame (the EC counterpart of the beam effort),
+    eff× against the reference. Split share = all exploration splits by VN type (<code>oracle.all_splits_by_vn_type</code>):
+    <span class="key"><span class="sw seg-normal"></span>normal</span> <span class="key"><span class="sw seg-state"></span>state</span>
+    <span class="key"><span class="sw seg-ir"></span>IR</span>. The two completions share the exploration, so their split
+    shares agree. References: RESULTS/noir 0002–0004 (H, max |L|) and 0006–0008 (H, normal-only), RESULTS/oracle_ec_combo
+    0001–0003 (H_ext, max |L|) and 0014–0016 (H_ext, normal-only), all lib 03f759c; the new runs use lib 5bfd6e1, and
+    their effort agrees with the references within 2%. The EC curves are in the explorer's pick-any mode (group
+    ec_split) but not in the FER-vs-effort plot, which holds beam runs only. The leaderboard shows both the earlier best
+    EC (H_ext, normal-only, min |L|) and the new one.</p>
+</section>
+
+<section class="card" id="ecgate">
+  <header><h2>EC initial-BP gate</h2><span class="pill good">new · job 594152</span></header>
+  <p class="sub">5G code, plain H · best explore-then-complete decoder; only the rule that decides whether a converged
+    initial-BP codeword is explored changes: iterations &gt; 8 (reference), norm_discrepancy &gt; 5.5, or iterations &gt; 8
+    OR norm_discrepancy &gt; 6 · 3.5–4.5 dB, 300–354 FE per point · RESULTS/ec_gate</p>
+  @@ECGATE@@
+</section>
+
+<footer>
+  <p class="smallprint">Data: <code>sweeps/plot_data/beam_results.json</code> and <code>beam_inventory.md</code> in the
+    aSCED <code>beam_search</code> worktree. Rebuild with <code>build_page.py</code> next to this page.</p>
+</footer>
+
+<div id="tip" role="tooltip" hidden></div>
+
+<script type="application/json" id="beam-data">@@DATA@@</script>
+<script>
+(function () {
+  'use strict';
+  var DATA = JSON.parse(document.getElementById('beam-data').textContent);
+  var CURVES = {};
+  DATA.curves.forEach(function (c) { CURVES[c.id] = c; });
+  var DIMS = {};
+  DATA.dims.forEach(function (d) { DIMS[d.id] = d; });
+  var NS = 'http://www.w3.org/2000/svg';
+  var PALETTE = ['--s1', '--s2', '--s3', '--s4', '--s5', '--s6', '--s7', '--s8'];
+  var DASHES = ['', '6 4', '2 3', '8 3 2 3'];
+  var SHAPES = ['circle', 'square', 'diamond', 'triangle'];
+  var CODE_LABEL = {'5G': '5G BG2 Zc=11', 'CCSDS256': 'CCSDS(256,128)', 'CCSDS128': 'CCSDS(128,64)'};
+  var REF_STYLE = {
+    'ref:asced48': {color: '--c-ref', dash: '8 3 2 3', width: 2},
+    'ref:asced48_paper': {color: '--c-ref', dash: '2 3', width: 1.4},
+    'ref:asced48_tc1': {color: '--ink-3', dash: '8 3 2 3', width: 1.4},
+    'ref:ec_best': {color: '--ink-3', dash: '2 3', width: 1.6},
+    'ref:bp_fresh': {color: '--ink-3', dash: '6 4', width: 1.4}
+  };
+
+  // ------------------------------------------------------------ formatting
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function fFer(v) {
+    if (v == null) return '–';
+    return v >= 0.01 ? v.toPrecision(3) : v.toExponential(2);
+  }
+  function fEff(v) {
+    if (v == null) return '–';
+    return v >= 100 ? v.toFixed(0) : (v >= 10 ? v.toFixed(1) : v.toFixed(2));
+  }
+  function fInt(v) { return v == null ? 'n/a' : Number(v).toLocaleString('en'); }
+  function fRatio(v) { return v >= 10 ? v.toFixed(1) : v.toFixed(2); }
+
+  // ------------------------------------------------------------ tooltip
+  var tip = document.getElementById('tip');
+  function showTip(target, html) {
+    tip.innerHTML = html;
+    tip.hidden = false;
+    var r = target.getBoundingClientRect();
+    var tw = tip.offsetWidth, th = tip.offsetHeight;
+    var x = r.right + 10, y = r.top - 8;
+    if (x + tw > window.innerWidth - 8) x = r.left - tw - 10;
+    if (x < 8) x = Math.max(8, Math.min(window.innerWidth - tw - 8, r.left));
+    if (x < 8) x = 8;
+    if (x + tw > window.innerWidth - 8 && r.bottom + th + 8 < window.innerHeight) { y = r.bottom + 8; }
+    if (y + th > window.innerHeight - 8) y = window.innerHeight - th - 8;
+    if (y < 8) y = 8;
+    tip.style.left = x + 'px';
+    tip.style.top = y + 'px';
+  }
+  function hideTip() { tip.hidden = true; }
+  window.addEventListener('scroll', hideTip, {passive: true});
+
+  var CFG_KEYS = ['beam_width', 'prune_timing', 'score_policy', 'split_policy', 'split_percentile', 'split_top_k',
+    'target_converged', 'keep_alive', 'max_split_rounds', 'clamp_llr', 'hard_clamps', 'iters_per_round',
+    'max_iterations', 'warm_start', 'pcm', 'num_ad_blocks', 'n_ext', 'k', 'cn_update', 'norm_factor', 'scheduling',
+    'early_stopping', 'eligible_vns', 'oracle_trace', 'frame_error_scope', 'split_mask', 'split_priority',
+    'beam_initial_iters', 'first_prune_width', 'forbidden_splits'];
+  function kv(k, v) { return '<b>' + esc(k) + '</b>=' + esc(v === null ? 'null' : v); }
+  function cfgTip(pi) {
+    var p = DATA.points[pi];
+    return '<div class="kv">' + CFG_KEYS.map(function (k) { return kv(k, p[k]); }).join(' · ') + '</div>';
+  }
+  function runTip(pi) {
+    var p = DATA.points[pi];
+    var h = cfgTip(pi);
+    h += '<div class="kv">' + kv('lib', p.lib_branch + '@' + p.lib_commit) + ' · ' + kv('lib_epoch', p.lib_epoch) +
+      ' · ' + kv('comparable_group', p.comparable_group) + ' · ' + kv('slurm', p.slurm_job) + ' · ' + kv('date', p.date) +
+      ' · ' + kv('threads', p.num_threads) + ' · ' + kv('target_errors', p.target_errors) + '</div>';
+    h += '<div class="src">' + esc(p.source_dir) + (p.row != null ? ' · row ' + p.row : '') + '</div>';
+    if (p.duplicate_of && p.duplicate_of.length) h += '<div class="src">same config as: ' + esc(p.duplicate_of.join(', ')) + '</div>';
+    if (p.split_share_by_vn_type) {
+      var sh = p.split_share_by_vn_type;
+      h += '<div class="kv">' + kv('split share normal / state / IR', (100 * sh.normal).toFixed(0) + '% / ' +
+        (100 * sh.state).toFixed(0) + '% / ' + (100 * sh.ir).toFixed(0) + '%') + '</div>';
+    }
+    if (p.notes) h += '<div class="src">' + esc(p.notes) + '</div>';
+    if (p.lib_evidence) h += '<div class="src">lib evidence: ' + esc(p.lib_evidence) + '</div>';
+    return h;
+  }
+  function pointTip(c, q) {
+    var h = '<h4>' + esc(c.label) + '</h4>';
+    h += '<div>Eb/N0 <b>' + q.x.toFixed(1) + ' dB</b> · FER <b>' + fFer(q.fer) + '</b> · ' + fInt(q.fe) + ' FE / ' +
+      fInt(q.n) + ' frames' + (q.fe != null && q.fe < 200 ? ' <span class="flag">&lt;200 FE</span>' : '') + '</div>';
+    h += '<div>effort ' + fEff(q.eff) + ' it/frame' + (q.lat != null ? ' · latency ' + fEff(q.lat) + ' it' : '') + '</div>';
+    if (c.kind === 'gated') {
+      h = '<h4>' + esc(c.label) + '</h4><div>Eb/N0 <b>' + q.x.toFixed(1) + ' dB</b> · effort <b>' + fEff(q.eff) +
+        '</b> it/frame (measured)' + (q.fer != null ? ' · FER drawn at the ungated aSCED-48 value ' + fFer(q.fer) : '') + '</div>';
+      h += '<div class="kv">' + esc(c.desc) + '</div>';
+      if (q.info) h += '<div class="kv">' + esc(q.info) + '</div>';
+      h += '<div class="src">' + esc(q.src) + '</div>';
+    } else if (c.kind === 'run' || c.kind === 'smoke') {
+      h += runTip(q.pi);
+    } else if (c.kind === 'pool') {
+      h += '<div class="kv">pooled runs at this SNR:</div>';
+      q.members.forEach(function (pi) {
+        var p = DATA.points[pi];
+        h += '<div class="src">' + esc(p.source_dir) + (p.row != null ? ' row ' + p.row : '') + ': ' + fFer(p.fer) +
+          ' (' + p.errors + ' / ' + fInt(p.trials) + ', lib ' + esc(p.lib_commit) + ')</div>';
+      });
+      h += cfgTip(q.members[0]);
+    } else if (c.kind === 'fig') {
+      h += '<div class="kv">' + esc(c.desc) + '</div>';
+      if (q.info) h += '<div class="kv">' + esc(q.info) + '</div>';
+      h += '<div class="src">' + esc(q.src) + '</div>';
+    } else if (c.kind === 'ref') {
+      h += '<div class="kv">' + esc(c.desc) + '</div>';
+      q.ref.forEach(function (ri) {
+        var r = DATA.refs[ri];
+        h += '<div class="src">' + esc(r.source) + ': ' + fFer(r.fer) + ' (' + fInt(r.errors) + ' / ' + fInt(r.trials) + ')' +
+          (r.notes ? ' · ' + esc(r.notes) : '') + '</div>';
+      });
+    }
+    return h;
+  }
+
+  // ------------------------------------------------------------ SVG plotting
+  function svgEl(tag, attrs, parent) {
+    var e = document.createElementNS(NS, tag);
+    for (var k in attrs) if (attrs[k] != null) e.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  function niceStep(range, target) {
+    var raw = range / target, p = Math.pow(10, Math.floor(Math.log10(raw))), f = raw / p;
+    return (f < 1.5 ? 1 : f < 3 ? 2 : f < 7 ? 5 : 10) * p;
+  }
+  function makeAxis(vals, log, pad) {
+    var mn = Math.min.apply(null, vals), mx = Math.max.apply(null, vals);
+    if (log) {
+      var lo = Math.floor(Math.log10(mn) + 1e-9), hi = Math.ceil(Math.log10(mx) - 1e-9);
+      if (hi <= lo) hi = lo + 1;
+      var ticks = [];
+      for (var d = lo; d <= hi; d++) ticks.push(d);
+      return {log: true, lo: lo, hi: hi, ticks: ticks, f: function (v) { return (Math.log10(v) - lo) / (hi - lo); }};
+    }
+    var span = mx - mn, pd = pad != null ? pad : (span > 0 ? span * 0.07 : 0.25);
+    var a = mn - pd, b = mx + pd;
+    var st = niceStep(b - a, 6), t = [];
+    for (var v = Math.ceil(a / st - 1e-9) * st; v <= b + 1e-9; v += st) t.push(Math.round(v / st) * st);
+    return {log: false, lo: a, hi: b, ticks: t, step: st, f: function (v) { return (v - a) / (b - a); }};
+  }
+  function markerPath(shape, x, y, r) {
+    if (shape === 'square') { var s = r * 0.9; return 'M' + (x - s) + ' ' + (y - s) + 'h' + 2 * s + 'v' + 2 * s + 'h' + -2 * s + 'z'; }
+    if (shape === 'diamond') { var d = r * 1.25; return 'M' + x + ' ' + (y - d) + 'L' + (x + d) + ' ' + y + 'L' + x + ' ' + (y + d) + 'L' + (x - d) + ' ' + y + 'z'; }
+    if (shape === 'star') {
+      var R0 = r * 1.55, R1 = R0 * 0.45, sp = '';
+      for (var i = 0; i < 10; i++) {
+        var a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? R1 : R0;
+        sp += (i ? 'L' : 'M') + (x + rr * Math.cos(a)).toFixed(2) + ' ' + (y + rr * Math.sin(a)).toFixed(2);
+      }
+      return sp + 'z';
+    }
+    if (shape === 'triangle') { var t = r * 1.2; return 'M' + x + ' ' + (y - t) + 'L' + (x + t) + ' ' + (y + t * 0.8) + 'L' + (x - t) + ' ' + (y + t * 0.8) + 'z'; }
+    return 'M' + (x - r) + ' ' + y + 'a' + r + ' ' + r + ' 0 1 0 ' + 2 * r + ' 0a' + r + ' ' + r + ' 0 1 0 ' + -2 * r + ' 0z';
+  }
+  var clipCounter = 0;
+  function fmtTick(v, ax) {
+    if (ax.step >= 1) return String(Math.round(v));
+    var dec = Math.max(0, Math.ceil(-Math.log10(ax.step) - 1e-9));
+    return v.toFixed(dec);
+  }
+  function logLabel(parent, x, y, d, anchor) {
+    var t = svgEl('text', {x: x, y: y, 'text-anchor': anchor, style: 'fill:var(--ink-2);font:11px var(--font-mono)'}, parent);
+    if (d === 0) { t.textContent = '1'; return; }
+    if (d === 1) { t.textContent = '10'; return; }
+    t.appendChild(document.createTextNode('10'));
+    var s = svgEl('tspan', {dy: '-0.5em', style: 'font-size:8px'}, t);
+    s.textContent = String(d).replace('-', '−');
+  }
+
+  // spec: {series:[{id,label,color,dash,width,shape,line,step,pts:[{x,y,hollow,tip,shape,label}]}], xlog, ylog, xlabel, ylabel, hidden:Set, empty}
+  function plot(box, spec) {
+    box.innerHTML = '';
+    var W = Math.max(260, Math.floor(box.clientWidth || 600));
+    var H = Math.round(Math.min(430, Math.max(260, W * 0.68)));
+    var m = {l: 54, r: 14, t: 12, b: 44};
+    var iw = W - m.l - m.r, ih = H - m.t - m.b;
+    var hidden = spec.hidden || new Set();
+    var vis = spec.series.filter(function (s) { return !hidden.has(s.id); });
+    function ok(p) {
+      return p.y != null && isFinite(p.y) && p.y > 0 && p.x != null && isFinite(p.x) && (!spec.xlog || p.x > 0);
+    }
+    var xs = [], ys = [];
+    vis.forEach(function (s) { s.pts.forEach(function (p) { if (ok(p)) { xs.push(p.x); ys.push(p.y); } }); });
+    var svg = svgEl('svg', {width: W, height: H, viewBox: '0 0 ' + W + ' ' + H, role: 'img',
+      'aria-label': (spec.ylabel || '') + ' vs ' + (spec.xlabel || '')}, box);
+    if (!xs.length) {
+      var t0 = svgEl('text', {x: W / 2, y: H / 2, 'text-anchor': 'middle', style: 'fill:var(--ink-3);font:13px var(--font-sans)'}, svg);
+      t0.textContent = spec.empty || 'No data for the selected curves';
+      return;
+    }
+    var X = makeAxis(xs, spec.xlog, spec.xpad), Y = makeAxis(ys, spec.ylog, null);
+    if (spec.xlog && spec.xticks) {
+      // explicit ticks on a log axis (e.g. widths 16 ... 1024): domain = data range padded by 0.08 decades
+      var xa = Math.log10(Math.min.apply(null, xs)) - 0.08, xb = Math.log10(Math.max.apply(null, xs)) + 0.08;
+      X = {log: true, custom: true, lo: xa, hi: xb, ticks: spec.xticks.filter(function (v) {
+        var lv = Math.log10(v); return lv >= xa - 1e-9 && lv <= xb + 1e-9; }),
+        f: function (v) { return (Math.log10(v) - xa) / (xb - xa); }};
+    }
+    function px(v) { return m.l + X.f(v) * iw; }
+    function py(v) { return m.t + (1 - Y.f(v)) * ih; }
+    var g = svgEl('g', {}, svg);
+    // grid + ticks
+    var gy = svgEl('g', {}, g);
+    var ndec = Y.hi - Y.lo, ystep = Y.log ? Math.ceil(ndec / 7) : 1;
+    Y.ticks.forEach(function (d, i) {
+      var v = Y.log ? Math.pow(10, d) : d, yy = py(v);
+      svgEl('line', {x1: m.l, x2: m.l + iw, y1: yy, y2: yy, style: 'stroke:var(--grid);stroke-width:1'}, gy);
+      if (Y.log ? ((d - Y.lo) % ystep === 0) : true) {
+        if (Y.log) logLabel(gy, m.l - 6, yy + 4, d, 'end');
+        else { var tl = svgEl('text', {x: m.l - 6, y: yy + 4, 'text-anchor': 'end', style: 'fill:var(--ink-2);font:11px var(--font-mono)'}, gy); tl.textContent = fmtTick(d, Y); }
+      }
+      if (Y.log && d < Y.hi && ndec <= 8) {
+        for (var k = 2; k <= 9; k++) {
+          var ym = py(k * v);
+          svgEl('line', {x1: m.l, x2: m.l + 4, y1: ym, y2: ym, style: 'stroke:var(--ink-3);stroke-width:1'}, gy);
+        }
+      }
+    });
+    var xdec = X.log ? X.hi - X.lo : 0, xstep = X.log ? Math.ceil(xdec / Math.max(2, Math.floor(iw / 70))) : 1;
+    if (X.custom) {
+      var lastX = -1e9;
+      X.ticks.forEach(function (v) {
+        var xx = px(v);
+        svgEl('line', {x1: xx, x2: xx, y1: m.t, y2: m.t + ih, style: 'stroke:var(--grid);stroke-width:1'}, gy);
+        if (xx - lastX < 26) return;   // keep labels apart on narrow screens
+        lastX = xx;
+        var tc = svgEl('text', {x: xx, y: m.t + ih + 16, 'text-anchor': 'middle', style: 'fill:var(--ink-2);font:11px var(--font-mono)'}, gy);
+        tc.textContent = String(v);
+      });
+    } else X.ticks.forEach(function (d) {
+      var v = X.log ? Math.pow(10, d) : d, xx = px(v);
+      svgEl('line', {x1: xx, x2: xx, y1: m.t, y2: m.t + ih, style: 'stroke:var(--grid);stroke-width:1'}, gy);
+      if (X.log) { if ((d - X.lo) % xstep === 0) logLabel(gy, xx, m.t + ih + 16, d, 'middle'); }
+      else { var tx = svgEl('text', {x: xx, y: m.t + ih + 16, 'text-anchor': 'middle', style: 'fill:var(--ink-2);font:11px var(--font-mono)'}, gy); tx.textContent = fmtTick(d, X); }
+      if (X.log && d < X.hi && xdec <= 8) {
+        for (var k = 2; k <= 9; k++) {
+          var xm = px(k * v);
+          svgEl('line', {x1: xm, x2: xm, y1: m.t + ih - 4, y2: m.t + ih, style: 'stroke:var(--ink-3);stroke-width:1'}, gy);
+        }
+      }
+    });
+    svgEl('rect', {x: m.l, y: m.t, width: iw, height: ih, style: 'fill:none;stroke:var(--rule);stroke-width:1'}, g);
+    var xl = svgEl('text', {x: m.l + iw / 2, y: H - 6, 'text-anchor': 'middle', style: 'fill:var(--ink-2);font:12px var(--font-sans)'}, g);
+    xl.textContent = spec.xlabel || '';
+    var yl = svgEl('text', {x: 12, y: m.t + ih / 2, 'text-anchor': 'middle', transform: 'rotate(-90 12 ' + (m.t + ih / 2) + ')',
+      style: 'fill:var(--ink-2);font:12px var(--font-sans)'}, g);
+    yl.textContent = spec.ylabel || '';
+    var cid = 'clip' + (++clipCounter);
+    var defs = svgEl('defs', {}, svg);
+    var cp = svgEl('clipPath', {id: cid}, defs);
+    svgEl('rect', {x: m.l, y: m.t, width: iw, height: ih}, cp);
+    var lines = svgEl('g', {'clip-path': 'url(#' + cid + ')'}, svg);
+    var marks = svgEl('g', {}, svg);
+    vis.forEach(function (s) {
+      var col = 'var(' + s.color + ')';
+      var pts = s.pts.filter(ok).slice().sort(function (a, b) { return a.x - b.x; });
+      if (s.line !== false && pts.length > 1) {
+        var d = '';
+        pts.forEach(function (p, i) {
+          var X1 = px(p.x), Y1 = py(p.y);
+          if (i === 0) d += 'M' + X1 + ' ' + Y1;
+          else if (s.step) d += 'H' + X1 + 'V' + Y1;
+          else d += 'L' + X1 + ' ' + Y1;
+        });
+        if (s.step) d += 'H' + (m.l + iw);
+        svgEl('path', {d: d, style: 'fill:none;stroke:' + col + ';stroke-width:' + (s.width || 1.8) +
+          (s.dash ? ';stroke-dasharray:' + s.dash : '') + ';stroke-linejoin:round'}, lines);
+      }
+      if (s.markers === false) return;
+      pts.forEach(function (p) {
+        var X1 = px(p.x), Y1 = py(p.y), shape = p.shape || s.shape || 'circle', r = s.r || 4.2;
+        var mk = svgEl('path', {d: markerPath(shape, X1, Y1, r), 'class': 'mk', tabindex: '0', role: 'img',
+          'aria-label': s.label + ', ' + (spec.xlabel || 'x') + ' ' + p.x + ', ' + (spec.ylabel || 'y') + ' ' + fFer(p.y),
+          style: 'fill:' + (p.hollow ? 'var(--panel)' : col) + ';stroke:' + col + ';stroke-width:1.6'}, marks);
+        if (p.tip) {
+          var show = function () { showTip(mk, p.tip()); };
+          mk.addEventListener('mouseenter', show);
+          mk.addEventListener('focus', show);
+          mk.addEventListener('click', show);
+          mk.addEventListener('mouseleave', hideTip);
+          mk.addEventListener('blur', hideTip);
+        }
+        if (p.label) {
+          var lt = svgEl('text', {x: X1 + 7, y: Y1 - 6, style: 'fill:var(--ink);font:11px var(--font-sans);paint-order:stroke;stroke:var(--panel);stroke-width:3'}, marks);
+          lt.textContent = p.label;
+        }
+      });
+    });
+  }
+
+  function swatch(s) {
+    var svg = svgEl('svg', {width: 26, height: 12, 'aria-hidden': 'true'});
+    var col = 'var(' + s.color + ')';
+    if (s.line !== false) svgEl('line', {x1: 1, x2: 25, y1: 6, y2: 6, style: 'stroke:' + col + ';stroke-width:2' + (s.dash ? ';stroke-dasharray:' + s.dash : '')}, svg);
+    if (s.markers !== false) svgEl('path', {d: markerPath(s.shape || 'circle', 13, 6, 3.4), style: 'fill:' + (s.hollow ? 'var(--panel)' : col) + ';stroke:' + col + ';stroke-width:1.4'}, svg);
+    return svg;
+  }
+  function legend(box, series, hidden, onChange) {
+    box.innerHTML = '';
+    series.forEach(function (s) {
+      if (s.nolegend) return;
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('aria-pressed', hidden.has(s.id) ? 'false' : 'true');
+      b.appendChild(swatch(s));
+      var sp = document.createElement('span');
+      sp.textContent = s.label;
+      b.appendChild(sp);
+      b.addEventListener('click', function () {
+        if (hidden.has(s.id)) hidden.delete(s.id); else hidden.add(s.id);
+        onChange();
+      });
+      box.appendChild(b);
+    });
+  }
+
+  // ------------------------------------------------------------ curve -> series
+  function curveSeries(cid, style, xParam, yField) {
+    var c = CURVES[cid];
+    var pts = c.pts.map(function (q) {
+      return {x: xParam != null ? xParam : q.x, y: yField === 'eff' ? q.eff : q.fer,
+        hollow: (q.fe != null && q.fe < 200) || c.kind === 'smoke' || c.kind === 'gated', tip: function () { return pointTip(c, q); }};
+    });
+    return {id: cid, label: c.label, color: style.color, dash: style.dash, width: style.width, shape: style.shape,
+      pts: pts, hollow: c.kind === 'gated'};
+  }
+  function styleFor(i, isBase) {
+    if (isBase) return {color: '--c-base', dash: i ? DASHES[i % DASHES.length] : '', width: 2.6, shape: 'circle'};
+    return {color: PALETTE[i % PALETTE.length], dash: DASHES[Math.floor(i / PALETTE.length) % DASHES.length],
+      width: 1.8, shape: SHAPES[(i + 1) % SHAPES.length]};
+  }
+
+  // ------------------------------------------------------------ explorer
+  var ex = {mode: 'dim', dim: DATA.dims[0].id, view: DATA.dims[0].view, hidden: new Set(), refs: true,
+    free: new Set(DATA.freeDefault), code: '5G', pcm: '', smoke: false};
+  var dimSel = document.getElementById('ex-dim');
+  DATA.dims.forEach(function (d) {
+    var o = document.createElement('option');
+    o.value = d.id;
+    o.textContent = d.title + (d.cross ? ' (crosses groups)' : '');
+    dimSel.appendChild(o);
+  });
+
+  function dimSeries(d, yField) {
+    var out = [], bi = 0, vi = 0;
+    if (ex.view === 'param' && d.param) {
+      // one series per (code, snr); x = parameter value
+      var keys = [];
+      d.curves.forEach(function (cid) {
+        CURVES[cid].pts.forEach(function (q) {
+          var k = CURVES[cid].code + '|' + q.x.toFixed(1);
+          if (keys.indexOf(k) < 0) keys.push(k);
+        });
+      });
+      keys.sort();
+      keys.forEach(function (k, i) {
+        var parts = k.split('|'), code = parts[0], snr = parseFloat(parts[1]);
+        var pts = [];
+        d.curves.forEach(function (cid) {
+          var c = CURVES[cid];
+          if (c.code !== code) return;
+          c.pts.forEach(function (q) {
+            if (Math.abs(q.x - snr) > 1e-9) return;
+            pts.push({x: d.params[cid], y: yField === 'eff' ? q.eff : q.fer, hollow: q.fe < 200,
+              shape: d.baselines.indexOf(cid) >= 0 ? 'square' : null, tip: function () { return pointTip(c, q); }});
+          });
+        });
+        var st = styleFor(i, false);
+        out.push({id: 'p:' + k, label: (code === '5G' ? '' : CODE_LABEL[code] + ', ') + snr.toFixed(1) + ' dB',
+          color: st.color, dash: st.dash, width: 1.8, shape: 'circle', pts: pts});
+      });
+      return out;
+    }
+    d.curves.forEach(function (cid) {
+      var isB = d.baselines.indexOf(cid) >= 0;
+      var st = styleFor(isB ? bi++ : vi++, isB);
+      if (d.styles && d.styles[cid]) st = d.styles[cid];
+      var s = curveSeries(cid, st, null, yField);
+      if (isB) s.label += ' (baseline)';
+      out.push(s);
+    });
+    if (ex.refs && d.refs) (d.refIds || DATA.plotRefs).forEach(function (rid) { out.push(refSeries(rid, yField)); });
+    return out;
+  }
+  function refSeries(rid, yField) {
+    var st = REF_STYLE[rid] || (DATA.refStyles || {})[rid] || {color: '--ink-3', dash: '4 3', width: 1.4};
+    var s = curveSeries(rid, {color: st.color, dash: st.dash, width: st.width, shape: st.shape || 'diamond'}, null, yField);
+    s.r = 3.4;
+    return s;
+  }
+
+  // ------------------------------------------------------------ FER + effort pair (explorer and inline figures)
+  function drawPair(legendBox, ferBox, effBox, ferS, effS, hidden, redraw, o) {
+    legend(legendBox, ferS, hidden, redraw);
+    plot(ferBox, {series: ferS, ylog: true, xlabel: o.xlabel, ylabel: 'FER', hidden: hidden, xpad: o.xpad});
+    plot(effBox, {series: effS, ylog: true, xlabel: o.xlabel, ylabel: 'BP iterations / frame', hidden: hidden,
+      xpad: o.xpad, empty: o.emptyEff || 'No effort data for the selected curves'});
+  }
+  function figSeries(tab, yField) {
+    return tab.curves.map(function (it) {
+      var s = curveSeries(it.id, it, null, yField);
+      if (it.label) s.label = it.label;
+      return s;
+    }).concat(tab.refs.map(function (rid) {
+      var s = refSeries(rid, yField);
+      // tab.effOnly: references with a measured effort but no measured FER (gated aSCED): legend + effort panel only
+      if (yField === 'fer' && tab.effOnly && tab.effOnly.indexOf(rid) >= 0) s.pts = [];
+      return s;
+    })).map(function (s) {
+      // tab.xr: Eb/N0 window of the figure (references often cover a wider range than the curves under study)
+      if (tab.xr) s.pts = s.pts.filter(function (p) { return p.x >= tab.xr[0] - 1e-9 && p.x <= tab.xr[1] + 1e-9; });
+      return s;
+    });
+  }
+  function el(tag, cls, parent, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  // root: an empty container; spec: DATA.figs[id] = {tabs: [{label, curves: [{id, color, dash, width, shape, label}], refs: [ids]}], tabLabel, def_}
+  function figure(root, spec) {
+    var st = {tab: spec.def_ || 0, hidden: new Set()};
+    root.innerHTML = '';
+    var btns = [];
+    if (spec.tabs.length > 1) {
+      var ctl = el('div', 'controls', root);
+      var seg = el('div', 'seg', ctl);
+      seg.setAttribute('role', 'group');
+      seg.setAttribute('aria-label', spec.tabLabel || 'View');
+      spec.tabs.forEach(function (t, i) {
+        var b = el('button', null, seg, t.label);
+        b.type = 'button';
+        b.addEventListener('click', function () { st.tab = i; st.hidden = new Set(); draw(); });
+        btns.push(b);
+      });
+    }
+    var lg = el('div', 'legend', root);
+    var pair = el('div', 'pair', root);
+    var c1 = el('div', 'plotcell', pair), c2 = el('div', 'plotcell', pair);
+    el('p', 'plot-title', c1, 'FER vs Eb/N0 (log)');
+    var pf = el('div', 'plot', c1);
+    el('p', 'plot-title', c2, 'Effort: BP iterations per frame vs Eb/N0 (log)');
+    var pe = el('div', 'plot', c2);
+    function draw() {
+      hideTip();
+      btns.forEach(function (b, i) { b.setAttribute('aria-pressed', String(i === st.tab)); });
+      var t = spec.tabs[st.tab];
+      drawPair(lg, pf, pe, figSeries(t, 'fer'), figSeries(t, 'eff'), st.hidden, draw,
+        {xlabel: 'Eb/N0 [dB]', xpad: 0.15, emptyEff: 'No effort recorded for these curves'});
+    }
+    draw();
+    watchWidth(pf, draw);
+  }
+  // x-y figures (first-prune width, prune scores): DATA.xyFigs[id] = {tabs: [{label, panels: [{title, ylabel, series:
+  // [{id, label, color, dash, width, shape, markers, nolegend, pts: [[x, y, tipLines]]}]}]}], xlabel, xlog, xticks, tabLabel}
+  function xyFigure(root, spec) {
+    var st = {tab: spec.def_ || 0, hidden: new Set()};
+    root.innerHTML = '';
+    var btns = [];
+    if (spec.tabs.length > 1) {
+      var ctl = el('div', 'controls', root);
+      var seg = el('div', 'seg', ctl);
+      seg.setAttribute('role', 'group');
+      seg.setAttribute('aria-label', spec.tabLabel || 'View');
+      spec.tabs.forEach(function (t, i) {
+        var b = el('button', null, seg, t.label);
+        b.type = 'button';
+        b.addEventListener('click', function () { st.tab = i; st.hidden = new Set(); draw(); });
+        btns.push(b);
+      });
+    }
+    var lg = el('div', 'legend', root);
+    var npan = spec.tabs[0].panels.length;
+    var grid = el('div', npan > 1 ? 'pair' : null, root);
+    var cells = [];
+    for (var i = 0; i < npan; i++) {
+      var cc = el('div', 'plotcell', grid);
+      cells.push({t: el('p', 'plot-title', cc), p: el('div', 'plot', cc)});
+    }
+    function tipOf(lines) {
+      return function () {
+        return '<h4>' + esc(lines[0]) + '</h4>' + lines.slice(1).map(function (x) { return '<div class="kv">' + esc(x) + '</div>'; }).join('');
+      };
+    }
+    function ser(s) {
+      return {id: s.id, label: s.label, color: s.color, dash: s.dash, width: s.width, shape: s.shape, markers: s.markers,
+        nolegend: s.nolegend, pts: s.pts.map(function (q) { return {x: q[0], y: q[1], tip: q[2] ? tipOf(q[2]) : null}; })};
+    }
+    function draw() {
+      hideTip();
+      btns.forEach(function (b, i) { b.setAttribute('aria-pressed', String(i === st.tab)); });
+      var t = spec.tabs[st.tab];
+      var all = t.panels.map(function (pn) { return pn.series.map(ser); });
+      legend(lg, all[0], st.hidden, draw);
+      t.panels.forEach(function (pn, i) {
+        cells[i].t.textContent = pn.title;
+        plot(cells[i].p, {series: all[i], xlog: spec.xlog, xticks: spec.xticks, ylog: true, xlabel: spec.xlabel,
+          ylabel: pn.ylabel, hidden: st.hidden, empty: 'No data for the selected curves'});
+      });
+    }
+    draw();
+    watchWidth(cells[0].p, draw);
+  }
+  var WATCH = [];
+  var ro = window.ResizeObserver ? new ResizeObserver(function () {
+    requestAnimationFrame(function () {
+      WATCH.forEach(function (w) {
+        var cw = w.el.clientWidth;
+        if (cw !== w.w) { w.w = cw; w.fn(); }
+      });
+    });
+  }) : null;
+  function watchWidth(elm, fn) {
+    WATCH.push({el: elm, fn: fn, w: elm.clientWidth});
+    if (ro) ro.observe(elm);
+  }
+
+  function cellHtml(cell) {
+    var cls = cell.r < 1 - cell.s ? 'good' : (cell.r > 1 + cell.s ? 'bad' : '');
+    var h = '<div class="ratio-cell"><span class="r ' + cls + '">×' + fRatio(cell.r) + '</span><span class="m">±' +
+      cell.s.toFixed(2) + '</span>';
+    h += '<div class="m">eff×' + (cell.er == null ? '–' : fRatio(cell.er)) + ' · FE ' + cell.fev + ' / ' + cell.feb + '</div>';
+    if (cell.lowv || cell.lowb) h += '<span class="flag">&lt;200 FE</span>';
+    return h + '</div>';
+  }
+  function dimTable(d) {
+    var h = '<table><thead><tr><th>Variant</th><th>Baseline</th>';
+    d.snrs.forEach(function (s) { h += '<th>' + s + ' dB</th>'; });
+    h += '<th>lib_epoch (variant / baseline)</th><th>comparable_group</th></tr></thead><tbody>';
+    d.rows.forEach(function (row) {
+      var v = CURVES[row.v], b = CURVES[row.b];
+      h += '<tr><td>' + esc(v.label) + '</td><td>' + esc(b.label) + '</td>';
+      d.snrs.forEach(function (s) {
+        var cell = row.cells[s];
+        h += cell ? '<td>' + cellHtml(cell) + '</td>' : '<td class="na">–</td>';
+      });
+      var cg = v.cg === b.cg ? esc(v.cg) : esc(v.cg) + ' vs ' + esc(b.cg) + ' <span class="pill warn">cross</span>';
+      h += '<td>' + esc(v.epochs.join(', ')) + ' / ' + esc(b.epochs.join(', ')) + '</td><td>' + cg + '</td></tr>';
+    });
+    h += '</tbody></table><p class="smallprint">Cell: FER ratio variant/baseline ± 1σ; eff× = effort ratio; FE = frame errors variant / baseline. Green = more than 1σ below 1, red = more than 1σ above.</p>';
+    var withShare = d.curves.filter(function (cid) { return CURVES[cid].share && CURVES[cid].share['3.5']; });
+    if (withShare.length) {
+      h += '<h3>Split share by VN type at 3.5 dB</h3><table><thead><tr><th>Curve</th><th>normal / state / IR</th><th></th></tr></thead><tbody>';
+      withShare.forEach(function (cid) {
+        var sh = CURVES[cid].share['3.5'], names = ['normal', 'state', 'ir'], bar = '';
+        sh.forEach(function (x, i) { if (x > 0) bar += '<span class="seg-' + names[i] + '" style="width:' + (100 * x).toFixed(1) + '%"></span>'; });
+        var txt = sh.map(function (x) { return (100 * x).toFixed(0) + '%'; }).join(' / ');
+        h += '<tr><td>' + esc(CURVES[cid].label) + '</td><td class="mono">' + txt + '</td><td><div class="sharebar" role="img" aria-label="' +
+          esc('normal / state / IR ' + txt) + '">' + bar + '</div></td></tr>';
+      });
+      h += '</tbody></table><p class="smallprint">Share of all split events (every path, every frame) by the type of the VN split. Blue normal, orange state, purple IR.</p>';
+    }
+    return h;
+  }
+
+  function freeList() {
+    var box = document.getElementById('fr-list');
+    box.innerHTML = '';
+    var groups = {}, order = [];
+    DATA.curves.forEach(function (c) {
+      if (c.code !== ex.code) return;
+      if (ex.pcm && c.kind !== 'ref' && c.pcm !== ex.pcm) return;
+      if (c.kind === 'smoke' && !ex.smoke) return;
+      var g = c.kind === 'pool' ? 'pooled identical-config runs' : c.sweep;
+      if (!groups[g]) { groups[g] = []; order.push(g); }
+      groups[g].push(c);
+    });
+    order.sort(function (a, b) {
+      var rank = function (g) { return g === 'pooled identical-config runs' ? 0 : g === 'references' ? 2 : 1; };
+      return rank(a) - rank(b) || a.localeCompare(b);
+    });
+    order.forEach(function (g) {
+      var fs = document.createElement('fieldset');
+      var lg = document.createElement('legend');
+      lg.textContent = g + ' (' + groups[g].length + ')';
+      fs.appendChild(lg);
+      groups[g].forEach(function (c) {
+        var lab = document.createElement('label');
+        var cb = document.createElement('input');
+        cb.type = 'checkbox';
+        cb.checked = ex.free.has(c.id);
+        cb.addEventListener('change', function () {
+          if (cb.checked) ex.free.add(c.id); else ex.free.delete(c.id);
+          render();
+        });
+        lab.appendChild(cb);
+        var sp = document.createElement('span');
+        sp.innerHTML = esc(c.label) + ' <span class="meta">' + esc(c.kind === 'ref' || c.kind === 'gated' ? c.pcm : (c.cg || '')) +
+          (c.kind === 'smoke' ? ' · smoke' : '') + ' · ' + c.pts.length + ' pts</span>';
+        lab.appendChild(sp);
+        fs.appendChild(lab);
+      });
+      box.appendChild(fs);
+    });
+  }
+
+  function freeSeries(yField) {
+    var out = [], i = 0;
+    DATA.curves.forEach(function (c) {
+      if (!ex.free.has(c.id) || c.code !== ex.code) return;
+      if (c.kind === 'ref' || c.kind === 'gated') { out.push(refSeries(c.id, yField)); return; }
+      out.push(curveSeries(c.id, styleFor(i++, false), null, yField));
+    });
+    return out;
+  }
+
+  var exFer = document.getElementById('ex-fer'), exEff = document.getElementById('ex-eff');
+  function render() {
+    hideTip();
+    var ferS, effS, xlabel = 'Eb/N0 [dB]', note = '';
+    var viewWrap = document.getElementById('ex-view-wrap');
+    if (ex.mode === 'dim') {
+      var d = DIMS[ex.dim];
+      viewWrap.hidden = !d.param || d.paramOnly;
+      if (!d.param) ex.view = 'snr';
+      if (d.paramOnly) ex.view = 'param';
+      viewWrap.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.view === ex.view)); });
+      ferS = dimSeries(d, 'fer');
+      effS = dimSeries(d, 'eff');
+      if (ex.view === 'param') xlabel = d.param;
+      note = '<strong>' + esc(d.title) + '.</strong> ' + esc(d.sub) + '. ' +
+        (d.cross ? '<span class="pill warn">crosses comparable groups</span> ' : 'Comparable group: <code>' + esc(d.groups.join(', ')) + '</code>. ') +
+        esc(d.note || '') + (ex.view === 'param' ? ' Squares mark the baseline curve; references are not drawn in this view.' : '');
+      document.getElementById('ex-table').innerHTML = dimTable(d);
+    } else {
+      ferS = freeSeries('fer');
+      effS = freeSeries('eff');
+      note = 'Only curves of one code can be overlaid. Check the comparable group (shown next to each curve) before reading a difference as an effect.';
+      document.getElementById('ex-table').innerHTML = '';
+    }
+    document.getElementById('ex-note').innerHTML = note;
+    drawPair(document.getElementById('ex-legend'), exFer, exEff, ferS, effS, ex.hidden, render,
+      {xlabel: xlabel, xpad: ex.view === 'param' && ex.mode === 'dim' ? null : 0.15,
+        emptyEff: 'No effort data (epoch-A waterfall runs have no effort counter)'});
+  }
+
+  document.querySelectorAll('#explorer [data-mode]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      ex.mode = b.dataset.mode;
+      document.querySelectorAll('#explorer [data-mode]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      document.getElementById('ex-dim-controls').hidden = ex.mode !== 'dim';
+      document.getElementById('ex-free-controls').hidden = ex.mode !== 'free';
+      ex.hidden = new Set();
+      if (ex.mode === 'free') freeList();
+      render();
+    });
+  });
+  dimSel.addEventListener('change', function () {
+    ex.dim = dimSel.value; ex.view = DIMS[ex.dim].view; ex.hidden = new Set(); render();
+  });
+  document.querySelectorAll('#ex-view-wrap [data-view]').forEach(function (b) {
+    b.addEventListener('click', function () { ex.view = b.dataset.view; ex.hidden = new Set(); render(); });
+  });
+  document.getElementById('ex-refs').addEventListener('change', function (e) { ex.refs = e.target.checked; render(); });
+  document.getElementById('fr-code').addEventListener('change', function (e) { ex.code = e.target.value; freeList(); render(); });
+  document.getElementById('fr-pcm').addEventListener('change', function (e) { ex.pcm = e.target.value; freeList(); render(); });
+  document.getElementById('fr-smoke').addEventListener('change', function (e) { ex.smoke = e.target.checked; freeList(); render(); });
+  document.getElementById('fr-clear').addEventListener('click', function () { ex.free = new Set(); freeList(); render(); });
+  document.querySelectorAll('.open-dim').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var modeBtn = document.querySelector('#explorer [data-mode="dim"]');
+      if (ex.mode !== 'dim') modeBtn.click();
+      ex.dim = b.dataset.dim; dimSel.value = ex.dim; ex.view = DIMS[ex.dim].view; ex.hidden = new Set();
+      render();
+      document.getElementById('explorer').scrollIntoView({behavior: 'smooth', block: 'start'});
+    });
+  });
+
+  // ------------------------------------------------------------ FER vs effort at fixed Eb/N0 (main scatter + early-stop scatter)
+  function ptAt(cid, snr) {
+    var q = null;
+    CURVES[cid].pts.forEach(function (qq) { if (Math.abs(qq.x - snr) < 1e-9) q = qq; });
+    return q;
+  }
+  function refScatterSeries(ids, snr) {
+    var pts = [];
+    ids.forEach(function (rid) {
+      var c = CURVES[rid], q = ptAt(rid, snr);
+      var rst = REF_STYLE[rid] || (DATA.refStyles || {})[rid] || {};
+      if (q && q.eff != null && q.fer != null) pts.push({x: q.eff, y: q.fer, label: c.label, shape: rst.shape || 'diamond',
+        hollow: c.kind === 'gated', tip: function () { return pointTip(c, q); }});
+    });
+    return {id: 'refs', label: 'references', color: '--c-ref', line: false, shape: 'diamond', pts: pts};
+  }
+  // o: {seg, legend, plot, note, snr, build(snr) -> {series, note}}
+  function snrScatter(o) {
+    var st = {snr: o.snr, hidden: new Set()};
+    var btns = o.seg.querySelectorAll('[data-snr]');
+    function draw() {
+      hideTip();
+      btns.forEach(function (x) { x.setAttribute('aria-pressed', String(x.dataset.snr === st.snr)); });
+      var b = o.build(st.snr);
+      legend(o.legend, b.series, st.hidden, draw);
+      plot(o.plot, {series: b.series, xlog: true, ylog: true, hidden: st.hidden,
+        xlabel: 'effort [BP iterations / frame]', ylabel: 'FER at ' + st.snr + ' dB'});
+      if (o.note) o.note.innerHTML = b.note;
+    }
+    btns.forEach(function (b) { b.addEventListener('click', function () { st.snr = b.dataset.snr; draw(); }); });
+    draw();
+    watchWidth(o.plot, draw);
+  }
+
+  var FAM_COLOR = {};
+  DATA.families.forEach(function (f, i) { FAM_COLOR[f] = PALETTE[i % PALETTE.length]; });
+  var BW_SHAPE = {16: 'circle', 32: 'square', 48: 'diamond', 64: 'triangle'};
+  snrScatter({seg: document.getElementById('sc-snr'), legend: document.getElementById('sc-legend'),
+    plot: document.getElementById('sc-plot'), note: document.getElementById('sc-note'), snr: '3.5',
+    build: function (snr) {
+      var S = DATA.scatter[snr], x = parseFloat(snr), series = [];
+      DATA.families.forEach(function (f) {
+        var pts = S.pts.filter(function (t) { return t.fam === f; }).map(function (t) {
+          var c = CURVES[t.cid], q = ptAt(t.cid, x);
+          return {x: t.x, y: t.y, shape: BW_SHAPE[t.bw] || 'circle', hollow: q.fe < 200, tip: function () { return pointTip(c, q); }};
+        });
+        if (pts.length) series.push({id: 'f:' + f, label: f + ' (' + pts.length + ')', color: FAM_COLOR[f], line: false, pts: pts, shape: 'circle'});
+      });
+      series.push({id: 'frontier', label: 'frontier of beam points', color: '--ink-3', dash: '5 4', width: 1.4, step: true,
+        markers: false, pts: S.front.map(function (f) { return {x: f[0], y: f[1]}; })});
+      series.push(refScatterSeries(S.refs.map(function (r) { return r.cid; }), x));
+      var fr = S.front_ids.map(function (id) { return CURVES[id].label; });
+      return {series: series, note: S.pts.length + ' beam points at ' + snr + ' dB. On the frontier: ' + esc(fr.join('; ')) + '.'};
+    }});
+
+  var RULE_SHAPE = {tc1: 'circle', tc2d: 'square', tc4d: 'diamond', tc8d: 'triangle'};
+  var esSeg = document.getElementById('es-sc-snr');
+  if (esSeg) snrScatter({seg: esSeg, legend: document.getElementById('es-sc-legend'),
+    plot: document.getElementById('es-sc-plot'), note: document.getElementById('es-sc-note'), snr: '3.5',
+    build: function (snr) {
+      var x = parseFloat(snr), series = [], missing = [];
+      DATA.esScatter.cfgs.forEach(function (cf) {
+        var tcp = [], esp = [];
+        cf.tc.forEach(function (pr) {
+          var c = CURVES[pr[0]], q = ptAt(pr[0], x);
+          if (!q) { missing.push(c.label); return; }
+          tcp.push({x: q.eff, y: q.fer, shape: RULE_SHAPE[pr[1]], tip: function () { return pointTip(c, q); }});
+        });
+        cf.es.forEach(function (pr) {
+          var c = CURVES[pr[0]], q = ptAt(pr[0], x);
+          if (!q) { missing.push(c.label); return; }
+          esp.push({x: q.eff, y: q.fer, shape: 'star', label: pr[1] === 'esD6K5' ? 'D≤6' : null, tip: function () { return pointTip(c, q); }});
+        });
+        series.push({id: 'tc:' + cf.label, label: cf.label + ': tc1 → tc8', color: cf.color, width: 1.6, shape: 'circle', pts: tcp});
+        if (esp.length) series.push({id: 'es:' + cf.label, label: cf.label + ': early stop', color: cf.color, line: false,
+          shape: 'star', r: 4.6, pts: esp});
+      });
+      series.push(refScatterSeries(DATA.esScatter.refs, x));
+      return {series: series, note: 'Stop rules at ' + snr + ' dB.' + (missing.length ? ' Not available at this Eb/N0 (running or no run): ' +
+        esc(missing.join('; ')) + '.' : '')};
+    }});
+
+  // ------------------------------------------------------------ init
+  render();
+  watchWidth(exFer, render);
+  document.querySelectorAll('[data-fig]').forEach(function (box) {
+    var spec = DATA.figs[box.dataset.fig];
+    if (spec) figure(box, spec);
+  });
+  document.querySelectorAll('[data-xyfig]').forEach(function (box) {
+    var spec = (DATA.xyFigs || {})[box.dataset.xyfig];
+    if (spec) xyFigure(box, spec);
+  });
+})();
+</script>

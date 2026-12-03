@@ -1,0 +1,78 @@
+{
+  "name": "beam16_generous",
+  "beam_width": 16,
+  "max_iterations": 1000,
+  "pts": [
+    [
+      2.0,
+      0.13924050632911392,
+      242,
+      53.10030555725098
+    ],
+    [
+      2.5,
+      0.04601871300362803,
+      241,
+      53.9882926940918
+    ],
+    [
+      3.0,
+      0.013489508160319751,
+      243,
+      56.45887756347656
+    ],
+    [
+      3.5,
+      0.002635612752395761,
+      239,
+      59.6645622253418
+    ],
+    [
+      4.0,
+      0.0003858977774548508,
+      239,
+      99.48748970031738
+    ]
+  ],
+  "split_hist": {
+    "per_snr": {
+      "2.0": {
+        "punctured_state_vns": 86914,
+        "other_state_vns": 472618,
+        "ir_vns": 63398,
+        "total": 622930
+      },
+      "2.5": {
+        "punctured_state_vns": 89130,
+        "other_state_vns": 473907,
+        "ir_vns": 65016,
+        "total": 628053
+      },
+      "3.0": {
+        "punctured_state_vns": 89841,
+        "other_state_vns": 489794,
+        "ir_vns": 69453,
+        "total": 649088
+      },
+      "3.5": {
+        "punctured_state_vns": 82316,
+        "other_state_vns": 462331,
+        "ir_vns": 74810,
+        "total": 619457
+      },
+      "4.0": {
+        "punctured_state_vns": 85894,
+        "other_state_vns": 497627,
+        "ir_vns": 102133,
+        "total": 685654
+      }
+    },
+    "aggregate": {
+      "punctured_state_vns": 434095,
+      "other_state_vns": 2396277,
+      "ir_vns": 374810,
+      "total": 3205182
+    }
+  },
+  "wall_total": 40.337440967559814
+}

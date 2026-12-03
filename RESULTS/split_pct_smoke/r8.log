@@ -1,0 +1,5 @@
+Row 8: {'tag': 'beam_bw16_q0', 'code': '5g', 'architecture': 'beam', 'beam_width': '16', 'cn_update': '', 'split_top_k': '1', 'ec_explore_rounds': '', 'ec_chunks': '', 'ec_decim_iters': '', 'ec_initial_iters': '', 'ec_max_retries': '', 'ec_hard_decimation': '', 'ec_settle_iters': '', 'ec_decim_schedule': '', 'ec_decim_first_step': '', 'ec_decim_growth': '', 'ec_explore_after_initial': '', 'ec_initial_gate': '', 'ec_initial_gate_threshold': '', 'ec_explore_start': '', 'decimation_policy': '', 'ec_decim_degree_alpha': '', 'ec_decim_degree_norm': '', 'split_policy': 'abs_llr_percentile', 'split_percentile': '0', 'snr': '4'}
+Using random codeword
+  -> FER=0.0004013 (196/488413), wall=6.9s
+  effort=10.75 latency=6.02
+  oracle outcomes: {'FOUND_NOT_SELECTED': 0, 'ML_ERROR': 2, 'PRUNED': 184, 'SUCCESS': 488217, 'SURVIVED_NOT_FOUND': 10}

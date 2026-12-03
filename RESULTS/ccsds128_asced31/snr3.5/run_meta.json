@@ -1,0 +1,17 @@
+{
+  "code": "CCSDS(128,64)",
+  "scheme": "aSCED-31 (constructed)",
+  "ensemble_dir": "/home/pj9034/aSCED/.claude/worktrees/beam_search/Codes/TCOM_aSCED/CCSDS128_affine_ensemble",
+  "snr_db": 3.5,
+  "target_errors": 300,
+  "max_transmissions": 100000000000,
+  "num_threads": 32,
+  "seed": 20261474,
+  "errors": 446,
+  "trials": 100182,
+  "fer": 0.004451897546465433,
+  "average_ensemble_effort": 553.3423070012577,
+  "average_ensemble_latency": 33.0,
+  "wall_seconds": 91.85849380493164,
+  "frames_per_second": 1090.6122651297107
+}
