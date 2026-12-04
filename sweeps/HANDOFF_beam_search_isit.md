@@ -27,7 +27,7 @@ unless they start with `/`.
 | [ECG] | `RESULTS/ec_gate/<task>/result.json` + `README.md` (EC initial-BP gate FER sweep, job 594152) |
 | [QB] | `RESULTS/prune_qbeam/` — `README.md`, `offline_new.json` (offline losses incl. `qbeam`, new dumps; 4.0 dB = 12M frames), `offline_old.json` (same analysis on the [PS] dumps, no `qbeam`), `prune_qbeam.json` (`fer`: qbeam + copied unsat_checks [FPW] / S1 [PS] points), `<task>/result.json` (quantum beam-search score of Ye–Wecker–Delfosse as prune score; jobs 595275 bit identity, 595277 dumps, 595282/595344 offline, 595285 FER) |
 | [CS1] | `RESULTS/ccsds_S1/` — `README.md`, `summary.json` (`beam`, `tc1`, `asced31`, `osd`, `earlystop`), `<task>/result.json`, `earlystop/*.json`, `osd/` (S1 + esD5K5 on CCSDS(128,64) / (256,128) with OSD references; jobs 595302 FER, 595303 OSD, 595343 early-stop replay — job ids from `sweeps/logs/` file names) |
-| [SUM] | `sweeps/SUMMARY.md` (project history; **stale for beam search**, last beam update 2026-11-22) |
+| [SUM] | `sweeps/SUMMARY.md` (project history; beam-search digest §2d updated 2026-12-04, this handoff is authoritative) |
 | [PAGE] | Beam Search Study page https://claude.ai/artifact/NP5MaZ11ZLdYdKwJ7XrDf2 (source `build_page.py`, `template.html` in a session scratchpad, see §7) |
 | [HC] | **computed for this handoff** from fields of the listed result.json files; not in any README. Re-derive before quoting. |
 
@@ -518,7 +518,11 @@ Caveats:
 - **Scoring cost is not in the effort metric**: ≈ 1 BP-iteration-equivalent per candidate per prune (Bethe terms
   over all edges); ~+20% wall time at 3.0 dB in a bw16 W0 64 quick check [PS README]. The FER sweep's
   `wall_seconds` per frame of S1 W0 64 are 1.42 / 1.62 / 1.40 / 1.17× those of the old W0 64 tasks of job 593950
-  [HC], but those are different jobs/nodes, not a controlled timing. State the extra cost in the paper.
+  [HC], but those are different jobs/nodes, not a controlled timing.
+- **(TO BE INCLUDED in the paper — author's decision 2026-12-04): no timing results.** State instead that, in
+  our simulation, computing the S1 score of one candidate has a complexity similar to one BP iteration (Bethe
+  terms over all edges + clamp path metric), and that it is evaluated once per candidate per prune. Do not quote
+  the wall-time ratios above in the paper.
 - The weight 2 in S1 and all S2/S3 weights were fitted on dumps of this code at 3.0–4.0 dB (4.5 dB is outside
   the fitting range; the FER runs use fresh frames, so no train/test overlap in the FER numbers). CCSDS test with
   these weights unchanged: §4.4b [CS1] (holds on (128,64), partial on (256,128)).
@@ -658,6 +662,8 @@ Plain H, W 64, W0 256, acu · max_unsat [TC; BS for tc1; HC ratios]:
   adding the D test cuts this to 1.1–1.8× [ES rule table]. Lib run of D/L_c ≤ 5, K = 5 on 20k frames
   reproduced the replay exactly (28 FE, effort 84.7) [ES].
 - Threshold 6 vs 5 (H_ext W 64): FER 1.04 / 1.01 / 1.02 / 1.18× at 0.62 / 0.54 / 0.69 / 0.94× effort [TC 0061–64 vs 0053–56].
+- H_ext W 64 tc8 at 4.5 dB (job 593702_48, completed 2026-12-04): 8.87e-7 (300 FE), effort 574 [TC 0048]; esD5K5 /
+  tc8 = 1.46±0.12 (esD6K5: 1.73±0.14) at 4.4 / 574 effort [TC 0056, 0064] — the same 4.5 dB shortfall as plain H (1.52×).
 - Caveat: at 4.5 dB the fixed threshold accepts the first codeword almost always (effort 1.09× tc1) and
   leaves 1.52× on the table vs tc8 → an SNR-scaled / rate-aware threshold (or a test calibrated on
   D/Σ|L|) is open. On 5G it ran on plain H W 16/64 (FPW 0001–0040) and H_ext (TC). On CCSDS [CS1, §4.4b] it is
@@ -790,7 +796,7 @@ Effort (BP iterations per frame, average) at 3.0 / 3.5 / 4.0 / 4.5 dB:
 Done since the first version of this handoff: small-W0 pruning (prune-score study, §4.4), the EC gate sweep (§4.6),
 the quantum beam-search score as a named comparison (§4.4a) and prune score / W0 / early stop on CCSDS (§4.4b).
 
-1. **Complementarity beam vs aSCED** — not done. Needs a cross-test on shared noise (template:
+1. **Complementarity beam vs aSCED** — running (2026-12-04; results in `RESULTS/beam_asced_cross/`). Needs a cross-test on shared noise (template:
    `RESULTS/cross_test`, `sweeps/` cross-test scripts) or a fallback run with the headline (S1 W0 128) beam;
    otherwise drop from claims.
 2. **CCSDS(256,128) follow-ups** (CCSDS early stop / W0 / prune score itself is done, §4.4b):
@@ -806,8 +812,9 @@ the quantum beam-search score as a named comparison (§4.4a) and prune score / W
    ensemble.)
 3. **Gated beam**: run the beam behind the same 32-it BP stage as the gated aSCED-48 so both share the first
    stage; and run gated aSCED-48 to ≥ 200 FE at 4.0–4.5 dB [PAGE "Next"].
-4. **Latency**: record the latency distribution (p99, max) and unify / state the beam (full chunk) vs EC
-   (actual iterations) counting.
+4. **Latency (future TODO, after the final decoders for the plot are agreed)**: record the latency distribution
+   (p99, max) of the final decoders (beam vs gated aSCED) and unify / state the beam (full chunk) vs EC (actual
+   iterations) counting. Not to be run before the decoder set is fixed (author's decision 2026-12-04).
 5. **SNR-scaled acceptance threshold** for the early stop (4.5 dB loses 1.52× vs tc8). More important now: with
    S1 the dominant non-ML error at 4.0–4.5 dB is SURVIVED_NOT_FOUND (183 of 300 FE at 4.5 dB, S1 W0 128), and the
    genie-pruning bound shows the residual gap to OSD-4 is the stop rule.
@@ -901,17 +908,18 @@ All runs: `--target-errors 300 --max-transmissions 10000000000`, 32 CPUs per tas
 iters_per_round 5, warm start, target_converged 1, clamp_llr 30, oracle_trace on.
 
 **Hygiene warnings (no action taken, docs-only task):**
-- **Nothing is committed.** In the beam_search worktree `RESULTS/` is gitignored as a whole (`.gitignore:146`,
-  `git ls-files RESULTS` is empty), so result dirs need `git add -f`; all beam / prune-score / EC-gate sweep
-  scripts are untracked (`git status`); `sweeps/SUMMARY.md` has an uncommitted modification. When committing,
-  **exclude `RESULTS/prune_scores/dump_*.npz` (≈ 1.7 GB)**, `RESULTS/prune_qbeam/dump_*.npz` / `equiv_*.npz` (≈ 0.6 GB)
-  and the `RESULTS/beam_earlystop/diag_*.npz` dumps.
+- **Commit state (2026-12-04).** aSCED branch `beam_search`: commits 0780733, dbafbd8, a3ec888 and later hold the
+  sweep scripts, handoff, report, page sources and summary-level results (`RESULTS/` is gitignored, so results are
+  force-added). Raw dumps stay local only: `*.npz` (prune_scores ≈ 1.7 GB, prune_qbeam ≈ 0.6 GB, beam_earlystop,
+  reliability_diag), `oracle_trace.json` (≈ 2.3 GB), per-frame `*.bin`, and the compiled OSD binaries. The aSCED
+  branch is not pushed. channel-code-lib2: the 13 feature branches of this study are pushed to origin (2026-12-04).
 - The Beam Search Study page source now also exists in `sweeps/beam_page/` (`build_page.py`, `template.html`,
   `build_md.py`, `build_beam_inventory.py`; untracked); the original is in a session scratchpad
   (`/tmp/claude-246141/-home-pj9034-aSCED--claude-worktrees-sim-orchestrator-6e0478/0163943c-e55c-4373-
   a2ee-a365a4d28256/scratchpad/beam/`), which can be wiped. The page sources (v7, not yet published) contain the prune-score, EC-gate,
   quantum beam-search score [QB] and CCSDS S1 [CS1] results.
-- `RESULTS/beam_tc/0048_Hext_bw64_acu_maxunsat_fpw256_tc8d_snr4.5` has only `meta.txt` (no result.json); not used above.
+- `RESULTS/beam_tc/0048_Hext_bw64_acu_maxunsat_fpw256_tc8d_snr4.5` completed (job 593702_48, 300 FE); all 64 [TC] tasks
+  are done and collected in [TC README] (`sweeps/beamtc_collect.py`, 2026-12-04).
 
 ---
 
@@ -927,8 +935,9 @@ iters_per_round 5, warm start, target_converged 1, clamp_llr 30, oracle_trace on
    FPW uses the pooled values); [TC README] header 4.0e-3 / 4.65e-4 / 4.38e-5 / 2.99e-6 (3.0 dB = single phase3
    run 0078, 317 FE, 7% above pooled); [SUM] 3.6e-3 / 4.7e-4 / 4.8e-5 / 3.0e-6 (single fallback runs); [OSD]
    column 3.620e-3 / 4.911e-4 / 4.433e-5 / 2.966e-6 (source not stated; matches no single file I found).
-2. [TC README] marks H bw16 and H_ext bw16 tc8d at 4.5 dB as "(running)", but both are done (2.56e-6, 308 FE,
-   eff 772 [TC 0012]; 2.76e-6, 302 FE, eff 1293 [TC 0036]); TC 0048 has no result.json. [TC README] is stale.
+2. ~~[TC README] marks H bw16 and H_ext bw16 tc8d at 4.5 dB as "(running)"~~ — fixed 2026-12-04: [TC README]
+   regenerated with all 64 tasks (TC 0012 2.56e-6, 308 FE, eff 772; TC 0036 2.76e-6, 302 FE, eff 1293; TC 0048
+   8.87e-7, 300 FE, eff 574), the esD rows of job 593760 labelled, and the pooled aSCED-48 reference of §3.
 3. "Best beam" has changed twice: [PAGE] leaderboard = W 64 W0 256 + esD5K5; [FPW] = W0 1024 (1.3–1.5× better at
    3.0–3.5 dB); now [PS] = S1 W0 128 (or S2 W0 64), within 3–25% of W0 1024 at 1/8–1/16 of the peak. The [OSD
    README] "beam best" column is the W0 256 [TC] decoder. Use §4.0 for the paper.
@@ -939,8 +948,8 @@ iters_per_round 5, warm start, target_converged 1, clamp_llr 30, oracle_trace on
    hazards only; for after_chunk + unsat_checks the exact first-prune hazard is 0.22–0.30 vs random 0.38–0.46
    (AUC 0.63–0.72), and the near-chance rankers are channel_llr / the SCL path metric (AUC 0.46–0.70) [§4.3 qualifier, PS].
 6. Latency semantics differ: beam = Σ_rounds full chunk (rounds × 5), EC = Σ_stages actual max iterations (§2, §5).
-7. [SUM] is stale for beam search (says beam "plateaus ~7× above aSCED-48 at 4.0 dB" and "Nothing running"; no
-   W0, early-stop, prune-score or EC-gate results); the later results reverse that verdict.
+7. ~~[SUM] is stale for beam search~~ — fixed 2026-12-04: its beam-search parts were rewritten to the current
+   state and point to this handoff (the old text said beam "plateaus ~7× above aSCED-48 at 4.0 dB").
 8. BEAM_OPTIONS.md header says "Branch `feature/beam-split-rules`" in both the beam-prune-stats (d691277) and the
    prune-scores (8c49aa0) worktrees, although the files cover all later branches (§7 = prune scores) — cosmetic.
 9. EC-best × OSD-4: [REL] 1.82 / 1.91 / 1.76, [ECG README] 1.81 / 1.91 / 1.76 (rounding).
@@ -966,8 +975,8 @@ iters_per_round 5, warm start, target_converged 1, clamp_llr 30, oracle_trace on
 - beam_scan vs beam_rules repeats disagree by ~2.7σ (item 4); not explained.
 - Latency is counted differently in beam (rounds × chunk) and EC (actual iterations) (item 6); no latency
   distribution recorded. Fix in the lib or state both definitions in the paper.
-- Stale documents: `RESULTS/beam_tc/README.md` (item 2), `sweeps/SUMMARY.md` (item 7), BEAM_OPTIONS.md header
-  (item 8), [PAGE] / [OSD README] "best beam" (item 3).
+- Stale documents: BEAM_OPTIONS.md header (item 8; lib worktrees, not this repo), [PAGE] / [OSD README] "best beam"
+  (item 3). (`RESULTS/beam_tc/README.md` and `sweeps/SUMMARY.md` were updated 2026-12-04, items 2 and 7.)
 - Prune-score feature cost (≈ 1 BP-it-equiv. per candidate per prune, ~+20% wall) is not in the effort metric;
   no controlled timing exists.
 - Gated aSCED-48 FER not measured to 200 FE (§5); "gated FER ≈ ungated" is an assumption, weakest at 4.5 dB.

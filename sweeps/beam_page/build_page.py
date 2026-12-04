@@ -3262,16 +3262,15 @@ _tc_run = [(k, d) for k, d in TC_RUNNING]
 CAVEATS = [
     ('aSCED-48 reference', 'this page uses the pooled own-simulator values %s (all phase3 + fallback + cross_test runs of '
      'the identical config); the FPW / prune-score collectors and READMEs use a hybrid %s, at most %.1f%% apart, which '
-     'does not change any ratio or dB number here. Other files (TC README, OSD README, SUMMARY) quote slightly different '
-     'single-run values.' % (' / '.join('%.2e' % pt(ASCED, s)['fer'] for s in S4),
+     'does not change any ratio or dB number here. The TC README now uses the pooled values too (2026-12-04); the OSD README '
+     'quotes slightly different values.' % (' / '.join('%.2e' % pt(ASCED, s)['fer'] for s in S4),
                              ' / '.join('%.2e' % _hyb['%.1f' % s] for s in S4), 100 * _hyb_dev)),
     ('Repeat runs disagree', 'two runs of the same config (acu · max_unsat bw16 plain H: RESULTS/beam_scan 0001–0004 vs '
      'RESULTS/beam_rules 0025–0028) differ by %s at 3.0 / 3.5 / 4.0 / 4.5 dB (about 2.7σ at 3.0 and 4.0 dB); not explained '
      '(seeds or a hidden config difference not checked).' % ' / '.join('%.2f±%.2f' % x for x in _rep)),
     ('Latency', 'counted differently: the beam counts rounds × full chunk (5 iterations) even when every path converged early; '
      'EC counts the actual maximum iterations per stage. No latency distribution (p99, max) is recorded.'),
-    ('Stale documents', 'RESULTS/beam_tc/README.md marks finished tc8 points as running; sweeps/SUMMARY.md is stale for beam '
-     'search (last beam update 2026-11-22); the BEAM_OPTIONS.md header names an older branch; the OSD README "beam best" '
+    ('Stale documents', 'the BEAM_OPTIONS.md header (lib worktrees) names an older branch; the OSD README "beam best" '
      'column is the earlier W0 256 decoder. The OSD-4 values in prune_scores.json cover only 3.5 and 4.5 dB; this page '
      'reads OSD-4 from RESULTS/osd4_5g directly.'),
     ('Prune-score cost', 'the S1 / S2 feature cost (about one BP-iteration equivalent per candidate per prune, ~+20% wall '

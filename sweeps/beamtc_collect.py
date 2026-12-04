@@ -8,8 +8,9 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent / "RESULTS"
-# aSCED-48 (fixed_sequential mpg16 tc6, own simulator) from sweeps/plot_data/beam_results.json references
-ASCED48 = {3.0: (0.004, 875.2), 3.5: (4.65e-4, 859.1), 4.0: (4.38e-5, 852.6), 4.5: (2.99e-6, 848.9)}
+# aSCED-48 (fixed_sequential mpg16 tc6, own simulator, ungated): pooled reference of
+# sweeps/HANDOFF_beam_search_isit.md §3 (phase3 0078-0080 + fallback 0023-0025 + cross_test 0003-0011, pooled by FE/frames)
+ASCED48 = {3.0: (3.74e-3, 875.2), 3.5: (4.67e-4, 859.1), 4.0: (4.33e-5, 852.6), 4.5: (2.99e-6, 848.9)}
 OUTS = ("SUCCESS", "ML_ERROR", "PRUNED", "SURVIVED_NOT_FOUND")
 
 
@@ -42,11 +43,16 @@ def main():
         tag = r["tag"].split("fpw")[1].split("_", 1)[1] if "_" in r["tag"].split("fpw")[1] else ""
         rows[key(r) + (tag, r["snr"])] = r
     lines = ["# target_converged sweep (acu_maxunsat beam)", "",
-             "Lib feature/beam-tc-earlystop (default options bit-identical to 5bfd6e1); job 593702. "
+             "Lib feature/beam-tc-earlystop (default options bit-identical to 5bfd6e1); job 593702 (tasks 0001-0048, "
+             "tcNd) and job 593760 (tasks 0049-0064, early-stop rules esD5K5 / esD6K5 = stop as soon as a frozen codeword has "
+             "channel discrepancy D/L_c <= 5 / 6, or K = 5 rounds after the first freeze; output the min-D frozen "
+             "codeword). All 64 tasks complete. "
              "Selection among frozen codewords = min channel discrepancy (ML among them). "
              "tcNd = target_converged N counting DISTINCT codewords. tc1 rows = RESULTS/beam_scan. "
              "effort = average BP iterations per frame summed over all paths (average_beam_search_effort). "
-             "aSCED-48 ref (tc6, own simulator): FER 4.0e-3 / 4.65e-4 / 4.38e-5 / 2.99e-6, effort ~850-875.", "",
+             "aSCED-48 ref (ungated, tc6, own simulator; pooled values of sweeps/HANDOFF_beam_search_isit.md §3): "
+             "FER 3.74e-3 / 4.67e-4 / 4.33e-5 / 2.99e-6, ungated effort ~850-875 (not an effort reference; see the "
+             "handoff for gated aSCED-48 effort).", "",
              "Notes: (1) the lib already selected by ML: the output is the frozen path with the lowest fresh "
              "unsat_checks score, and every frozen path has 0 unsat checks, so the score is the channel discrepancy "
              "(pristine channel LLRs, punctured +-1e-10 contribute nothing). No selection change was needed. "
@@ -84,7 +90,7 @@ def main():
             lines.append("")
     extra = sorted(k for k in rows if not k[3].startswith("tc") or k[3] not in ("tc2d", "tc4d", "tc8d"))
     if extra:
-        lines += ["## Part B confirmation rows (early-stop rules)", "",
+        lines += ["## Part B confirmation rows (early-stop rules, job 593760)", "",
                   "| config | rule | SNR | FER | FE / frames | FER/tc1 | FER/aSCED48 | effort | effort/tc1 | "
                   "ML_ERR | PRUNED | SNF |", "|---|---|---|---|---|---|---|---|---|---|---|---|"]
         for k in extra:
