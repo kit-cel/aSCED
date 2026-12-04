@@ -282,7 +282,9 @@ svg .mk:focus-visible{stroke-width:3px !important;stroke:var(--ink) !important}
   <p class="sub">5G code, plain H · same decoder as the first-prune width scan (acu · max_unsat · early stop), with the
     prune ranking replaced by a score computed from each candidate's BP state · offline replay of the first prune on dumped
     candidates (600k / 2M / 6M frames at 3.0 / 3.5 / 4.0 dB) and FER runs (38 tasks, 300–459 FE) · RESULTS/prune_scores,
-    lib feature/prune-scores @2b0c7a3 (defaults bit-identical to d691277)</p>
+    lib feature/prune-scores @2b0c7a3 (defaults bit-identical to d691277) · plus the quantum beam-search score of Ye,
+    Wecker and Delfosse as a named comparison (RESULTS/prune_qbeam, 12 FER tasks, 301–449 FE, lib
+    feature/prune-score-qbeam @b673d77)</p>
   @@PRUNESCORE@@
 </section>
 
@@ -348,15 +350,19 @@ svg .mk:focus-visible{stroke-width:3px !important;stroke:var(--ink) !important}
 </section>
 
 <section class="card" id="ccsds">
-  <header><h2>CCSDS points</h2> <span class="pill good">new · job 593562</span>
-    <span class="sub">plain H, MSA 0.75, tc1 · three beam configurations over SNR (RESULTS/beam_scan, lib 5bfd6e1):
-      (256,128) at 2.5–4.0 dB, (128,64) at 3.0–4.5 dB · plus the bw16 split-percentile points at one SNR per code
-      (RESULTS/split_pct, lib 55185f3)</span></header>
+  <header><h2>CCSDS points</h2> <span class="pill good">new · jobs 595302 + 595303 + 595343</span>
+    <span class="sub">plain H, MSA 0.75 · S1 prune score and early stop at W 64, W0 64–1024 with OSD references
+      (RESULTS/ccsds_S1, lib feature/prune-scores @2b0c7a3) · three tc1 beam configurations over SNR (RESULTS/beam_scan,
+      job 593562, lib 5bfd6e1): (256,128) at 2.5–4.0 dB, (128,64) at 3.0–4.5 dB · plus the bw16 split-percentile points
+      at one SNR per code (RESULTS/split_pct, lib 55185f3)</span></header>
+  @@CCSDS1@@
+  <h3>Earlier CCSDS scan (tc1, old score)</h3>
   <p class="verdict">@@CCSDSVERDICT@@</p>
   @@CCSDS@@
   <p class="smallprint">std = split_time + channel_llr with the min-|L| split; acu = after_chunk + unsat_checks with the
     max_unsat split; fpw = first_prune_width. Every beam point here has at least 300 frame errors. No ML reference
-    exists for (256,128), and the (128,64) ML curve (50 frame errors per point) ends at 3.5 dB. The two CCSDS smoke
+    exists for (256,128) (OSD-3 / OSD-4 there are far from ML); for (128,64) OSD-4 (RESULTS/ccsds_S1) is near ML, and the
+    older TikZ ML curve (50 frame errors per point) ends at 3.5 dB. The two CCSDS smoke
     points (q=0 and q=0.05 at 4.0 dB on (128,64)) are left out. Reference
     curves: EC = best of 4 explore-then-complete settings per SNR; SPA, aSCED31 and AED from RESULTS/fig_4_random_cw;
     aSCED-31 (128,64) constructed in RESULTS/ccsds128_asced31; BP32, AED-16 and ML from the user's TikZ figure

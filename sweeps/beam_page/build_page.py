@@ -1328,6 +1328,98 @@ def ccsds_pct_tables():
 PCT_SNR = {'CCSDS256': 3.5, 'CCSDS128': 4.0}
 
 
+def ccsds_s1_table(cd):
+    snrs = CS1_SNRS[cd]
+    out = ['<table class="lb"><thead><tr><th>Decoder (W 64, early stop esD5K5)</th>']
+    out.extend('<th>%.1f dB</th>' % s_ for s_ in snrs)
+    out.append('</tr></thead><tbody>')
+    rows = [(CSC[cd, c_], CS_LAB[c_], 'rows %s; %s' % ('–'.join('%04d' % CSP[cd, c_, s_]['row'] for s_ in (snrs[0], snrs[-1])),
+                                                         'S1 with the 5G weights' if CS_CFG[c_][0] == 'S1' else 'unsat_checks'),
+             'hl' if c_ == 'A' else '') for c_ in CS_CFG]
+    rows.append((SCAN[cd, 'acu64'], 'tc1 (first codeword), old score, W0 256', 'RESULTS/beam_scan (job 593562), = E without the early stop', ''))
+    rows += [(rid, curves[rid]['label'] if rid not in (CREF[cd, 'aSCED'], CREF[cd, 'EC']) else (
+        'aSCED-31 (constructed ensemble, ungated: weak reference)' if (cd == 'CCSDS128' and rid == CREF[cd, 'aSCED']) else
+        ('aSCED-31 (TCOM ensemble; FER ungated)' if rid == CREF[cd, 'aSCED'] else 'EC R8 + gate (best of 4 settings per SNR)')),
+        'reference', 'ref') for rid in CS_REFS[cd] if curves[rid]['kind'] != 'gated']
+    for cid, lab, sub, cls in rows:
+        out.append('<tr%s><td><span class="lbname">%s</span><div class="lbsub">%s</div></td>' % (
+            (' class="%s"' % cls) if cls else '', E(lab), E(sub)))
+        for s_ in snrs:
+            q = pt(cid, s_)
+            if q is None:
+                out.append('<td class="na">–</td>')
+                continue
+            rt = ''
+            if cid != CSC[cd, 'C'] and q['fe'] is not None:
+                r_ = R(cid, CSC[cd, 'C'], s_)
+                rt = '<div class="rt %s">%s±%s C</div>' % ('good' if r_['r'] + r_['s'] < 1 else ('bad' if r_['r'] - r_['s'] > 1 else ''),
+                                                          '×' + fsig(r_['r']), fsig(r_['s']))
+            fe = ('%d FE' % q['fe']) if q['fe'] is not None else 'FE n/a'
+            out.append('<td><div class="fer">%s</div>%s<div class="eff">eff %s · %s</div></td>' % (
+                fer_txt(q['fer']), rt, eff_txt(q['eff']), fe))
+        out.append('</tr>')
+    for g in (GATES if cd in GW else ()):
+        gid = GATED[cd, g]
+        out.append('<tr class="ref"><td><span class="lbname">%s</span><div class="lbsub">plain BP (NMS 0.75, 32 it) first; effort '
+                   'measured, FER ≈ ungated aSCED-31</div></td>' % E(curves[gid]['label']))
+        for s_ in snrs:
+            q = pt(gid, s_)
+            out.append('<td class="na">–</td>' if q is None else
+                       '<td><div class="fer">FER ≈ aSCED-31</div><div class="eff">eff %s · A eff×%s</div></td>' % (
+                           eff_txt(q['eff']), fsig(pt(CSC[cd, 'A'], s_)['eff'] / q['eff'])))
+        out.append('</tr>')
+    out.append('</tbody></table>')
+    return ''.join(out)
+
+
+def ccsds_s1_html():
+    pts_ = [
+        ('CCSDS(128,64): the 5G result carries over', 'S1 at W0 128 (A) is %s× the old score at W0 1024 (C) at 3.0 / 3.5 / '
+         '4.0 / 4.5 / 5.0 dB, at 1/8 of its peak (256 vs 2048 paths) and %s× its effort; S1 at W0 64 (B) is %s×. At the '
+         'same W0 128, S1 is %s× the old score (A/D). A is still %s× OSD-4 (near ML) at 3.0–4.5 dB.' % (
+             xl(CS_AC['CCSDS128']), xl([csr('CCSDS128', 'A', 'C', s_)['er'] for s_ in CS1_SNRS['CCSDS128']]),
+             xl(CS_BC['CCSDS128']), xl(CS_AD['CCSDS128']),
+             ' / '.join('%.0f' % R(CSC['CCSDS128', 'A'], CS_OSD['CCSDS128', 'OSD-4'], s_)['r'] for s_ in (3.0, 3.5, 4.0, 4.5)))),
+        ('CCSDS(256,128): only partly', 'S1 still helps at equal W0 (A/D = %s at 2.5 / 3.0 / 3.5 / 4.0 dB), but A stays %s× '
+         'the old W0 1024 (B: %s×), and the gap grows with SNR. So S1 reduces the first-prune width needed, but on this '
+         'code a gap remains at W0 128. The weights were fitted on 5G and not refitted; why it falls short is open '
+         '(conjectures: the weight 2 is off for this code; the min-sum Bethe term after 5 iterations is less '
+         'informative on a longer code with more cycles).' % (xl(CS_AD['CCSDS256']), xl(CS_AC['CCSDS256']), xl(CS_BC['CCSDS256']))),
+        ('Against aSCED-31 on (256,128)', 'A has %s× the FER of the TCOM aSCED-31 at %s× (8-iteration gate) and %s× '
+         '(BP-fail gate) its measured gated effort: it buys the FER with more effort except at 4.0 dB under the 8-iteration '
+         'gate. No ML reference exists for this code: OSD-3 is worse than A from 3.0 dB and OSD-4 (2.5 / 3.0 dB) has 1 '
+         'ML-certain frame error in 622.' % (
+             xl([R(CSC['CCSDS256', 'A'], CS_A31, s_)['r'] for s_ in CS1_SNRS['CCSDS256']]),
+             xl(gr(CSC['CCSDS256', 'A'], 'it8', CS1_SNRS['CCSDS256'], 'CCSDS256')),
+             xl(gr(CSC['CCSDS256', 'A'], 'bpfail', CS1_SNRS['CCSDS256'], 'CCSDS256'), '%.1f'))),
+        ('Errors are pruning errors; the early stop is neutral', 'the PRUNED share of the frame errors is %.2f–%.2f over all '
+         'configurations and SNRs. esD5K5 vs the first-codeword rule (E vs tc1, old W0 256): FER %s× on (128,64) and %s× on '
+         '(256,128), at %s× (128,64) and %s× (256,128) the tc1 effort. A paired replay on identical frames loses 0 frames and rescues 0–%d per '
+         'point (%d of the %d tc1 errors pooled over all replayed points, %.1f%%); the D ≤ 5 L_c accept fires on the first codeword in %.0f–%.0f%% of tree frames on '
+         '(128,64) but only %.0f–%.0f%% on (256,128).' % (
+             min(CS_PRUNED), max(CS_PRUNED), xl([x[0] for x in CS_ETC['CCSDS128']]), xl([x[0] for x in CS_ETC['CCSDS256']]),
+             xl([x[1] for x in CS_ETC['CCSDS128']]), xl([x[1] for x in CS_ETC['CCSDS256']]), CS_RESC[2], CS_RESC[0],
+             CS_RESC[1], 100 * CS_RESC[0] / CS_RESC[1],
+             100 * min(CS_R1['CCSDS128']), 100 * max(CS_R1['CCSDS128']), 100 * min(CS_R1['CCSDS256']), 100 * max(CS_R1['CCSDS256']))),
+    ]
+    h = ['<h3 id="ccsds-s1">S1 prune score and early stop on CCSDS <span class="sub">RESULTS/ccsds_S1, jobs 595302 (FER), '
+         '595303 (OSD), 595343 (early-stop replay)</span></h3>',
+         '<div class="resultbox"><h3>Results <span class="pill warn">holds on (128,64), partial on (256,128)</span></h3>'
+         '<ul class="plain">%s</ul></div>' % ''.join('<li><strong>%s</strong>: %s</li>' % (E(a), E(b)) for a, b in pts_),
+         '<p class="smallprint">Decoder = the best CCSDS beam row of the scan (acu · max_unsat · all VNs, MSA 0.75 flooding, '
+         'plain H, no puncturing), W 64, early stop D/L_c ≤ 5 within K = 5 (L_c = 4R·Eb/N0, R = 1/2). A / B use S1 with the '
+         '5G weights (not refitted); C / D / E prune by unsat_checks. Lib feature/prune-scores @2b0c7a3 (.venv-psc); with '
+         'tc1 options bit-identical to the beam_scan rows. Effort excludes the S1 feature cost. References: aSCED-31 for '
+         '(128,64) is a constructed ensemble measured without a BP first stage (weak reference); OSD-4 is near ML for '
+         '(128,64); for (256,128) OSD-3 / OSD-4 are far from ML (dashed), and the gated aSCED-31 efforts are in the '
+         'effort panel only.</p>',
+         fig_div('ccsds_s1')]
+    for cd in CS1_SNRS:
+        h.append('<details%s><summary>Table: %s, FER, FER / C (old W0 1024) ± 1σ, effort, frame errors</summary>'
+                 '<div class="tablewrap">%s</div></details>' % (' open' if cd == 'CCSDS256' else '', E(CODE_LABEL[cd]), ccsds_s1_table(cd)))
+    return ''.join(h)
+
+
 def ccsds_html():
     out = [ccsds_scan_tables(cd) for cd in CCODES]
     rep = ' and '.join('%s at %.1f dB %s' % (CODE_LABEL[cd], PCT_SNR[cd], rs(SCAN[cd, 'std16'], PCTC[cd, 0.0], PCT_SNR[cd]))
@@ -2314,6 +2406,57 @@ for lab, bw, w0 in PS_CFG:
 S1H, S2H, S1_64, GA64, G1_64 = PSC['S1', 64, 128], PSC['S2', 64, 64], PSC['S1', 64, 64], PSC['GA', 64, 64], PSC['G1', 64, 64]
 OLD, OLD64, OLD256 = FPWC[64, 1024], FPWC[64, 64], FPWC[64, 256]
 
+# ---- quantum beam-search path score as prune score: RESULTS/prune_qbeam (jobs 595275 bit identity, 595277 dumps,
+# 595282 / 595344 offline, 595285 FER; lib feature/prune-score-qbeam @b673d77, .venv-qb). Score of Y. Ye, D. Wecker,
+# N. Delfosse, arXiv:2512.07057 Alg. 3: sum over unclamped VNs of |sum_t posterior LLR(t)| / iterations, higher = keep.
+QB_J = _rj(os.path.join(RES, 'prune_qbeam', 'prune_qbeam.json'))
+QBP = {}   # (fpw, snr) -> qbeam point, cross-checked against its result.json
+for p in QB_J['fer']:
+    if p['label'] == 'unsat_checks':   # copies of the FPW rows
+        q = FPWP[p['bw'], p['fpw'], 'esD5K5', p['snr']]
+        assert (q['errors'], q['trials']) == (p['errors'], p['trials']), p['source']
+        continue
+    if p['label'] == 'S1':   # copies of the prune_scores rows
+        q = PSP['S1', p['bw'], p['fpw'], p['snr']]
+        assert (q['errors'], q['trials']) == (p['errors'], p['trials']), p['source']
+        continue
+    assert p['label'] == 'qbeam', p['label']
+    r = _rj(os.path.join(WT, p['source'], 'result.json'))
+    assert (r['errors'], r['trials'], r['prune_score'], r['prune_stages'], r['prune_genie']) == (
+        p['errors'], p['trials'], 'qbeam', 'all', '0'), p['source']
+    assert _close(r['fer'], p['fer']) and _close(r['average_beam_search_effort'], p['effort']), p['source']
+    assert (int(r['beam_width']), int(r['first_prune_width']), r['pcm']) == (64, p['fpw'], 'H'), p['source']
+    assert (r['prune_timing'], r['score_policy'], r['split_policy'], r['mask']) == ('after_chunk', 'unsat_checks', 'max_unsat', 'all'), p['source']
+    assert p['errors'] >= 300 and p['peak_active_max'] == 2 * p['fpw'], p['source']
+    QBP[p['fpw'], p['snr']] = dict(p, src=p['source'])
+QB_W0 = (64, 128, 1024)
+assert sorted(QBP) == sorted((w, s_) for w in QB_W0 for s_ in S4)
+QB_DESC = ('quantum beam-search path score (Ye, Wecker, Delfosse, arXiv:2512.07057, Alg. 3): Σ over unclamped VNs of '
+           '|Σ_t posterior LLR after iteration t of the chunk| / iterations run, higher = keep, at every prune')
+QBC = {}
+for w0 in QB_W0:
+    pts = []
+    for s_ in S4:
+        p = QBP[w0, s_]
+        oc = p['oracle_outcomes']
+        pts.append(dict(x=s_, fer=p['fer'], fe=p['errors'], n=p['trials'], eff=p['effort'], lat=p['latency'], src=p['src'],
+                        info='row %04d · job 595285 · peak %d parallel paths (on %.1e of frames) · P(correct path pruned) first '
+                             '%.2e / later %.2e · oracle over the %d FE: ML_ERROR %d, PRUNED %d, SURVIVED_NOT_FOUND %d' % (
+                                 p['row'], p['peak_active_max'], p['frac_trials_pruned'], p['p_elim_first'], p['p_elim_later'],
+                                 p['errors'], oc['ML_ERROR'], oc['PRUNED'], oc['SURVIVED_NOT_FOUND'])))
+    QBC[w0] = fig_curve(
+        'qb:bw64:fpw%d' % w0, 'quantum beam-search score (qbeam), W 64, W0 %d' % w0,
+        'plain H · acu · max_unsat · all VNs · W 64 · W0 %d (peak %d paths) · early stop D/L_c ≤ 5 within K = 5 · %s · '
+        'RESULTS/prune_qbeam, job 595285, lib feature/prune-score-qbeam @b673d77' % (w0, 2 * w0, QB_DESC),
+        'H', 'prune_qbeam', pts, cg=_cg_h)
+QBO = _rj(os.path.join(RES, 'prune_qbeam', 'offline_new.json'))
+for dn_ in ('dump_fpw1024_snr3', 'dump_fpw1024_snr3.5', 'dump_bw64_fpw64_all_snr3'):   # same frames as prune_scores
+    for a_, b_ in (('unsat_checks', 'unsat_checks'), ('S1', 'bethe_msg+2pm_ch')):
+        for c_, v_ in QBO[dn_]['scores'][a_].items():
+            assert v_['lost'] == OFFJ['dumps'][dn_]['scores'][b_][c_]['lost'], (dn_, a_, c_)
+assert QBO['dump_fpw1024_snr4']['meta']['frames'] == 12000000
+assert all(QBO[d_]['scores']['sum_abs'] == QBO[d_]['scores']['mean_abs'] for d_ in QBO)   # same #unclamped within a prune
+
 
 def rv(v, b, s):
     return R(v, b, s)['r']
@@ -2372,6 +2515,10 @@ for t_, w in ((1e-4, '0.22'), (1e-5, '0.25')):
     hcheck('S1 W0 128 gap to OSD-4 at FER %.0e' % t_, '%.2f' % -gain_db(S1H, OSDC, t_), w)
 for s, w in zip(S4, ('3.74e-03', '4.67e-04', '4.33e-05', '2.99e-06')):
     hcheck('aSCED-48 pooled FER %.1f dB' % s, '%.2e' % pt(ASCED, s)['fer'], w)
+QB_VS_OLD = [rv(QBC[w], FPWC[64, w], s_) for w in QB_W0 for s_ in S4]
+QB_VS_S1 = [rv(QBC[w], PSC['S1', 64, w], s_) for w in (64, 128) for s_ in S4]
+hcheck('qbeam / unsat_checks, W0 64-1024 (range)', '%.2f–%.2f' % (min(QB_VS_OLD), max(QB_VS_OLD)), '0.94–1.09 (−6…+9 %)')
+hcheck('qbeam / S1, W0 64-128 (range)', '%.2f–%.2f' % (min(QB_VS_S1), max(QB_VS_S1)), '1.50–1.80')
 
 # ---- EC initial-BP gate: RESULTS/ec_gate (job 594152, lib feature/ec-initial-gate-or @04f3137) vs best EC (ec_split 0007-0009)
 EG_SNRS = EC_SNRS
@@ -2578,19 +2725,23 @@ xyspec('fpw_scan', _fpw_tabs, 'first-prune width W0 (log)', (16, 32, 64, 128, 25
 PSX_SER = (('old', 'old score (unsat_checks)', '--s1', 'triangle', '', 1.9),
            ('S1', 'S1', '--s2', 'star', '', 2.4), ('S2', 'S2', '--s6', 'diamond', '', 2),
            ('S1F', 'S1, first prune only', '--s8', 'square', '6 4', 1.6), ('G1', 'genie, first prune only', '--s4', 'circle', '6 4', 1.6),
-           ('GA', 'genie at every prune (bound)', '--s3', 'circle', '2 3', 2))
+           ('GA', 'genie at every prune (bound)', '--s3', 'circle', '2 3', 2),
+           ('QB', 'quantum beam-search score (qbeam)', '--s5', 'diamond', '8 3 2 3', 1.6))
 _ps_tabs = []
 for s in S4:
     fer_s, pe_s = [], []
     for key, lab, col, shp, dash, wd in PSX_SER:
         if key == 'old':
             pl = [FPWP[64, w, 'esD5K5', s] for w in FPW_W0[64]]
+        elif key == 'QB':
+            pl = [QBP[w, s] for w in QB_W0]
         else:
             pl = [PSP[key, 64, w, s] for w in (64, 128) if (key, 64, w, s) in PSP]
         if not pl:
             continue
         fer_s.append(dict(id=key, label=lab, color=col, shape=shp, dash=dash, width=wd,
-                          pts=[[p['fpw'], p['fer'], fpw_pt_tip(p, '' if key == 'old' else 'prune score: %s' % PS_DESC[key])] for p in pl]))
+                          pts=[[p['fpw'], p['fer'], fpw_pt_tip(p, '' if key == 'old' else 'prune score: %s' % (
+                              QB_DESC if key == 'QB' else PS_DESC[key]))] for p in pl]))
         pe_s.append(dict(id=key, label=lab, color=col, shape=shp, dash=dash, width=wd,
                          pts=[[p['fpw'], p['p_elim'], fpw_pt_tip(p)] for p in pl if p['p_elim'] > 0]))
     for rid, lab, dash in ((OSDC, 'OSD-4 (≈ ML)', ''), (ASCED, 'aSCED-48', '8 3 2 3')):
@@ -2600,6 +2751,129 @@ for s in S4:
         dict(title='FER vs first-prune width W0, W 64, by prune score', ylabel='FER', series=fer_s),
         dict(title='P(correct path eliminated) vs W0 (genie: 0, not drawn)', ylabel='P(correct path pruned)', series=pe_s)]))
 xyspec('ps_fpw', _ps_tabs, 'first-prune width W0 (log)', (64, 128, 256, 512, 1024), 'Eb/N0')
+
+
+# ---- S1 + early stop on CCSDS: RESULTS/ccsds_S1 (jobs 595302 FER, 595303 OSD, 595343 early-stop replay; lib
+# feature/prune-scores @2b0c7a3, .venv-psc). S1 weights fixed from 5G. A = S1 W0 128, B = S1 W0 64, C = old W0 1024,
+# D = old W0 128, E = old W0 256 (= the beam_scan tc1 row + esD5K5); all W 64, esD5K5.
+CS_J = _rj(os.path.join(RES, 'ccsds_S1', 'summary.json'))
+CS_CFG = {'A': ('S1', 128), 'B': ('S1', 64), 'C': ('old', 1024), 'D': ('old', 128), 'E': ('old', 256)}
+CS_LAB = {'A': 'A: S1, W0 128 (peak 256)', 'B': 'B: S1, W0 64 (peak 128)', 'C': 'C: old score, W0 1024 (peak 2048)',
+          'D': 'D: old score, W0 128 (peak 256)', 'E': 'E: old score, W0 256 (peak 512)'}
+CS1_SNRS = {'CCSDS128': (3.0, 3.5, 4.0, 4.5, 5.0), 'CCSDS256': (2.5, 3.0, 3.5, 4.0)}
+CSP = {}
+for f_ in sorted(glob.glob(os.path.join(RES, 'ccsds_S1', '0*_CCSDS*', 'result.json'))):
+    r = _rj(f_)
+    sdir = os.path.relpath(os.path.dirname(f_), WT)
+    cd_, cfg_ = r['tag'].split('_')[0], r['tag'].split('_')[1]
+    sc_, w0_ = CS_CFG[cfg_]
+    assert (r['pcm'], int(r['beam_width']), int(r['first_prune_width'])) == (cd_, 64, w0_), sdir
+    assert (r['prune_timing'], r['score_policy'], r['split_policy'], r['mask']) == ('after_chunk', 'unsat_checks', 'max_unsat', 'all'), sdir
+    assert (r['prune_score'], r['prune_weights']) == (('linear', 'bethe_msg:1;pm_ch:2') if sc_ == 'S1' else ('', '')), sdir
+    so = r['stop_options']
+    assert (so['target_converged'], so['stop_extra_rounds']) == (64, 5) and abs(so['accept_max_discrepancy'] - 5 * 2 * 10 ** (r['snr'] / 10)) < 1e-4, sdir
+    sm = CS_J['beam']['%s|%s|%.1f' % (cd_, cfg_, r['snr'])]
+    assert (sm['fe'], sm['trials']) == (r['errors'], r['trials']) and _close(sm['fer'], r['fer']), sdir
+    assert _close(sm['effort'], r['average_beam_search_effort']) and r['errors'] >= 300, sdir
+    CSP[cd_, cfg_, round(r['snr'], 1)] = dict(sm, src=sdir, row=int(os.path.basename(sdir)[:4]))
+assert sorted(CSP) == sorted((cd_, c_, s_) for cd_, ss_ in CS1_SNRS.items() for c_ in CS_CFG for s_ in ss_)
+CSC = {}
+for cd_, ss_ in CS1_SNRS.items():
+    _cg_c = curves[SCAN[cd_, 'acu64']]['cg']
+    for c_, (sc_, w0_) in CS_CFG.items():
+        pts = [dict(x=s_, fer=CSP[cd_, c_, s_]['fer'], fe=CSP[cd_, c_, s_]['fe'], n=CSP[cd_, c_, s_]['trials'],
+                    eff=CSP[cd_, c_, s_]['effort'], lat=CSP[cd_, c_, s_]['latency'], src=CSP[cd_, c_, s_]['src'],
+                    info='row %04d · job 595302 · peak %d paths (%.1f on average) · %.1e of frames reach the first prune · '
+                         'PRUNED share of the FE %.2f' % (CSP[cd_, c_, s_]['row'], CSP[cd_, c_, s_]['peak_max'],
+                                                          CSP[cd_, c_, s_]['peak_avg'], CSP[cd_, c_, s_]['first_prune'],
+                                                          CSP[cd_, c_, s_]['pruned_share'])) for s_ in ss_]
+        CSC[cd_, c_] = fig_curve(
+            'cs1:%s:%s' % (cd_, c_), '%s, %s' % (CS_LAB[c_].split(' (')[0], CODE_LABEL[cd_]),
+            '%s · plain H · acu · max_unsat · all VNs · W 64 · W0 %d (peak %d) · early stop D/L_c ≤ 5 within K = 5 · %s · '
+            'RESULTS/ccsds_S1, job 595302, lib feature/prune-scores @2b0c7a3' % (
+                CODE_LABEL[cd_], w0_, 2 * w0_, 'prune score S1 = bethe_msg + 2·pm_ch with the 5G weights (not refitted)'
+                if sc_ == 'S1' else 'pruned by unsat_checks (old score)'), 'H', 'ccsds_S1', pts, cg=_cg_c, code=cd_)
+# OSD references (sweeps/osd/osd.cpp genie mode; n = 256 needs the OSD_W=4 build); pooled parts from summary.json
+CS_OSD = {}
+for cd_, lab_ in (('CCSDS128', 'OSD-4'), ('CCSDS256', 'OSD-3'), ('CCSDS256', 'OSD-4')):
+    pts = []
+    for k_, v_ in sorted(CS_J['osd'].items()):
+        c0, l0, s0 = k_.split('|')
+        if (c0, l0) != (cd_, lab_):
+            continue
+        assert v_['complete'] and v_['fe'] >= 300 and _close(v_['fer'], v_['fe'] / v_['trials']), k_
+        pts.append(dict(x=float(s0), fer=v_['fer'], fe=v_['fe'], n=v_['trials'], eff=None, lat=None,
+                        src='RESULTS/ccsds_S1/osd/%s_%s' % (cd_.lower(), lab_.lower().replace('-', '')),
+                        info='ML-certain FE (OSD output more likely than the sent codeword): %d of %d · %d part(s) pooled' % (
+                            v_['ml'], v_['fe'], v_['parts'])))
+    near_ml = cd_ == 'CCSDS128'
+    CS_OSD[cd_, lab_] = fig_curve(
+        'ref:%s_%s' % (lab_.lower().replace('-', ''), cd_.lower()), '%s %s' % (lab_, '(≈ ML)' if near_ml else '(not ML)'),
+        'Exact OSD order %s on %s, all-zero codeword (sweeps/osd/osd.cpp genie mode%s; jobs 595303). %s' % (
+            lab_[-1], CODE_LABEL[cd_], ', built with -DOSD_W=4 for n = 256' if not near_ml else '',
+            'Near ML: 64–84% of its FE are ML-certain.' if near_ml else
+            'Far from ML on this code (almost no ML-certain FE): an upper bound on the ML FER, not an ML reference.'),
+        'H', 'ccsds_S1', pts, beam=False, code=cd_)
+    REF_STYLES[CS_OSD[cd_, lab_]] = dict(color='--c-ref', dash='' if near_ml else '3 3', width=1.3)
+assert [round(q['x'], 1) for q in curves[CS_OSD['CCSDS128', 'OSD-4']]['pts']] == [3.0, 3.5, 4.0, 4.5]
+for c_, ml_ in ((('CCSDS256', 'OSD-3'), 0), (('CCSDS256', 'OSD-4'), 1)):
+    assert sum(CS_J['osd'][k]['ml'] for k in CS_J['osd'] if k.startswith('%s|%s|' % c_)) == ml_, c_
+# aSCED-31 (TCOM ensemble) on CCSDS(256,128) as used by RESULTS/ccsds_S1: hungry-benz-b765c0 RESULTS/soft_asced_ccsds/asced31_b0
+# (Simulation_Env, ungated; same frames-per-SNR protocol as the gated runs). It has a 4.0 dB point, unlike the older
+# fig_4_random_cw curve of the scan section (which agrees within 0.1-9 %%).
+A31_DIR = os.path.join(GATED_ROOT, 'RESULTS', 'soft_asced_ccsds', 'asced31_b0')
+_a31 = []
+for s_ in CS1_SNRS['CCSDS256']:
+    st_j = _rj(os.path.join(A31_DIR, 'snr%.1f' % s_, 'stats.json'))
+    fe_, n_ = list(st_j['frame_errors'].values())[0], list(st_j['trials'].values())[0]
+    sm = CS_J['asced31']['CCSDS256|%.1f' % s_]
+    assert fe_ == sm['fe'] and _close(fe_ / n_, sm['fer'], 1e-9) and fe_ >= 300, s_
+    _a31.append(dict(x=s_, fer=fe_ / n_, fe=fe_, n=n_, eff=sm['effort'], lat=None,
+                     src='hungry-benz-b765c0/RESULTS/soft_asced_ccsds/asced31_b0/snr%.1f' % s_,
+                     info='ungated (ensemble on every frame); gated efforts: BP-fail gate %.1f, 8-iteration gate %.1f' % (
+                         sm['gated_bpfail'], sm['gated8'])))
+CS_A31 = fig_curve('ref:asced31tcom_ccsds256', 'aSCED-31 (TCOM ensemble, ungated FER)',
+                   'aSCED-31 on CCSDS(256,128), TCOM ensemble, no BP first stage (Simulation_Env); the FER reference of '
+                   'RESULTS/ccsds_S1 (summary.json -> asced31).', 'H', 'ccsds_S1', _a31, beam=False, code='CCSDS256')
+REF_STYLES[CS_A31] = dict(color='--c-ref', dash='8 3 2 3', width=1.3)
+for s_ in (2.5, 3.0, 3.5):
+    _o = pt(CREF['CCSDS256', 'aSCED'], s_)['fer'] / pt(CS_A31, s_)['fer']
+    assert abs(_o - 1) < 0.1, (s_, _o)
+CS_REFS = {'CCSDS128': [CREF['CCSDS128', 'aSCED'], CREF['CCSDS128', 'EC'], CS_OSD['CCSDS128', 'OSD-4']],
+           'CCSDS256': [CS_A31, CREF['CCSDS256', 'EC'], CS_OSD['CCSDS256', 'OSD-3'], CS_OSD['CCSDS256', 'OSD-4'],
+                        GATED['CCSDS256', 'bpfail'], GATED['CCSDS256', 'it8']]}
+CS1_STYLE = {'A': st_('--s2', 'star', width=2.6), 'B': st_('--s7', 'square'), 'C': st_('--s1', 'triangle'),
+             'D': st_('--s1', 'circle', dash='6 4'), 'E': st_('--s4', 'diamond', dash='2 3')}
+figspec('ccsds_s1', [dict(label=CODE_LABEL[cd_], curves=[fc(CSC[cd_, c_], dict(CS1_STYLE[c_], label=CS_LAB[c_])) for c_ in CS_CFG],
+                          refs=CS_REFS[cd_], effOnly=[GATED[cd_, g] for g in GATES if cd_ in GW],
+                          xr=[CS1_SNRS[cd_][0], CS1_SNRS[cd_][-1]]) for cd_ in CS1_SNRS], tab_label='Code')
+
+
+def csr(cd_, a_, b_, s_):
+    return R(CSC[cd_, a_], CSC[cd_, b_], s_)
+
+
+CS_AC = {cd_: [csr(cd_, 'A', 'C', s_)['r'] for s_ in CS1_SNRS[cd_]] for cd_ in CS1_SNRS}
+CS_AD = {cd_: [csr(cd_, 'A', 'D', s_)['r'] for s_ in CS1_SNRS[cd_]] for cd_ in CS1_SNRS}
+CS_BC = {cd_: [csr(cd_, 'B', 'C', s_)['r'] for s_ in CS1_SNRS[cd_]] for cd_ in CS1_SNRS}
+assert max(CS_AC['CCSDS128']) < 1 and min(CS_AC['CCSDS256']) > 1.3 and max(CS_AD['CCSDS256']) < 1
+for s_, w in zip(CS1_SNRS['CCSDS256'], ('1.34', '1.35', '1.56', '1.79')):
+    hcheck('CCSDS256 A/C %.1f dB' % s_, '%.2f' % csr('CCSDS256', 'A', 'C', s_)['r'], w)
+for s_, w in zip(CS1_SNRS['CCSDS128'], ('0.88', '0.78', '0.84', '0.86', '0.92')):
+    hcheck('CCSDS128 A/C %.1f dB' % s_, '%.2f' % csr('CCSDS128', 'A', 'C', s_)['r'], w)
+CS_ES = CS_J['earlystop']
+CS_TC1 = {cd_: [s_ for s_ in CS1_SNRS[cd_] if '%s|%.1f' % (cd_, s_) in CS_J['tc1']] for cd_ in CS1_SNRS}
+for cd_ in CS1_SNRS:   # the tc1 rows of summary.json are the beam_scan acu64 points already on the page
+    for s_ in CS_TC1[cd_]:
+        t_ = CS_J['tc1']['%s|%.1f' % (cd_, s_)]
+        assert t_['fe'] == pt(SCAN[cd_, 'acu64'], s_)['fe'] and _close(t_['fer'], pt(SCAN[cd_, 'acu64'], s_)['fer']), (cd_, s_)
+CS_ETC = {cd_: [(R(CSC[cd_, 'E'], SCAN[cd_, 'acu64'], s_)['r'], R(CSC[cd_, 'E'], SCAN[cd_, 'acu64'], s_)['er'])
+                for s_ in CS_TC1[cd_]] for cd_ in CS1_SNRS}
+CS_PRUNED = [CSP[k]['pruned_share'] for k in CSP]
+CS_R1 = {cd_: [v_['frac_stop_at_r1'] for k_, v_ in CS_ES.items() if k_.startswith(cd_)] for cd_ in CS1_SNRS}
+assert all(v_['lost'] == 0 for v_ in CS_ES.values())
+CS_RESC = (sum(v_['rescued'] for v_ in CS_ES.values()), sum(v_['fe_tc1'] for v_ in CS_ES.values()),
+           max(v_['rescued'] for v_ in CS_ES.values()))
 
 
 def xy_div(fid):
@@ -2713,6 +2987,11 @@ OFF_AUC = (('dump_fpw1024_snr3', 3.0), ('dump_fpw1024_snr3.5', 3.5), ('dump_fpw1
 OFF_LATER = 'dump_bw64_fpw64_all_snr3'
 
 
+QB_OFF_ROWS = (('qbeam', 'quantum beam-search score (qbeam)', 'Ye–Wecker–Delfosse Alg. 3: iteration-averaged Σ|LLR| over '
+                                                               'unclamped VNs; RESULTS/prune_qbeam'),
+               ('mean_abs', 'mean |LLR| (last iteration)', 'same without the iteration average; offline only'))
+
+
 def off_lost(sc, dump, col):
     return OFF[dump]['scores'][sc][col]['lost']
 
@@ -2739,17 +3018,29 @@ def offline_table():
                                                   OFF[d]['scores'][sc]['F64_bw64']['auc']) for d, _ in OFF_AUC)))
     out.append('<tr><td class="wrap">genie<div class="lbsub">keeps every consistent candidate (by definition)</div></td>%s'
                '<td>0 | 0</td>%s</tr>' % ('<td>0</td>' * len(OFF_COLS), '<td>1</td>' * len(OFF_AUC)))
+    for sc, lab, desc in QB_OFF_ROWS:   # RESULTS/prune_qbeam/offline_new.json (same frames at 3.0 / 3.5 dB; 12M frames at 4.0 dB)
+        lat = QBO[OFF_LATER]['scores'][sc]
+        out.append('<tr><td class="wrap">%s<div class="lbsub">%s</div></td>%s<td>%.0f | %.0f</td>%s</tr>' % (
+            E(lab), E(desc), ''.join('<td>%.0f</td>' % QBO[d]['scores'][sc][c]['lost'] for d, c, _ in OFF_COLS),
+            lat['first']['lost'], lat['later']['lost'],
+            ''.join('<td>%.3f%s</td>' % (QBO[d]['scores'][sc]['F64_bw64']['auc'], '*' if d == 'dump_fpw1024_snr4' else '')
+                    for d, _ in OFF_AUC)))
     out.append('</tbody></table>')
     return ''.join(out)
 
 
 PS_TABLE_ROWS = (('fig', OLD64, 'old score, W0 64', 128), ('fig', OLD256, 'old score, W0 256', 512),
                  ('fig', OLD, 'old score, W0 1024 (old headline)', 2048),
+                 ('fig', FPWC[64, 128], 'old score, W0 128', 256),
                  ('ps', ('S1', 64, 64), None, 128), ('ps', ('S1', 64, 128), None, 256), ('ps', ('S2', 64, 64), None, 128),
                  ('ps', ('S1F', 64, 64), None, 128), ('ps', ('G1', 64, 64), None, 128), ('ps', ('G1', 64, 128), None, 256),
                  ('ps', ('GA', 64, 64), None, 128), ('fig', FPWC[16, 16], 'old score, W 16, W0 16', 32),
                  ('ps', ('S1', 16, 16), None, 32), ('ps', ('S3', 16, 16), None, 32), ('fig', FPWC[16, 64], 'old score, W 16, W0 64', 128),
-                 ('ps', ('S1', 16, 64), None, 128), ('fig', OSDC, 'OSD-4 (≈ ML)', None))
+                 ('ps', ('S1', 16, 64), None, 128),
+                 ('fig', QBC[64], 'qbeam (quantum beam-search score), W0 64', 128),
+                 ('fig', QBC[128], 'qbeam (quantum beam-search score), W0 128', 256),
+                 ('fig', QBC[1024], 'qbeam (quantum beam-search score), W0 1024', 2048),
+                 ('fig', OSDC, 'OSD-4 (≈ ML)', None))
 
 
 def ps_table():
@@ -2817,6 +3108,21 @@ PS_POINTS = [
      'reaches %s at 3.0 / 3.5 dB, about the genie-first-prune level (%s).' % (
          _auc('pm_tot'), _auc('channel_llr'), ferl(PSC['S1F', 64, 64], (3.0, 3.5)), ferl(G1_64, (3.0, 3.5)))),
 ]
+_qbo = lambda sc, d='dump_fpw1024_snr3': QBO[d]['scores'][sc]['F64_bw64']
+_qb_auc = [_qbo('qbeam', d)['auc'] for d, _ in OFF_AUC]
+_un_auc = [_qbo('unsat_checks', d)['auc'] for d, _ in OFF_AUC]
+_s1_auc = [_qbo('S1', d)['auc'] for d, _ in OFF_AUC]
+PS_POINTS.append((
+    'Quantum beam-search score: no better than unsat_checks', 'the path score of the quantum-LDPC beam-search decoder '
+    '(Ye, Wecker, Delfosse, arXiv:2512.07057, Alg. 3) used as our prune score: offline it loses %.0f of %d events at W0 64, '
+    '3.0 dB (unsat_checks %.0f, S1 %.0f), AUC %s at 3.0 / 3.5 / 4.0 dB (unsat_checks %s, S1 %s). In the decoder its FER is '
+    '%.2f–%.2f× that of unsat_checks at W0 64 / 128 / 1024 and %.2f–%.2f× S1 at W0 64 / 128. It measures BP confidence '
+    '(how polarized the unclamped posteriors are), not the probability of the branch; averaging over the chunk\'s '
+    'iterations is slightly worse than the last iteration alone (%.0f vs %.0f losses).' % (
+        _qbo('qbeam')['lost'], _qbo('unsat_checks')['events'], _qbo('unsat_checks')['lost'], _qbo('S1')['lost'],
+        xl(_qb_auc, '%.3f'), xl(_un_auc, '%.3f'), xl(_s1_auc, '%.3f'), min(QB_VS_OLD), max(QB_VS_OLD),
+        min(QB_VS_S1), max(QB_VS_S1), _qbo('qbeam')['lost'], _qbo('mean_abs')['lost'])))
+assert max(QB_VS_OLD) < 1.1 and min(QB_VS_OLD) > 0.9 and min(QB_VS_S1) > 1.4
 assert max(_ga_s2) < 1 and min(_s1_same) > 1.5
 
 
@@ -2839,12 +3145,18 @@ def ps_html():
              '<dt>Genie</dt><dd><code>prune_genie</code>: keep every candidate consistent with the sent codeword first '
              '(G1 at the first prune only, GA at every prune); a bound, not a decoder.</dd>'
              '<dt>Old score</dt><dd><code>unsat_checks</code> (#unsatisfied checks, ties by channel discrepancy), as in '
-             'every earlier beam run.</dd></dl>' % PS_RATIO2)
+             'every earlier beam run.</dd>'
+             '<dt>qbeam</dt><dd>path score of the quantum-LDPC beam-search decoder of Y. Ye, D. Wecker, N. Delfosse '
+             '(arXiv:2512.07057, Alg. 3): Σ over unclamped VNs of |Σ_t posterior LLR after iteration t of the chunk| / '
+             'iterations run, higher = keep, at every prune (<code>prune_score=qbeam</code>, lib '
+             'feature/prune-score-qbeam @b673d77, bit-identical to 2b0c7a3/8c49aa0 otherwise). Only the score is '
+             'transplanted (our split rule and output selection stay). mean |LLR| = the same at the last iteration only '
+             '(offline).</dd></dl>' % PS_RATIO2)
     h.append('<p class="note"><strong>Scoring cost is not in the effort.</strong> The S1 / S2 features (Bethe terms over all '
              'edges) cost about one BP-iteration equivalent per candidate per prune; the effort numbers on this page count BP '
              'iterations only (wall time about +20%% at 3.0 dB in a W 16 W0 64 quick check, not a controlled timing). The '
              'weight 2 and the S2 / S3 weights were fitted on dumps of this code at 3.0–4.0 dB; the FER runs use fresh frames. '
-             'No CCSDS test.</p>')
+             'On CCSDS the same weights were tested without refitting: see <a href="#ccsds-s1">the CCSDS section</a>.</p>')
     h.append('<h3>Offline: correct path lost at the first prune (3.0 dB)</h3>'
              '<p class="smallprint">Exact offline replay: with W0 1024 nothing is pruned before the first prune, so one '
              'unpruned run (600k frames at 3.0 dB) holds the first-prune candidate set of every W0 ≤ 1024. Event = the frame '
@@ -2852,11 +3164,14 @@ def ps_html():
              'in which the correct path is not among the W kept candidates (learned scores 2-fold cross-fitted by frame). '
              '<em>first | later</em>: a real W 64 W0 64 run at 3.0 dB (300k frames) dumping every prune. AUC = within-prune '
              'AUC at W0 64 → W 64. Lower loss and higher AUC are better. Source: '
-             '<code>RESULTS/prune_scores/offline_pooled.json</code> (tables.md).</p>')
+             '<code>RESULTS/prune_scores/offline_pooled.json</code> (tables.md); the last two rows from '
+             '<code>RESULTS/prune_qbeam/offline_new.json</code> (same frames at 3.0 / 3.5 dB, whose unsat_checks and S1 '
+             'counts reproduce the rows above exactly; * = 4.0 dB on a new 12M-frame dump instead of 6M).</p>')
     h.append('<div class="tablewrap">%s</div>' % offline_table())
     h.append('<h3>FER vs first-prune width, by score</h3><p class="smallprint">W 64. Buttons: Eb/N0. The old score needs W0 '
              '1024 to reach what S1 gets at W0 128 and S2 at W0 64; the genie bound at W0 64 sits at or below the old W0 '
-             '1024. Horizontal lines: OSD-4 (solid) and aSCED-48 (dash-dot) at the same Eb/N0.</p>')
+             '1024; the quantum beam-search score (qbeam) lies on the old-score curve. Horizontal lines: OSD-4 (solid) and '
+             'aSCED-48 (dash-dot) at the same Eb/N0.</p>')
     h.append(xy_div('ps_fpw'))
     h.append('<h3>Waterfall with the genie bound</h3><p class="smallprint">Dotted circles: genie at every prune (W0 64), a '
              'bound. References: aSCED-48 (no BP first stage), aSCED-48 behind a plain-BP first stage (BP-fail and 8-it gate, '
@@ -2867,7 +3182,7 @@ def ps_html():
              'effort in BP iterations per frame (scoring cost not included), frame errors. Peak = maximum number of paths '
              'running one chunk (= 2·W0, reached only on frames that reach the first prune). Rows from '
              '<code>RESULTS/prune_scores/prune_scores.json</code> (cross-checked against every <code>result.json</code>), old '
-             'score from <code>RESULTS/beam_fpw</code>.</p></details>' % ps_table())
+             'score from <code>RESULTS/beam_fpw</code>, qbeam from <code>RESULTS/prune_qbeam</code> (job 595285).</p></details>' % ps_table())
     return ''.join(h)
 
 
@@ -2964,9 +3279,22 @@ CAVEATS = [
     ('Gated aSCED-48', 'FER not measured to 200 frame errors (each run stops after 5024 gated frames); "gated FER ≈ ungated" '
      'is an assumption, weakest at 4.5 dB.'),
     ('EC gate at 4.5 dB', 'unresolved at 300 frame errors (0.75 predicted vs ~0.86–1.0× measured, masked by ML-error noise).'),
+    ('CCSDS references', 'the only aSCED-31 for CCSDS(128,64) is a constructed ensemble measured without a BP first stage '
+     '(no gated effort), so "far below aSCED-31" on that code is a weak statement; OSD-4 (near ML) is the meaningful '
+     'reference there. CCSDS(256,128) has no ML reference: OSD-3 / OSD-4 have almost no ML-certain frame errors, so their '
+     'FER is only an upper bound on the ML FER and no gap-to-ML can be stated. The CCSDS(256,128) aSCED-31 FER of the S1 '
+     'subsection (hungry-benz soft_asced_ccsds, with a 4.0 dB point) and the older fig_4_random_cw curve of the scan agree '
+     'at 2.5 / 3.0 dB and differ by %.0f%% at 3.5 dB.' % (100 * abs(pt(CS_A31, 3.5)['fer'] / pt(CREF['CCSDS256', 'aSCED'], 3.5)['fer'] - 1))),
+    ('S1 on CCSDS', 'the S1 weight was fitted on 5G dumps and not refitted; on CCSDS(256,128) S1 at W0 128 stays above the old '
+     'W0 1024. No offline replay (AUC, refit) exists for CCSDS, so the cause is open.'),
+    ('Quantum beam-search score', 'its README quotes AUC ranges (0.69–0.75 vs 0.67–0.76) that are narrower than the full '
+     'range over all offline cells (%.2f–%.2f vs %.2f–%.2f); the 4.0 dB offline numbers come from a 12M-frame dump, the '
+     'prune-score ones from 6M frames.' % tuple(
+         f_(QBO[d]['scores'][k][c]['auc'] for d in ('dump_fpw1024_snr3', 'dump_fpw1024_snr3.5', 'dump_fpw1024_snr4')
+            for c in QBO[d]['scores'][k]) for k in ('qbeam', 'unsat_checks') for f_ in (min, max))),
     ('Reproducibility', 'nothing is committed: RESULTS/ is gitignored, the sweep scripts are untracked and the lib feature '
-     'branches (feature/beam-split-rules, beam-tc-earlystop, beam-prune-stats, prune-scores, reliability-diag, '
-     'ec-initial-gate-or) are local only.'),
+     'branches (feature/beam-split-rules, beam-tc-earlystop, beam-prune-stats, prune-scores, prune-score-qbeam, '
+     'reliability-diag, ec-initial-gate-or) are local only.'),
 ]
 for k, d in _tc_run:
     task = int(os.path.basename(d)[:4])
@@ -3108,9 +3436,19 @@ NEXT = [
                                max(eg_ratio(v, 'ref', s)['r'] for v in ('nd5.5', 'gi8_or_nd6') for s in EG_SNRS)), '#ecgate'),
     ('next', 'Complementarity of the beam with aSCED-48.', 'Not done: no cross-test or fallback with the beam exists (shown for '
      'EC only); needs a shared-noise cross-test with the S1 W0 128 beam.', None),
-    ('next', 'Prune score, W0 and early stop on CCSDS(128,64) and CCSDS(256,128).',
-     'Not run yet; the CCSDS beam points are all tc1 with the old score, and all their errors are PRUNED, so the prune '
-     'score may matter more there.', '#ccsds'),
+    ('done', 'Prune score, W0 and early stop on CCSDS(128,64) and CCSDS(256,128).',
+     'Done (jobs 595302, 595303, 595343): S1 at W0 128 / old W0 1024 = %s on (128,64) but %s on (256,128); the early stop '
+     'is FER-neutral on CCSDS.' % (xl(CS_AC['CCSDS128']), xl(CS_AC['CCSDS256'])), '#ccsds'),
+    ('done', 'Quantum beam-search score (Ye, Wecker, Delfosse) as prune score.',
+     'Done (job 595285): %.2f–%.2f× the FER of unsat_checks, %.2f–%.2f× S1.' % (
+         min(QB_VS_OLD), max(QB_VS_OLD), min(QB_VS_S1), max(QB_VS_S1)), '#prunescore'),
+    ('next', 'CCSDS(256,128): refit / check the S1 weights offline.',
+     'A W0 1024 dump on (256,128) with the exact first-prune replay, to see whether the 5G weight 2 is off there and '
+     'whether a refit closes the gap to the old W0 1024.', '#ccsds'),
+    ('next', 'CCSDS(256,128): S1 at larger W0 (256–1024).', 'Find the W0 at which S1 matches the old W0 1024 on this code.',
+     '#ccsds'),
+    ('next', 'CCSDS(256,128): an ML reference.', 'OSD-3 / OSD-4 are far from ML on this code; a higher-order OSD or a '
+     'literature ML curve is needed before any gap-to-ML statement.', '#ccsds'),
     ('next', 'Controlled timing of the S1 feature cost; latency distribution (p99, max).',
      'The scoring cost is not in the effort and no latency distribution is recorded.', '#prunescore'),
     ('next', 'Combine the early stop with the EC split-rule result.',
@@ -3237,8 +3575,9 @@ NEVER = [
     ('SPA inside beam search', 'every beam point uses MSA 0.75 with flooding; no other norm_factor, no layered schedule.'),
     ('plain-H beam beyond bw16 with the std rules or min |L|', 'plain H beyond bw16 exists only for acu + max_unsat, in '
      'RESULTS/beam_scan (job 593562, bw16–256, not yet in the explorer).'),
-    ('CCSDS beyond the three scanned configurations', 'RESULTS/beam_scan ran std · min |L| bw16, acu · max_unsat bw16 and '
-     'acu · max_unsat bw64 fpw256 over SNR on both codes (see CCSDS); no other width, rule, mask or q > 0 with max_unsat.'),
+    ('CCSDS beyond the scanned configurations', 'RESULTS/beam_scan ran std · min |L| bw16, acu · max_unsat bw16 and '
+     'acu · max_unsat bw64 fpw256 over SNR on both codes; RESULTS/ccsds_S1 added bw64 with W0 64 / 128 / 256 / 1024, S1 or '
+     'unsat_checks, early stop (see CCSDS); no other width, rule, mask, refitted score or q > 0 with max_unsat.'),
     ('unsat_checks at split_time; after_chunk + unsat_checks with tc > 1 and the min-|L| split; after_chunk at bw32 or bw ≥ 128 with the min-|L| split',
      'after_chunk at bw32, 128 and 256 exists only with max_unsat (RESULTS/beam_scan); tc > 1 with after_chunk only with '
      'max_unsat at bw16 fpw64 and bw64 fpw256 (RESULTS/beam_tc).'),
@@ -3246,8 +3585,8 @@ NEVER = [
     ('max_iterations other than 32 and 1000; target_converged other than 1, 2, 4, 6 and 8; keep-alive at bw ≠ 16',
      'tc2 / tc4 / tc8 counting distinct codewords only (RESULTS/beam_tc); non-distinct counting only in the offline replay.'),
     ('early stop beyond esD5K5 / esD6K5', 'the lib rule (accept_max_discrepancy + stop_extra_rounds) ran only with K = 5 '
-     'and D/L_c ≤ 5 (H_ext bw16, H_ext bw64, plain H bw64) or ≤ 6 (H_ext bw64); not at plain H bw16, not on CCSDS, no '
-     'SNR-scaled threshold. Other K, thresholds and rules exist only as offline replays (RESULTS/beam_earlystop).'),
+     'and D/L_c ≤ 5 (H_ext bw16, H_ext bw64, plain H bw64, CCSDS bw64 in RESULTS/ccsds_S1) or ≤ 6 (H_ext bw64); not at '
+     'plain H bw16, no SNR-scaled threshold. Other K, thresholds and rules exist only as offline replays (RESULTS/beam_earlystop).'),
     ('beam width > 64 other than acu + max_unsat', 'bw128 and bw256 ran only with acu + max_unsat in RESULTS/beam_scan '
      '(not yet in the explorer); for split_time, bw256 is a text-only diagnostic; bw48 only in the epoch-A waterfall.'),
     ('beam points at 4.5 dB', 'only the noir bw16 runs, RESULTS/beam_rules (H and H_ext, bw16), RESULTS/beam_scan '
@@ -3376,6 +3715,7 @@ subs = {
     '@@DIMSECTIONS@@': dim_sections_html(),
     '@@DIMTOC@@': dim_toc(),
     '@@CCSDS@@': ccsds_html(),
+    '@@CCSDS1@@': ccsds_s1_html(),
     '@@CCSDSVERDICT@@': CCSDS_VERDICT,
     '@@ECVERDICT@@': ec_verdict_html(),
     '@@ECTABLE@@': ec_table_html(),

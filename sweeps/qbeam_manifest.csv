@@ -1,0 +1,13 @@
+tag,pcm,architecture,beam_width,prune_timing,score_policy,split_top_k,split_policy,mask,beam_initial_iters,first_prune_width,target_converged,target_converged_distinct,stop_extra_rounds,accept_max_discrepancy,prune_score,prune_weights,prune_stages,prune_genie,snr
+H_bw64_fpw64_esD5K5_QB,H,beam,64,after_chunk,unsat_checks,1,max_unsat,all,0,64,64,1,5,19.952623,qbeam,,all,0,3.0
+H_bw64_fpw64_esD5K5_QB,H,beam,64,after_chunk,unsat_checks,1,max_unsat,all,0,64,64,1,5,22.387211,qbeam,,all,0,3.5
+H_bw64_fpw64_esD5K5_QB,H,beam,64,after_chunk,unsat_checks,1,max_unsat,all,0,64,64,1,5,25.118864,qbeam,,all,0,4.0
+H_bw64_fpw64_esD5K5_QB,H,beam,64,after_chunk,unsat_checks,1,max_unsat,all,0,64,64,1,5,28.183829,qbeam,,all,0,4.5
+H_bw64_fpw128_esD5K5_QB,H,beam,64,after_chunk,unsat_checks,1,max_unsat,all,0,128,64,1,5,19.952623,qbeam,,all,0,3.0
+H_bw64_fpw128_esD5K5_QB,H,beam,64,after_chunk,unsat_checks,1,max_unsat,all,0,128,64,1,5,22.387211,qbeam,,all,0,3.5
+H_bw64_fpw128_esD5K5_QB,H,beam,64,after_chunk,unsat_checks,1,max_unsat,all,0,128,64,1,5,25.118864,qbeam,,all,0,4.0
+H_bw64_fpw128_esD5K5_QB,H,beam,64,after_chunk,unsat_checks,1,max_unsat,all,0,128,64,1,5,28.183829,qbeam,,all,0,4.5
+H_bw64_fpw1024_esD5K5_QB,H,beam,64,after_chunk,unsat_checks,1,max_unsat,all,0,1024,64,1,5,19.952623,qbeam,,all,0,3.0
+H_bw64_fpw1024_esD5K5_QB,H,beam,64,after_chunk,unsat_checks,1,max_unsat,all,0,1024,64,1,5,22.387211,qbeam,,all,0,3.5
+H_bw64_fpw1024_esD5K5_QB,H,beam,64,after_chunk,unsat_checks,1,max_unsat,all,0,1024,64,1,5,25.118864,qbeam,,all,0,4.0
+H_bw64_fpw1024_esD5K5_QB,H,beam,64,after_chunk,unsat_checks,1,max_unsat,all,0,1024,64,1,5,28.183829,qbeam,,all,0,4.5

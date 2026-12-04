@@ -3,6 +3,10 @@
 Reads only the JSON / result.json files listed below (never the dump_*.npz files):
   RESULTS/prune_scores/prune_scores.json   (offline losses/AUC per score, FER points, baseline fpw points)
   RESULTS/osd4_5g/snr*/result.json         (OSD-4 reference)
+  RESULTS/prune_qbeam/offline_new.json     (offline losses of the quantum beam-search score `qbeam` and `mean_abs`;
+                                            3.0 / 3.5 dB on the prune_scores frames, 4.0 dB on a new 12M-frame dump)
+  RESULTS/prune_qbeam/prune_qbeam.json     (FER of qbeam at W0 64 / 128 / 1024)
+  RESULTS/ccsds_S1/summary.json            (S1 on CCSDS(128,64) / (256,128); A-E configs, OSD, aSCED-31, early stop)
 aSCED-48 = pooled reference of sweeps/HANDOFF_beam_search_isit.md section 3.
 (The unsat_checks W0 scan inside prune_scores.json -> baseline_points is a copy of RESULTS/beam_fpw/fpw_scan.json.)
 
@@ -37,6 +41,19 @@ plt.rcParams.update({
 
 PS = json.load(open(os.path.join(R, "prune_scores", "prune_scores.json")))
 DUMPS = PS["offline"]["dumps"]
+QBO = json.load(open(os.path.join(R, "prune_qbeam", "offline_new.json")))
+QBF = {(p["label"], p["fpw"], p["snr"]): p for p in json.load(open(os.path.join(R, "prune_qbeam", "prune_qbeam.json")))["fer"]}
+CS = json.load(open(os.path.join(R, "ccsds_S1", "summary.json")))
+# the new dumps reproduce the prune_scores dumps exactly on the shared frames (3.0 / 3.5 dB)
+for _dn in ["dump_fpw1024_snr3", "dump_fpw1024_snr3.5", "dump_bw64_fpw64_all_snr3"]:
+    for _a, _b in [("unsat_checks", "unsat_checks"), ("S1", "bethe_msg+2pm_ch")]:
+        assert QBO[_dn]["scores"][_a] == DUMPS[_dn]["scores"][_b] or all(
+            QBO[_dn]["scores"][_a][c]["lost"] == DUMPS[_dn]["scores"][_b][c]["lost"] for c in QBO[_dn]["scores"][_a]), (_dn, _a)
+# qbeam FER rows of prune_qbeam.json copy the FPW / PS points: check against prune_scores.json
+for _w in [64, 128, 1024]:
+    for _s in [3.0, 3.5, 4.0, 4.5]:
+        _b = [p for p in PS["baseline_points"] if p["bw"] == 64 and p["fpw"] == _w and p["snr"] == _s][0]
+        assert QBF[("unsat_checks", _w, _s)]["errors"] == _b["errors"], (_w, _s)
 SNRS = [3.0, 3.5, 4.0, 4.5]
 DUMP_SNR = {"dump_fpw1024_snr3": 3.0, "dump_fpw1024_snr3.5": 3.5, "dump_fpw1024_snr4": 4.0}
 OSD = {}
@@ -85,6 +102,9 @@ for ax, (dn, snr) in zip(axs, DUMP_SNR.items()):
         ys = [v[f"F{F}_bw64"]["lost"] / frames for F in FS]
         ys = [y if y > 0 else float("nan") for y in ys]
         ax.plot(FS, ys, ls=ls, marker=mk, color=col, label=lab, ms=3.5 if mk != "*" else 5)
+    qf = QBO[dn]["meta"]["frames"]
+    ys = [QBO[dn]["scores"]["qbeam"][f"F{F}_bw64"]["lost"] / qf for F in FS]
+    ax.plot(FS, ys, ls="-.", marker="x", color=INK2, label="qbeam (quantum beam search)", ms=4)
     ax.set_xscale("log", base=2)
     ax.set_yscale("log")
     ax.set_xticks(FS)
@@ -110,6 +130,7 @@ ALL = [
     ("bethe_msg+pm_ch", "bethe_msg + pm_ch"), ("bethe_msg+2pm_ch", "S1"), ("clogit_3", "S2"),
     ("clogit", "S3"), ("gbt", "GBT (offline)"), ("mlp", "MLP (offline)"),
 ]
+QB_ROWS = [("qbeam", "qbeam (quantum beam s.)"), ("mean_abs", "mean |LLR| (last it.)")]
 GROUP_COL = {"total_llr": C_BASE, "pm_tot": INK3, "disc+pm_tot": INK3, "channel_llr": C_BASE,
              "unsat_trend": C_BASE, "ss_minabs": C_BASE, "pm_ch": C_B, "unsat+slope": C_BASE,
              "unsat_checks": C_BASE, "unsat_min>disc": C_BASE, "soft_syn": C_BASE, "pm_ext": C_B,
@@ -117,16 +138,18 @@ GROUP_COL = {"total_llr": C_BASE, "pm_tot": INK3, "disc+pm_tot": INK3, "channel_
              "ss_v2c+2pm_ch": C_A, "bethe_msg+pm_ch": C_A, "bethe_msg+2pm_ch": C_A, "clogit_3": C_A,
              "clogit": C_A, "gbt": C_EXTRA, "mlp": C_EXTRA}
 fig, (ax, bx) = plt.subplots(1, 2, figsize=(7.0, 3.6), gridspec_kw={"width_ratios": [1.15, 1]})
-ys = list(range(len(ALL)))
+ys = list(range(len(ALL) + len(QB_ROWS)))
 mk = {3.0: "o", 3.5: "s", 4.0: "^"}
 for dn, snr in DUMP_SNR.items():
-    a = [DUMPS[dn]["scores"][k]["F64_bw64"]["auc"] for k, _ in ALL]
-    cols = [GROUP_COL[k] for k, _ in ALL]
+    a = [DUMPS[dn]["scores"][k]["F64_bw64"]["auc"] for k, _ in ALL] + [
+        QBO[dn]["scores"][k]["F64_bw64"]["auc"] for k, _ in QB_ROWS]
+    cols = [GROUP_COL[k] for k, _ in ALL] + [INK2] * len(QB_ROWS)
     ax.scatter(a, ys, marker=mk[snr], s=12, facecolors=cols if snr == 3.0 else "none",
                edgecolors=cols, linewidths=0.8, label=f"{snr:.1f} dB", zorder=3)
 ax.axvline(0.5, color=INK3, ls="--", lw=0.8)
+ax.axhline(len(ALL) - 0.5, color=INK3, ls=":", lw=0.6)
 ax.set_yticks(ys)
-ax.set_yticklabels([l for _, l in ALL], fontsize=6.3)
+ax.set_yticklabels([l for _, l in ALL] + [l for _, l in QB_ROWS], fontsize=6.3)
 ax.set_xlabel("within-stage AUC of the correct path (1st prune, $W_0$=64)")
 ax.set_xlim(0.25, 1.0)
 ax.legend(loc="lower right", fontsize=6.4, handletextpad=0.2)
@@ -137,24 +160,30 @@ sel = [("total_llr", "total_llr"), ("pm_tot", "pm_tot"), ("channel_llr", "channe
        ("unsat_checks", "unsat_checks"), ("pm_ch", "pm_ch"), ("pm_ext", "pm_ext"), ("ss_v2c", "ss_v2c"),
        ("bethe_msg", "bethe_msg"), ("bethe", "bethe (belief)"), ("bethe_msg+pm_ch", "bethe_msg+pm_ch"),
        ("bethe_msg+2pm_ch", "S1"), ("clogit_3", "S2"), ("clogit", "S3"), ("gbt", "GBT"), ("mlp", "MLP")]
-y2 = list(range(len(sel)))
-h1 = [LT[k]["first"]["lost"] / LT[k]["first"]["events"] for k, _ in sel]
-h2 = [LT[k]["later"]["lost"] / LT[k]["later"]["events"] for k, _ in sel]
+QLT = QBO["dump_bw64_fpw64_all_snr3"]["scores"]
+y2 = list(range(len(sel) + len(QB_ROWS)))
+h1 = [LT[k]["first"]["lost"] / LT[k]["first"]["events"] for k, _ in sel] + [
+    QLT[k]["first"]["lost"] / QLT[k]["first"]["events"] for k, _ in QB_ROWS]
+h2 = [LT[k]["later"]["lost"] / LT[k]["later"]["events"] for k, _ in sel] + [
+    QLT[k]["later"]["lost"] / QLT[k]["later"]["events"] for k, _ in QB_ROWS]
 bx.barh([y - 0.2 for y in y2], h1, height=0.38, color=C_A,
         label=f"first prune (n={LT['unsat_checks']['first']['events']})")
 bx.barh([y + 0.2 for y in y2], h2, height=0.38, color=C_B,
         label=f"later prunes (n={LT['unsat_checks']['later']['events']})")
 bx.set_yticks(y2)
-bx.set_yticklabels([l for _, l in sel], fontsize=6.3)
+bx.set_yticklabels([l for _, l in sel] + [l for _, l in QB_ROWS], fontsize=6.3)
 bx.invert_yaxis()
 bx.set_xlabel("P(correct path lost | it faces the prune)")
-bx.legend(loc="lower right", fontsize=6.4)
+bx.legend(loc="center right", fontsize=6.4)
 bx.set_title("(b) real W = $W_0$ = 64 run, 3.0 dB, 300k frames", fontsize=8)
 fig.tight_layout()
 fig.savefig(os.path.join(FIG, "fig_auc_and_later.pdf"), bbox_inches="tight")
 plt.close(fig)
 NUM["later_hazard"] = {k: {"first": [LT[k]["first"]["lost"], LT[k]["first"]["events"]],
                            "later": [LT[k]["later"]["lost"], LT[k]["later"]["events"]]} for k, _ in sel}
+for k, _ in QB_ROWS:
+    NUM["later_hazard"][k] = {"first": [QLT[k]["first"]["lost"], QLT[k]["first"]["events"]],
+                              "later": [QLT[k]["later"]["lost"], QLT[k]["later"]["events"]]}
 
 # --------------------------------------------------------------------------------------------------
 # Fig 3: weight on pm_ch: bethe_msg + k pm_ch, k = 0,1,2,3, pm_ch alone; belief form k = 0,1
@@ -200,6 +229,7 @@ CFG = [
     ("S1, 1st prune only (S1F)", "S1F", False, [64], C_A, "none", "v"),
     ("genie, 1st prune only (G1)", "G1", False, [64, 128], C_EXTRA, ":", "^"),
     ("genie, every prune (GA)", "GA", False, [64], C_EXTRA, "none", "*"),
+    ("qbeam (quantum beam search)", "QB", False, [64, 128, 1024], INK2, "-.", "x"),
 ]
 fig, axs = plt.subplots(1, 4, figsize=(7.0, 2.3), sharey=True)
 for ax, snr in zip(axs, SNRS):
@@ -207,7 +237,7 @@ for ax, snr in zip(axs, SNRS):
     for lab, key, base, ws, col, ls, m in CFG:
         xs, ys_, es = [], [], []
         for w in ws:
-            pt = fer_pts(key, 64, w, base).get(snr)
+            pt = QBF.get(("qbeam", w, snr)) if key == "QB" else fer_pts(key, 64, w, base).get(snr)
             if pt is None:
                 continue
             xs.append(w)
@@ -367,8 +397,69 @@ for k in ["unsat_checks", "channel_llr", "total_llr", "pm_tot", "pm_ch", "pm_ext
 NUM["auc_vs_F_3dB"] = {k: {F: round(DUMPS["dump_fpw1024_snr3"]["scores"][k][f"F{F}_bw64"]["auc"], 3)
                            for F in [64, 128, 256, 512, 1024]}
                        for k in ["unsat_checks", "channel_llr", "pm_ch", "bethe_msg", "bethe_msg+2pm_ch"]}
+# ---- quantum beam-search score (RESULTS/prune_qbeam)
+QDS = {"dump_fpw1024_snr3": 3.0, "dump_fpw1024_snr3.5": 3.5, "dump_fpw1024_snr4": 4.0}
+NUM["qbeam"] = {
+    "auc_F64_bw64": {k: [round(QBO[dn]["scores"][k]["F64_bw64"]["auc"], 3) for dn in QDS]
+                     for k in ["unsat_checks", "S1", "S2", "mean_abs", "qbeam"]},
+    "auc_ranges_all_cells": {k: [round(min(x["auc"] for dn in QDS for x in QBO[dn]["scores"][k].values()), 3),
+                                 round(max(x["auc"] for dn in QDS for x in QBO[dn]["scores"][k].values()), 3)]
+                             for k in ["unsat_checks", "S1", "mean_abs", "qbeam"]},
+    "lost_3dB": {k: {c: QBO["dump_fpw1024_snr3"]["scores"][k][c]["lost"] for c in ["F16_bw16", "F64_bw64", "F128_bw64", "F1024_bw64"]}
+                 for k in ["unsat_checks", "S1", "mean_abs", "qbeam"]},
+    "frames": {dn: QBO[dn]["meta"]["frames"] for dn in QBO},
+    "fer": {}, "ratio_qb_unsat": {}, "ratio_qb_S1": {},
+}
+for w in [64, 128, 1024]:
+    for s_ in SNRS:
+        q = QBF[("qbeam", w, s_)]
+        NUM["qbeam"]["fer"][f"{w}|{s_}"] = {kk: q[kk] for kk in ["fer", "errors", "effort", "peak_active_max",
+                                                                  "p_elim_first", "p_elim_later", "pruned_share_of_errors"]}
+        u = QBF[("unsat_checks", w, s_)]
+        NUM["qbeam"]["ratio_qb_unsat"][f"{w}|{s_}"] = ratio((q["fer"], q["errors"]), (u["fer"], u["errors"]))
+        if ("S1", w, s_) in QBF:
+            b = QBF[("S1", w, s_)]
+            NUM["qbeam"]["ratio_qb_S1"][f"{w}|{s_}"] = ratio((q["fer"], q["errors"]), (b["fer"], b["errors"]))
+
+# ---- CCSDS (RESULTS/ccsds_S1/summary.json)
+CSN = {"CCSDS128": [3.0, 3.5, 4.0, 4.5, 5.0], "CCSDS256": [2.5, 3.0, 3.5, 4.0]}
+NUM["ccsds"] = {}
+for code, snrs in CSN.items():
+    b = CS["beam"]
+    d = {"fer": {c: {str(s_): [b[f"{code}|{c}|{s_}"][k] for k in ["fer", "fe", "effort", "first_prune", "pruned_share"]]
+                     for s_ in snrs} for c in "ABCDE"},
+         "peak_max": {c: b[f"{code}|{c}|{snrs[0]}"]["peak_max"] for c in "ABCDE"}}
+    for x, y in [("A", "C"), ("B", "C"), ("A", "D"), ("B", "D")]:
+        d[f"{x}/{y}"] = [ratio((b[f"{code}|{x}|{s_}"]["fer"], b[f"{code}|{x}|{s_}"]["fe"]),
+                               (b[f"{code}|{y}|{s_}"]["fer"], b[f"{code}|{y}|{s_}"]["fe"])) for s_ in snrs]
+        d[f"eff {x}/{y}"] = [round(b[f"{code}|{x}|{s_}"]["effort"] / b[f"{code}|{y}|{s_}"]["effort"], 2) for s_ in snrs]
+    d["first_prune C/A"] = [round(b[f"{code}|A|{s_}"]["first_prune"] / b[f"{code}|C|{s_}"]["first_prune"], 2) for s_ in snrs]
+    d["asced31"] = {str(s_): CS["asced31"][f"{code}|{s_}"] for s_ in snrs}
+    d["A/aSCED31"] = [ratio((b[f"{code}|A|{s_}"]["fer"], b[f"{code}|A|{s_}"]["fe"]),
+                            (CS["asced31"][f"{code}|{s_}"]["fer"], CS["asced31"][f"{code}|{s_}"]["fe"])) for s_ in snrs]
+    d["osd"] = {k.split("|", 1)[1]: v for k, v in CS["osd"].items() if k.startswith(code)}
+    if code == "CCSDS256":
+        d["eff A/gated8"] = [round(b[f"{code}|A|{s_}"]["effort"] / CS["asced31"][f"{code}|{s_}"]["gated8"], 2) for s_ in snrs]
+        d["eff A/gated_bpfail"] = [round(b[f"{code}|A|{s_}"]["effort"] / CS["asced31"][f"{code}|{s_}"]["gated_bpfail"], 2) for s_ in snrs]
+    else:
+        d["A/OSD-4"] = [ratio((b[f"{code}|A|{s_}"]["fer"], b[f"{code}|A|{s_}"]["fe"]),
+                              (CS["osd"][f"{code}|OSD-4|{s_}"]["fer"], CS["osd"][f"{code}|OSD-4|{s_}"]["fe"]))
+                        for s_ in snrs if f"{code}|OSD-4|{s_}" in CS["osd"]]
+    NUM["ccsds"][code] = d
+NUM["ccsds"]["E/tc1"] = {code: [ratio((CS["beam"][f"{code}|E|{s_}"]["fer"], CS["beam"][f"{code}|E|{s_}"]["fe"]),
+                                      (CS["tc1"][f"{code}|{s_}"]["fer"], CS["tc1"][f"{code}|{s_}"]["fe"]))
+                                + (round(CS["beam"][f"{code}|E|{s_}"]["effort"] / CS["tc1"][f"{code}|{s_}"]["effort"], 2),)
+                                for s_ in snrs if f"{code}|{s_}" in CS["tc1"]] for code, snrs in CSN.items()}
+NUM["ccsds"]["earlystop"] = {k: {kk: v[kk] for kk in ["frac_stop_at_r1", "rescued", "lost", "fe_tc1", "effort_ratio_es_over_tc1"]}
+                             for k, v in sorted(CS["earlystop"].items())}
 json.dump(NUM, open(os.path.join(HERE, "numbers.json"), "w"), indent=1)
 print(json.dumps(rat, indent=1))
 print(json.dumps(NUM["auc_vs_F_3dB"]))
 print(json.dumps(NUM["auc_ranges"]))
 print(json.dumps(NUM["weight_scan"]["3.0"]))
+print(json.dumps(NUM["qbeam"]["ratio_qb_unsat"]))
+print(json.dumps(NUM["qbeam"]["ratio_qb_S1"]))
+print(json.dumps(NUM["qbeam"]["auc_F64_bw64"]), json.dumps(NUM["qbeam"]["auc_ranges_all_cells"]))
+for code in ["CCSDS128", "CCSDS256"]:
+    print(code, {k: v for k, v in NUM["ccsds"][code].items() if "/" in k or "first" in k})
+print(NUM["ccsds"]["E/tc1"])

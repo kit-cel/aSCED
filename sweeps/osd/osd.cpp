@@ -37,7 +37,10 @@
 #include <vector>
 #include <omp.h>
 
-static const int W = 3;  // up to 192 code bits / 192 info bits
+#ifndef OSD_W
+#define OSD_W 3
+#endif
+static const int W = OSD_W;  // 64*W code bits / info bits max (default 3 = 192; -DOSD_W=4 for n = 256)
 typedef uint64_t u64;
 struct BV { u64 w[W]; };
 static inline void bv_zero(BV &a) { for (int i = 0; i < W; ++i) a.w[i] = 0; }
