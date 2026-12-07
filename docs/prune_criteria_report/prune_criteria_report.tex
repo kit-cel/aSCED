@@ -19,7 +19,7 @@
 \newcommand{\conj}{\textit{(conjecture)}\ }
 \title{\vspace{-1.2cm}Pruning criteria for beam-search BP decoding of a 5G LDPC code\\[2pt]\large (with a CCSDS generality check)}
 \author{Research note --- aSCED beam-search study}
-\date{3 December 2026, updated 4 December 2026}
+\date{3 December 2026, updated 7 December 2026}
 
 \begin{document}
 \maketitle
@@ -41,6 +41,11 @@ nodes) ranks like \#unsatisfied checks (AUC 0.69--0.73 vs.\ 0.68--0.72; S1 0.85-
 ($-6\ldots{+}9\,\%$), because it measures BP confidence, not the branch posterior. On CCSDS codes with the 5G weights
 unchanged, S1 at $W_0{=}128$ matches the old $W_0{=}1024$ on $(128,64)$ ($0.78$--$0.92\times$) but not on $(256,128)$
 ($1.34$--$1.79\times$): S1 reduces the first-prune width needed, but on the longer code a gap remains at $W_0{=}128$.
+A follow-up locates that gap: the weights are not the cause (refit ratio 2.06 vs.\ 1.89 on 5G), the correct path is always
+among the candidates, and S1's first prune at $W_0{=}128$ already loses fewer correct paths than the old score's at
+$W_0{=}1024$; 57--78\,\% of S1's errors arise at the later prunes, where its AUC drops to 0.79--0.83. Inside the
+explore-then-complete (EC) decoder, S1-ranked exploration pruning (two rounds deeper, same 256 leaves) gives
+$0.77$--$0.85\times$ the EC FER at 3.0--4.0\,dB for $1.16\times$ the effort.
 \end{abstract}
 
 \noindent{\sloppy\small Sources (tags used in captions; paths relative to the \texttt{beam\_search} worktree):
@@ -56,6 +61,10 @@ unchanged, S1 at $W_0{=}128$ matches the old $W_0{=}1024$ on $(128,64)$ ($0.78$-
 lib \texttt{feature/prune-score-qbeam} @b673d77; jobs 595275/595277/595282/595344/595285);
 \src{CS1} \texttt{RESULTS/ccsds\_S1/} (\texttt{summary.json}, \texttt{README.md}, \texttt{earlystop/}, \texttt{osd/}; jobs
 595302/595303/595343);
+\src{CS1F} \texttt{RESULTS/ccsds\_S1\_followup/} (\texttt{fer\_summary.json}, \texttt{offline.json}, \texttt{refit.json},
+\texttt{README.md}; jobs 595414/595470/597510/595422);
+\src{ECPS} \texttt{RESULTS/ec\_prune\_score/} (\texttt{*/result.json}, \texttt{README.md}; lib \texttt{feature/ec-prune-score}
+@d19b0b0, local; jobs 595434/595437; reference rows \texttt{RESULTS/ec\_split} 0007--0009);
 \src{YWD} Y.~Ye, D.~Wecker, N.~Delfosse, ``Beam search decoder for quantum LDPC codes'', arXiv:2512.07057 (v2), Alg.~3;
 \src{N} numbers derived here from the JSONs by \texttt{make\_figures.py} (saved in \texttt{numbers.json}).\par}
 
@@ -339,6 +348,113 @@ reference: OSD-3 (2.00e-2, 3.80e-3, 6.89e-4, 6.48e-5) and OSD-4 (3.88e-3, 5.25e-
   4869 tc1 errors (0.7\,\%, pooled) \src{CS1 \texttt{earlystop}}.
 \end{itemize}
 
+\paragraph{Follow-up on CCSDS$(256,128)$.} \src{CS1F; ratios N} Lib \texttt{feature/prune-score-qbeam} @b673d77
+(bit-identical to @2b0c7a3 for defaults, S1 and the dump). Two questions: at which $W_0$ does S1 match the old
+$W_0{=}1024$, and why is it worse at $W_0{=}128$? Dumps (seed 7373; 300k frames at 3.0\,dB, 3M at 3.5\,dB): an unpruned
+run to $W_0{=}1024$ (exact first-prune replay for every $W_0\le1024$, as on 5G) and real runs that dump every prune
+(S1 $W_0{=}64$, S1 $W_0{=}128$, old $W_0{=}64$). Weights refitted by a robust conditional logit (within-stage centred,
+winsorized at 0.1/99.9\,\%, 2-fold cross-fitted by frame); the plain fit is unstable on this code (\texttt{bethe\_msg}
+outliers drive one fold's weight to $\approx0$).
+
+\begin{table}[h]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+CCSDS$(256,128)$, FER (FE) & 2.5\,dB & 3.0\,dB & 3.5\,dB & 4.0\,dB \\
+\midrule
+A: S1, $W_0$ 128 (peak 256) & 1.57e-2 (356) & 1.33e-3 (362) & 5.25e-5 (379) & 8.18e-7 (302) \\
+F: S1, $W_0$ 256 (peak 512) & 1.45e-2 (349) & 1.17e-3 (399) & 4.07e-5 (387) & 6.24e-7 (302) \\
+G: S1, $W_0$ 1024 (peak 2048) & 1.02e-2 (399) & 8.52e-4 (412) & 2.56e-5 (337) & 3.59e-7 (300) \\
+C: old, $W_0$ 1024 (peak 2048) & 1.17e-2 (435) & 9.82e-4 (425) & 3.35e-5 (351) & 4.58e-7 (302) \\
+F/C [effort F/C] & $1.24{\pm}.09$ [0.83] & $1.19{\pm}.08$ [0.74] & $1.21{\pm}.09$ [0.77] & $1.36{\pm}.11$ [0.92] \\
+G/C [effort G/C] & $0.87{\pm}.06$ [0.96] & $0.87{\pm}.06$ [0.98] & $0.76{\pm}.06$ [0.99] & $0.78{\pm}.06$ [1.00] \\
+\midrule
+offline, 3.0\,dB $\mid$ 3.5\,dB & \multicolumn{2}{c}{S1 W$_0$ 64 run} & \multicolumn{2}{c}{S1 W$_0$ 128 run} \\
+\midrule
+FE & \multicolumn{2}{c}{440 $\mid$ 171} & \multicolumn{2}{c}{407 $\mid$ 150} \\
+lost at first / later prune & \multicolumn{2}{c}{95/345 $\mid$ 48/123} & \multicolumn{2}{c}{164/243 $\mid$ 65/85} \\
+later-prune share of FE & \multicolumn{2}{c}{78\,\% $\mid$ 72\,\%} & \multicolumn{2}{c}{60\,\% $\mid$ 57\,\%} \\
+S1 AUC first / later prune & \multicolumn{2}{c}{0.86/0.80 $\mid$ 0.87/0.83} & \multicolumn{2}{c}{0.88/0.79 $\mid$ 0.90/0.81} \\
+\bottomrule
+\end{tabular}
+\caption{S1 on CCSDS$(256,128)$ at larger $W_0$ (top; A and C from Table~\ref{tab:ccsds}) and the origin of S1's errors
+(bottom; every FE attributed by exact replay of the run's own ranking) \src{CS1F \texttt{fer\_summary.json},
+\texttt{offline.json}, README; N}. All FER points 300--435 FE, none capped. For comparison, the old $W_0{=}64$ run loses
+291/658 and 107/282 at later prunes (44\,\%, 38\,\%).}
+\label{tab:ccsdsfu}
+\end{table}
+
+\begin{itemize}
+\item \textbf{Width.} S1 needs more than $W_0{=}256$ on this code: F/C $=1.19$--$1.36$, while at $W_0{=}1024$ S1 is again
+  below the old score (G/C $0.76$--$0.87$, G/A $0.44$--$0.65$) \src{CS1F; N}.
+\item \textbf{Not the weights.} Robust refit: $\texttt{pm\_ch}/\texttt{bethe\_msg}=2.06$ (folds 1.94, 2.17) vs.\ 1.89 on
+  5G; S2 form 2.54 (5G 2.20). The ratio scan $\texttt{bethe\_msg}+r\,\texttt{pm\_ch}$ is flat for $r=1.5$--3 at the first
+  prune; the best in-sample ratio is at most 6\,\% below S1 at the first prune and 8--9\,\% at later prunes (229 vs.\ 249,
+  82 vs.\ 90 losses), cross-fitted $r$ changes losses by $-5\ldots{+}7\,\%$ \src{CS1F \texttt{refit.json}}. No refit FER
+  run was made (none reached the 15\,\% threshold).
+\item \textbf{Not candidate generation.} At every first prune the consistent path is among the candidates (0 absent, all
+  $F$, both SNRs); every later absence follows a prune loss in the same frame; 100\,\% of FE are oracle PRUNED.
+\item \textbf{The first prune is solved by S1.} Offline, S1 at $F{=}128$ loses 173 of 1075 events (AUC 0.88) per 300k
+  frames at 3.0\,dB, the old score at $F{=}1024$ 342 of 411 (AUC 0.65); 69 vs.\ 119 per 3M frames at 3.5\,dB. The old
+  $W_0{=}1024$ works because fewer frames face the prune with the codeword not yet found ($3.6\cdot10^{-3}$ at $F{=}128$
+  vs.\ $1.4\cdot10^{-3}$ at $F{=}1024$, 3.0\,dB).
+\item \textbf{The gap is at the later prunes} (Table~\ref{tab:ccsdsfu}): 57--78\,\% of S1's errors, with AUC 0.79--0.83 on
+  S1's own trajectory. On the old score's trajectory S1 ranks later candidates with AUC 0.88--0.90, so a later-prune check
+  on a baseline trajectory (as done on 5G, item~6 of \S\ref{sec:why}) overstates S1 on this code.
+\item \textbf{Genie row discarded.} A genie run (consistent path kept first at every prune, $W_0{=}128$) gave 0 FE in
+  $1.0\cdot10^{10}$ frames at 4.0\,dB. On 5G the genie still made ML errors ($\approx10^{-6}$ FER), and $(256,128)$ should
+  have ML errors at 4.0\,dB, so we treat this as a probable genie/accounting artifact and do not use it as a bound; the
+  2.5--3.5\,dB genie rows were cancelled unfinished.
+\end{itemize}
+
+\subsection{S1 inside explore-then-complete (EC)}\label{sec:ec}
+EC (5G, plain $H$) runs a 32-iteration initial BP with a gate (explore if not converged or converged after $>8$
+iterations), $R$ split rounds of 5 BP iterations with the \texttt{max\_unsat} split, completes every leaf by BP-guided
+hard decimation, and outputs the codeword with the smallest channel discrepancy among all found. The reference EC never
+ranks or prunes: all $2^8{=}256$ leaves at $R{=}8$ are completed. The new option \texttt{ec\_explore\_width} $W_e$ keeps
+the $W_e$ best paths by S1 (or by \texttt{unsat\_checks}) after each exploration round's BP chunk and before its split,
+so at most $2W_e$ leaves are completed \src{ECPS; lib \texttt{feature/ec-prune-score} @d19b0b0, bit-identical to
+@b673d77 at defaults}. 301--457 FE per point; the 3.5--4.5\,dB reference rows are \texttt{ec\_split} 0007--0009.
+
+\begin{table}[h]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+FER (FE) $\cdot$ effort & 3.0\,dB & 3.5\,dB & 4.0\,dB & 4.5\,dB \\
+\midrule
+ref EC, $R{=}8$, unpruned (256 leaves) & 3.96e-4 (457) $\cdot$ 1669 & 5.18e-5 (336) $\cdot$ 557 & 5.65e-6 (308) $\cdot$ 140 & 6.31e-7 (302) $\cdot$ 28.1 \\
+$R{=}10$, keep 128 by S1 (256 leaves) & 3.36e-4 (425) $\cdot$ 1938 & 4.01e-5 (382) $\cdot$ 649 & 4.62e-6 (310) $\cdot$ 162 & 6.51e-7 (303) $\cdot$ 32.2 \\
+$R{=}8$, keep 32 by S1 (64 leaves) & 7.00e-4 (396) $\cdot$ 491 & 7.84e-5 (457) $\cdot$ 163 & 1.03e-5 (326) $\cdot$ 42.0 & 1.06e-6 (302) $\cdot$ 10.2 \\
+$R{=}8$, keep 32 by \texttt{unsat\_checks} & 1.26e-3 (424) $\cdot$ 465 & 1.95e-4 (434) $\cdot$ 154 & 2.33e-5 (305) $\cdot$ 39.6 & 2.59e-6 (301) $\cdot$ 9.6 \\
+\midrule
+$R{=}10$ / ref [effort] & $0.85{\pm}.06$ [1.16] & $0.77{\pm}.06$ [1.16] & $0.82{\pm}.07$ [1.16] & $1.03{\pm}.08$ [1.15] \\
+$R{=}10$ / OSD-4 & $1.50{\pm}.11$ & $1.40{\pm}.11$ & $1.56{\pm}.13$ & $1.82{\pm}.15$ \\
+keep 32 S1 / ref [effort] & $1.77{\pm}.12$ [0.29] & $1.52{\pm}.11$ [0.29] & $1.83{\pm}.15$ [0.30] & $1.67{\pm}.14$ [0.36] \\
+keep 32: S1 / \texttt{unsat\_checks} & 0.56 & 0.40 & 0.44 & 0.41 \\
+beam / $R{=}10$ EC [EC/beam effort] & $1.32{\pm}.09$ [17.0] & $1.81{\pm}.13$ [22.3] & $2.04{\pm}.16$ [20.7] & $1.62{\pm}.13$ [8.2] \\
+beam / keep-32 EC [EC/beam effort] & $0.64{\pm}.04$ [4.3] & $0.93{\pm}.06$ [5.6] & $0.91{\pm}.07$ [5.4] & $1.00{\pm}.08$ [2.6] \\
+\bottomrule
+\end{tabular}
+\caption{EC with S1-ranked exploration pruning, 5G $(132,66)$ \src{ECPS \texttt{*/result.json}, README; ratios N}.
+Effort = BP iterations per frame (S1 scoring not counted). Beam = S1, $W{=}64$, $W_0{=}128$, esD5K5 (Table~\ref{tab:fer});
+$R{=}10$ = keep 128 by S1.}
+\label{tab:ecps}
+\end{table}
+
+\begin{itemize}
+\item \textbf{Deeper, same leaf budget:} $R{=}10$ with S1 keeping 128 paths gives $0.77$--$0.85\times$ the EC FER at
+  3.0--4.0\,dB for $1.16\times$ the effort and moves EC from 1.8--1.9 to 1.40--1.56$\times$ OSD-4; no gain at 4.5\,dB, where
+  the residual non-ML errors are accepted wrong initial-BP codewords (gate class). Wrong-decimation errors drop
+  251$\to$81, 160$\to$53, 91$\to$19, 37$\to$7.
+\item \textbf{Smaller exploration} (keep 32): $-64\ldots{-}71\,\%$ effort but $1.5$--$1.8\times$ FER; pruned-consistent-leaf
+  errors (83--249) dominate. S1 is still the much better ranking: S1/\texttt{unsat\_checks} $=0.40$--$0.56$ at equal effort.
+\item \textbf{Beam vs.\ EC:} the best EC is only $1.3$--$2.0\times$ better than the S1 beam but costs $8$--$22\times$ its BP
+  iterations; EC with keep 32 has an equal or higher FER than the beam at $2.6$--$5.6\times$ its effort, i.e.\ it is dominated.
+  The beam is the efficient decoder; EC is the ``spend more to approach ML'' variant.
+\end{itemize}
+
 %==================================================================================================
 \section{Why S1 works and the others do not}\label{sec:why}
 We mark each statement as \textbf{[data]} (follows from the JSONs or from the code), \textbf{[theory]} (follows
@@ -470,15 +586,18 @@ quantum setting, which differs in the decoder (syndrome BP), the split rule and 
 
 \paragraph{9. Why S1 falls short on CCSDS$(256,128)$.} \textbf{[data]} On both CCSDS codes the old $W_0{=}1024$ lets
 more frames converge before the first prune: frames that reach it are $2.2$--$4.8\times$ (128,64) and $2.1$--$6.0\times$
-(256,128) more frequent under A than under C \src{N, \texttt{first\_prune}}. On $(128,64)$ S1 compensates by ranking
-well at the prune; on $(256,128)$ it does not, so per prune S1 loses the correct path more often on the longer code
-than on $(128,64)$ or 5G. The offline loss and AUC of S1 on CCSDS were \emph{not} measured, so this per-prune statement
-is inferred from FER, not observed. \conj Two explanations are plausible and untested. (i) The weight 2 (and the
-relative scale of \texttt{bethe\_msg} and \texttt{pm\_ch}) was fitted on 5G dumps. CCSDS has no punctured VNs and
-$(256,128)$ has about twice as many edges, so the noise of the Bethe sum (item~3) may scale differently from
-\texttt{pm\_ch}, which grows with the depth only; the best $k$ may differ. (ii) The min-sum Bethe estimate after
-5 iterations is less informative on a longer code with more cycles, where BP is further from a fixed point when the
-first prune happens. An offline replay on a $(256,128)$ dump (refit of $k$, AUC of S1) would separate the two.
+(256,128) more frequent under A than under C \src{N, \texttt{first\_prune}}. The follow-up dumps
+(Table~\ref{tab:ccsdsfu}) now show where S1 loses on $(256,128)$: \emph{not} at the first prune, where S1 at $F{=}128$
+(AUC 0.88--0.90) already loses fewer correct paths than the old score at $F{=}1024$ (173 vs.\ 342 at 3.0\,dB), but at the
+\emph{later} prunes, which cause 57--78\,\% of S1's errors and where its AUC on its own trajectory is 0.79--0.83
+\src{CS1F}. Of the two earlier conjectures, (i) a wrong weight is ruled out (refit ratio 2.06 vs.\ 1.89 on 5G; at most
+8--9\,\% fewer offline losses), and (ii) a degraded score is confirmed only for the later prunes. \textbf{[data]} Frames
+on the longer code pass many more prunes, so the compounding of item~6 is stronger; W$_0{=}1024$ hides it by finishing
+more frames before any prune. \conj With the warm start, a later-prune candidate set consists of deep siblings that
+share most clamps and messages; S1's discriminating part is then the Bethe difference between near-identical branches,
+whose min-sum, 5-iteration noise (item~3) grows with the number of edges, while \texttt{pm\_ch} differs only in the most
+recent clamps. A later-prune score for long codes (e.g.\ weights refitted on S1-trajectory later prunes, or depth-dependent
+weights) is open.
 
 %==================================================================================================
 \section{Negative results, caveats, next steps}
@@ -492,11 +611,17 @@ first prune happens. An offline replay on a $(256,128)$ dump (refit of $k$, AUC 
   implemented in C++ and serve only as offline headroom references.
 \item \textbf{Fitting range:} the weights (the 2 in S1, S2, S3) were fitted on dumps of this code at 3.0--4.0\,dB;
   4.5\,dB is extrapolated. The FER runs use fresh frames. On CCSDS (\S\ref{sec:ccsds}) the same weights hold on
-  $(128,64)$ and only partly on $(256,128)$; they were not refitted.
+  $(128,64)$ and only partly on $(256,128)$; a robust offline refit on $(256,128)$ (ratio 2.06) gains at most 8--9\,\%, so
+  the weights are not the cause.
 \item \textbf{CCSDS references:} the $(128,64)$ aSCED-31 is a constructed, ungated ensemble (weak); $(256,128)$ has no ML
   reference (OSD-3/4 far from ML), so no gap-to-ML statement is possible there.
-\item \textbf{Later-prune offline numbers} come from a run pruned by \texttt{unsat\_checks}. The candidate sets of the S1
-  decoder at later prunes differ, so those counts are indicative only. The first-prune replay is exact.
+\item \textbf{Later-prune offline numbers} on 5G come from a run pruned by \texttt{unsat\_checks}. The candidate sets of the S1
+  decoder at later prunes differ, so those counts are indicative only; on CCSDS$(256,128)$ the S1-trajectory dumps show
+  that this overstates S1 (AUC 0.79--0.83 vs.\ 0.88--0.90). The first-prune replay is exact.
+\item \textbf{CCSDS$(256,128)$ genie:} 0 FE in $10^{10}$ frames at 4.0\,dB is implausible (ML errors expected) and is treated
+  as a genie/accounting artifact, not a bound; the lower-SNR genie rows are incomplete.
+\item \textbf{EC pruning} (\S\ref{sec:ec}) uses a local, unpushed lib branch (\texttt{feature/ec-prune-score} @d19b0b0);
+  EC latency uses actual-iteration counting and is not comparable with the beam's.
 \item \textbf{Cost:} the feature cost (about 1 BP-iteration equivalent per candidate per prune) is not in the effort.
   The only timing is a quick check ($+20\,\%$ wall) plus uncontrolled cross-job wall ratios of 1.16--1.62.
 \item \textbf{Statistics:} 300--459 FE per point, so single points carry about $\pm5$--$6\,\%$ ($1\sigma$) and ratios about
@@ -512,7 +637,7 @@ proposed score. Two measurements would firm up the claims: (i) a controlled timi
 node and job, S1 vs.\ old score at equal $W_0$, scoring time reported separately and as an effort-equivalent),
 and (ii) the Bethe term with sum-product messages, to test the calibration conjecture of \S\ref{sec:why}, item~3. Beyond the
 prune, the dominant residual error class is ``alive but not found'', which points at the stop rule.
-On CCSDS$(256,128)$ three items are open: an offline dump to refit / check the S1 weights, S1 at larger $W_0$
-(256--1024) to find the width it actually saves, and an ML reference.
+On CCSDS$(256,128)$ the weight refit and the $W_0$ scan are done (\S\ref{sec:ccsds}); open are a better later-prune score
+for long codes, an explanation of the 0-FE genie run, and an ML reference.
 
 \end{document}

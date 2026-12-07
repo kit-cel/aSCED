@@ -1,0 +1,24 @@
+{
+  "4": {
+    "frames": 3159,
+    "asced_errors": 383,
+    "asced_trials": 9592512,
+    "asced_replay_identical": 3159,
+    "beam_correct_on_asced_failures": 341,
+    "beam_wrong_on_asced_failures": 42,
+    "beam_ml_on_asced_failures": 28,
+    "asced_successes_sampled": 2776,
+    "beam_wrong_on_asced_success_sample": 0
+  },
+  "4.5": {
+    "frames": 2598,
+    "asced_errors": 353,
+    "asced_trials": 118056108,
+    "asced_replay_identical": 2598,
+    "beam_correct_on_asced_failures": 311,
+    "beam_wrong_on_asced_failures": 42,
+    "beam_ml_on_asced_failures": 32,
+    "asced_successes_sampled": 2245,
+    "beam_wrong_on_asced_success_sample": 0
+  }
+}

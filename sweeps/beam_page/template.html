@@ -164,12 +164,14 @@ svg .mk:focus-visible{stroke-width:3px !important;stroke:var(--ink) !important}
     <code>RESULTS/osd4_5g</code>. Ratios on this page are computed from those files. A ratio below 1 means the variant has
     the lower FER. The best beam is now W 64 with a first prune to W0 128 and the S1 prune score (Bethe free energy of the
     BP messages + channel path metric of the clamped bits) at every prune, plus the early stop; see
-    <a href="#prunescore">Prune scores</a>.</p>
+    <a href="#prunescore">Prune scores</a>. New in v9: the CCSDS(256,128) W0 scan and offline follow-up, beam + aSCED-48
+    complementarity on identical noise (<a href="#bax">Beam + aSCED</a>) and EC with S1-ranked exploration pruning
+    (<a href="#ecps">EC with S1</a>).</p>
   <nav class="toc" aria-label="Sections">
     <a href="#read">How to read</a><a href="#leaderboard">Leaderboard</a><a href="#caveats">Data caveats</a><a href="#earlystop">Stopping rule</a>
     <a href="#fpw">First-prune width</a><a href="#prunescore">Prune scores</a><a href="#explorer">Explorer</a>
     <a href="#dimensions">Per-dimension verdicts</a><a href="#scatter">FER vs effort</a><a href="#ccsds">CCSDS</a>
-    <a href="#textonly">Text-only diagnostics</a><a href="#never">Never swept</a><a href="#planned">Split rules + next</a><a href="#ecsplit">EC split rules</a><a href="#ecgate">EC gate</a>
+    <a href="#textonly">Text-only diagnostics</a><a href="#never">Never swept</a><a href="#planned">Split rules + next</a><a href="#ecsplit">EC split rules</a><a href="#ecgate">EC gate</a><a href="#ecps">EC with S1</a><a href="#bax">Beam + aSCED</a>
   </nav>
 </header>
 
@@ -286,6 +288,13 @@ svg .mk:focus-visible{stroke-width:3px !important;stroke:var(--ink) !important}
     Wecker and Delfosse as a named comparison (RESULTS/prune_qbeam, 12 FER tasks, 301–449 FE, lib
     feature/prune-score-qbeam @b673d77)</p>
   @@PRUNESCORE@@
+</section>
+
+<section class="card" id="bax">
+  <header><h2>Beam + aSCED complementarity</h2><span class="pill good">new · jobs 595450 + 595458</span></header>
+  <p class="sub">5G code, plain H · headline S1 beam (W 64, W0 128, esD5K5) and aSCED-48 (behind a BP-5 gate) on identical
+    frames, OSD-4 on every error frame · 3.0–4.5 dB, ≥ 320 union errors per point · RESULTS/beam_asced_cross</p>
+  @@BAX@@
 </section>
 
 <section class="card" id="explorer">
@@ -449,6 +458,13 @@ svg .mk:focus-visible{stroke-width:3px !important;stroke:var(--ink) !important}
     initial-BP codeword is explored changes: iterations &gt; 8 (reference), norm_discrepancy &gt; 5.5, or iterations &gt; 8
     OR norm_discrepancy &gt; 6 · 3.5–4.5 dB, 300–354 FE per point · RESULTS/ec_gate</p>
   @@ECGATE@@
+</section>
+
+<section class="card" id="ecps">
+  <header><h2>EC with S1</h2><span class="pill good">new · jobs 595434 + 595437</span></header>
+  <p class="sub">5G code, plain H · best explore-then-complete decoder with its exploration pruned to the W_e best paths by
+    the S1 prune score (or by unsat_checks) · 3.0–4.5 dB, 301–457 FE per point · RESULTS/ec_prune_score</p>
+  @@ECPS@@
 </section>
 
 <footer>

@@ -1,0 +1,2659 @@
+{
+ "weights": {
+  "S1form": {
+   "0": {
+    "pm_ch": 0.33435664091931216,
+    "bethe_msg": 6.480273988202863e-05
+   },
+   "1": {
+    "pm_ch": 0.4601559961674347,
+    "bethe_msg": 0.2243360151595669
+   },
+   "None": {
+    "pm_ch": 0.34027950996326667,
+    "bethe_msg": 0.011979849738155798
+   }
+  },
+  "S2form": {
+   "0": {
+    "pm_ch": 0.38521609699990716,
+    "bethe_msg": 9.911850317305155e-05,
+    "unsat_min": 0.10773814293762064
+   },
+   "1": {
+    "pm_ch": 0.4791408536306762,
+    "bethe_msg": 0.18896470263339749,
+    "unsat_min": 0.07931748008169028
+   },
+   "None": {
+    "pm_ch": 0.38779637319812266,
+    "bethe_msg": 0.008250323541122553,
+    "unsat_min": 0.10656687371309095
+   }
+  }
+ },
+ "dumps": {
+  "fpw1024_snr3": {
+   "meta": {
+    "row": {
+     "tag": "CCSDS256_bw64_fpw1024_esD5K5_old",
+     "config": "dump",
+     "pcm": "CCSDS256",
+     "architecture": "beam",
+     "beam_width": "64",
+     "prune_timing": "after_chunk",
+     "score_policy": "unsat_checks",
+     "split_top_k": "1",
+     "split_policy": "max_unsat",
+     "mask": "all",
+     "beam_initial_iters": "0",
+     "first_prune_width": "1024",
+     "target_converged": "64",
+     "target_converged_distinct": "1",
+     "stop_extra_rounds": "5",
+     "accept_max_discrepancy": "19.952623",
+     "snr": "3.0",
+     "prune_score": "",
+     "prune_weights": "",
+     "prune_stages": "",
+     "prune_genie": "0"
+    },
+    "pcm": "CCSDS256",
+    "snr": 3.0,
+    "bw": 64,
+    "fpw": 1024,
+    "score": "old",
+    "all_stages": false,
+    "seed": 7373,
+    "batch": 50000,
+    "min_cand": 16,
+    "wall_seconds": 444.44669103622437,
+    "frames": 300000,
+    "errors": 299,
+    "effort_sum": 130808624,
+    "frames_dumped": 15807,
+    "oc0": 299701,
+    "oc3": 299
+   },
+   "res": {
+    "frames": 300000,
+    "F": {
+     "64": {
+      "reached": 7971,
+      "oracle_found": 6512,
+      "absent": 0,
+      "events": 1459,
+      "absent_err": 0,
+      "scores": {
+       "unsat_checks": {
+        "lost": 475.0,
+        "loss_rate": 0.0015833333333333333,
+        "auc": 0.6411413275191183
+       },
+       "bethe_msg": {
+        "lost": 368.0,
+        "loss_rate": 0.0012266666666666667,
+        "auc": 0.6905549589029268
+       },
+       "pm_ch": {
+        "lost": 220.0,
+        "loss_rate": 0.0007333333333333333,
+        "auc": 0.7625760282363608
+       },
+       "qbeam": {
+        "lost": 448.0,
+        "loss_rate": 0.0014933333333333333,
+        "auc": 0.6424581608587482
+       },
+       "mean_abs": {
+        "lost": 414.0,
+        "loss_rate": 0.00138,
+        "auc": 0.665265282552498
+       },
+       "S1": {
+        "lost": 101.0,
+        "loss_rate": 0.00033666666666666665,
+        "auc": 0.8600972513802464
+       },
+       "S2_5G": {
+        "lost": 88.0,
+        "loss_rate": 0.0002933333333333333,
+        "auc": 0.8665410997717129
+       },
+       "bm+0.5pm": {
+        "lost": 212.0,
+        "loss_rate": 0.0007066666666666666,
+        "auc": 0.7857393425547645
+       },
+       "bm+1pm": {
+        "lost": 129.0,
+        "loss_rate": 0.00043,
+        "auc": 0.8408088810694414
+       },
+       "bm+1.5pm": {
+        "lost": 104.0,
+        "loss_rate": 0.00034666666666666667,
+        "auc": 0.8581705730923457
+       },
+       "bm+2pm": {
+        "lost": 101.0,
+        "loss_rate": 0.00033666666666666665,
+        "auc": 0.8600972513802464
+       },
+       "bm+3pm": {
+        "lost": 99.0,
+        "loss_rate": 0.00033,
+        "auc": 0.8498594118504207
+       },
+       "bm+4pm": {
+        "lost": 122.0,
+        "loss_rate": 0.00040666666666666667,
+        "auc": 0.8373602888398375
+       },
+       "bm+6pm": {
+        "lost": 147.0,
+        "loss_rate": 0.00049,
+        "auc": 0.8186709697614049
+       },
+       "refit_S1form": {
+        "lost": 156.0,
+        "loss_rate": 0.00052,
+        "auc": 0.810877906882613
+       },
+       "refitfull_S1form": {
+        "lost": 207.0,
+        "loss_rate": 0.00069,
+        "auc": 0.7758361082177956
+       },
+       "refit_S2form": {
+        "lost": 115.0,
+        "loss_rate": 0.00038333333333333334,
+        "auc": 0.8378945777768183
+       },
+       "refitfull_S2form": {
+        "lost": 147.0,
+        "loss_rate": 0.00049,
+        "auc": 0.8136734793003515
+       }
+      }
+     },
+     "128": {
+      "reached": 5234,
+      "oracle_found": 4159,
+      "absent": 0,
+      "events": 1075,
+      "absent_err": 0,
+      "scores": {
+       "unsat_checks": {
+        "lost": 590.0,
+        "loss_rate": 0.0019666666666666665,
+        "auc": 0.6397045143638852
+       },
+       "bethe_msg": {
+        "lost": 514.0,
+        "loss_rate": 0.0017133333333333334,
+        "auc": 0.6909074327405381
+       },
+       "pm_ch": {
+        "lost": 341.0,
+        "loss_rate": 0.0011366666666666667,
+        "auc": 0.7904386684906521
+       },
+       "qbeam": {
+        "lost": 607.0,
+        "loss_rate": 0.002023333333333333,
+        "auc": 0.64606292749658
+       },
+       "mean_abs": {
+        "lost": 568.0,
+        "loss_rate": 0.0018933333333333332,
+        "auc": 0.6634637482900138
+       },
+       "S1": {
+        "lost": 173.0,
+        "loss_rate": 0.0005766666666666666,
+        "auc": 0.8784715002279982
+       },
+       "S2_5G": {
+        "lost": 163.0,
+        "loss_rate": 0.0005433333333333334,
+        "auc": 0.8849794801641587
+       },
+       "bm+0.5pm": {
+        "lost": 320.0,
+        "loss_rate": 0.0010666666666666667,
+        "auc": 0.7989749202006384
+       },
+       "bm+1pm": {
+        "lost": 199.0,
+        "loss_rate": 0.0006633333333333334,
+        "auc": 0.857922480620155
+       },
+       "bm+1.5pm": {
+        "lost": 177.0,
+        "loss_rate": 0.00059,
+        "auc": 0.876625626994984
+       },
+       "bm+2pm": {
+        "lost": 173.0,
+        "loss_rate": 0.0005766666666666666,
+        "auc": 0.8784715002279982
+       },
+       "bm+3pm": {
+        "lost": 192.0,
+        "loss_rate": 0.00064,
+        "auc": 0.8695193798449613
+       },
+       "bm+4pm": {
+        "lost": 215.0,
+        "loss_rate": 0.0007166666666666667,
+        "auc": 0.858860009119927
+       },
+       "bm+6pm": {
+        "lost": 240.0,
+        "loss_rate": 0.0008,
+        "auc": 0.841451892384861
+       },
+       "refit_S1form": {
+        "lost": 261.0,
+        "loss_rate": 0.00087,
+        "auc": 0.8326821705426357
+       },
+       "refitfull_S1form": {
+        "lost": 308.0,
+        "loss_rate": 0.0010266666666666666,
+        "auc": 0.8028636570907433
+       },
+       "refit_S2form": {
+        "lost": 208.0,
+        "loss_rate": 0.0006933333333333333,
+        "auc": 0.857637938896489
+       },
+       "refitfull_S2form": {
+        "lost": 254.0,
+        "loss_rate": 0.0008466666666666667,
+        "auc": 0.8388764249886002
+       }
+      }
+     },
+     "256": {
+      "reached": 3681,
+      "oracle_found": 2886,
+      "absent": 0,
+      "events": 795,
+      "absent_err": 0,
+      "scores": {
+       "unsat_checks": {
+        "lost": 563.0,
+        "loss_rate": 0.0018766666666666667,
+        "auc": 0.6349788920479023
+       },
+       "bethe_msg": {
+        "lost": 514.0,
+        "loss_rate": 0.0017133333333333334,
+        "auc": 0.6929094511932455
+       },
+       "pm_ch": {
+        "lost": 374.0,
+        "loss_rate": 0.0012466666666666668,
+        "auc": 0.8085957981021306
+       },
+       "qbeam": {
+        "lost": 586.0,
+        "loss_rate": 0.0019533333333333334,
+        "auc": 0.6538665091262662
+       },
+       "mean_abs": {
+        "lost": 544.0,
+        "loss_rate": 0.0018133333333333332,
+        "auc": 0.6738630629300052
+       },
+       "S1": {
+        "lost": 216.0,
+        "loss_rate": 0.00072,
+        "auc": 0.8952700956319463
+       },
+       "S2_5G": {
+        "lost": 202.0,
+        "loss_rate": 0.0006733333333333333,
+        "auc": 0.9011138598628907
+       },
+       "bm+0.5pm": {
+        "lost": 355.0,
+        "loss_rate": 0.0011833333333333333,
+        "auc": 0.8132580093293456
+       },
+       "bm+1pm": {
+        "lost": 247.0,
+        "loss_rate": 0.0008233333333333334,
+        "auc": 0.8748439980799764
+       },
+       "bm+1.5pm": {
+        "lost": 214.0,
+        "loss_rate": 0.0007133333333333333,
+        "auc": 0.893596228876663
+       },
+       "bm+2pm": {
+        "lost": 216.0,
+        "loss_rate": 0.00072,
+        "auc": 0.8952700956319463
+       },
+       "bm+3pm": {
+        "lost": 251.0,
+        "loss_rate": 0.0008366666666666667,
+        "auc": 0.8848921217491909
+       },
+       "bm+4pm": {
+        "lost": 262.0,
+        "loss_rate": 0.0008733333333333334,
+        "auc": 0.8740661423525212
+       },
+       "bm+6pm": {
+        "lost": 292.0,
+        "loss_rate": 0.0009733333333333333,
+        "auc": 0.8576228630506222
+       },
+       "refit_S1form": {
+        "lost": 304.0,
+        "loss_rate": 0.0010133333333333333,
+        "auc": 0.8504892367906067
+       },
+       "refitfull_S1form": {
+        "lost": 356.0,
+        "loss_rate": 0.0011866666666666666,
+        "auc": 0.820266095582715
+       },
+       "refit_S2form": {
+        "lost": 266.0,
+        "loss_rate": 0.0008866666666666667,
+        "auc": 0.8721239646026414
+       },
+       "refitfull_S2form": {
+        "lost": 295.0,
+        "loss_rate": 0.0009833333333333332,
+        "auc": 0.8508067791603589
+       }
+      }
+     },
+     "512": {
+      "reached": 2687,
+      "oracle_found": 2104,
+      "absent": 0,
+      "events": 583,
+      "absent_err": 0,
+      "scores": {
+       "unsat_checks": {
+        "lost": 468.0,
+        "loss_rate": 0.00156,
+        "auc": 0.6190131268978167
+       },
+       "bethe_msg": {
+        "lost": 427.0,
+        "loss_rate": 0.0014233333333333333,
+        "auc": 0.7056441133517436
+       },
+       "pm_ch": {
+        "lost": 366.0,
+        "loss_rate": 0.00122,
+        "auc": 0.8249422795430653
+       },
+       "qbeam": {
+        "lost": 491.0,
+        "loss_rate": 0.0016366666666666667,
+        "auc": 0.6525270410070941
+       },
+       "mean_abs": {
+        "lost": 464.0,
+        "loss_rate": 0.0015466666666666667,
+        "auc": 0.6718828857378075
+       },
+       "S1": {
+        "lost": 206.0,
+        "loss_rate": 0.0006866666666666667,
+        "auc": 0.9099879445145864
+       },
+       "S2_5G": {
+        "lost": 202.0,
+        "loss_rate": 0.0006733333333333333,
+        "auc": 0.9118339931154625
+       },
+       "bm+0.5pm": {
+        "lost": 309.0,
+        "loss_rate": 0.00103,
+        "auc": 0.8316675301680558
+       },
+       "bm+1pm": {
+        "lost": 239.0,
+        "loss_rate": 0.0007966666666666667,
+        "auc": 0.892670969083297
+       },
+       "bm+1.5pm": {
+        "lost": 203.0,
+        "loss_rate": 0.0006766666666666667,
+        "auc": 0.909396068805132
+       },
+       "bm+2pm": {
+        "lost": 206.0,
+        "loss_rate": 0.0006866666666666667,
+        "auc": 0.9099879445145864
+       },
+       "bm+3pm": {
+        "lost": 233.0,
+        "loss_rate": 0.0007766666666666667,
+        "auc": 0.9002831949216058
+       },
+       "bm+4pm": {
+        "lost": 260.0,
+        "loss_rate": 0.0008666666666666666,
+        "auc": 0.8894081075235285
+       },
+       "bm+6pm": {
+        "lost": 290.0,
+        "loss_rate": 0.0009666666666666667,
+        "auc": 0.8731977552317286
+       },
+       "refit_S1form": {
+        "lost": 294.0,
+        "loss_rate": 0.00098,
+        "auc": 0.8655385817450777
+       },
+       "refitfull_S1form": {
+        "lost": 351.0,
+        "loss_rate": 0.00117,
+        "auc": 0.8368267413804956
+       },
+       "refit_S2form": {
+        "lost": 263.0,
+        "loss_rate": 0.0008766666666666667,
+        "auc": 0.8839839774383016
+       },
+       "refitfull_S2form": {
+        "lost": 303.0,
+        "loss_rate": 0.00101,
+        "auc": 0.8648997583872813
+       }
+      }
+     },
+     "1024": {
+      "reached": 1945,
+      "oracle_found": 1534,
+      "absent": 0,
+      "events": 411,
+      "absent_err": 0,
+      "scores": {
+       "unsat_checks": {
+        "lost": 342.0,
+        "loss_rate": 0.00114,
+        "auc": 0.6493759189461286
+       },
+       "bethe_msg": {
+        "lost": 326.0,
+        "loss_rate": 0.0010866666666666668,
+        "auc": 0.6958447291567863
+       },
+       "pm_ch": {
+        "lost": 304.0,
+        "loss_rate": 0.0010133333333333333,
+        "auc": 0.8371446196855644
+       },
+       "qbeam": {
+        "lost": 377.0,
+        "loss_rate": 0.0012566666666666666,
+        "auc": 0.6415869404754688
+       },
+       "mean_abs": {
+        "lost": 356.0,
+        "loss_rate": 0.0011866666666666666,
+        "auc": 0.6645568792738052
+       },
+       "S1": {
+        "lost": 185.0,
+        "loss_rate": 0.0006166666666666666,
+        "auc": 0.9242057393348762
+       },
+       "S2_5G": {
+        "lost": 188.0,
+        "loss_rate": 0.0006266666666666666,
+        "auc": 0.9256689214647986
+       },
+       "bm+0.5pm": {
+        "lost": 261.0,
+        "loss_rate": 0.00087,
+        "auc": 0.8370340787123047
+       },
+       "bm+1pm": {
+        "lost": 211.0,
+        "loss_rate": 0.0007033333333333334,
+        "auc": 0.9051534677178757
+       },
+       "bm+1.5pm": {
+        "lost": 185.0,
+        "loss_rate": 0.0006166666666666666,
+        "auc": 0.9232405858909305
+       },
+       "bm+2pm": {
+        "lost": 185.0,
+        "loss_rate": 0.0006166666666666666,
+        "auc": 0.9242057393348762
+       },
+       "bm+3pm": {
+        "lost": 216.0,
+        "loss_rate": 0.00072,
+        "auc": 0.913997934191274
+       },
+       "bm+4pm": {
+        "lost": 246.0,
+        "loss_rate": 0.00082,
+        "auc": 0.9025646694408885
+       },
+       "bm+6pm": {
+        "lost": 261.0,
+        "loss_rate": 0.00087,
+        "auc": 0.8858183062983394
+       },
+       "refit_S1form": {
+        "lost": 249.0,
+        "loss_rate": 0.00083,
+        "auc": 0.8879233392407381
+       },
+       "refitfull_S1form": {
+        "lost": 297.0,
+        "loss_rate": 0.00099,
+        "auc": 0.8489736924369768
+       },
+       "refit_S2form": {
+        "lost": 228.0,
+        "loss_rate": 0.00076,
+        "auc": 0.9008245405715087
+       },
+       "refitfull_S2form": {
+        "lost": 273.0,
+        "loss_rate": 0.00091,
+        "auc": 0.8763783449044773
+       }
+      }
+     }
+    }
+   }
+  },
+  "S1_fpw64_all_snr3": {
+   "meta": {
+    "row": {
+     "tag": "CCSDS256_bw64_fpw64_esD5K5_S1",
+     "config": "dump",
+     "pcm": "CCSDS256",
+     "architecture": "beam",
+     "beam_width": "64",
+     "prune_timing": "after_chunk",
+     "score_policy": "unsat_checks",
+     "split_top_k": "1",
+     "split_policy": "max_unsat",
+     "mask": "all",
+     "beam_initial_iters": "0",
+     "first_prune_width": "64",
+     "target_converged": "64",
+     "target_converged_distinct": "1",
+     "stop_extra_rounds": "5",
+     "accept_max_discrepancy": "19.952623",
+     "snr": "3.0",
+     "prune_score": "linear",
+     "prune_weights": "bethe_msg:1;pm_ch:2",
+     "prune_stages": "all",
+     "prune_genie": "0"
+    },
+    "pcm": "CCSDS256",
+    "snr": 3.0,
+    "bw": 64,
+    "fpw": 64,
+    "score": "S1",
+    "all_stages": true,
+    "seed": 7373,
+    "batch": 50000,
+    "min_cand": 16,
+    "wall_seconds": 660.1333346366882,
+    "frames": 300000,
+    "errors": 440,
+    "effort_sum": 92993710,
+    "frames_dumped": 15807,
+    "oc0": 299560,
+    "oc3": 440
+   },
+   "res": {
+    "frames": 300000,
+    "errors": 440,
+    "first": {
+     "groups": 1459,
+     "events": 1459,
+     "absent": 0,
+     "scores": {
+      "unsat_checks": {
+       "lost": 475.0,
+       "loss_rate": 0.0015833333333333333,
+       "auc": 0.6411413275191183
+      },
+      "bethe_msg": {
+       "lost": 368.0,
+       "loss_rate": 0.0012266666666666667,
+       "auc": 0.6905549589029268
+      },
+      "pm_ch": {
+       "lost": 220.0,
+       "loss_rate": 0.0007333333333333333,
+       "auc": 0.7625760282363608
+      },
+      "qbeam": {
+       "lost": 448.0,
+       "loss_rate": 0.0014933333333333333,
+       "auc": 0.6424581608587482
+      },
+      "mean_abs": {
+       "lost": 414.0,
+       "loss_rate": 0.00138,
+       "auc": 0.665265282552498
+      },
+      "S1": {
+       "lost": 101.0,
+       "loss_rate": 0.00033666666666666665,
+       "auc": 0.8600972513802464
+      },
+      "S2_5G": {
+       "lost": 88.0,
+       "loss_rate": 0.0002933333333333333,
+       "auc": 0.8665410997717129
+      },
+      "bm+0.5pm": {
+       "lost": 212.0,
+       "loss_rate": 0.0007066666666666666,
+       "auc": 0.7857393425547645
+      },
+      "bm+1pm": {
+       "lost": 129.0,
+       "loss_rate": 0.00043,
+       "auc": 0.8408088810694414
+      },
+      "bm+1.5pm": {
+       "lost": 104.0,
+       "loss_rate": 0.00034666666666666667,
+       "auc": 0.8581705730923457
+      },
+      "bm+2pm": {
+       "lost": 101.0,
+       "loss_rate": 0.00033666666666666665,
+       "auc": 0.8600972513802464
+      },
+      "bm+3pm": {
+       "lost": 99.0,
+       "loss_rate": 0.00033,
+       "auc": 0.8498594118504207
+      },
+      "bm+4pm": {
+       "lost": 122.0,
+       "loss_rate": 0.00040666666666666667,
+       "auc": 0.8373602888398375
+      },
+      "bm+6pm": {
+       "lost": 147.0,
+       "loss_rate": 0.00049,
+       "auc": 0.8186709697614049
+      },
+      "refit_S1form": {
+       "lost": 156.0,
+       "loss_rate": 0.00052,
+       "auc": 0.810877906882613
+      },
+      "refitfull_S1form": {
+       "lost": 207.0,
+       "loss_rate": 0.00069,
+       "auc": 0.7758361082177956
+      },
+      "refit_S2form": {
+       "lost": 115.0,
+       "loss_rate": 0.00038333333333333334,
+       "auc": 0.8378945777768183
+      },
+      "refitfull_S2form": {
+       "lost": 147.0,
+       "loss_rate": 0.00049,
+       "auc": 0.8136734793003515
+      }
+     }
+    },
+    "later": {
+     "groups": 85796,
+     "events": 2690,
+     "absent": 83106,
+     "scores": {
+      "unsat_checks": {
+       "lost": 897.0,
+       "loss_rate": 0.00299,
+       "auc": 0.6349003307672043
+      },
+      "bethe_msg": {
+       "lost": 653.0,
+       "loss_rate": 0.0021766666666666666,
+       "auc": 0.7088224102098762
+      },
+      "pm_ch": {
+       "lost": 823.0,
+       "loss_rate": 0.0027433333333333333,
+       "auc": 0.6411849076486257
+      },
+      "qbeam": {
+       "lost": 751.0,
+       "loss_rate": 0.0025033333333333335,
+       "auc": 0.6626262330591576
+      },
+      "mean_abs": {
+       "lost": 735.0,
+       "loss_rate": 0.00245,
+       "auc": 0.6769487457190527
+      },
+      "S1": {
+       "lost": 361.0,
+       "loss_rate": 0.0012033333333333334,
+       "auc": 0.8015396774287972
+      },
+      "S2_5G": {
+       "lost": 342.0,
+       "loss_rate": 0.00114,
+       "auc": 0.809984486139976
+      },
+      "bm+0.5pm": {
+       "lost": 467.0,
+       "loss_rate": 0.0015566666666666667,
+       "auc": 0.7610338670491467
+      },
+      "bm+1pm": {
+       "lost": 371.0,
+       "loss_rate": 0.0012366666666666667,
+       "auc": 0.7956005034686648
+      },
+      "bm+1.5pm": {
+       "lost": 335.0,
+       "loss_rate": 0.0011166666666666666,
+       "auc": 0.8064309340514592
+      },
+      "bm+2pm": {
+       "lost": 361.0,
+       "loss_rate": 0.0012033333333333334,
+       "auc": 0.8015396774287972
+      },
+      "bm+3pm": {
+       "lost": 418.0,
+       "loss_rate": 0.0013933333333333332,
+       "auc": 0.7780727687849428
+      },
+      "bm+4pm": {
+       "lost": 494.0,
+       "loss_rate": 0.0016466666666666667,
+       "auc": 0.7559142932412259
+      },
+      "bm+6pm": {
+       "lost": 590.0,
+       "loss_rate": 0.0019666666666666665,
+       "auc": 0.7244328659661037
+      },
+      "refit_S1form": {
+       "lost": 580.0,
+       "loss_rate": 0.0019333333333333333,
+       "auc": 0.7211076310628458
+      },
+      "refitfull_S1form": {
+       "lost": 770.0,
+       "loss_rate": 0.0025666666666666667,
+       "auc": 0.6596142024997805
+      },
+      "refit_S2form": {
+       "lost": 470.0,
+       "loss_rate": 0.0015666666666666667,
+       "auc": 0.7613704885402337
+      },
+      "refitfull_S2form": {
+       "lost": 579.0,
+       "loss_rate": 0.00193,
+       "auc": 0.722240435558938
+      }
+     },
+     "absent_after_prune_loss": 83106,
+     "absent_other": 0
+    },
+    "error_frames_dumped": 440,
+    "attrib": {
+     "lost_first": 95,
+     "lost_later": 345,
+     "absent_at_first": 0,
+     "other": 0
+    },
+    "frames_lost_first_any": 101,
+    "frames_lost_later_any": 361,
+    "outcome_counts": {
+     "oc0": 299560,
+     "oc3": 440
+    }
+   }
+  },
+  "old_fpw64_all_snr3": {
+   "meta": {
+    "row": {
+     "tag": "CCSDS256_bw64_fpw64_esD5K5_old",
+     "config": "dump",
+     "pcm": "CCSDS256",
+     "architecture": "beam",
+     "beam_width": "64",
+     "prune_timing": "after_chunk",
+     "score_policy": "unsat_checks",
+     "split_top_k": "1",
+     "split_policy": "max_unsat",
+     "mask": "all",
+     "beam_initial_iters": "0",
+     "first_prune_width": "64",
+     "target_converged": "64",
+     "target_converged_distinct": "1",
+     "stop_extra_rounds": "5",
+     "accept_max_discrepancy": "19.952623",
+     "snr": "3.0",
+     "prune_score": "",
+     "prune_weights": "",
+     "prune_stages": "",
+     "prune_genie": "0"
+    },
+    "pcm": "CCSDS256",
+    "snr": 3.0,
+    "bw": 64,
+    "fpw": 64,
+    "score": "old",
+    "all_stages": true,
+    "seed": 7373,
+    "batch": 50000,
+    "min_cand": 16,
+    "wall_seconds": 614.8035459518433,
+    "frames": 300000,
+    "errors": 658,
+    "effort_sum": 117102077,
+    "frames_dumped": 15807,
+    "oc0": 299342,
+    "oc3": 658
+   },
+   "res": {
+    "frames": 300000,
+    "errors": 658,
+    "first": {
+     "groups": 1459,
+     "events": 1459,
+     "absent": 0,
+     "scores": {
+      "unsat_checks": {
+       "lost": 475.0,
+       "loss_rate": 0.0015833333333333333,
+       "auc": 0.6411413275191183
+      },
+      "bethe_msg": {
+       "lost": 368.0,
+       "loss_rate": 0.0012266666666666667,
+       "auc": 0.6905549589029268
+      },
+      "pm_ch": {
+       "lost": 220.0,
+       "loss_rate": 0.0007333333333333333,
+       "auc": 0.7625760282363608
+      },
+      "qbeam": {
+       "lost": 448.0,
+       "loss_rate": 0.0014933333333333333,
+       "auc": 0.6424581608587482
+      },
+      "mean_abs": {
+       "lost": 414.0,
+       "loss_rate": 0.00138,
+       "auc": 0.665265282552498
+      },
+      "S1": {
+       "lost": 101.0,
+       "loss_rate": 0.00033666666666666665,
+       "auc": 0.8600972513802464
+      },
+      "S2_5G": {
+       "lost": 88.0,
+       "loss_rate": 0.0002933333333333333,
+       "auc": 0.8665410997717129
+      },
+      "bm+0.5pm": {
+       "lost": 212.0,
+       "loss_rate": 0.0007066666666666666,
+       "auc": 0.7857393425547645
+      },
+      "bm+1pm": {
+       "lost": 129.0,
+       "loss_rate": 0.00043,
+       "auc": 0.8408088810694414
+      },
+      "bm+1.5pm": {
+       "lost": 104.0,
+       "loss_rate": 0.00034666666666666667,
+       "auc": 0.8581705730923457
+      },
+      "bm+2pm": {
+       "lost": 101.0,
+       "loss_rate": 0.00033666666666666665,
+       "auc": 0.8600972513802464
+      },
+      "bm+3pm": {
+       "lost": 99.0,
+       "loss_rate": 0.00033,
+       "auc": 0.8498594118504207
+      },
+      "bm+4pm": {
+       "lost": 122.0,
+       "loss_rate": 0.00040666666666666667,
+       "auc": 0.8373602888398375
+      },
+      "bm+6pm": {
+       "lost": 147.0,
+       "loss_rate": 0.00049,
+       "auc": 0.8186709697614049
+      },
+      "refit_S1form": {
+       "lost": 156.0,
+       "loss_rate": 0.00052,
+       "auc": 0.810877906882613
+      },
+      "refitfull_S1form": {
+       "lost": 207.0,
+       "loss_rate": 0.00069,
+       "auc": 0.7758361082177956
+      },
+      "refit_S2form": {
+       "lost": 115.0,
+       "loss_rate": 0.00038333333333333334,
+       "auc": 0.8378945777768183
+      },
+      "refitfull_S2form": {
+       "lost": 147.0,
+       "loss_rate": 0.00049,
+       "auc": 0.8136734793003515
+      }
+     }
+    },
+    "later": {
+     "groups": 124564,
+     "events": 1000,
+     "absent": 123564,
+     "scores": {
+      "unsat_checks": {
+       "lost": 342.0,
+       "loss_rate": 0.00114,
+       "auc": 0.6298661417322835
+      },
+      "bethe_msg": {
+       "lost": 254.0,
+       "loss_rate": 0.0008466666666666667,
+       "auc": 0.6865039370078742
+      },
+      "pm_ch": {
+       "lost": 107.0,
+       "loss_rate": 0.00035666666666666664,
+       "auc": 0.7943858267716537
+      },
+      "qbeam": {
+       "lost": 327.0,
+       "loss_rate": 0.00109,
+       "auc": 0.6211181102362204
+      },
+      "mean_abs": {
+       "lost": 304.0,
+       "loss_rate": 0.0010133333333333333,
+       "auc": 0.6440393700787401
+      },
+      "S1": {
+       "lost": 54.0,
+       "loss_rate": 0.00018,
+       "auc": 0.8768031496062992
+      },
+      "S2_5G": {
+       "lost": 42.0,
+       "loss_rate": 0.00014,
+       "auc": 0.8818897637795275
+      },
+      "bm+0.5pm": {
+       "lost": 134.0,
+       "loss_rate": 0.00044666666666666666,
+       "auc": 0.793732283464567
+      },
+      "bm+1pm": {
+       "lost": 84.0,
+       "loss_rate": 0.00028,
+       "auc": 0.8530944881889765
+      },
+      "bm+1.5pm": {
+       "lost": 55.0,
+       "loss_rate": 0.00018333333333333334,
+       "auc": 0.8739055118110236
+      },
+      "bm+2pm": {
+       "lost": 54.0,
+       "loss_rate": 0.00018,
+       "auc": 0.8768031496062992
+      },
+      "bm+3pm": {
+       "lost": 60.0,
+       "loss_rate": 0.0002,
+       "auc": 0.8685590551181104
+      },
+      "bm+4pm": {
+       "lost": 73.0,
+       "loss_rate": 0.00024333333333333333,
+       "auc": 0.8592440944881892
+      },
+      "bm+6pm": {
+       "lost": 83.0,
+       "loss_rate": 0.00027666666666666665,
+       "auc": 0.8429448818897638
+      },
+      "refit_S1form": {
+       "lost": 84.0,
+       "loss_rate": 0.00028,
+       "auc": 0.8298110236220473
+      },
+      "refitfull_S1form": {
+       "lost": 96.0,
+       "loss_rate": 0.00032,
+       "auc": 0.806740157480315
+      },
+      "refit_S2form": {
+       "lost": 73.0,
+       "loss_rate": 0.00024333333333333333,
+       "auc": 0.8483779527559056
+      },
+      "refitfull_S2form": {
+       "lost": 90.0,
+       "loss_rate": 0.0003,
+       "auc": 0.8308976377952756
+      }
+     },
+     "absent_after_prune_loss": 123564,
+     "absent_other": 0
+    },
+    "error_frames_dumped": 658,
+    "attrib": {
+     "lost_first": 367,
+     "lost_later": 291,
+     "absent_at_first": 0,
+     "other": 0
+    },
+    "frames_lost_first_any": 475,
+    "frames_lost_later_any": 342,
+    "outcome_counts": {
+     "oc0": 299342,
+     "oc3": 658
+    }
+   }
+  },
+  "S1_fpw128_all_snr3": {
+   "meta": {
+    "row": {
+     "tag": "CCSDS256_bw64_fpw128_esD5K5_S1",
+     "config": "dump",
+     "pcm": "CCSDS256",
+     "architecture": "beam",
+     "beam_width": "64",
+     "prune_timing": "after_chunk",
+     "score_policy": "unsat_checks",
+     "split_top_k": "1",
+     "split_policy": "max_unsat",
+     "mask": "all",
+     "beam_initial_iters": "0",
+     "first_prune_width": "128",
+     "target_converged": "64",
+     "target_converged_distinct": "1",
+     "stop_extra_rounds": "5",
+     "accept_max_discrepancy": "19.952623",
+     "snr": "3.0",
+     "prune_score": "linear",
+     "prune_weights": "bethe_msg:1;pm_ch:2",
+     "prune_stages": "all",
+     "prune_genie": "0"
+    },
+    "pcm": "CCSDS256",
+    "snr": 3.0,
+    "bw": 64,
+    "fpw": 128,
+    "score": "S1",
+    "all_stages": true,
+    "seed": 7373,
+    "batch": 50000,
+    "min_cand": 16,
+    "wall_seconds": 728.3892259597778,
+    "frames": 300000,
+    "errors": 407,
+    "effort_sum": 93272207,
+    "frames_dumped": 15807,
+    "oc0": 299593,
+    "oc3": 407
+   },
+   "res": {
+    "frames": 300000,
+    "errors": 407,
+    "first": {
+     "groups": 1075,
+     "events": 1075,
+     "absent": 0,
+     "scores": {
+      "unsat_checks": {
+       "lost": 590.0,
+       "loss_rate": 0.0019666666666666665,
+       "auc": 0.6397045143638852
+      },
+      "bethe_msg": {
+       "lost": 514.0,
+       "loss_rate": 0.0017133333333333334,
+       "auc": 0.6909074327405381
+      },
+      "pm_ch": {
+       "lost": 341.0,
+       "loss_rate": 0.0011366666666666667,
+       "auc": 0.7904386684906521
+      },
+      "qbeam": {
+       "lost": 607.0,
+       "loss_rate": 0.002023333333333333,
+       "auc": 0.64606292749658
+      },
+      "mean_abs": {
+       "lost": 568.0,
+       "loss_rate": 0.0018933333333333332,
+       "auc": 0.6634637482900138
+      },
+      "S1": {
+       "lost": 173.0,
+       "loss_rate": 0.0005766666666666666,
+       "auc": 0.8784715002279982
+      },
+      "S2_5G": {
+       "lost": 163.0,
+       "loss_rate": 0.0005433333333333334,
+       "auc": 0.8849794801641587
+      },
+      "bm+0.5pm": {
+       "lost": 320.0,
+       "loss_rate": 0.0010666666666666667,
+       "auc": 0.7989749202006384
+      },
+      "bm+1pm": {
+       "lost": 199.0,
+       "loss_rate": 0.0006633333333333334,
+       "auc": 0.857922480620155
+      },
+      "bm+1.5pm": {
+       "lost": 177.0,
+       "loss_rate": 0.00059,
+       "auc": 0.876625626994984
+      },
+      "bm+2pm": {
+       "lost": 173.0,
+       "loss_rate": 0.0005766666666666666,
+       "auc": 0.8784715002279982
+      },
+      "bm+3pm": {
+       "lost": 192.0,
+       "loss_rate": 0.00064,
+       "auc": 0.8695193798449613
+      },
+      "bm+4pm": {
+       "lost": 215.0,
+       "loss_rate": 0.0007166666666666667,
+       "auc": 0.858860009119927
+      },
+      "bm+6pm": {
+       "lost": 240.0,
+       "loss_rate": 0.0008,
+       "auc": 0.841451892384861
+      },
+      "refit_S1form": {
+       "lost": 261.0,
+       "loss_rate": 0.00087,
+       "auc": 0.8326821705426357
+      },
+      "refitfull_S1form": {
+       "lost": 308.0,
+       "loss_rate": 0.0010266666666666666,
+       "auc": 0.8028636570907433
+      },
+      "refit_S2form": {
+       "lost": 208.0,
+       "loss_rate": 0.0006933333333333333,
+       "auc": 0.857637938896489
+      },
+      "refitfull_S2form": {
+       "lost": 254.0,
+       "loss_rate": 0.0008466666666666667,
+       "auc": 0.8388764249886002
+      }
+     }
+    },
+    "later": {
+     "groups": 78423,
+     "events": 1669,
+     "absent": 76754,
+     "scores": {
+      "unsat_checks": {
+       "lost": 557.0,
+       "loss_rate": 0.0018566666666666666,
+       "auc": 0.6330680354590188
+      },
+      "bethe_msg": {
+       "lost": 400.0,
+       "loss_rate": 0.0013333333333333333,
+       "auc": 0.7131008713784953
+      },
+      "pm_ch": {
+       "lost": 571.0,
+       "loss_rate": 0.0019033333333333333,
+       "auc": 0.6137816505710904
+      },
+      "qbeam": {
+       "lost": 466.0,
+       "loss_rate": 0.0015533333333333334,
+       "auc": 0.6668946938852536
+      },
+      "mean_abs": {
+       "lost": 445.0,
+       "loss_rate": 0.0014833333333333332,
+       "auc": 0.6817274713039541
+      },
+      "S1": {
+       "lost": 249.0,
+       "loss_rate": 0.00083,
+       "auc": 0.7888876832277332
+      },
+      "S2_5G": {
+       "lost": 252.0,
+       "loss_rate": 0.00084,
+       "auc": 0.7960351570793016
+      },
+      "bm+0.5pm": {
+       "lost": 312.0,
+       "loss_rate": 0.00104,
+       "auc": 0.7577501733793163
+      },
+      "bm+1pm": {
+       "lost": 250.0,
+       "loss_rate": 0.0008333333333333334,
+       "auc": 0.7871704023815478
+      },
+      "bm+1.5pm": {
+       "lost": 229.0,
+       "loss_rate": 0.0007633333333333333,
+       "auc": 0.795176516656209
+      },
+      "bm+2pm": {
+       "lost": 249.0,
+       "loss_rate": 0.00083,
+       "auc": 0.7888876832277332
+      },
+      "bm+3pm": {
+       "lost": 295.0,
+       "loss_rate": 0.0009833333333333332,
+       "auc": 0.7614064718842439
+      },
+      "bm+4pm": {
+       "lost": 346.0,
+       "loss_rate": 0.0011533333333333333,
+       "auc": 0.7359822233125594
+      },
+      "bm+6pm": {
+       "lost": 402.0,
+       "loss_rate": 0.00134,
+       "auc": 0.7017026556521657
+      },
+      "refit_S1form": {
+       "lost": 415.0,
+       "loss_rate": 0.0013833333333333334,
+       "auc": 0.6954232578327348
+      },
+      "refitfull_S1form": {
+       "lost": 537.0,
+       "loss_rate": 0.00179,
+       "auc": 0.6333133612941881
+      },
+      "refit_S2form": {
+       "lost": 343.0,
+       "loss_rate": 0.0011433333333333334,
+       "auc": 0.7411057590239806
+      },
+      "refitfull_S2form": {
+       "lost": 408.0,
+       "loss_rate": 0.00136,
+       "auc": 0.700457155258229
+      }
+     },
+     "absent_after_prune_loss": 76754,
+     "absent_other": 0
+    },
+    "error_frames_dumped": 407,
+    "attrib": {
+     "lost_first": 164,
+     "lost_later": 243,
+     "absent_at_first": 0,
+     "other": 0
+    },
+    "frames_lost_first_any": 173,
+    "frames_lost_later_any": 249,
+    "outcome_counts": {
+     "oc0": 299593,
+     "oc3": 407
+    }
+   }
+  },
+  "fpw1024_snr3.5": {
+   "meta": {
+    "row": {
+     "tag": "CCSDS256_bw64_fpw1024_esD5K5_old",
+     "config": "dump",
+     "pcm": "CCSDS256",
+     "architecture": "beam",
+     "beam_width": "64",
+     "prune_timing": "after_chunk",
+     "score_policy": "unsat_checks",
+     "split_top_k": "1",
+     "split_policy": "max_unsat",
+     "mask": "all",
+     "beam_initial_iters": "0",
+     "first_prune_width": "1024",
+     "target_converged": "64",
+     "target_converged_distinct": "1",
+     "stop_extra_rounds": "5",
+     "accept_max_discrepancy": "22.387211",
+     "snr": "3.5",
+     "prune_score": "",
+     "prune_weights": "",
+     "prune_stages": "",
+     "prune_genie": "0"
+    },
+    "pcm": "CCSDS256",
+    "snr": 3.5,
+    "bw": 64,
+    "fpw": 1024,
+    "score": "old",
+    "all_stages": false,
+    "seed": 7373,
+    "batch": 100000,
+    "min_cand": 16,
+    "wall_seconds": 666.8624813556671,
+    "frames": 3000000,
+    "errors": 98,
+    "effort_sum": 119000658,
+    "frames_dumped": 22215,
+    "oc0": 2999902,
+    "oc3": 98
+   },
+   "res": {
+    "frames": 3000000,
+    "F": {
+     "64": {
+      "reached": 8911,
+      "oracle_found": 8055,
+      "absent": 0,
+      "events": 856,
+      "absent_err": 0,
+      "scores": {
+       "unsat_checks": {
+        "lost": 271.0153846153846,
+        "loss_rate": 9.033846153846154e-05,
+        "auc": 0.6476010008094781
+       },
+       "bethe_msg": {
+        "lost": 201.0,
+        "loss_rate": 6.7e-05,
+        "auc": 0.7152936198395761
+       },
+       "pm_ch": {
+        "lost": 112.0,
+        "loss_rate": 3.733333333333333e-05,
+        "auc": 0.7724538229450292
+       },
+       "qbeam": {
+        "lost": 217.0,
+        "loss_rate": 7.233333333333333e-05,
+        "auc": 0.6729891824269629
+       },
+       "mean_abs": {
+        "lost": 203.0,
+        "loss_rate": 6.766666666666667e-05,
+        "auc": 0.696059312679373
+       },
+       "S1": {
+        "lost": 54.0,
+        "loss_rate": 1.8e-05,
+        "auc": 0.868671351828685
+       },
+       "S2_5G": {
+        "lost": 54.0,
+        "loss_rate": 1.8e-05,
+        "auc": 0.8751655750975053
+       },
+       "bm+0.5pm": {
+        "lost": 108.0,
+        "loss_rate": 3.6e-05,
+        "auc": 0.8004820075060711
+       },
+       "bm+1pm": {
+        "lost": 70.0,
+        "loss_rate": 2.3333333333333332e-05,
+        "auc": 0.8473397601000808
+       },
+       "bm+1.5pm": {
+        "lost": 66.0,
+        "loss_rate": 2.2e-05,
+        "auc": 0.8649183162852307
+       },
+       "bm+2pm": {
+        "lost": 54.0,
+        "loss_rate": 1.8e-05,
+        "auc": 0.868671351828685
+       },
+       "bm+3pm": {
+        "lost": 51.0,
+        "loss_rate": 1.7e-05,
+        "auc": 0.8605489734343955
+       },
+       "bm+4pm": {
+        "lost": 66.0,
+        "loss_rate": 2.2e-05,
+        "auc": 0.8497314003973803
+       },
+       "bm+6pm": {
+        "lost": 77.0,
+        "loss_rate": 2.5666666666666666e-05,
+        "auc": 0.8316745161527707
+       },
+       "refit_S1form": {
+        "lost": 86.0,
+        "loss_rate": 2.8666666666666668e-05,
+        "auc": 0.8151721981014056
+       },
+       "refitfull_S1form": {
+        "lost": 106.0,
+        "loss_rate": 3.5333333333333336e-05,
+        "auc": 0.7869876370593862
+       },
+       "refit_S2form": {
+        "lost": 75.0,
+        "loss_rate": 2.5e-05,
+        "auc": 0.8429244241666053
+       },
+       "refitfull_S2form": {
+        "lost": 92.0,
+        "loss_rate": 3.066666666666667e-05,
+        "auc": 0.8232945764956952
+       }
+      }
+     },
+     "128": {
+      "reached": 4887,
+      "oracle_found": 4331,
+      "absent": 0,
+      "events": 556,
+      "absent_err": 0,
+      "scores": {
+       "unsat_checks": {
+        "lost": 280.0,
+        "loss_rate": 9.333333333333333e-05,
+        "auc": 0.6681619410354069
+       },
+       "bethe_msg": {
+        "lost": 237.0,
+        "loss_rate": 7.9e-05,
+        "auc": 0.7291649033714206
+       },
+       "pm_ch": {
+        "lost": 169.0,
+        "loss_rate": 5.633333333333333e-05,
+        "auc": 0.8009733389758782
+       },
+       "qbeam": {
+        "lost": 321.0,
+        "loss_rate": 0.000107,
+        "auc": 0.6591197630131188
+       },
+       "mean_abs": {
+        "lost": 268.0,
+        "loss_rate": 8.933333333333333e-05,
+        "auc": 0.6882987727465085
+       },
+       "S1": {
+        "lost": 69.0,
+        "loss_rate": 2.3e-05,
+        "auc": 0.899061926929045
+       },
+       "S2_5G": {
+        "lost": 66.0,
+        "loss_rate": 2.2e-05,
+        "auc": 0.9034842714064043
+       },
+       "bm+0.5pm": {
+        "lost": 132.0,
+        "loss_rate": 4.4e-05,
+        "auc": 0.8276202567357878
+       },
+       "bm+1pm": {
+        "lost": 84.0,
+        "loss_rate": 2.8e-05,
+        "auc": 0.880921145436592
+       },
+       "bm+1.5pm": {
+        "lost": 68.0,
+        "loss_rate": 2.2666666666666668e-05,
+        "auc": 0.8982508111158134
+       },
+       "bm+2pm": {
+        "lost": 69.0,
+        "loss_rate": 2.3e-05,
+        "auc": 0.899061926929045
+       },
+       "bm+3pm": {
+        "lost": 78.0,
+        "loss_rate": 2.6e-05,
+        "auc": 0.8904217802228805
+       },
+       "bm+4pm": {
+        "lost": 89.0,
+        "loss_rate": 2.966666666666667e-05,
+        "auc": 0.8780434475948653
+       },
+       "bm+6pm": {
+        "lost": 106.0,
+        "loss_rate": 3.5333333333333336e-05,
+        "auc": 0.8590633375652419
+       },
+       "refit_S1form": {
+        "lost": 125.0,
+        "loss_rate": 4.1666666666666665e-05,
+        "auc": 0.8494639582451686
+       },
+       "refitfull_S1form": {
+        "lost": 156.0,
+        "loss_rate": 5.2e-05,
+        "auc": 0.8151079136690648
+       },
+       "refit_S2form": {
+        "lost": 99.0,
+        "loss_rate": 3.3e-05,
+        "auc": 0.8731203272675977
+       },
+       "refitfull_S2form": {
+        "lost": 124.0,
+        "loss_rate": 4.133333333333333e-05,
+        "auc": 0.8484271406404289
+       }
+      }
+     },
+     "256": {
+      "reached": 3027,
+      "oracle_found": 2676,
+      "absent": 0,
+      "events": 351,
+      "absent_err": 0,
+      "scores": {
+       "unsat_checks": {
+        "lost": 240.0,
+        "loss_rate": 8e-05,
+        "auc": 0.6513065828134321
+       },
+       "bethe_msg": {
+        "lost": 218.0,
+        "loss_rate": 7.266666666666667e-05,
+        "auc": 0.719989295331761
+       },
+       "pm_ch": {
+        "lost": 151.0,
+        "loss_rate": 5.0333333333333335e-05,
+        "auc": 0.8194312029928469
+       },
+       "qbeam": {
+        "lost": 255.0,
+        "loss_rate": 8.5e-05,
+        "auc": 0.6677984623190103
+       },
+       "mean_abs": {
+        "lost": 223.0,
+        "loss_rate": 7.433333333333333e-05,
+        "auc": 0.6934227619159127
+       },
+       "S1": {
+        "lost": 86.0,
+        "loss_rate": 2.8666666666666668e-05,
+        "auc": 0.9046392471050004
+       },
+       "S2_5G": {
+        "lost": 83.0,
+        "loss_rate": 2.7666666666666667e-05,
+        "auc": 0.9089991692731421
+       },
+       "bm+0.5pm": {
+        "lost": 144.0,
+        "loss_rate": 4.8e-05,
+        "auc": 0.8291100071921991
+       },
+       "bm+1pm": {
+        "lost": 104.0,
+        "loss_rate": 3.4666666666666665e-05,
+        "auc": 0.8834083217644862
+       },
+       "bm+1.5pm": {
+        "lost": 89.0,
+        "loss_rate": 2.966666666666667e-05,
+        "auc": 0.901634134510847
+       },
+       "bm+2pm": {
+        "lost": 86.0,
+        "loss_rate": 2.8666666666666668e-05,
+        "auc": 0.9046392471050004
+       },
+       "bm+3pm": {
+        "lost": 98.0,
+        "loss_rate": 3.266666666666666e-05,
+        "auc": 0.8957409916314026
+       },
+       "bm+4pm": {
+        "lost": 100.0,
+        "loss_rate": 3.3333333333333335e-05,
+        "auc": 0.8854879265838171
+       },
+       "bm+6pm": {
+        "lost": 115.0,
+        "loss_rate": 3.8333333333333334e-05,
+        "auc": 0.8686894029359784
+       },
+       "refit_S1form": {
+        "lost": 114.0,
+        "loss_rate": 3.8e-05,
+        "auc": 0.8611905598206968
+       },
+       "refitfull_S1form": {
+        "lost": 140.0,
+        "loss_rate": 4.6666666666666665e-05,
+        "auc": 0.8309331460016393
+       },
+       "refit_S2form": {
+        "lost": 104.0,
+        "loss_rate": 3.4666666666666665e-05,
+        "auc": 0.8798847018025102
+       },
+       "refitfull_S2form": {
+        "lost": 125.0,
+        "loss_rate": 4.1666666666666665e-05,
+        "auc": 0.8643796589002068
+       }
+      }
+     },
+     "512": {
+      "reached": 1954,
+      "oracle_found": 1731,
+      "absent": 0,
+      "events": 223,
+      "absent_err": 0,
+      "scores": {
+       "unsat_checks": {
+        "lost": 174.0,
+        "loss_rate": 5.8e-05,
+        "auc": 0.6673241893840766
+       },
+       "bethe_msg": {
+        "lost": 152.0,
+        "loss_rate": 5.066666666666667e-05,
+        "auc": 0.7373328248490985
+       },
+       "pm_ch": {
+        "lost": 129.0,
+        "loss_rate": 4.3e-05,
+        "auc": 0.8365004010888576
+       },
+       "qbeam": {
+        "lost": 189.0,
+        "loss_rate": 6.3e-05,
+        "auc": 0.667398708625383
+       },
+       "mean_abs": {
+        "lost": 176.0,
+        "loss_rate": 5.8666666666666665e-05,
+        "auc": 0.693625098080472
+       },
+       "S1": {
+        "lost": 71.0,
+        "loss_rate": 2.3666666666666668e-05,
+        "auc": 0.9219958882912739
+       },
+       "S2_5G": {
+        "lost": 67.0,
+        "loss_rate": 2.2333333333333332e-05,
+        "auc": 0.9263662226196581
+       },
+       "bm+0.5pm": {
+        "lost": 109.0,
+        "loss_rate": 3.633333333333333e-05,
+        "auc": 0.853968587948047
+       },
+       "bm+1pm": {
+        "lost": 78.0,
+        "loss_rate": 2.6e-05,
+        "auc": 0.9050887874842741
+       },
+       "bm+1.5pm": {
+        "lost": 68.0,
+        "loss_rate": 2.2666666666666668e-05,
+        "auc": 0.9199005825651275
+       },
+       "bm+2pm": {
+        "lost": 71.0,
+        "loss_rate": 2.3666666666666668e-05,
+        "auc": 0.9219958882912739
+       },
+       "bm+3pm": {
+        "lost": 78.0,
+        "loss_rate": 2.6e-05,
+        "auc": 0.9135752140236446
+       },
+       "bm+4pm": {
+        "lost": 90.0,
+        "loss_rate": 3e-05,
+        "auc": 0.90298033130378
+       },
+       "bm+6pm": {
+        "lost": 105.0,
+        "loss_rate": 3.5e-05,
+        "auc": 0.8865729477620118
+       },
+       "refit_S1form": {
+        "lost": 102.0,
+        "loss_rate": 3.4e-05,
+        "auc": 0.8756098523203977
+       },
+       "refitfull_S1form": {
+        "lost": 126.0,
+        "loss_rate": 4.2e-05,
+        "auc": 0.848559367726155
+       },
+       "refit_S2form": {
+        "lost": 95.0,
+        "loss_rate": 3.1666666666666666e-05,
+        "auc": 0.901586383142871
+       },
+       "refitfull_S2form": {
+        "lost": 111.0,
+        "loss_rate": 3.7e-05,
+        "auc": 0.8817949493488334
+       }
+      }
+     },
+     "1024": {
+      "reached": 1309,
+      "oracle_found": 1168,
+      "absent": 0,
+      "events": 141,
+      "absent_err": 0,
+      "scores": {
+       "unsat_checks": {
+        "lost": 119.0,
+        "loss_rate": 3.9666666666666664e-05,
+        "auc": 0.6293936464710509
+       },
+       "bethe_msg": {
+        "lost": 113.0,
+        "loss_rate": 3.766666666666667e-05,
+        "auc": 0.7066594601336673
+       },
+       "pm_ch": {
+        "lost": 100.0,
+        "loss_rate": 3.3333333333333335e-05,
+        "auc": 0.8422219681457384
+       },
+       "qbeam": {
+        "lost": 130.0,
+        "loss_rate": 4.3333333333333334e-05,
+        "auc": 0.6579218160463159
+       },
+       "mean_abs": {
+        "lost": 125.0,
+        "loss_rate": 4.1666666666666665e-05,
+        "auc": 0.6927868841099414
+       },
+       "S1": {
+        "lost": 65.0,
+        "loss_rate": 2.1666666666666667e-05,
+        "auc": 0.9187844519050539
+       },
+       "S2_5G": {
+        "lost": 64.0,
+        "loss_rate": 2.1333333333333335e-05,
+        "auc": 0.9212998090961692
+       },
+       "bm+0.5pm": {
+        "lost": 85.0,
+        "loss_rate": 2.8333333333333332e-05,
+        "auc": 0.8307400208573696
+       },
+       "bm+1pm": {
+        "lost": 66.0,
+        "loss_rate": 2.2e-05,
+        "auc": 0.8930176317530931
+       },
+       "bm+1.5pm": {
+        "lost": 65.0,
+        "loss_rate": 2.1666666666666667e-05,
+        "auc": 0.9152262262366306
+       },
+       "bm+2pm": {
+        "lost": 65.0,
+        "loss_rate": 2.1666666666666667e-05,
+        "auc": 0.9187844519050539
+       },
+       "bm+3pm": {
+        "lost": 74.0,
+        "loss_rate": 2.4666666666666665e-05,
+        "auc": 0.9106771022807985
+       },
+       "bm+4pm": {
+        "lost": 75.0,
+        "loss_rate": 2.5e-05,
+        "auc": 0.9013536502129046
+       },
+       "bm+6pm": {
+        "lost": 83.0,
+        "loss_rate": 2.7666666666666667e-05,
+        "auc": 0.8867396328132849
+       },
+       "refit_S1form": {
+        "lost": 85.0,
+        "loss_rate": 2.8333333333333332e-05,
+        "auc": 0.8706461973412052
+       },
+       "refitfull_S1form": {
+        "lost": 95.0,
+        "loss_rate": 3.1666666666666666e-05,
+        "auc": 0.8531530314211768
+       },
+       "refit_S2form": {
+        "lost": 76.0,
+        "loss_rate": 2.5333333333333334e-05,
+        "auc": 0.8938941956227241
+       },
+       "refitfull_S2form": {
+        "lost": 87.0,
+        "loss_rate": 2.9e-05,
+        "auc": 0.8769415196776463
+       }
+      }
+     }
+    }
+   }
+  },
+  "S1_fpw64_all_snr3.5": {
+   "meta": {
+    "row": {
+     "tag": "CCSDS256_bw64_fpw64_esD5K5_S1",
+     "config": "dump",
+     "pcm": "CCSDS256",
+     "architecture": "beam",
+     "beam_width": "64",
+     "prune_timing": "after_chunk",
+     "score_policy": "unsat_checks",
+     "split_top_k": "1",
+     "split_policy": "max_unsat",
+     "mask": "all",
+     "beam_initial_iters": "0",
+     "first_prune_width": "64",
+     "target_converged": "64",
+     "target_converged_distinct": "1",
+     "stop_extra_rounds": "5",
+     "accept_max_discrepancy": "22.387211",
+     "snr": "3.5",
+     "prune_score": "linear",
+     "prune_weights": "bethe_msg:1;pm_ch:2",
+     "prune_stages": "all",
+     "prune_genie": "0"
+    },
+    "pcm": "CCSDS256",
+    "snr": 3.5,
+    "bw": 64,
+    "fpw": 64,
+    "score": "S1",
+    "all_stages": true,
+    "seed": 7373,
+    "batch": 100000,
+    "min_cand": 16,
+    "wall_seconds": 1023.6905360221863,
+    "frames": 3000000,
+    "errors": 171,
+    "effort_sum": 82976417,
+    "frames_dumped": 22215,
+    "oc0": 2999829,
+    "oc3": 171
+   },
+   "res": {
+    "frames": 3000000,
+    "errors": 171,
+    "first": {
+     "groups": 856,
+     "events": 856,
+     "absent": 0,
+     "scores": {
+      "unsat_checks": {
+       "lost": 271.0153846153846,
+       "loss_rate": 9.033846153846154e-05,
+       "auc": 0.6476010008094781
+      },
+      "bethe_msg": {
+       "lost": 201.0,
+       "loss_rate": 6.7e-05,
+       "auc": 0.7152936198395761
+      },
+      "pm_ch": {
+       "lost": 112.0,
+       "loss_rate": 3.733333333333333e-05,
+       "auc": 0.7724538229450292
+      },
+      "qbeam": {
+       "lost": 217.0,
+       "loss_rate": 7.233333333333333e-05,
+       "auc": 0.6729891824269629
+      },
+      "mean_abs": {
+       "lost": 203.0,
+       "loss_rate": 6.766666666666667e-05,
+       "auc": 0.696059312679373
+      },
+      "S1": {
+       "lost": 54.0,
+       "loss_rate": 1.8e-05,
+       "auc": 0.868671351828685
+      },
+      "S2_5G": {
+       "lost": 54.0,
+       "loss_rate": 1.8e-05,
+       "auc": 0.8751655750975053
+      },
+      "bm+0.5pm": {
+       "lost": 108.0,
+       "loss_rate": 3.6e-05,
+       "auc": 0.8004820075060711
+      },
+      "bm+1pm": {
+       "lost": 70.0,
+       "loss_rate": 2.3333333333333332e-05,
+       "auc": 0.8473397601000808
+      },
+      "bm+1.5pm": {
+       "lost": 66.0,
+       "loss_rate": 2.2e-05,
+       "auc": 0.8649183162852307
+      },
+      "bm+2pm": {
+       "lost": 54.0,
+       "loss_rate": 1.8e-05,
+       "auc": 0.868671351828685
+      },
+      "bm+3pm": {
+       "lost": 51.0,
+       "loss_rate": 1.7e-05,
+       "auc": 0.8605489734343955
+      },
+      "bm+4pm": {
+       "lost": 66.0,
+       "loss_rate": 2.2e-05,
+       "auc": 0.8497314003973803
+      },
+      "bm+6pm": {
+       "lost": 77.0,
+       "loss_rate": 2.5666666666666666e-05,
+       "auc": 0.8316745161527707
+      },
+      "refit_S1form": {
+       "lost": 86.0,
+       "loss_rate": 2.8666666666666668e-05,
+       "auc": 0.8151721981014056
+      },
+      "refitfull_S1form": {
+       "lost": 106.0,
+       "loss_rate": 3.5333333333333336e-05,
+       "auc": 0.7869876370593862
+      },
+      "refit_S2form": {
+       "lost": 75.0,
+       "loss_rate": 2.5e-05,
+       "auc": 0.8429244241666053
+      },
+      "refitfull_S2form": {
+       "lost": 92.0,
+       "loss_rate": 3.066666666666667e-05,
+       "auc": 0.8232945764956952
+      }
+     }
+    },
+    "later": {
+     "groups": 33632,
+     "events": 1233,
+     "absent": 32399,
+     "scores": {
+      "unsat_checks": {
+       "lost": 374.0,
+       "loss_rate": 0.00012466666666666667,
+       "auc": 0.660804260781271
+      },
+      "bethe_msg": {
+       "lost": 216.0,
+       "loss_rate": 7.2e-05,
+       "auc": 0.7556692274779522
+      },
+      "pm_ch": {
+       "lost": 361.0,
+       "loss_rate": 0.00012033333333333334,
+       "auc": 0.6503566616216768
+      },
+      "qbeam": {
+       "lost": 301.0,
+       "loss_rate": 0.00010033333333333334,
+       "auc": 0.6855247108709951
+      },
+      "mean_abs": {
+       "lost": 298.0,
+       "loss_rate": 9.933333333333334e-05,
+       "auc": 0.7057876889476407
+      },
+      "S1": {
+       "lost": 130.0,
+       "loss_rate": 4.3333333333333334e-05,
+       "auc": 0.824919695257071
+      },
+      "S2_5G": {
+       "lost": 123.0,
+       "loss_rate": 4.1e-05,
+       "auc": 0.8349969027594177
+      },
+      "bm+0.5pm": {
+       "lost": 169.0,
+       "loss_rate": 5.633333333333333e-05,
+       "auc": 0.8009528006079533
+      },
+      "bm+1pm": {
+       "lost": 139.0,
+       "loss_rate": 4.633333333333333e-05,
+       "auc": 0.8268546723630349
+      },
+      "bm+1.5pm": {
+       "lost": 131.0,
+       "loss_rate": 4.3666666666666666e-05,
+       "auc": 0.832059313753664
+      },
+      "bm+2pm": {
+       "lost": 130.0,
+       "loss_rate": 4.3333333333333334e-05,
+       "auc": 0.824919695257071
+      },
+      "bm+3pm": {
+       "lost": 169.0,
+       "loss_rate": 5.633333333333333e-05,
+       "auc": 0.8010422054907371
+      },
+      "bm+4pm": {
+       "lost": 189.0,
+       "loss_rate": 6.3e-05,
+       "auc": 0.7776564425797141
+      },
+      "bm+6pm": {
+       "lost": 232.0,
+       "loss_rate": 7.733333333333333e-05,
+       "auc": 0.7427182916004113
+      },
+      "refit_S1form": {
+       "lost": 249.0,
+       "loss_rate": 8.3e-05,
+       "auc": 0.7363641588597046
+      },
+      "refitfull_S1form": {
+       "lost": 332.0,
+       "loss_rate": 0.00011066666666666667,
+       "auc": 0.6714051254542087
+      },
+      "refit_S2form": {
+       "lost": 190.0,
+       "loss_rate": 6.333333333333333e-05,
+       "auc": 0.7780140621108492
+      },
+      "refitfull_S2form": {
+       "lost": 234.0,
+       "loss_rate": 7.8e-05,
+       "auc": 0.7374881059575582
+      }
+     },
+     "absent_after_prune_loss": 32399,
+     "absent_other": 0
+    },
+    "error_frames_dumped": 171,
+    "attrib": {
+     "lost_first": 48,
+     "lost_later": 123,
+     "absent_at_first": 0,
+     "other": 0
+    },
+    "frames_lost_first_any": 54,
+    "frames_lost_later_any": 130,
+    "outcome_counts": {
+     "oc0": 2999829,
+     "oc3": 171
+    }
+   }
+  },
+  "old_fpw64_all_snr3.5": {
+   "meta": {
+    "row": {
+     "tag": "CCSDS256_bw64_fpw64_esD5K5_old",
+     "config": "dump",
+     "pcm": "CCSDS256",
+     "architecture": "beam",
+     "beam_width": "64",
+     "prune_timing": "after_chunk",
+     "score_policy": "unsat_checks",
+     "split_top_k": "1",
+     "split_policy": "max_unsat",
+     "mask": "all",
+     "beam_initial_iters": "0",
+     "first_prune_width": "64",
+     "target_converged": "64",
+     "target_converged_distinct": "1",
+     "stop_extra_rounds": "5",
+     "accept_max_discrepancy": "22.387211",
+     "snr": "3.5",
+     "prune_score": "",
+     "prune_weights": "",
+     "prune_stages": "",
+     "prune_genie": "0"
+    },
+    "pcm": "CCSDS256",
+    "snr": 3.5,
+    "bw": 64,
+    "fpw": 64,
+    "score": "old",
+    "all_stages": true,
+    "seed": 7373,
+    "batch": 100000,
+    "min_cand": 16,
+    "wall_seconds": 794.2573404312134,
+    "frames": 3000000,
+    "errors": 282,
+    "effort_sum": 95431619,
+    "frames_dumped": 22215,
+    "oc0": 2999718,
+    "oc3": 282
+   },
+   "res": {
+    "frames": 3000000,
+    "errors": 282,
+    "first": {
+     "groups": 856,
+     "events": 856,
+     "absent": 0,
+     "scores": {
+      "unsat_checks": {
+       "lost": 271.0153846153846,
+       "loss_rate": 9.033846153846154e-05,
+       "auc": 0.6476010008094781
+      },
+      "bethe_msg": {
+       "lost": 201.0,
+       "loss_rate": 6.7e-05,
+       "auc": 0.7152936198395761
+      },
+      "pm_ch": {
+       "lost": 112.0,
+       "loss_rate": 3.733333333333333e-05,
+       "auc": 0.7724538229450292
+      },
+      "qbeam": {
+       "lost": 217.0,
+       "loss_rate": 7.233333333333333e-05,
+       "auc": 0.6729891824269629
+      },
+      "mean_abs": {
+       "lost": 203.0,
+       "loss_rate": 6.766666666666667e-05,
+       "auc": 0.696059312679373
+      },
+      "S1": {
+       "lost": 54.0,
+       "loss_rate": 1.8e-05,
+       "auc": 0.868671351828685
+      },
+      "S2_5G": {
+       "lost": 54.0,
+       "loss_rate": 1.8e-05,
+       "auc": 0.8751655750975053
+      },
+      "bm+0.5pm": {
+       "lost": 108.0,
+       "loss_rate": 3.6e-05,
+       "auc": 0.8004820075060711
+      },
+      "bm+1pm": {
+       "lost": 70.0,
+       "loss_rate": 2.3333333333333332e-05,
+       "auc": 0.8473397601000808
+      },
+      "bm+1.5pm": {
+       "lost": 66.0,
+       "loss_rate": 2.2e-05,
+       "auc": 0.8649183162852307
+      },
+      "bm+2pm": {
+       "lost": 54.0,
+       "loss_rate": 1.8e-05,
+       "auc": 0.868671351828685
+      },
+      "bm+3pm": {
+       "lost": 51.0,
+       "loss_rate": 1.7e-05,
+       "auc": 0.8605489734343955
+      },
+      "bm+4pm": {
+       "lost": 66.0,
+       "loss_rate": 2.2e-05,
+       "auc": 0.8497314003973803
+      },
+      "bm+6pm": {
+       "lost": 77.0,
+       "loss_rate": 2.5666666666666666e-05,
+       "auc": 0.8316745161527707
+      },
+      "refit_S1form": {
+       "lost": 86.0,
+       "loss_rate": 2.8666666666666668e-05,
+       "auc": 0.8151721981014056
+      },
+      "refitfull_S1form": {
+       "lost": 106.0,
+       "loss_rate": 3.5333333333333336e-05,
+       "auc": 0.7869876370593862
+      },
+      "refit_S2form": {
+       "lost": 75.0,
+       "loss_rate": 2.5e-05,
+       "auc": 0.8429244241666053
+      },
+      "refitfull_S2form": {
+       "lost": 92.0,
+       "loss_rate": 3.066666666666667e-05,
+       "auc": 0.8232945764956952
+      }
+     }
+    },
+    "later": {
+     "groups": 53659,
+     "events": 483,
+     "absent": 53176,
+     "scores": {
+      "unsat_checks": {
+       "lost": 145.0,
+       "loss_rate": 4.8333333333333334e-05,
+       "auc": 0.6670416197975253
+      },
+      "bethe_msg": {
+       "lost": 104.0,
+       "loss_rate": 3.4666666666666665e-05,
+       "auc": 0.7151986436478049
+      },
+      "pm_ch": {
+       "lost": 44.0,
+       "loss_rate": 1.4666666666666666e-05,
+       "auc": 0.813909130923852
+      },
+      "qbeam": {
+       "lost": 156.0,
+       "loss_rate": 5.2e-05,
+       "auc": 0.6301005852529303
+      },
+      "mean_abs": {
+       "lost": 141.0,
+       "loss_rate": 4.7e-05,
+       "auc": 0.6679545491596159
+      },
+      "S1": {
+       "lost": 19.0,
+       "loss_rate": 6.333333333333333e-06,
+       "auc": 0.8955837042108867
+      },
+      "S2_5G": {
+       "lost": 17.0,
+       "loss_rate": 5.666666666666667e-06,
+       "auc": 0.9022350467061183
+      },
+      "bm+0.5pm": {
+       "lost": 45.0,
+       "loss_rate": 1.5e-05,
+       "auc": 0.8174304298919157
+      },
+      "bm+1pm": {
+       "lost": 29.0,
+       "loss_rate": 9.666666666666667e-06,
+       "auc": 0.8747330496731387
+      },
+      "bm+1.5pm": {
+       "lost": 20.0,
+       "loss_rate": 6.666666666666667e-06,
+       "auc": 0.8929590322948763
+      },
+      "bm+2pm": {
+       "lost": 19.0,
+       "loss_rate": 6.333333333333333e-06,
+       "auc": 0.8955837042108867
+      },
+      "bm+3pm": {
+       "lost": 21.0,
+       "loss_rate": 7e-06,
+       "auc": 0.8904321742390896
+      },
+      "bm+4pm": {
+       "lost": 24.0,
+       "loss_rate": 8e-06,
+       "auc": 0.880830113627101
+      },
+      "bm+6pm": {
+       "lost": 26.0,
+       "loss_rate": 8.666666666666666e-06,
+       "auc": 0.8648212451704408
+      },
+      "refit_S1form": {
+       "lost": 31.0,
+       "loss_rate": 1.0333333333333333e-05,
+       "auc": 0.8569635317324465
+      },
+      "refitfull_S1form": {
+       "lost": 40.0,
+       "loss_rate": 1.3333333333333333e-05,
+       "auc": 0.8250273063693125
+      },
+      "refit_S2form": {
+       "lost": 21.0,
+       "loss_rate": 7e-06,
+       "auc": 0.8752547235943334
+      },
+      "refitfull_S2form": {
+       "lost": 26.0,
+       "loss_rate": 8.666666666666666e-06,
+       "auc": 0.8528716519130761
+      }
+     },
+     "absent_after_prune_loss": 53176,
+     "absent_other": 0
+    },
+    "error_frames_dumped": 282,
+    "attrib": {
+     "lost_first": 175,
+     "lost_later": 107,
+     "absent_at_first": 0,
+     "other": 0
+    },
+    "frames_lost_first_any": 271,
+    "frames_lost_later_any": 145,
+    "outcome_counts": {
+     "oc0": 2999718,
+     "oc3": 282
+    }
+   }
+  },
+  "S1_fpw128_all_snr3.5": {
+   "meta": {
+    "row": {
+     "tag": "CCSDS256_bw64_fpw128_esD5K5_S1",
+     "config": "dump",
+     "pcm": "CCSDS256",
+     "architecture": "beam",
+     "beam_width": "64",
+     "prune_timing": "after_chunk",
+     "score_policy": "unsat_checks",
+     "split_top_k": "1",
+     "split_policy": "max_unsat",
+     "mask": "all",
+     "beam_initial_iters": "0",
+     "first_prune_width": "128",
+     "target_converged": "64",
+     "target_converged_distinct": "1",
+     "stop_extra_rounds": "5",
+     "accept_max_discrepancy": "22.387211",
+     "snr": "3.5",
+     "prune_score": "linear",
+     "prune_weights": "bethe_msg:1;pm_ch:2",
+     "prune_stages": "all",
+     "prune_genie": "0"
+    },
+    "pcm": "CCSDS256",
+    "snr": 3.5,
+    "bw": 64,
+    "fpw": 128,
+    "score": "S1",
+    "all_stages": true,
+    "seed": 7373,
+    "batch": 100000,
+    "min_cand": 16,
+    "wall_seconds": 1079.1587295532227,
+    "frames": 3000000,
+    "errors": 150,
+    "effort_sum": 84824647,
+    "frames_dumped": 22215,
+    "oc0": 2999850,
+    "oc3": 150
+   },
+   "res": {
+    "frames": 3000000,
+    "errors": 150,
+    "first": {
+     "groups": 556,
+     "events": 556,
+     "absent": 0,
+     "scores": {
+      "unsat_checks": {
+       "lost": 280.0,
+       "loss_rate": 9.333333333333333e-05,
+       "auc": 0.6681619410354069
+      },
+      "bethe_msg": {
+       "lost": 237.0,
+       "loss_rate": 7.9e-05,
+       "auc": 0.7291649033714206
+      },
+      "pm_ch": {
+       "lost": 169.0,
+       "loss_rate": 5.633333333333333e-05,
+       "auc": 0.8009733389758782
+      },
+      "qbeam": {
+       "lost": 321.0,
+       "loss_rate": 0.000107,
+       "auc": 0.6591197630131188
+      },
+      "mean_abs": {
+       "lost": 268.0,
+       "loss_rate": 8.933333333333333e-05,
+       "auc": 0.6882987727465085
+      },
+      "S1": {
+       "lost": 69.0,
+       "loss_rate": 2.3e-05,
+       "auc": 0.899061926929045
+      },
+      "S2_5G": {
+       "lost": 66.0,
+       "loss_rate": 2.2e-05,
+       "auc": 0.9034842714064043
+      },
+      "bm+0.5pm": {
+       "lost": 132.0,
+       "loss_rate": 4.4e-05,
+       "auc": 0.8276202567357878
+      },
+      "bm+1pm": {
+       "lost": 84.0,
+       "loss_rate": 2.8e-05,
+       "auc": 0.880921145436592
+      },
+      "bm+1.5pm": {
+       "lost": 68.0,
+       "loss_rate": 2.2666666666666668e-05,
+       "auc": 0.8982508111158134
+      },
+      "bm+2pm": {
+       "lost": 69.0,
+       "loss_rate": 2.3e-05,
+       "auc": 0.899061926929045
+      },
+      "bm+3pm": {
+       "lost": 78.0,
+       "loss_rate": 2.6e-05,
+       "auc": 0.8904217802228805
+      },
+      "bm+4pm": {
+       "lost": 89.0,
+       "loss_rate": 2.966666666666667e-05,
+       "auc": 0.8780434475948653
+      },
+      "bm+6pm": {
+       "lost": 106.0,
+       "loss_rate": 3.5333333333333336e-05,
+       "auc": 0.8590633375652419
+      },
+      "refit_S1form": {
+       "lost": 125.0,
+       "loss_rate": 4.1666666666666665e-05,
+       "auc": 0.8494639582451686
+      },
+      "refitfull_S1form": {
+       "lost": 156.0,
+       "loss_rate": 5.2e-05,
+       "auc": 0.8151079136690648
+      },
+      "refit_S2form": {
+       "lost": 99.0,
+       "loss_rate": 3.3e-05,
+       "auc": 0.8731203272675977
+      },
+      "refitfull_S2form": {
+       "lost": 124.0,
+       "loss_rate": 4.133333333333333e-05,
+       "auc": 0.8484271406404289
+      }
+     }
+    },
+    "later": {
+     "groups": 29027,
+     "events": 698,
+     "absent": 28329,
+     "scores": {
+      "unsat_checks": {
+       "lost": 204.0,
+       "loss_rate": 6.8e-05,
+       "auc": 0.6625002820206214
+      },
+      "bethe_msg": {
+       "lost": 111.0,
+       "loss_rate": 3.7e-05,
+       "auc": 0.7633959795140222
+      },
+      "pm_ch": {
+       "lost": 231.0,
+       "loss_rate": 7.7e-05,
+       "auc": 0.6156284547526115
+      },
+      "qbeam": {
+       "lost": 169.0,
+       "loss_rate": 5.633333333333333e-05,
+       "auc": 0.6950905850235769
+      },
+      "mean_abs": {
+       "lost": 169.0,
+       "loss_rate": 5.633333333333333e-05,
+       "auc": 0.7132527130383775
+      },
+      "S1": {
+       "lost": 90.0,
+       "loss_rate": 3e-05,
+       "auc": 0.806736908602757
+      },
+      "S2_5G": {
+       "lost": 82.0,
+       "loss_rate": 2.7333333333333335e-05,
+       "auc": 0.8204769532748235
+      },
+      "bm+0.5pm": {
+       "lost": 97.0,
+       "loss_rate": 3.233333333333333e-05,
+       "auc": 0.8000699411140942
+      },
+      "bm+1pm": {
+       "lost": 88.0,
+       "loss_rate": 2.9333333333333333e-05,
+       "auc": 0.8175213771630983
+      },
+      "bm+1.5pm": {
+       "lost": 84.0,
+       "loss_rate": 2.8e-05,
+       "auc": 0.8171265482932113
+      },
+      "bm+2pm": {
+       "lost": 90.0,
+       "loss_rate": 3e-05,
+       "auc": 0.806736908602757
+      },
+      "bm+3pm": {
+       "lost": 115.0,
+       "loss_rate": 3.8333333333333334e-05,
+       "auc": 0.7778354353270311
+      },
+      "bm+4pm": {
+       "lost": 132.0,
+       "loss_rate": 4.4e-05,
+       "auc": 0.752340771157187
+      },
+      "bm+6pm": {
+       "lost": 155.0,
+       "loss_rate": 5.1666666666666664e-05,
+       "auc": 0.7137829118065114
+      },
+      "refit_S1form": {
+       "lost": 174.0,
+       "loss_rate": 5.8e-05,
+       "auc": 0.7003361685806466
+      },
+      "refitfull_S1form": {
+       "lost": 212.0,
+       "loss_rate": 7.066666666666667e-05,
+       "auc": 0.6378065564154051
+      },
+      "refit_S2form": {
+       "lost": 128.0,
+       "loss_rate": 4.266666666666667e-05,
+       "auc": 0.7536042235408253
+      },
+      "refitfull_S2form": {
+       "lost": 152.0,
+       "loss_rate": 5.066666666666667e-05,
+       "auc": 0.7170881934887079
+      }
+     },
+     "absent_after_prune_loss": 28329,
+     "absent_other": 0
+    },
+    "error_frames_dumped": 150,
+    "attrib": {
+     "lost_first": 65,
+     "lost_later": 85,
+     "absent_at_first": 0,
+     "other": 0
+    },
+    "frames_lost_first_any": 69,
+    "frames_lost_later_any": 90,
+    "outcome_counts": {
+     "oc0": 2999850,
+     "oc3": 150
+    }
+   }
+  }
+ }
+}

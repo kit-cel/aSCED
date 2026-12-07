@@ -7,6 +7,9 @@ Reads only the JSON / result.json files listed below (never the dump_*.npz files
                                             3.0 / 3.5 dB on the prune_scores frames, 4.0 dB on a new 12M-frame dump)
   RESULTS/prune_qbeam/prune_qbeam.json     (FER of qbeam at W0 64 / 128 / 1024)
   RESULTS/ccsds_S1/summary.json            (S1 on CCSDS(128,64) / (256,128); A-E configs, OSD, aSCED-31, early stop)
+  RESULTS/ccsds_S1_followup/{fer_summary,offline,refit}.json (S1 at W0 256 / 1024 on CCSDS(256,128); first / later
+                                            prune losses + AUC on CCSDS256 dumps; robust weight refit)
+  RESULTS/ec_prune_score/*/result.json + RESULTS/ec_split/000[789]*/result.json (EC with S1-ranked exploration pruning)
 aSCED-48 = pooled reference of sweeps/HANDOFF_beam_search_isit.md section 3.
 (The unsat_checks W0 scan inside prune_scores.json -> baseline_points is a copy of RESULTS/beam_fpw/fpw_scan.json.)
 
@@ -452,6 +455,45 @@ NUM["ccsds"]["E/tc1"] = {code: [ratio((CS["beam"][f"{code}|E|{s_}"]["fer"], CS["
                                 for s_ in snrs if f"{code}|{s_}" in CS["tc1"]] for code, snrs in CSN.items()}
 NUM["ccsds"]["earlystop"] = {k: {kk: v[kk] for kk in ["frac_stop_at_r1", "rescued", "lost", "fe_tc1", "effort_ratio_es_over_tc1"]}
                              for k, v in sorted(CS["earlystop"].items())}
+# ---- CCSDS(256,128) follow-up (RESULTS/ccsds_S1_followup)
+FU = os.path.join(R, "ccsds_S1_followup")
+FUF = json.load(open(os.path.join(FU, "fer_summary.json")))
+FUO = json.load(open(os.path.join(FU, "offline.json")))
+FUR = json.load(open(os.path.join(FU, "refit.json")))
+S256 = CSN["CCSDS256"]
+fu = {"fer": {c: {str(s_): [round(x["fer"], 10), x["fe"], round(x["eff"], 2)] for s_, x in zip(S256, FUF[c])} for c in FUF}}
+for x, y in [("F", "C"), ("G", "C"), ("F", "A"), ("G", "A")]:
+    fu[f"{x}/{y}"] = [ratio((a["fer"], a["fe"]), (b["fer"], b["fe"])) for a, b in zip(FUF[x], FUF[y])]
+    fu[f"eff {x}/{y}"] = [round(a["eff"] / b["eff"], 2) for a, b in zip(FUF[x], FUF[y])]
+fu["first_prune_offline"] = {}
+for dn in ["fpw1024_snr3", "fpw1024_snr3.5"]:
+    res = FUO["dumps"][dn]["res"]["F"]
+    fu["first_prune_offline"][dn] = {F: {"events": res[F]["events"], "absent": res[F]["absent"],
+                                         **{k: [res[F]["scores"][k]["lost"], round(res[F]["scores"][k].get("auc") or float("nan"), 3)]
+                                            for k in ["unsat_checks", "S1"] if k in res[F]["scores"]}}
+                                     for F in ["64", "128", "1024"] if F in res}
+fu["refit_ratio"] = {k: round(v["ratio"], 3) for k, v in FUR["clogit_w"]["S1form"].items()}
+fu["refit_summary"] = FUR["summary"]
+NUM["ccsds_followup"] = fu
+# ---- EC with S1-ranked exploration pruning (RESULTS/ec_prune_score; reference rows = RESULTS/ec_split 0007-0009)
+import glob  # noqa: E402
+ECP = {}
+for d in sorted(glob.glob(os.path.join(R, "ec_prune_score", "00*"))) + sorted(glob.glob(os.path.join(R, "ec_split", "000[789]_*"))):
+    j = json.load(open(os.path.join(d, "result.json")))
+    v = "ref" if ("ec_split" in d or "_ec_ref_" in d) else os.path.basename(d).split("_H_ec_")[1].split("_sg")[0]
+    ECP[f"{v}|{j['snr']}"] = {"fer": j["fer"], "fe": j["errors"], "effort": round(j["average_beam_search_effort"], 2),
+                              "latency": round(j["average_beam_search_latency"], 2)}
+for k in list(ECP):
+    v, s_ = k.split("|")
+    r = ECP[f"ref|{s_}"]
+    ECP[k]["x_ref"] = ratio((ECP[k]["fer"], ECP[k]["fe"]), (r["fer"], r["fe"]))
+    ECP[k]["eff_x_ref"] = round(ECP[k]["effort"] / r["effort"], 2)
+    o = OSD[float(s_)]
+    ECP[k]["x_osd4"] = ratio((ECP[k]["fer"], ECP[k]["fe"]), (o[0], o[1]))
+    b = fer_pts("S1", 64, 128)[float(s_)]
+    ECP[k]["beam_over_ec"] = ratio((b["fer"], b["errors"]), (ECP[k]["fer"], ECP[k]["fe"]))
+    ECP[k]["eff_ec_over_beam"] = round(ECP[k]["effort"] / b["effort"], 2)
+NUM["ec_prune_score"] = ECP
 json.dump(NUM, open(os.path.join(HERE, "numbers.json"), "w"), indent=1)
 print(json.dumps(rat, indent=1))
 print(json.dumps(NUM["auc_vs_F_3dB"]))
