@@ -407,6 +407,22 @@ Beam = headline (B = 256). Ratios are paired (fixed / broken frames on the same 
 
 ## 9. Scored-candidates data for the solid effort curves (D3)
 
+**UPDATE 2026-12-07 — exact counts available: [CAP] `RESULTS/beam_cap/`** (README.md, summary.json; lib
+`feature/beam-cap` @2961076, pushed; result.json `oracle.prune_stats.scored_candidates_{post,pre}_sum`; bit-identical
+at defaults on 70k frames). 5G, S1, W 64, esD5K5; all points ≥ 300 FE; peaks verified (W0 64 → 128, W0 128 → 256):
+
+| Config | FER 3.0 / 3.5 / 4.0 / 4.5 dB | Effort (BP it) | Scored candidates / frame (added effort) |
+|---|---|---|---|
+| W0 128, **B = 256** (headline) | 4.44e-4 / 6.96e-5 / 9.67e-6 / 1.11e-6 | 115 / 29.3 / 7.85 / 3.94 | 4.97 / 0.82 / 0.088 / 0.006 (+4.3 / 2.8 / 1.1 / 0.2%) |
+| W0 64, **B = 128** | 4.83e-4 / 7.29e-5 / 8.91e-6 / 1.17e-6 | 104 / 27.1 / 7.60 / 3.92 | 6.0 / 1.0 / 0.12 / 0.009 |
+
+- Reruns reproduce [PS] 0001–0008 within noise. The earlier first-prune-only lower bound (below) was 1.4–1.7× too low.
+- CCSDS: scoring adds 7–17% to effort at FER ≥ 1e-5; W0 128 beats W0 64 by 3–30% on (128,64), up to 13% on (256,128).
+- Solid effort curve = BP iterations + scored candidates (D3). The dashed/solid gap is ≤ 4.3% on 5G.
+- **Ablation "score before vs after the BP chunk"** (row a: rank the 256 children before their chunk, keep 128, B = 128):
+  never better than W0 64 (FER 0.91–1.24×) and 2–24% worse than W0 128 → supports "iterate after splitting, then prune".
+  Not a paper configuration; at most one sentence.
+
 **Is the number of scored candidates per frame available? Only partly.**
 - S1 is computed only when a prune fires (`prune_stage()`: features evaluated iff |P| > limit, for all |P| candidates;
   lib `Beam_Search_Decoder.cpp` @8c49aa0 l. 1103–1149). So scored candidates = Σ over prune stages of |P|.
@@ -432,10 +448,10 @@ Beam = headline (B = 256). Ratios are paired (fixed / broken frames on the same 
 
 | # | Item | Notes |
 |---|---|---|
-| **T0** | **Counter rerun** (replaces the cap change): rerun 5G S1 W0 64 (B = 128) and W0 128 (B = 256) at 3.0–4.5 dB and the CCSDS W0 64 / 128 rows with the scored-candidates counter (lib `feature/beam-cap`), verify the B labels; running 2026-12-07 → `RESULTS/beam_counter/` (or `beam_cap/`) | Decision D2 revised 2026-12-07: no hard cap, B = peak. A pre-run child-selection variant (score children before their BP chunk) is at most an ablation for "when to prune"; the author expects iterating after the split to matter |
+| **T0** | DONE [CAP] `RESULTS/beam_cap/`: counter reruns, B labels verified (W0 64 → B 128, W0 128 → B 256); headline stays W0 128 = B 256, W0 64 = the B = 128 variant | pre-run child selection (ablation a) never helps → dropped |
 | T1 | **Fine-tuning sweep** of the headline: W (kept), W0, iterations per chunk I (5 now), possibly root-BP length | D1; ≥ 200 FE/point (300 used so far); update Fig. A/B and the naming box |
 | T2 | **Second-rate 5G code**: simulate the headline beam for another rate (e.g. BG2 R = 1/3 or BG1) | L_c = 4R·Eb/N0 for esD; S1 weights unchanged (as CCSDS) |
-| T3 | **Scored-candidates counter** in the lib + rerun headline points | §9; bundle with T0 (one lib change, one rerun) |
+| T3 | DONE [CAP]: exact scored-candidate counts per frame (§9 update) | lib `feature/beam-cap` @2961076, pushed |
 | T4 | DONE [BPD] `RESULTS/bp_detected/` → Intro (ii) table | caps 32 / 1000 (1000 = the beam's T); rerun `sweeps/bpdet_collect.py` after tasks 597549_14/15 (BG1) finish |
 | T5 | DONE [TU] `RESULTS/trig_union/`: confirmed, 0.56–0.64× the beam → Fig. A curve | author to confirm inclusion |
 | T6 | **Latency distribution** (p99, max) of the final decoders; unify beam (full chunk) vs EC (actual) counting | only after the decoder set is fixed (author's decision) [HO §6.4] |
