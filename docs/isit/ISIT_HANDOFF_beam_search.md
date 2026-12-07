@@ -60,7 +60,7 @@ All SNR lists are 3.0 / 3.5 / 4.0 / 4.5 dB (5G) unless stated.
 | III Beam search decoder | structure, split, prune (S1 from BP state; SCL link), stop, discussion vs AED/aSCED, EC remark | Algorithm 1 (pseudocode HO §2); Table I (rules) | [BR], [OPT], [PS], [TC], [ES], [ECPS] |
 | IV-A Splitting/pruning rules | max_unsat > min|L|; after-chunk > split-time; S1 ≫ #unsat/SCL PM/qbeam; genie bound | **Table I**, **Fig. B** (+ AUC table) | [BR], [OPT], [PS], [QB], [RPT] |
 | IV-B CCSDS | S1 cuts FER at equal W0 on both codes; small W0 suffices on (128,64) only | **Fig. C** | [CS1], [CS1F] |
-| IV-C 5G | headline vs BP / aSCED-48 / old beam / OSD-4; IR + state nodes; (optional) beam+aSCED | **Fig. A** | [PS], [FPW], [REF], [GATED], [OSD], [BR], [BAX], [trig_union PENDING] |
+| IV-C 5G | headline vs BP / aSCED-48 / old beam / OSD-4; IR + state nodes; (optional) beam+aSCED | **Fig. A** | [PS], [FPW], [REF], [GATED], [OSD], [BR], [BAX], [TU] |
 | V Conclusion | – | – | – |
 
 ---
@@ -314,7 +314,7 @@ Fig. A curves (FER panel; effort panel dashed = BP it, solid = + scoring per D3)
 | aSCED-48 effort, 8-it gate | | | | | 160 / 56.5 / 16.9 / 5.87 | [GATED] |
 | Old beam: unsat, W0 1024 (B_max 2048) | 4.25e-4 (422) | 5.84e-5 (378) | 8.22e-6 (309) | 1.02e-6 (305) | 205 / 43.6 / 9.44 / 4.04 | [FPW 0017–20] |
 | **Beam: S1, W0 128 (peak 256, to be rerun with cap 128)** | **4.44e-4 (432)** | **7.28e-5 (447)** | **9.43e-6 (319)** | **1.06e-6 (300)** | **114 / 29.1 / 7.84 / 3.94** | [PS 0005–08] |
-| (opt.) Beam (peak 256) + aSCED-48, effort-triggered union | 3.51e-4 (351) | 4.55e-5 (337) | 5.53e-6 (354) | 6.44e-7 (470) | 195 / 48.9 / 11.1 / 4.27 | [BAX] — **PENDING confirmation, §8** |
+| (opt.) Beam (peak 256) + aSCED-48, effort-triggered union | 3.51e-4 (351) | 4.55e-5 (337) | 5.53e-6 (354) | 6.44e-7 (470) | 195 / 48.9 / 11.1 / 4.27 | [BAX]; confirmed on fresh frames [TU] §8 (3.5 / 4.0 / 4.5 dB: 4.47e-5 / 4.99e-6 / 7.09e-7) |
 | OSD-4 (≈ ML) | 2.245e-4 (301) | 2.855e-5 (300) | 2.957e-6 (300) | 3.580e-7 (300) | – | [OSD] |
 | AED | `[AUTHOR-REF AED]` | | | | | author |
 
@@ -365,13 +365,23 @@ Evidence so far [BAX] (identical noise, aSCED-48 behind a BP-5 gate, weaker than
   0.63 / 0.57 / 0.57× the beam at 1.68 / 1.68 / 1.41 / 1.08× its effort. **X = 200 was chosen post hoc on the same frames.**
 - Fallback beam → aSCED-48 is identical to the beam (the esD5K5 beam always returns a codeword).
 
-> **PENDING — `RESULTS/trig_union/`** (running; `sweeps/trigunion_run.py`, `trigunion_manifest.csv`,
-> `trigunion_array.sbatch`, `trigunion_collect.py`). Fixed rule X = 200 chosen a priori (100 / 400 = sensitivity),
-> seed 20261207 (independent of [BAX]'s 20261204), aSCED-48 **ungated** on triggered frames, fixed frame budgets:
-> 3.5 dB 2 × 4.5e6, 4.0 dB 4 × 1.8e7, 4.5 dB 8 × 8e7 frames (no error-count stopping). Only `raw/` exists so far.
-> Slot to fill: FER (FE) and effort at 3.5 / 4.0 / 4.5 dB, ratio to the beam; decision rule: include in Fig. A if the
-> 4.0 / 4.5 dB ratios reproduce ~0.57× within 2σ at ≤ 1.7× effort. **Check the FE count** (min-200-FE policy) before
-> quoting: fixed budgets were sized, not error-targeted.
+**CONFIRMED on fresh frames: [TU] `RESULTS/trig_union/`** (README.md, tables.md, summary.json; job 597513;
+seed 20261207, independent of [BAX]'s 20261204; X = 200 fixed a priori; aSCED-48 run on triggered frames).
+Beam = headline (peak 256, to be rerun with cap 128). Ratios are paired (fixed / broken frames on the same noise).
+
+| Eb/N0 | union FER (FE) | beam FER (FE), same frames | union / beam | fixed / broken | trigger rate | effort union (beam) | × OSD-4 |
+|---|---|---|---|---|---|---|---|
+| 3.5 | 4.47e-5 (411) | 7.02e-5 (646) | 0.636 ± 0.019 | 237 / 2 | 2.97e-2 | 49.0 (29.3, +68%) | 1.56 ± 0.12 |
+| 4.0 | 4.99e-6 (359) | 8.83e-6 (636) | 0.564 ± 0.020 | 280 / 3 | 5.12e-3 | 11.1 (7.86, +41%) | 1.69 ± 0.13 |
+| 4.5 | 7.09e-7 (454) | 1.17e-6 (751) | 0.605 ± 0.018 | 299 / 2 | 5.27e-4 | 4.26 (3.94, +8%) | 1.98 ± 0.15 |
+
+- Agrees with the post-hoc [BAX] values within 1.5σ (0.630 / 0.567 / 0.573). All points ≥ 359 FE.
+- Threshold sensitivity (union / beam at 3.5 / 4.0 / 4.5 dB): X = 100: 0.636 / 0.563 / 0.601 (slightly more effort);
+  X = 400: 0.666 / 0.648 / 0.714. Any X ≤ 200 works; 200 is not a fragile optimum.
+- Remaining errors at 4.5 dB: 349 of 454 are untriggered frames (beam effort ≤ 200); 175 of them are non-ML early-stop
+  errors. ML-certain union errors = 3.4e-7, matching OSD-4's ML lower bound 3.47e-7.
+- Effort excludes the S1 scoring cost (D3).
+- **Decision rule met** (≈0.56–0.64× the beam at ≤ 1.7× effort) → one curve in Fig. A + one paragraph (author to confirm).
 
 ---
 
@@ -407,7 +417,7 @@ Evidence so far [BAX] (identical noise, aSCED-48 behind a BP-5 gate, weaker than
 | T2 | **Second-rate 5G code**: simulate the headline beam for another rate (e.g. BG2 R = 1/3 or BG1) | L_c = 4R·Eb/N0 for esD; S1 weights unchanged (as CCSDS) |
 | T3 | **Scored-candidates counter** in the lib + rerun headline points | §9; bundle with T0 (one lib change, one rerun) |
 | T4 | **PENDING `RESULTS/bp_detected/`** → Intro (ii) table | caps 32/1000 in the sbatch vs 32/200 in the brief — confirm |
-| T5 | **PENDING `RESULTS/trig_union/`** → Fig. A curve or outlook | §8 decision rule; X = 200 fixed a priori |
+| T5 | DONE [TU] `RESULTS/trig_union/`: confirmed, 0.56–0.64× the beam → Fig. A curve | author to confirm inclusion |
 | T6 | **Latency distribution** (p99, max) of the final decoders; unify beam (full chunk) vs EC (actual) counting | only after the decoder set is fixed (author's decision) [HO §6.4] |
 | T7 | **Better later-prune score for long codes** (CCSDS(256,128): 57–78% of S1 errors at later prunes, AUC 0.79–0.83) | refit on later-prune dumps of an S1 trajectory, depth-dependent weights [CS1F; HO §6 2d] |
 | T8 | Placeholders: `[AUTHOR-REF CCSDS]`, `[AUTHOR-REF AED]` curves | D4 |
