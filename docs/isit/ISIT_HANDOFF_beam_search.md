@@ -24,12 +24,13 @@ All SNR lists are 3.0 / 3.5 / 4.0 / 4.5 dB (5G) unless stated.
 | # | Decision | Status |
 |---|---|---|
 | D1 | **Headline beam** = S1 prune score (`bethe_msg + 2·pm_ch`, every prune), plain H, steady-state width **W = 64**, first-prune width **W0 = 128**, early stop **esD5K5** (accept D ≤ 5·L_c, else stop K = 5 rounds after the first frozen codeword), split rule **max_unsat**, prune after the BP chunk, 5 NMSA it/round, T = 1000. [PS 0005–0008], HO §2. | fixed; **fine-tuning TODO** (other W/W0, iterations per chunk; §10) |
-| D2 | **Naming (decided 2026-12-07, option b).** **Beam width B = maximum number of BP decoders run at once = 128, a hard cap**: the decoder must never run more than 128 decoders concurrently. W (= 64) = paths kept after a prune. | **decided**; needs a lib change + rerun (**TODO T0**) |
+| D2 | **Naming (revised 2026-12-07).** **Beam width B := the peak number of BP decoders run at once** (conservative naming; no hard cap). Configurations with B > 128 are allowed and reported. Headline W0 = 128 → **B = 256** (round before the first prune runs 2·W0 children); W0 = 64 → **B = 128**. W (= 64) = paths kept after a prune. Reducing the peak later (e.g. pre-run child selection) is optional future work. | **decided**; B labels verified from `peak_active_paths_max` in the counter rerun (T0/T3) |
 | D3 | **Effort plots**: dashed = BP iterations only; solid = BP iterations + S1 scoring, counted as 1 BP iteration per scored candidate per prune. Text: "scoring one candidate costs about as much as one BP iteration (Bethe terms over all edges + clamp path metric)". **No timing results.** | data partly missing → §9, TODO T3 |
 | D4 | CCSDS reference curves and AED curves are supplied by the author. | placeholders `[AUTHOR-REF]` |
 | D5 | Figures: **Fig. A** 5G waterfall (FER + effort), **Fig. B** pruning (FER vs W0 per score + AUC table), **Fig. C** both CCSDS codes in one plot, **Table I** split/prune/stop rules. ~5 pages. | – |
 
-> **DECIDED: beam width B = 128 = hard cap on concurrent decoders. The current headline violates it (peak 256).**
+> **DECIDED (revised): beam width B = peak concurrent decoders; no hard cap. The current headline is B = 256; W0 = 64 is B = 128.**
+> (The facts below remain correct; the "required change" bullet is superseded: no cap is required.)
 > Facts (verified in the code and the result files):
 > - Today the beam is unpruned before the first prune: 1, 2, 4, …, 128 kept paths, each splitting; the prune fires when
 >   the running set exceeds W0, so **the round before the first prune runs 2·W0 = 256 decoders** (minus frozen paths).
@@ -41,7 +42,7 @@ All SNR lists are 3.0 / 3.5 / 4.0 / 4.5 dB (5G) unless stated.
 > - Peak 256 occurs only on frames that reach the first prune: 1.2e-2 / 2.1e-3 / 2.4e-4 / 1.8e-5 of frames [HO §4.0].
 > - **Required change (TODO T0):** cap the concurrent decoders at B = 128 by pruning / limiting the children *before*
 >   the first-prune round instead of after it; then rerun the headline points. Until then every "S1, W0 128" number in
->   this file is tagged **(peak 256, to be rerun with cap 128)**.
+>   this file is tagged **(B = 256)**.
 > - Existing runs that already respect B = 128 (peak 128): **S1 W0 64** [PS 0001–04] 4.89e-4 / 7.70e-5 / 1.12e-5 / 1.12e-6
 >   (1.15 / 1.32 / 1.36 / 1.10× the old W0 1024) and **S2 W0 64** [PS 0017–20] 5.07e-4 / 6.34e-5 / 8.95e-6 / 1.20e-6
 >   (1.19 / 1.08 / 1.09 / 1.18×) [HO §4.0]. These bracket what the capped decoder should reach (prune-before-run of the
@@ -122,7 +123,7 @@ pruning" (W0); fold them into split/prune.)
   [HO §2]. Scoring cost not included (→ D3, §9).
 - **Latency** = Σ_rounds chunk length (full chunk counted even if all paths converged early) — differs from EC's
   actual-iteration counting [HO §2, §8.6]. Not used in the paper (author: latency distribution later, TODO T6).
-- **Beam width B** = max concurrent BP decoders (decided: hard cap 128; box §0); **W** = kept paths after a prune; B_max = measured peak.
+- **Beam width B** = peak number of concurrent BP decoders (decided, no hard cap; box §0); **W** = kept paths after a prune; B_max = measured peak.
 - **Channel discrepancy** D(x) = Σ_{i: x_i ≠ sign L_ch,i} |L_ch,i| (= −log-likelihood ratio to the hard decision);
   output = min-D codeword among those found (ML among the found).
 
@@ -184,7 +185,7 @@ FER ratio vs the stated baseline at 3.0 / 3.5 / 4.0 / 4.5 dB (5G, unless stated)
 | **Prune timing** after chunk (channel_llr score) | split time | bw16 0.76 / 0.79 / 0.89 / 0.65 (2.5–4.0 dB) | 1.07–1.47 | [OPT, OR] |
 | **Prune score** unsat_checks (after chunk) | channel_llr | bw16 0.60 / 0.52 / 0.46 / 0.47 (2.5–4.0 dB) | 0.08–0.50 | [OPT] |
 | **Prune score S1** at equal W0 = 64 | unsat_checks | 0.53 / 0.56 / 0.63 / 0.58 (±.04–.05) | ≈ 1 (≤ 1.5%) | [RPT], [PS] |
-| S1 W0 128 (peak 256, to be rerun with cap 128) | unsat_checks W0 1024 | 1.05 / 1.25 / 1.15 / 1.03 | 0.56 / 0.67 / 0.83 / 0.98; B_max 256 vs 2048 | [PS, HC] |
+| S1 W0 128 (B = 256) | unsat_checks W0 1024 | 1.05 / 1.25 / 1.15 / 1.03 | 0.56 / 0.67 / 0.83 / 0.98; B_max 256 vs 2048 | [PS, HC] |
 | qbeam (Ye et al.) at W0 64 | unsat_checks W0 64 | 0.94 / 1.01 / 1.08 / 1.01 (tie) | ≈ 1 | [QB] |
 | **Stop** esD5K5 | tc1 (first codeword) | 0.46 / 0.34 / 0.25 / 0.22 | 7.6 / 4.3 / 1.8 / 1.1 | [TC 0057–60, BS 0021–24] (W 64 W0 256, unsat) |
 | tc8 (8 distinct codewords) | tc1 | 0.45 / 0.32 / 0.22 / 0.14 | 154 / 204 / 148 / 67 | [TC 0021–24] |
@@ -270,7 +271,7 @@ FER (FE) · effort [CS1 `summary.json`; CS1F `fer_summary.json`]. Curves for Fig
 
 | CCSDS(128,64) | 3.0 | 3.5 | 4.0 | 4.5 | 5.0 dB |
 |---|---|---|---|---|---|
-| A: S1 W0 128 (peak 256, to be rerun with cap 128) | 3.29e-3 (474) · 520 | 3.82e-4 (399) · 86.5 | 2.98e-5 (357) · 12.3 | 1.46e-6 (305) · 2.72 | 4.12e-8 (300) · 1.63 |
+| A: S1 W0 128 (B = 256) | 3.29e-3 (474) · 520 | 3.82e-4 (399) · 86.5 | 2.98e-5 (357) · 12.3 | 1.46e-6 (305) · 2.72 | 4.12e-8 (300) · 1.63 |
 | C: old W0 1024 (B_max 2048) | 3.74e-3 (409) · 813 | 4.92e-4 (430) · 159 | 3.54e-5 (358) · 21.3 | 1.70e-6 (305) · 3.37 | 4.48e-8 (301) · 1.65 |
 | D: old W0 128 | 7.59e-3 (413) | 1.20e-3 (414) | 1.09e-4 (447) | 7.08e-6 (315) | 2.54e-7 (300) |
 | OSD-4 (near ML) | 1.43e-4 (301) | 1.13e-5 (300) | 5.79e-7 (300) | 2.74e-8 (300) | – |
@@ -279,7 +280,7 @@ FER (FE) · effort [CS1 `summary.json`; CS1F `fer_summary.json`]. Curves for Fig
 
 | CCSDS(256,128) | 2.5 | 3.0 | 3.5 | 4.0 dB |
 |---|---|---|---|---|
-| A: S1 W0 128 (peak 256, rerun with cap 128) | 1.57e-2 (356) · 2540 | 1.33e-3 (362) · 307 | 5.25e-5 (379) · 28.4 | 8.18e-7 (302) · 4.25 |
+| A: S1 W0 128 (B = 256) | 1.57e-2 (356) · 2540 | 1.33e-3 (362) · 307 | 5.25e-5 (379) · 28.4 | 8.18e-7 (302) · 4.25 |
 | C: old W0 1024 | 1.17e-2 (435) · 3090 | 9.82e-4 (425) · 431 | 3.35e-5 (351) · 38.9 | 4.58e-7 (302) · 4.74 |
 | G: S1 W0 1024 | 1.02e-2 (399) · 2960 | 8.52e-4 (412) · 422 | 2.56e-5 (337) · 38.6 | 3.59e-7 (300) · 4.73 |
 | D: old W0 128 | 2.06e-2 (365) | 1.80e-3 (366) | 8.31e-5 (495) | 1.55e-6 (303) |
@@ -299,7 +300,7 @@ FER (FE) · effort [CS1 `summary.json`; CS1F `fer_summary.json`]. Curves for Fig
 
 ### 6.4 5G code — Fig. A (FER + effort)
 
-**Claim** (headline numbers: peak 256, to be rerun with cap 128 — T0). The headline beam reaches **0.12–0.35× the FER of aSCED-48** (0.41 / 0.29 dB at FER 1e-4 / 1e-5) and
+**Claim** (headline numbers: B = 256 — T0). The headline beam reaches **0.12–0.35× the FER of aSCED-48** (0.41 / 0.29 dB at FER 1e-4 / 1e-5) and
 **2.0–3.2× OSD-4** (0.22 / 0.25 dB), matching the old beam (W0 1024, B_max 2048) within 3–25% at B_max 256 and
 0.56–0.98× its effort; average effort 1.1–3.1× aSCED-48 behind a BP-fail gate and 0.47–0.71× behind the 8-it gate
 [PS, HC; HO §4.0].
@@ -313,7 +314,7 @@ Fig. A curves (FER panel; effort panel dashed = BP it, solid = + scoring per D3)
 | aSCED-48 effort, BP-fail gate | | | | | 36.8 / 11.4 / 5.14 / 3.64 | [GATED] |
 | aSCED-48 effort, 8-it gate | | | | | 160 / 56.5 / 16.9 / 5.87 | [GATED] |
 | Old beam: unsat, W0 1024 (B_max 2048) | 4.25e-4 (422) | 5.84e-5 (378) | 8.22e-6 (309) | 1.02e-6 (305) | 205 / 43.6 / 9.44 / 4.04 | [FPW 0017–20] |
-| **Beam: S1, W0 128 (peak 256, to be rerun with cap 128)** | **4.44e-4 (432)** | **7.28e-5 (447)** | **9.43e-6 (319)** | **1.06e-6 (300)** | **114 / 29.1 / 7.84 / 3.94** | [PS 0005–08] |
+| **Beam: S1, W0 128 (B = 256)** | **4.44e-4 (432)** | **7.28e-5 (447)** | **9.43e-6 (319)** | **1.06e-6 (300)** | **114 / 29.1 / 7.84 / 3.94** | [PS 0005–08] |
 | (opt.) Beam (peak 256) + aSCED-48, effort-triggered union | 3.51e-4 (351) | 4.55e-5 (337) | 5.53e-6 (354) | 6.44e-7 (470) | 195 / 48.9 / 11.1 / 4.27 | [BAX]; confirmed on fresh frames [TU] §8 (3.5 / 4.0 / 4.5 dB: 4.47e-5 / 4.99e-6 / 7.09e-7) |
 | OSD-4 (≈ ML) | 2.245e-4 (301) | 2.855e-5 (300) | 2.957e-6 (300) | 3.580e-7 (300) | – | [OSD] |
 | AED | `[AUTHOR-REF AED]` | | | | | author |
@@ -367,7 +368,7 @@ Evidence so far [BAX] (identical noise, aSCED-48 behind a BP-5 gate, weaker than
 
 **CONFIRMED on fresh frames: [TU] `RESULTS/trig_union/`** (README.md, tables.md, summary.json; job 597513;
 seed 20261207, independent of [BAX]'s 20261204; X = 200 fixed a priori; aSCED-48 run on triggered frames).
-Beam = headline (peak 256, to be rerun with cap 128). Ratios are paired (fixed / broken frames on the same noise).
+Beam = headline (B = 256). Ratios are paired (fixed / broken frames on the same noise).
 
 | Eb/N0 | union FER (FE) | beam FER (FE), same frames | union / beam | fixed / broken | trigger rate | effort union (beam) | × OSD-4 |
 |---|---|---|---|---|---|---|---|
@@ -412,7 +413,7 @@ Beam = headline (peak 256, to be rerun with cap 128). Ratios are paired (fixed /
 
 | # | Item | Notes |
 |---|---|---|
-| **T0** | **Lib change: cap concurrent decoders at B = 128** (prune/limit children before the first-prune round instead of after), then **rerun the headline points** (5G S1 W0 128 rows [PS 0005–08], 3.0–4.5 dB) **and the CCSDS headline rows** ([CS1] A rows, both codes); ≥ 200 FE/point | Decision D2 (2026-12-07). Add the scored-candidates counter (T3) in the same lib change and rerun once. Until rerun, headline numbers are tagged "peak 256, to be rerun with cap 128"; S1/S2 W0 64 (peak 128) are the compliant fallback |
+| **T0** | **Counter rerun** (replaces the cap change): rerun 5G S1 W0 64 (B = 128) and W0 128 (B = 256) at 3.0–4.5 dB and the CCSDS W0 64 / 128 rows with the scored-candidates counter (lib `feature/beam-cap`), verify the B labels; running 2026-12-07 → `RESULTS/beam_counter/` (or `beam_cap/`) | Decision D2 revised 2026-12-07: no hard cap, B = peak. A pre-run child-selection variant (score children before their BP chunk) is at most an ablation for "when to prune"; the author expects iterating after the split to matter |
 | T1 | **Fine-tuning sweep** of the headline: W (kept), W0, iterations per chunk I (5 now), possibly root-BP length | D1; ≥ 200 FE/point (300 used so far); update Fig. A/B and the naming box |
 | T2 | **Second-rate 5G code**: simulate the headline beam for another rate (e.g. BG2 R = 1/3 or BG1) | L_c = 4R·Eb/N0 for esD; S1 weights unchanged (as CCSDS) |
 | T3 | **Scored-candidates counter** in the lib + rerun headline points | §9; bundle with T0 (one lib change, one rerun) |

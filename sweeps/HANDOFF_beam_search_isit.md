@@ -1074,11 +1074,10 @@ the quantum beam-search score as a named comparison (§4.4a), prune score / W0 /
 
 ---
 
-14. **Beam-width cap (author decision 2026-12-07):** in the paper, "beam width" B = the maximum number of decoders
-   run at once. Today the round before the first prune runs 2·W0 children (peak 256 for W0 128). Change the lib so
-   that no more than B = 128 decoders run at any time (limit children before the first-prune round instead of
-   pruning after it), then rerun the headline points (5G S1 W0 128, 3.0–4.5 dB; CCSDS headline rows). Until then the
-   headline numbers are "peak 256, to be rerun with cap 128".
+14. **Beam-width naming (author decision 2026-12-07, revised):** in the paper, "beam width" B := the peak number of
+   BP decoders run at once (conservative; no hard cap; B > 128 allowed). Headline W0 128 → B = 256; W0 64 → B = 128;
+   old W0 1024 → B = 2048. Rerun of the headline points with a scored-candidates counter running
+   (lib `feature/beam-cap`, `RESULTS/beam_counter/` or `beam_cap/`).
 15. **Fine-tuning sweep** (author, 2026-12-07): other beam widths and iterations per chunk around the headline.
 16. **Second-rate 5G code** (author, 2026-12-07): simulate the beam for a second 5G rate.
 17. **Effort plots** (author, 2026-12-07): dashed = BP iterations only; solid = BP iterations + 1 BP-iteration
