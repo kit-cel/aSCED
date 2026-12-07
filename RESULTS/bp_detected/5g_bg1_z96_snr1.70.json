@@ -1,0 +1,52 @@
+{
+ "code": "5g_bg1_z96",
+ "m": 2304,
+ "n": 4416,
+ "k": 2112,
+ "n_tx": 4224,
+ "rate": 0.5,
+ "snr": 1.7,
+ "sigma": 0.8222426499470712,
+ "frames": 6376128,
+ "seed": 2444743327,
+ "wall_s": 14711.16802930832,
+ "threads": 32,
+ "target_detected": 200,
+ "stop": "running",
+ "bp": "NMSA 0.75 flooding early-stop (ccl.BP_config)",
+ "codeword": "all-zero (symmetric decoder/channel)",
+ "caps": {
+  "32": {
+   "detected": 208,
+   "undetected": 0,
+   "und_ml": 0,
+   "und_nonml": 0,
+   "und_weights": [],
+   "und_delta_over_Lc": [],
+   "lib_flag_mismatch": 0,
+   "frames": 362280,
+   "stop": "target",
+   "fe": 208,
+   "fer": 0.0005741415479739428,
+   "fer_detected": 0.0005741415479739428,
+   "fer_undetected": 0.0,
+   "undetected_share": 0.0
+  },
+  "1000": {
+   "detected": 67,
+   "undetected": 0,
+   "und_ml": 0,
+   "und_nonml": 0,
+   "und_weights": [],
+   "und_delta_over_Lc": [],
+   "lib_flag_mismatch": 0,
+   "frames": 6376128,
+   "stop": "running",
+   "fe": 67,
+   "fer": 1.0507944633482892e-05,
+   "fer_detected": 1.0507944633482892e-05,
+   "fer_undetected": 0.0,
+   "undetected_share": 0.0
+  }
+ }
+}

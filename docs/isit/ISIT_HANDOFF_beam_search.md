@@ -56,7 +56,7 @@ All SNR lists are 3.0 / 3.5 / 4.0 / 4.5 dB (5G) unless stated.
 
 | Paper section | Main claim | Figure / table | Main tags |
 |---|---|---|---|
-| I Introduction | BP errors are mostly detected non-convergence; ED is predesigned + costly; beam = adaptive aSCED | – (PENDING numbers) | [bp_detected PENDING], [GATED], [HO §4.1] |
+| I Introduction | BP errors are mostly detected non-convergence; ED is predesigned + costly; beam = adaptive aSCED | Intro (ii) table [BPD] |  [BPD], [GATED], [HO §4.1] |
 | II Preliminaries | notation, L_c, BP, effort/latency/B_max | – | HO §2, §3 |
 | III Beam search decoder | structure, split, prune (S1 from BP state; SCL link), stop, discussion vs AED/aSCED, EC remark | Algorithm 1 (pseudocode HO §2); Table I (rules) | [BR], [OPT], [PS], [TC], [ES], [ECPS] |
 | IV-A Splitting/pruning rules | max_unsat > min|L|; after-chunk > split-time; S1 ≫ #unsat/SCL PM/qbeam; genie bound | **Table I**, **Fig. B** (+ AUC table) | [BR], [OPT], [PS], [QB], [RPT] |
@@ -74,13 +74,32 @@ degeneracy. Their path score (iteration-averaged Σ|LLR| over unclamped VNs, App
 `qbeam` [QB] (§6.2). Literature beyond this: separate agent (TODO T9).
 
 **(ii) Classical FEC: BP errors are mostly non-convergence (detected).**
-> **PENDING — `RESULTS/bp_detected/`** (running; runner `sweeps/bpdet_run.py`, manifest `sweeps/bpdet_manifest.csv`,
-> sbatch `sweeps/bpdet_array.sbatch` in the `sim-orchestrator-6e0478` worktree, untracked). Plain NMSA-0.75 flooding BP
-> (= the beam's root BP), each frame decoded with every iteration cap on the same noise; classes correct / detected
-> (H x ≠ 0) / undetected (valid wrong codeword; ML-type or not, weight recorded). Codes: 5G BG2 Z = 11 (n_tx 132),
-> 32, 64 (K_b 8), 104; 5G BG1 Z = 96; CCSDS (128,64), (256,128); 3 SNRs each; target 200 detected FE per cap.
-> **Caps in the sbatch are 32 and 1000, not 32/200 as in the brief — confirm which pair the paper quotes.**
-> Slot to fill: table "undetected share of BP frame errors vs n_tx (cap 32 / cap 1000)" + one sentence.
+**DONE — [BPD] `RESULTS/bp_detected/`** (README.md, tables.md, per-point JSON; scripts `sweeps/bpdet_*`). Plain
+NMSA-0.75 flooding BP (= the beam's root BP), both caps on the same noise, all-zero codeword; ≥ 200 detected FE per
+point except CCSDS top SNR at cap 1000 (95 / 138 FE, frame cap) and BG1 1.7/1.85 dB (tasks 597549_14/15 still running).
+
+Undetected share of BP frame errors (in brackets: ML-type undetected / undetected):
+
+| Code (n_tx) | Eb/N0 points | cap 32 | cap 1000 |
+|---|---|---|---|
+| 5G BG2 Z11 (132) | 3 / 4 / 5 dB | 0.7 / 1.4 / 1.5% | 2.0% (11/37) / 5.8% (1/14) / 6.1% (0/13) |
+| 5G BG2 Z32 (512) | 2.25 / 2.75 / 3.25 | 0.3 / 1.4 / 5.6% | 1.4% / 6.4% (7/14) / 9.1% (10/20) |
+| 5G BG2 Z64 (1024) | 1.8 / 2.2 / 2.6 | 0 / 0.5 / 1.0% | 0 / 0.5 / 1.0% |
+| 5G BG2 Z104 (2080) | 1.55 / 1.85 / 2.1 | 0 / 0 / 2.0% | 0 / 4.3% (7/9) / 10.7% (18/24) |
+| CCSDS (128,64), (256,128) | 3 points each | 0 | 0 (95% upper bounds 0.1–5%) |
+| 5G BG1 Z96 (4224) | 1.5 / 1.7 / 1.85 | 0 | 0 (partly pending) |
+
+FER spans ~1e-2 … 1e-5 (cap 32); cap 1000 lowers FER 2–50×. Wrong codewords have weight 12–30.
+**Verdict for (ii):** ≥ 89% of BP frame errors are detected (non-convergence) at every point, for all codes and
+lengths tested (n = 128 … 4224). But "rarely undetected" is code-dependent, not length-dependent: CCSDS shows none;
+5G BG2 shows undetected errors at every n, growing with SNR and with the iteration cap (more iterations fix detected
+failures but not undetected ones) up to ~6% (n = 132) and ~11% (n = 2080) at cap 1000. Phrase: "the vast majority of
+BP failures are detected non-convergence", citing MacKay (IEEE T-IT 45(2), 1999: all errors on Gallager codes were
+detected) and Richardson (Allerton 2003: error floors from trapping sets, i.e. detected failures).
+**Link to the beam:** on n = 132 the undetected errors at high SNR are mostly NOT ML (0/13 at 5 dB, cap 1000): BP
+converged to a wrong, less likely codeword. A BP-gated decoder (beam, EC, aSCED) accepts these; they are the
+"initial BP wrong accepted" class (38% of EC FE at 4.5 dB [REL]) and part of the beam's residual early-stop errors —
+a candidate future-work item (verify the BP codeword, e.g. the EC discrepancy gate [ECG]).
 
 Indications already in hand (use only if the PENDING run is late; all indirect):
 - Behind the 8-iteration gate, BP-32 converged to a wrong codeword in 2 / 0 / 1 / 3 of the gated frames; rate 1.1e-6
@@ -342,7 +361,7 @@ differ ≤ 1.2% across files — use the pooled values above [HO §8.1]. Gated a
 ---
 
 ## 7. Conclusion (claims to restate)
-1. Most BP errors are detected non-convergence (PENDING numbers) → targeted search after BP.
+1. The vast majority of BP errors are detected non-convergence (≥ 89% at every point tested, n = 128 … 4224) [BPD] → targeted search after BP.
 2. Beam = adaptive aSCED: BP on 60–97% of frames, state-driven split (max_unsat) and a training-free prune score (S1:
    Bethe free energy + clamp path metric; SCL path metric alone fails).
 3. Pruning quality, not width, is the bottleneck (genie bound); S1 reduces the first-prune width needed (peak 256 vs
@@ -417,7 +436,7 @@ Beam = headline (B = 256). Ratios are paired (fixed / broken frames on the same 
 | T1 | **Fine-tuning sweep** of the headline: W (kept), W0, iterations per chunk I (5 now), possibly root-BP length | D1; ≥ 200 FE/point (300 used so far); update Fig. A/B and the naming box |
 | T2 | **Second-rate 5G code**: simulate the headline beam for another rate (e.g. BG2 R = 1/3 or BG1) | L_c = 4R·Eb/N0 for esD; S1 weights unchanged (as CCSDS) |
 | T3 | **Scored-candidates counter** in the lib + rerun headline points | §9; bundle with T0 (one lib change, one rerun) |
-| T4 | **PENDING `RESULTS/bp_detected/`** → Intro (ii) table | caps 32/1000 in the sbatch vs 32/200 in the brief — confirm |
+| T4 | DONE [BPD] `RESULTS/bp_detected/` → Intro (ii) table | caps 32 / 1000 (1000 = the beam's T); rerun `sweeps/bpdet_collect.py` after tasks 597549_14/15 (BG1) finish |
 | T5 | DONE [TU] `RESULTS/trig_union/`: confirmed, 0.56–0.64× the beam → Fig. A curve | author to confirm inclusion |
 | T6 | **Latency distribution** (p99, max) of the final decoders; unify beam (full chunk) vs EC (actual) counting | only after the decoder set is fixed (author's decision) [HO §6.4] |
 | T7 | **Better later-prune score for long codes** (CCSDS(256,128): 57–78% of S1 errors at later prunes, AUC 0.79–0.83) | refit on later-prune dumps of an S1 trajectory, depth-dependent weights [CS1F; HO §6 2d] |
