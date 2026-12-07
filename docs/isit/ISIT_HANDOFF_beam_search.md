@@ -101,7 +101,7 @@ converged to a wrong, less likely codeword. A BP-gated decoder (beam, EC, aSCED)
 "initial BP wrong accepted" class (38% of EC FE at 4.5 dB [REL]) and part of the beam's residual early-stop errors —
 a candidate future-work item (verify the BP codeword, e.g. the EC discrepancy gate [ECG]).
 
-Indications already in hand (use only if the PENDING run is late; all indirect):
+Earlier indirect indications (superseded by [BPD]; consistent with it):
 - Behind the 8-iteration gate, BP-32 converged to a wrong codeword in 2 / 0 / 1 / 3 of the gated frames; rate 1.1e-6
   at 4.5 dB vs BP-32 FER 1.14e-4 [HO §5 "Gated-aSCED caveats", [GATED]; BP FER [REF]] → ~1% undetected at 4.5 dB.
 - In [BAX], BP-5 converged to a wrong word in 0 / 2 / 5 / 18 frames out of 1.0e6 / 7.4e6 / 6.4e7 / 7.302e8 [HO §4.6].
