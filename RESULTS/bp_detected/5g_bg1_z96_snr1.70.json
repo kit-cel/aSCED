@@ -7,12 +7,12 @@
  "rate": 0.5,
  "snr": 1.7,
  "sigma": 0.8222426499470712,
- "frames": 6376128,
+ "frames": 9953643,
  "seed": 2444743327,
- "wall_s": 14711.16802930832,
+ "wall_s": 21602.42465209961,
  "threads": 32,
  "target_detected": 200,
- "stop": "running",
+ "stop": "max_wall",
  "bp": "NMSA 0.75 flooding early-stop (ccl.BP_config)",
  "codeword": "all-zero (symmetric decoder/channel)",
  "caps": {
@@ -33,20 +33,24 @@
    "undetected_share": 0.0
   },
   "1000": {
-   "detected": 67,
-   "undetected": 0,
+   "detected": 113,
+   "undetected": 1,
    "und_ml": 0,
-   "und_nonml": 0,
-   "und_weights": [],
-   "und_delta_over_Lc": [],
+   "und_nonml": 1,
+   "und_weights": [
+    32
+   ],
+   "und_delta_over_Lc": [
+    1.4639348392013
+   ],
    "lib_flag_mismatch": 0,
-   "frames": 6376128,
-   "stop": "running",
-   "fe": 67,
-   "fer": 1.0507944633482892e-05,
-   "fer_detected": 1.0507944633482892e-05,
-   "fer_undetected": 0.0,
-   "undetected_share": 0.0
+   "frames": 9953643,
+   "stop": "max_wall",
+   "fe": 114,
+   "fer": 1.1453093103700825e-05,
+   "fer_detected": 1.1352627374720994e-05,
+   "fer_undetected": 1.004657289798318e-07,
+   "undetected_share": 0.008771929824561403
   }
  }
 }

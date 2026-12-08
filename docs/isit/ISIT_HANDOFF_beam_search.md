@@ -76,7 +76,7 @@ degeneracy. Their path score (iteration-averaged Σ|LLR| over unclamped VNs, App
 **(ii) Classical FEC: BP errors are mostly non-convergence (detected).**
 **DONE — [BPD] `RESULTS/bp_detected/`** (README.md, tables.md, per-point JSON; scripts `sweeps/bpdet_*`). Plain
 NMSA-0.75 flooding BP (= the beam's root BP), both caps on the same noise, all-zero codeword; ≥ 200 detected FE per
-point except CCSDS top SNR at cap 1000 (95 / 138 FE, frame cap) and BG1 1.7/1.85 dB (tasks 597549_14/15 still running).
+point except CCSDS top SNR at cap 1000 (95 / 138 FE, frame cap) and BG1 1.7/1.85 dB (wall-time limited, < 200 FE, see table).
 
 Undetected share of BP frame errors (in brackets: ML-type undetected / undetected):
 
@@ -87,7 +87,7 @@ Undetected share of BP frame errors (in brackets: ML-type undetected / undetecte
 | 5G BG2 Z64 (1024) | 1.8 / 2.2 / 2.6 | 0 / 0.5 / 1.0% | 0 / 0.5 / 1.0% |
 | 5G BG2 Z104 (2080) | 1.55 / 1.85 / 2.1 | 0 / 0 / 2.0% | 0 / 4.3% (7/9) / 10.7% (18/24) |
 | CCSDS (128,64), (256,128) | 3 points each | 0 | 0 (95% upper bounds 0.1–5%) |
-| 5G BG1 Z96 (4224) | 1.5 / 1.7 / 1.85 | 0 | 0 (partly pending) |
+| 5G BG1 Z96 (4224) | 1.5 / 1.7 / 1.85 | 0 | 0 / 0.9% (0/1) / 0 — **1.7 / 1.85 dB incomplete: 141 (cap 32, 1.85) / 113 / 12 detected FE, 6 h wall limit; below the 200-FE rule, do not quote** |
 
 FER spans ~1e-2 … 1e-5 (cap 32); cap 1000 lowers FER 2–50×. Wrong codewords have weight 12–30.
 **Verdict for (ii):** ≥ 89% of BP frame errors are detected (non-convergence) at every point, for all codes and
@@ -452,7 +452,7 @@ at defaults on 70k frames). 5G, S1, W 64, esD5K5; all points ≥ 300 FE; peaks v
 | T1 | **Fine-tuning sweep** of the headline: W (kept), W0, iterations per chunk I (5 now), possibly root-BP length | D1; ≥ 200 FE/point (300 used so far); update Fig. A/B and the naming box |
 | T2 | **Second-rate 5G code**: simulate the headline beam for another rate (e.g. BG2 R = 1/3 or BG1) | L_c = 4R·Eb/N0 for esD; S1 weights unchanged (as CCSDS) |
 | T3 | DONE [CAP]: exact scored-candidate counts per frame (§9 update) | lib `feature/beam-cap` @2961076, pushed |
-| T4 | DONE [BPD] `RESULTS/bp_detected/` → Intro (ii) table | caps 32 / 1000 (1000 = the beam's T); rerun `sweeps/bpdet_collect.py` after tasks 597549_14/15 (BG1) finish |
+| T4 | DONE [BPD] `RESULTS/bp_detected/` → Intro (ii) table | caps 32 / 1000 (1000 = the beam's T); BG1 1.7/1.85 dB ended at the 6 h wall limit with < 200 FE; rerun with a longer limit only if BG1 is quoted |
 | T5 | DONE [TU] `RESULTS/trig_union/`: confirmed, 0.56–0.64× the beam → Fig. A curve | author to confirm inclusion |
 | T6 | **Latency distribution** (p99, max) of the final decoders; unify beam (full chunk) vs EC (actual) counting | only after the decoder set is fixed (author's decision) [HO §6.4] |
 | T7 | **Better later-prune score for long codes** (CCSDS(256,128): 57–78% of S1 errors at later prunes, AUC 0.79–0.83) | refit on later-prune dumps of an S1 trajectory, depth-dependent weights [CS1F; HO §6 2d] |
