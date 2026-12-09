@@ -303,6 +303,8 @@ FER (FE) · effort [CS1 `summary.json`; CS1F `fer_summary.json`]. Curves for Fig
 | OSD-4 (near ML) | 1.43e-4 (301) | 1.13e-5 (300) | 5.79e-7 (300) | 2.74e-8 (300) | – |
 | A / C | 0.88 | 0.78 | 0.84 | 0.86 | 0.92 |
 | A / OSD-4 | 23 | 34 | 51 | 53 | – |
+| **effort A / C @ T = 155** [BC; C est.] | 0.40 | 0.42 | 0.50 | 0.79 | 0.96 |
+| (effort A / C @ T = 1000, old) | 0.65 | 0.55 | 0.58 | 0.80 | 0.98 |
 
 | CCSDS(256,128) | 2.5 | 3.0 | 3.5 | 4.0 dB |
 |---|---|---|---|---|
@@ -313,12 +315,24 @@ FER (FE) · effort [CS1 `summary.json`; CS1F `fer_summary.json`]. Curves for Fig
 | D: old W0 128 | 2.06e-2 (365) | 1.80e-3 (366) | 8.31e-5 (495) | 1.55e-6 (303) |
 | A / C ; G / C | 1.34 ; 0.87 | 1.35 ; 0.87 | 1.56 ; 0.76 | 1.79 ; 0.78 |
 | A / D | 0.76 | 0.74 | 0.63 | 0.53 |
-| A effort / gated aSCED-31 (8-it ; BP-fail gate) | 12.4 ; 24 | 4.8 ; 12 | 1.7 ; 4.4 | 0.95 ; 1.4 |
+| **effort A / C ; A / G @ T = 155** [BC; C, G est.] | 0.45 ; 0.45 | 0.49 ; 0.49 | 0.64 ; 0.63 | 0.89 ; 0.89 |
+| (effort A / C @ T = 1000, old) | 0.82 | 0.71 | 0.73 | 0.90 |
+| **effort A @ T = 155 / gated aSCED-31, 8-it ; BP-fail gate** (A incl. scoring in brackets) | 4.1 (4.5) ; 8.0 (8.9) | 2.5 (2.7) ; 6.3 (6.8) | 1.4 (1.4) ; 3.5 (3.6) | 0.93 (0.94) ; 1.4 (1.4) |
+| (same @ T = 1000, old: 8-it ; BP-fail) | 12.4 ; 24 | 4.8 ; 12 | 1.7 ; 4.4 | 0.95 ; 1.4 |
 
 **Findings / caveats for the text.**
 - **Effort for Fig. C = the T = 155 rows** (D6); the T = 1000 A rows are equivalent in FER (ratios 0.94–1.06) but
-  include no-codeword frames running to latency 1000. Effort ratios vs C/G and aSCED-31 above use T = 1000 effort → recompute
-  (they only get more favourable to A).
+  include no-codeword frames running to latency 1000.
+- **Effort ratios recomputed at T = 155 (2026-12-09), all decoders at the same budget.** A = measured [BC]. C and G
+  were not rerun: their T = 155 effort is estimated from the exact round histograms of their T = 1000 runs (each round
+  beyond 30 costs 128 paths × 5 it., 64 × 5 once all n VNs are clamped; `sweeps/budgetcap_effort_estimate.py`). The
+  estimator reproduces A's measured T = 155 effort within −1.3…+3.2% at all 9 points. C and G keep their FER at T = 155:
+  0 successful frames needed > 30 rounds (1 frame for G at 2.5 dB). aSCED-31 gated efforts: 8-it 205 / 64.5 / 16.4 / 4.46,
+  BP-fail 105 / 25.5 / 6.47 / 3.01 [HO §6 CCSDS table].
+- **Text:** at the same budget A needs **0.40–0.50× the effort of the old W0-1024 beam** on (128,64) at 3–4 dB (it had
+  0.55–0.65× at T = 1000), and **0.45–0.64× of C/G** on (256,128) at 2.5–3.5 dB, converging to ≈ 0.9–1 at the highest
+  SNR. Versus gated aSCED-31 on (256,128): **4.1 → 0.93× (8-it gate)** and 8.0 → 1.4× (BP-fail gate), down from
+  12.4 / 24× at T = 1000; the beam is cheaper than the 8-it-gated aSCED-31 only at 4 dB.
 - (128,64): A is still 23–53× above OSD-4 (near ML) → the beam is far from ML on this code; the only aSCED-31 reference
   for (128,64) is a constructed, ungated ensemble — weak; do not sell "0.01–0.14× aSCED-31" [CS1; HO §8 caveats].
 - (256,128): no ML reference (OSD-3/4 ML-certain 0/1282 and 1/622 FE) → no "gap to ML" claim [CS1].
