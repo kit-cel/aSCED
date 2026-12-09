@@ -449,8 +449,8 @@ at defaults on 70k frames). 5G, S1, W 64, esD5K5; all points ≥ 300 FE; peaks v
 | # | Item | Notes |
 |---|---|---|
 | **T0** | DONE [CAP] `RESULTS/beam_cap/`: counter reruns, B labels verified (W0 64 → B 128, W0 128 → B 256); headline stays W0 128 = B 256, W0 64 = the B = 128 variant | pre-run child selection (ablation a) never helps → dropped |
-| T1 | **Fine-tuning sweep** of the headline: W (kept), W0, iterations per chunk I (5 now), possibly root-BP length | D1; ≥ 200 FE/point (300 used so far); update Fig. A/B and the naming box |
-| T2 | **Second-rate 5G code**: simulate the headline beam for another rate (e.g. BG2 R = 1/3 or BG1) | L_c = 4R·Eb/N0 for esD; S1 weights unchanged (as CCSDS) |
+| T1 | **I per chunk DONE** [FT] `RESULTS/finetune_chunk/`: I ∈ {2,3,5,8,10}, root gate fixed at 5. FER/I=5: I=2 1.7–2.1×, I=3 1.2–1.4×, I=8 0.82–0.89×, I=10 0.80–0.95×; effort @3 dB 97/103/115/136/152 (→3.9–4.2 @4.5 dB); latency 7.6→15 @3 dB. **Keep I = 5**; I = 8 is the one alternative (≈15% lower FER for +4–18% effort). Open: other W / W0 | ≥ 300 FE/point; B = 256 in all runs |
+| T2 | **DONE** [R5G] `RESULTS/rates_5g/`: BG2 Zc 11, k 66, 5G circular buffer rv0. **R 2/3** (n_tx 99): beam 7.4e-4…8.3e-7 @4.0–5.8 dB, 3.1–3.6× OSD-4 (= ML), 6–8× below BP-1000, effort 5.8→2.2; ~70% of errors = early stop accepts wrong codeword (τ = 5·L_c too loose → rate-aware τ untested). **R 1/3** (n_tx 198): beam 2.05e-3…2.3e-6 @2.0–3.8 dB, 13–30× below BP-1000, 1.25–1.7× its own ML lower bound; OSD-4 not ML here (5–11× worse than beam); effort 584→59 (gate 5 rarely converges) vs gate-20 variant 193→5.1 at 0.94–1.63× FER | no aSCED-48 references at these rates; L_c = 4R·Eb/N0 |
 | T3 | DONE [CAP]: exact scored-candidate counts per frame (§9 update) | lib `feature/beam-cap` @2961076, pushed |
 | T4 | DONE [BPD] `RESULTS/bp_detected/` → Intro (ii) table | caps 32 / 1000 (1000 = the beam's T); BG1 1.7/1.85 dB ended at the 6 h wall limit with < 200 FE; rerun with a longer limit only if BG1 is quoted |
 | T5 | DONE [TU] `RESULTS/trig_union/`: confirmed, 0.56–0.64× the beam → Fig. A curve | author to confirm inclusion |
@@ -459,3 +459,12 @@ at defaults on 70k frames). 5G, S1, W 64, esD5K5; all points ≥ 300 FE; peaks v
 | T8 | Placeholders: `[AUTHOR-REF CCSDS]`, `[AUTHOR-REF AED]` curves | D4 |
 | T9 | **Literature check** (separate agent): Ye–Wecker–Delfosse, BP+decimation/guessing, BP-OSD, list-BP, AED/aSCED, SCL, OSD references | HO §6.10 |
 | T10 | Minor before submission: pooled aSCED-48 reference everywhere (HO §8.1); [BS]/[BR] 2.7σ repeat discrepancy unexplained (HO §8.4); gated aSCED-48 FER to ≥ 200 FE (HO §6.3); SNR-aware early-stop threshold at 4.5 dB (HO §6.5); push local lib branches before quoting [ECPS] (HO §6.13) | from HO §6/§8 |
+
+**Added 2026-12-09 (from [SS], [BSel], commit 7fa8dd9):**
+- *Splits / worst case* [SS] `RESULTS/split_stats/`: 5G headline split frames 40 / 22 / 9.2 / 3.1% at 3.0–4.5 dB; rounds per
+  split frame 2.7 / 1.8 / 1.3 / 1.1 (median 1, max 24–31); effort p99.9 6390→2204, max 15347→7031. Parameter worst case
+  199 rounds / ≤ 110k iterations never approached on 5G; CCSDS no-codeword frames run the full budget → state or add a
+  practical round cap in the paper.
+- *Selection* [BSel] `RESULTS/bethe_select/`: keep min-D for ML-in-the-list and early stop. Selecting by S1 agrees 99.2–99.7%
+  but FER 1.26–1.36× worse (messages not saturated at freeze; clamp override shifts S1 by ≈ +31). S1 = pruning only.
+- *T11 (new, optional)*: rate-aware early-stop threshold τ (R 2/3 loses ~70% of frames to the stop); rate-1/3 gate length.
