@@ -9,8 +9,10 @@ HO §x). Paths are relative to `/home/pj9034/aSCED/.claude/worktrees/beam_search
 scan, [BR] split rules, [BS] width scan, [TC]/[ES] stop rules, [OR]/[OPT] oracle / prune timing, [QB] quantum
 beam-search score, [CS1]/[CS1F] CCSDS S1 + follow-up, [ECS]/[ECPS]/[ECG]/[REL] EC, [BAX] beam vs aSCED-48 on identical
 noise, [OSD] OSD-4 5G, [REF] pooled aSCED-48 + plain BP, [GATED] gated aSCED efforts, [PAGE]/[SUM] older digests,
-[HC] = derived in HO from result.json fields. Two tags added here:
+[HC] = derived in HO from result.json fields. Tags added here:
 - [RPT] `docs/prune_criteria_report/prune_criteria_report.tex` + `numbers.json` (+ `figures/*.pdf`, `make_figures.py`).
+- [SS] `RESULTS/split_stats/` split / round / effort-tail statistics (§6.5); [CAP] `RESULTS/beam_cap/` counter reruns;
+  [BSel] `RESULTS/bethe_select/`; [FT] `RESULTS/finetune_chunk/`; [R5G] `RESULTS/rates_5g/`.
 - [NEW] derived for this file from `RESULTS/prune_scores/<task>/result.json` (`oracle.prune_stats.*`) or the dump
   `RESULTS/prune_scores/dump_bw64_fpw64_all_snr3.npz` (columns `prunes`, `first_prune`, `gframe`). Re-derive before quoting.
 
@@ -62,6 +64,7 @@ All SNR lists are 3.0 / 3.5 / 4.0 / 4.5 dB (5G) unless stated.
 | IV-A Splitting/pruning rules | max_unsat > min|L|; after-chunk > split-time; S1 ≫ #unsat/SCL PM/qbeam; genie bound | **Table I**, **Fig. B** (+ AUC table) | [BR], [OPT], [PS], [QB], [RPT] |
 | IV-B CCSDS | S1 cuts FER at equal W0 on both codes; small W0 suffices on (128,64) only | **Fig. C** | [CS1], [CS1F] |
 | IV-C 5G | headline vs BP / aSCED-48 / old beam / OSD-4; IR + state nodes; (optional) beam+aSCED | **Fig. A** | [PS], [FPW], [REF], [GATED], [OSD], [BR], [BAX], [TU] |
+| III-E / IV (complexity) | BP is the gate; split frames need ~1 round; rare heavy effort tail; CCSDS no-codeword frames hit the budget | text + optional **Table II** (§6.5) | [SS], [CAP] |
 | V Conclusion | – | – | – |
 
 ---
@@ -360,6 +363,75 @@ differ ≤ 1.2% across files — use the pooled values above [HO §8.1]. Gated a
 
 ---
 
+### 6.5 Split statistics and complexity tail — text (Sec. III-E / IV-C) + optional Table II
+
+**Where in the paper.** (i) Sec. III "When to stop" / Discussion: the beam is adaptive, so most frames never split and
+split frames mostly need 1–3 rounds; (ii) Sec. IV-C (5G) and IV-B (CCSDS): one or two sentences + optionally a compact
+Table II (5G rows); (iii) worst-case sentence (parameter bound vs observed). Latency *distributions* for the final
+decoder set remain T6.
+
+**Sources.** [SS] = `RESULTS/split_stats/` (README.md, tables.md, summary.json; `sweeps/splitstats_*`, commit 7fa8dd9).
+Exact counters from [CAP] (`RESULTS/beam_cap` rows 0009–0012 5G, 0031–0039 CCSDS; 2.3e4–6.8e9 frames): split fraction,
+rounds histogram, total split operations, latency = 5·(1 + rounds) frame by frame (reproduces
+`average_beam_search_latency` of all 39 rows to 1e-12). Per-frame percentiles of split operations / effort / peak from
+exact histograms on fresh frames (job 598253, seed 20261208; 5G 1e6–2e7, CCSDS 2e5–2e7 frames per point); cross-checked
+against [BAX] raw (e.g. 4.5 dB effort p99.9 2204 vs 2209). Decoder = headline (S1, W 64, W0 128 → B 256, I 5, T 1000,
+esD5K5). Definitions: "split frame" = root BP-5 did not converge; one *round* = split → BP chunk → prune; every live path
+splits once per round, so a round performs (# active paths) split operations; percentile = smallest v with
+P(X ≤ v) ≥ q.
+
+**Table II candidate (5G BG2 n = 154, headline).**
+
+| Eb/N0 | split frames | rounds / split frame: mean · p50 · p99 · max | split ops / split frame: mean · p99 · max | BP it. / frame: mean all · mean split · p99.9 split · max | latency split frames: p99 · max |
+|---|---|---|---|---|---|
+| 3.0 | 39.9% | 2.66 · 1 · 11 · 24 | 28.0 · 443 · 1535 | 115 · 286 · 6390 · 15347 | 60 · 125 |
+| 3.5 | 21.6% | 1.82 · 1 · 8 · 31 | 12.0 · 224 · 1471 | 29.3 · 120 · 5099 · 14703 | 45 · 160 |
+| 4.0 | 9.2% | 1.34 · 1 · 7 · 27 | 4.7 · 96 · 1279 | 7.85 · 49.2 · 3760 · 12786 | 40 · 140 |
+| 4.5 | 3.1% | 1.12 · 1 · 6 · 19 | 2.0 · 32 · 703 | 3.94 · 22.0 · 2204 · 7031 | 35 · 100 |
+
+- Over **all** frames the median is 0 rounds (latency 5 = root BP only) at every SNR; p99 rounds 9 / 6 / 1 / 1.
+- 5G **never ended without a codeword** in 2.8e7 [SS] frames: every frame error is a wrong codeword. Max observed over
+  all [CAP]+[SS]+[BAX] frames: 31 rounds (latency 160), 15347 BP iterations. Peak concurrent decoders on split frames
+  [SS]: p50 2, p90 92 / 32 / 2 / 2, p99 250 / 224 / 96 / 32, p99.9 256 / 254 / 248 / 220.
+- W0 64 (B 128): identical rounds/latency distributions; split ops per frame 10.1 / 2.37 / 0.41 / 0.061.
+
+**CCSDS (same decoder, W0 128).**
+- (128,64) at 3.0–5.0 dB: split frames 24% → 0.11%; rounds per split frame 6.5 / 3.6 / 2.3 / 1.6 / 1.3 (median 1–2); split
+  ops per split frame 193 / 77 / 31 / 12 / 4.4.
+- (256,128) at 2.5–4.0 dB: split frames 54% → 1.3%; rounds per split frame 11.7 / 5.6 / 3.5 / 2.4; split ops per split
+  frame 472 / 119 / 33 / 12.
+- **Unlike 5G, CCSDS beam errors are mostly "no codeword found"** (detected failures): (128,64) 1287 of 1598 FE at
+  3 dB … 12 of 13 at 4.5 dB; (256,128) **all** FE (3069/3069 at 2.5 dB … 7/7 at 4 dB) [SS]. Those frames run to the hard
+  budget (latency 1000, effort 102075 / 124795), which drives the CCSDS effort means and tails (e.g. (128,64) 3 dB mean
+  effort 532). Rare: 0.26% of frames at (128,64) 3 dB, 12 in 1e7 at 4.5 dB; 1.5% at (256,128) 2.5 dB, 7 in 1e7 at 4 dB.
+
+**Worst case implied by the parameters** (every path survives, nothing freezes; T 1000 = 200 chunks of 5; chunk k runs
+min(2^(k−1), 256) paths, then 128 per chunk after the prune to W = 64 + split; splits stop once all n VNs are clamped):
+
+| code | latency | split rounds | split ops | BP iterations | peak paths | observed max (split ops / BP it. / latency) |
+|---|---|---|---|---|---|---|
+| 5G (n 154) | 1000 | 154 | 9599 | 110395 | 256 | 1535 / 15347 / 160 — never reached |
+| CCSDS(128,64) | 1000 | 128 | 7935 | 102075 | 256 | = bound (no-codeword frames) |
+| CCSDS(256,128) | 1000 | 199 | 12479 | 124795 | 256 | = bound (no-codeword frames) |
+
+**Claims for the text.**
+1. "BP is the gate: the beam splits only when the initial 5 BP iterations fail (3–40% of frames on 5G), and a split frame
+   typically needs one round (median 1, mean 1.1–2.7)." [SS/CAP]
+2. "The average effort is dominated by a rare tail: p99.9 of the BP iterations on split frames is 2.2–6.4k, max ≈ 15k,
+   against a mean of 4–115 over all frames." → motivates the latency/effort-distribution TODO (T6) and is the honest
+   hardware caveat.
+3. "The beam width B = 256 is a peak: a typical split frame runs only 2 decoders at once (median), and ≥ 220 decoders
+   occur in about 1% of split frames at 3.0–3.5 dB and 0.1% at 4.0–4.5 dB." [SS]
+4. CCSDS: the decoder needs a **practical round cap** (or a no-codeword early exit): frames with no codeword exhaust the
+   T = 1000 budget. Since these are detected failures, capping rounds trades nothing in FER only if the cap is above the
+   rounds at which codewords are still found — **untested** (5G max 31 rounds; CCSDS p99.9 rounds over split frames, failures included,
+   = 21 / 14 / 11 for (128,64) at 4.0 / 4.5 / 5.0 dB and 17 / 11 for (256,128) at 3.5 / 4.0 dB). Either state T explicitly as the worst case or run a round-cap check before submission (T12).
+
+**Caveats.** Per-frame percentiles of split ops / effort / peak are sampled (fresh frames), not from the FER runs;
+rounds/latency percentiles are exact. CCSDS (128,64): rounds > 128 split nothing (all VNs clamped) but still run a chunk.
+
+---
+
 ## 7. Conclusion (claims to restate)
 1. The vast majority of BP errors are detected non-convergence (≥ 89% at every point tested, n = 128 … 4224) [BPD] → targeted search after BP.
 2. Beam = adaptive aSCED: BP on 60–97% of frames, state-driven split (max_unsat) and a training-free prune score (S1:
@@ -461,10 +533,8 @@ at defaults on 70k frames). 5G, S1, W 64, esD5K5; all points ≥ 300 FE; peaks v
 | T10 | Minor before submission: pooled aSCED-48 reference everywhere (HO §8.1); [BS]/[BR] 2.7σ repeat discrepancy unexplained (HO §8.4); gated aSCED-48 FER to ≥ 200 FE (HO §6.3); SNR-aware early-stop threshold at 4.5 dB (HO §6.5); push local lib branches before quoting [ECPS] (HO §6.13) | from HO §6/§8 |
 
 **Added 2026-12-09 (from [SS], [BSel], commit 7fa8dd9):**
-- *Splits / worst case* [SS] `RESULTS/split_stats/`: 5G headline split frames 40 / 22 / 9.2 / 3.1% at 3.0–4.5 dB; rounds per
-  split frame 2.7 / 1.8 / 1.3 / 1.1 (median 1, max 24–31); effort p99.9 6390→2204, max 15347→7031. Parameter worst case
-  199 rounds / ≤ 110k iterations never approached on 5G; CCSDS no-codeword frames run the full budget → state or add a
-  practical round cap in the paper.
+- *Splits / worst case*: now §6.5 [SS].
+- *T12 (new)*: CCSDS round cap / no-codeword early exit — check that a cap (e.g. 30–50 rounds) leaves FER unchanged; else state T = 1000 as the worst case (§6.5 claim 4).
 - *Selection* [BSel] `RESULTS/bethe_select/`: keep min-D for ML-in-the-list and early stop. Selecting by S1 agrees 99.2–99.7%
   but FER 1.26–1.36× worse (messages not saturated at freeze; clamp override shifts S1 by ≈ +31). S1 = pruning only.
 - *T11 (new, optional)*: rate-aware early-stop threshold τ (R 2/3 loses ~70% of frames to the stop); rate-1/3 gate length.
