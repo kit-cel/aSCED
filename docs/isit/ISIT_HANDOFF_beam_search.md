@@ -535,10 +535,17 @@ at defaults on 70k frames). 5G, S1, W 64, esD5K5; all points ≥ 300 FE; peaks v
 **Added 2026-12-09 (from [SS], [BSel], commit 7fa8dd9):**
 - *Splits / worst case*: now §6.5 [SS].
 - *T12 (new)*: CCSDS round cap / no-codeword early exit — check that a cap (e.g. 30–50 rounds) leaves FER unchanged; else state T = 1000 as the worst case (§6.5 claim 4).
-  Status 2026-12-09: rerun running → `RESULTS/budget_cap/` (CCSDS T ∈ {105, 155}; 5G T ∈ {55, 105}). Histogram bound from
+  **DONE 2026-12-09 [BC] `RESULTS/budget_cap/`** (jobs 601610; ≥ 300 FE; "FE caused by T" = transmitted path alive when
+  the budget ran out = exact extra errors). **5G: T = 105** → 0 budget-caused FE, FER ratio 0.91–1.15 (±0.07–0.09), effort
+  unchanged; T = 55 → 1.17–1.32× FER (budget causes 7–33% of FE). **CCSDS (both): T = 155** → 0 budget-caused FE, FER
+  ratio 0.94–1.06, mean effort −48% (128,64) / −67% (256,128) at the lowest SNR, −0–4% at the highest; T = 105 adds
+  ≤ 5 FE at the two lowest SNRs. → Paper: one budget **T = 155** for all codes (worst case ≈ 17k BP it. instead of
+  100–125k). Earlier histogram bound: Histogram bound from
   [CAP]: 5G no successful frame needs > 20 rounds (T = 105 free); CCSDS T = 155 → ≤ 0.3–2% extra FE, −44–67% mean effort
   at the two lowest SNRs. Budget T = 1000 originates from the phase-3 setup (commit 488495b, "generous budget").
-- *Fixed-peak-64 beam* (W = W0 = 32) on 5G rate 1/2: running → `RESULTS/peak64/`. Fixed peak 32 (W = W0 = 16) exists:
+- *Fixed-peak-64 beam* (W = W0 = 32) on 5G rate 1/2: **DONE [P64] `RESULTS/peak64/`** (job 601609): FER 7.00e-4 / 1.14e-4 /
+  1.37e-5 / 1.52e-6 = 1.37–1.64× headline (B 256), 0.61–0.71× fixed peak 32; effort 80.4 / 22.7 / 7.07 / 3.88 (incl.
+  scoring 85.9 / 23.7 / 7.20 / 3.89); extra errors vs headline = PRUNED. Each 2–4× in peak ≈ 1.4–1.6× FER. Fixed peak 32 (W = W0 = 16) exists:
   [PS] 0009–0012, FER 1.14e-3 / 1.68e-4 / 2.25e-5 / 2.14e-6 (1.9–2.6× the headline), effort 61.6 / 19.0 / 6.6 / 3.8.
 - *Post-ISIT TODO (author, 2026-12-09)*: beam points (fixed peak 32 / 64, optionally B 256) in the Zc = 6 scatter plot
   (required Eb/N0 at FER 1e-3 vs # paths; n = 78 / 180 / 276; `reproduce_fig5_scatter_plot_zc6_5G_LDPC.py`). Recheck the
