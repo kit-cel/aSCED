@@ -535,6 +535,14 @@ at defaults on 70k frames). 5G, S1, W 64, esD5K5; all points ≥ 300 FE; peaks v
 **Added 2026-12-09 (from [SS], [BSel], commit 7fa8dd9):**
 - *Splits / worst case*: now §6.5 [SS].
 - *T12 (new)*: CCSDS round cap / no-codeword early exit — check that a cap (e.g. 30–50 rounds) leaves FER unchanged; else state T = 1000 as the worst case (§6.5 claim 4).
+  Status 2026-12-09: rerun running → `RESULTS/budget_cap/` (CCSDS T ∈ {105, 155}; 5G T ∈ {55, 105}). Histogram bound from
+  [CAP]: 5G no successful frame needs > 20 rounds (T = 105 free); CCSDS T = 155 → ≤ 0.3–2% extra FE, −44–67% mean effort
+  at the two lowest SNRs. Budget T = 1000 originates from the phase-3 setup (commit 488495b, "generous budget").
+- *Fixed-peak-64 beam* (W = W0 = 32) on 5G rate 1/2: running → `RESULTS/peak64/`. Fixed peak 32 (W = W0 = 16) exists:
+  [PS] 0009–0012, FER 1.14e-3 / 1.68e-4 / 2.25e-5 / 2.14e-6 (1.9–2.6× the headline), effort 61.6 / 19.0 / 6.6 / 3.8.
+- *Post-ISIT TODO (author, 2026-12-09)*: beam points (fixed peak 32 / 64, optionally B 256) in the Zc = 6 scatter plot
+  (required Eb/N0 at FER 1e-3 vs # paths; n = 78 / 180 / 276; `reproduce_fig5_scatter_plot_zc6_5G_LDPC.py`). Recheck the
+  author's n180 point (Δ = 3, 4 blocks, 64 paths, 2.29 dB: outlier, left of the OSD-4 line at 2.735 dB).
 - *Selection* [BSel] `RESULTS/bethe_select/`: keep min-D for ML-in-the-list and early stop. Selecting by S1 agrees 99.2–99.7%
   but FER 1.26–1.36× worse (messages not saturated at freeze; clamp override shifts S1 by ≈ +31). S1 = pruning only.
 - *T11 (new, optional)*: rate-aware early-stop threshold τ (R 2/3 loses ~70% of frames to the stop); rate-1/3 gate length.
