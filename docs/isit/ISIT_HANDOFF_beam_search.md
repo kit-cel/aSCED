@@ -25,8 +25,9 @@ All SNR lists are 3.0 / 3.5 / 4.0 / 4.5 dB (5G) unless stated.
 
 | # | Decision | Status |
 |---|---|---|
-| D1 | **Headline beam** = S1 prune score (`bethe_msg + 2·pm_ch`, every prune), plain H, steady-state width **W = 64**, first-prune width **W0 = 128**, early stop **esD5K5** (accept D ≤ 5·L_c, else stop K = 5 rounds after the first frozen codeword), split rule **max_unsat**, prune after the BP chunk, 5 NMSA it/round, T = 1000. [PS 0005–0008], HO §2. | fixed; **fine-tuning TODO** (other W/W0, iterations per chunk; §10) |
-| D2 | **Naming (revised 2026-12-07).** **Beam width B := the peak number of BP decoders run at once** (conservative naming; no hard cap). Configurations with B > 128 are allowed and reported. Headline W0 = 128 → **B = 256** (round before the first prune runs 2·W0 children); W0 = 64 → **B = 128**. W (= 64) = paths kept after a prune. Reducing the peak later (e.g. pre-run child selection) is optional future work. | **decided**; B labels verified from `peak_active_paths_max` in the counter rerun (T0/T3) |
+| D1 | **Headline beam** = S1 prune score (`bethe_msg + 2·pm_ch`, every prune), plain H, steady-state width **W = 64**, first-prune width **W0 = 128**, early stop **esD5K5** (accept D ≤ 5·L_c, else stop K = 5 rounds after the first frozen codeword), split rule **max_unsat**, prune after the BP chunk, 5 NMSA it/round, **iteration budget T = 155** (per-path latency budget = 31 chunks = ≤ 30 split rounds; decided 2026-12-09, was T = 1000 — see D6). [PS 0005–0008], HO §2. | fixed; **fine-tuning TODO** (other W/W0, iterations per chunk; §10) |
+| D2 | **Naming (revised 2026-12-07).** **Beam width B := the peak number of BP decoders run at once** (conservative naming; no hard cap). Configurations with B > 128 are allowed and reported. Headline W0 = 128 → **B = 256** (round before the first prune runs 2·W0 children); W0 = 64 → **B = 128**. W (= 64) = paths kept after a prune. Reducing the peak later (e.g. pre-run child selection) is optional future work. **Scope (author, 2026-12-09):** ISIT keeps the larger peaks (headline B = 256, B = 128 variant); the fixed-peak-64 beam (W = W0 = 32, [P64]) is mainly of interest for hardware (follow-up paper), at most one sentence/curve in ISIT. | **decided**; B labels verified from `peak_active_paths_max` in the counter rerun (T0/T3) |
+| D6 | **Iteration budget T = 155 (author, 2026-12-09).** Rerun [BC] `RESULTS/budget_cap/`: 0 budget-caused frame errors on 5G (even at T = 105) and on both CCSDS codes at T = 155; FER ratios vs T = 1000 within noise (0.91–1.15). Consequences: (i) every T = 1000 **FER** number in this file stays valid for T = 155 (the decoder is identical up to the budget and no frame that needed > 155 succeeded); (ii) 5G **effort** unchanged (5G never ran past latency 160); (iii) CCSDS **effort** must be quoted from the T = 155 rows (§6.3; −48% / −67% at the lowest SNR); (iv) worst case drops from 100–125k to **16,635 BP iterations, latency 155** (§6.5). Origin of the old T = 1000: phase-3 setup, "generous budget" (commit 488495b). | **decided** |
 | D3 | **Effort plots**: dashed = BP iterations only; solid = BP iterations + S1 scoring, counted as 1 BP iteration per scored candidate per prune. Text: "scoring one candidate costs about as much as one BP iteration (Bethe terms over all edges + clamp path metric)". **No timing results.** | data partly missing → §9, TODO T3 |
 | D4 | CCSDS reference curves and AED curves are supplied by the author. | placeholders `[AUTHOR-REF]` |
 | D5 | Figures: **Fig. A** 5G waterfall (FER + effort), **Fig. B** pruning (FER vs W0 per score + AUC table), **Fig. C** both CCSDS codes in one plot, **Table I** split/prune/stop rules. ~5 pages. | – |
@@ -179,6 +180,8 @@ Cost ≈ 1 BP iteration per candidate per prune (D3).
 **4.4 When to stop (esD5K5).** Stop at the first frozen codeword with D ≤ 5·L_c (Σ_{flipped}|y_i| ≤ 5 in BPSK units,
 SNR-free); otherwise stop K = 5 rounds after the first freeze (or at 64 distinct codewords, never binding); output min D.
 Feature AUC of D/L_c for "first codeword is wrong" 0.983–0.991; median D/L_c ≈ 3.3–3.7 (correct) vs ≈ 9–10 (wrong) [ES].
+Hard budget: each path runs at most **T = 155** BP iterations (≤ 30 split rounds); frames without a frozen codeword by then
+output the best active path (detected failure). T = 155 adds no frame errors on any code [BC] (D6).
 
 **4.5 Discussion: vs AED / aSCED.** Adaptive vs predesigned ensemble: the beam's "ensemble members" (clamp patterns) are
 generated from the current BP state and pruned by a likelihood score; AED/aSCED members are fixed offline. Effort:
@@ -224,7 +227,7 @@ sentence: split_top_k 2, keep-alive, cold restart, hard clamp, more root BP (20 
 ## 6. Numerical results (Section IV)
 
 ### 6.1 Setup sentence
-NMSA-0.75 flooding, 5 it/round, T = 1000, ≥ 300 FE/point, random codewords; OSD-4 as ≈ ML reference on 5G (ML lower
+NMSA-0.75 flooding, 5 it/round, T = 155 (D6; FER runs at T = 1000 are equivalent), ≥ 300 FE/point, random codewords; OSD-4 as ≈ ML reference on 5G (ML lower
 bound 1.954e-4 / 2.636e-5 / 2.839e-6 / 3.473e-7) [OSD].
 
 ### 6.2 Splitting rules and pruning metric — Fig. B + AUC table
@@ -294,6 +297,7 @@ FER (FE) · effort [CS1 `summary.json`; CS1F `fer_summary.json`]. Curves for Fig
 | CCSDS(128,64) | 3.0 | 3.5 | 4.0 | 4.5 | 5.0 dB |
 |---|---|---|---|---|---|
 | A: S1 W0 128 (B = 256) | 3.29e-3 (474) · 520 | 3.82e-4 (399) · 86.5 | 2.98e-5 (357) · 12.3 | 1.46e-6 (305) · 2.72 | 4.12e-8 (300) · 1.63 |
+| **A @ T = 155** [BC] (FER · effort · effort incl. scoring) | 3.23e-3 (444) · 275 · 304 | 3.99e-4 (427) · 60.3 · 65.5 | 2.90e-5 (364) · 10.2 · 10.7 | 1.50e-6 (304) · 2.62 · 2.66 | 4.31e-8 (300) · 1.63 · 1.63 |
 | C: old W0 1024 (B_max 2048) | 3.74e-3 (409) · 813 | 4.92e-4 (430) · 159 | 3.54e-5 (358) · 21.3 | 1.70e-6 (305) · 3.37 | 4.48e-8 (301) · 1.65 |
 | D: old W0 128 | 7.59e-3 (413) | 1.20e-3 (414) | 1.09e-4 (447) | 7.08e-6 (315) | 2.54e-7 (300) |
 | OSD-4 (near ML) | 1.43e-4 (301) | 1.13e-5 (300) | 5.79e-7 (300) | 2.74e-8 (300) | – |
@@ -303,6 +307,7 @@ FER (FE) · effort [CS1 `summary.json`; CS1F `fer_summary.json`]. Curves for Fig
 | CCSDS(256,128) | 2.5 | 3.0 | 3.5 | 4.0 dB |
 |---|---|---|---|---|
 | A: S1 W0 128 (B = 256) | 1.57e-2 (356) · 2540 | 1.33e-3 (362) · 307 | 5.25e-5 (379) · 28.4 | 8.18e-7 (302) · 4.25 |
+| **A @ T = 155** [BC] (FER · effort · effort incl. scoring) | 1.53e-2 (420) · 838 · 930 | 1.29e-3 (425) · 162 · 174 | 5.32e-5 (352) · 22.7 · 23.5 | 8.33e-7 (302) · 4.17 · 4.20 |
 | C: old W0 1024 | 1.17e-2 (435) · 3090 | 9.82e-4 (425) · 431 | 3.35e-5 (351) · 38.9 | 4.58e-7 (302) · 4.74 |
 | G: S1 W0 1024 | 1.02e-2 (399) · 2960 | 8.52e-4 (412) · 422 | 2.56e-5 (337) · 38.6 | 3.59e-7 (300) · 4.73 |
 | D: old W0 128 | 2.06e-2 (365) | 1.80e-3 (366) | 8.31e-5 (495) | 1.55e-6 (303) |
@@ -311,6 +316,9 @@ FER (FE) · effort [CS1 `summary.json`; CS1F `fer_summary.json`]. Curves for Fig
 | A effort / gated aSCED-31 (8-it ; BP-fail gate) | 12.4 ; 24 | 4.8 ; 12 | 1.7 ; 4.4 | 0.95 ; 1.4 |
 
 **Findings / caveats for the text.**
+- **Effort for Fig. C = the T = 155 rows** (D6); the T = 1000 A rows are equivalent in FER (ratios 0.94–1.06) but
+  include no-codeword frames running to latency 1000. Effort ratios vs C/G and aSCED-31 above use T = 1000 effort → recompute
+  (they only get more favourable to A).
 - (128,64): A is still 23–53× above OSD-4 (near ML) → the beam is far from ML on this code; the only aSCED-31 reference
   for (128,64) is a constructed, ungated ensemble — weak; do not sell "0.01–0.14× aSCED-31" [CS1; HO §8 caveats].
 - (256,128): no ML reference (OSD-3/4 ML-certain 0/1282 and 1/622 FE) → no "gap to ML" claim [CS1].
@@ -405,7 +413,11 @@ P(X ≤ v) ≥ q.
   budget (latency 1000, effort 102075 / 124795), which drives the CCSDS effort means and tails (e.g. (128,64) 3 dB mean
   effort 532). Rare: 0.26% of frames at (128,64) 3 dB, 12 in 1e7 at 4.5 dB; 1.5% at (256,128) 2.5 dB, 7 in 1e7 at 4 dB.
 
-**Worst case implied by the parameters** (every path survives, nothing freezes; T 1000 = 200 chunks of 5; chunk k runs
+**Headline budget T = 155 (D6): worst case = latency 155, ≤ 30 split rounds, 5·(511 + 22·128) = 16,635 BP iterations, peak 256,
+on every code** (5G under T = 1000: observed max latency 160 / 15,347 BP it., but no successfully decoded frame needed latency > 105;
+CCSDS no-codeword frames now stop at 155). The T = 1000 table below is kept for reference.
+
+**Worst case implied by the parameters at T = 1000** (every path survives, nothing freezes; T 1000 = 200 chunks of 5; chunk k runs
 min(2^(k−1), 256) paths, then 128 per chunk after the prune to W = 64 + split; splits stop once all n VNs are clamped):
 
 | code | latency | split rounds | split ops | BP iterations | peak paths | observed max (split ops / BP it. / latency) |
@@ -422,7 +434,7 @@ min(2^(k−1), 256) paths, then 128 per chunk after the prune to W = 64 + split;
    hardware caveat.
 3. "The beam width B = 256 is a peak: a typical split frame runs only 2 decoders at once (median), and ≥ 220 decoders
    occur in about 1% of split frames at 3.0–3.5 dB and 0.1% at 4.0–4.5 dB." [SS]
-4. CCSDS: the decoder needs a **practical round cap** (or a no-codeword early exit): frames with no codeword exhaust the
+4. **Resolved by D6 (T = 155, [BC]).** Original note: CCSDS: the decoder needs a **practical round cap** (or a no-codeword early exit): frames with no codeword exhaust the
    T = 1000 budget. Since these are detected failures, capping rounds trades nothing in FER only if the cap is above the
    rounds at which codewords are still found — **untested** (5G max 31 rounds; CCSDS p99.9 rounds over split frames, failures included,
    = 21 / 14 / 11 for (128,64) at 4.0 / 4.5 / 5.0 dB and 17 / 11 for (256,128) at 3.5 / 4.0 dB). Either state T explicitly as the worst case or run a round-cap check before submission (T12).
@@ -534,7 +546,7 @@ at defaults on 70k frames). 5G, S1, W 64, esD5K5; all points ≥ 300 FE; peaks v
 
 **Added 2026-12-09 (from [SS], [BSel], commit 7fa8dd9):**
 - *Splits / worst case*: now §6.5 [SS].
-- *T12 (new)*: CCSDS round cap / no-codeword early exit — check that a cap (e.g. 30–50 rounds) leaves FER unchanged; else state T = 1000 as the worst case (§6.5 claim 4).
+- *T12 — DONE, decided T = 155 (D6)*: CCSDS round cap / no-codeword early exit — check that a cap (e.g. 30–50 rounds) leaves FER unchanged; else state T = 1000 as the worst case (§6.5 claim 4).
   **DONE 2026-12-09 [BC] `RESULTS/budget_cap/`** (jobs 601610; ≥ 300 FE; "FE caused by T" = transmitted path alive when
   the budget ran out = exact extra errors). **5G: T = 105** → 0 budget-caused FE, FER ratio 0.91–1.15 (±0.07–0.09), effort
   unchanged; T = 55 → 1.17–1.32× FER (budget causes 7–33% of FE). **CCSDS (both): T = 155** → 0 budget-caused FE, FER
