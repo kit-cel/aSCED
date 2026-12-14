@@ -1,0 +1,53 @@
+diff -ruN a/include/channel_coding_lib/Decoder/Ensemble/Ensemble_Decoder.h b/include/channel_coding_lib/Decoder/Ensemble/Ensemble_Decoder.h
+--- a/include/channel_coding_lib/Decoder/Ensemble/Ensemble_Decoder.h	2026-12-10 17:24:33.483454347 +0100
++++ b/include/channel_coding_lib/Decoder/Ensemble/Ensemble_Decoder.h	2026-12-10 17:24:33.516454272 +0100
+@@ -104,6 +104,9 @@
+ 
+     size_t ensemble_decoding_effort_counter;
+     size_t ensemble_latency_counter;
++    size_t last_trial_latency = 0; // latency of the last decode(): sum over executed groups of group_latency
++                                   // (longest member, last group clipped by the stopping threshold); exposed
++                                   // per frame by decode_batch(return_info=True) info["latency"]
+     size_t clipped_ensemble_decoding_effort_counter;
+     std::vector<size_t> path_decoding_effort_counter;
+     std::vector<size_t> clipped_path_decoding_effort_counter;
+diff -ruN a/src/Decoder/Ensemble/Ensemble_Decoder.cpp b/src/Decoder/Ensemble/Ensemble_Decoder.cpp
+--- a/src/Decoder/Ensemble/Ensemble_Decoder.cpp	2026-12-10 17:24:33.489454333 +0100
++++ b/src/Decoder/Ensemble/Ensemble_Decoder.cpp	2026-12-10 17:24:45.113427878 +0100
+@@ -337,6 +337,7 @@
+     // - Emulated stopping effort is accumulated using
+     //   clipped_decoding_effort when stopping is invoked.
+ 
++    size_t trial_latency = 0;
+     for (size_t group_idx = 0; group_idx <= last_group_idx; group_idx++)
+     // only update parameters for executed groups; others are not executed and thus their effort remains not updated
+     {
+@@ -355,7 +356,9 @@
+             clipped_path_decoding_effort_counter[i] += ensemble_convergence_info[i].clipped_decoding_effort;  //(STATISTICS)
+         }
+         ensemble_latency_counter += group_ordering_of_decoders[group_idx].group_latency;
++        trial_latency += group_ordering_of_decoders[group_idx].group_latency;
+     }
++    last_trial_latency = trial_latency;
+     // More Stats
+     for (size_t group_idx = 0; group_idx <= last_group_idx; group_idx++)
+     {
+diff -ruN a/src/Simulation_Env.cpp b/src/Simulation_Env.cpp
+--- a/src/Simulation_Env.cpp	2026-12-10 17:24:33.495454320 +0100
++++ b/src/Simulation_Env.cpp	2026-12-10 17:24:33.516454272 +0100
+@@ -1,5 +1,6 @@
+ #include <channel_coding_lib/Simulation_Env.h>
+ #include <channel_coding_lib/Decoder/Ensemble/Beam_Search/Beam_Search_Decoder.h>
++#include <channel_coding_lib/Decoder/Ensemble/Ensemble_Decoder.h>
+ #include <omp.h>
+ #include <algorithm>
+ #include <exception>
+@@ -864,6 +865,8 @@
+                 res.converged[i] = dec.decoder_conv_info.converged ? 1 : 0;
+                 res.oracle_outcome[i] = static_cast<int8_t>(dec.last_oracle_outcome());
+                 res.effort[i] = dec.decoder_conv_info.decoding_effort;
++                if (const auto *en = dynamic_cast<const Ensemble_Decoder *>(&dec))
++                    res.latency[i] = en->last_trial_latency;
+                 if (const auto *bs = dynamic_cast<const Beam_Search_Decoder *>(&dec))
+                 {
+                     res.latency[i] = bs->last_trial_latency;

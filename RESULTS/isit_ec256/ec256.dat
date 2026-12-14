@@ -1,0 +1,12 @@
+# CCSDS (256,128) EC + max_unsat + S1-pruned exploration (R10, W_e 128), job isit_ec256 (sweeps/isit_ec256_collect.py)
+# row ebn0=2: RESULTS/isit_ec256/raw/0001_256_128_ec_R10_W128_S1_maxunsat_sg_msa_gi8_snr2/result.json
+# row ebn0=2.5: RESULTS/isit_ec256/raw/0002_256_128_ec_R10_W128_S1_maxunsat_sg_msa_gi8_snr2.5/result.json
+# row ebn0=3: RESULTS/isit_ec256/raw/0003_256_128_ec_R10_W128_S1_maxunsat_sg_msa_gi8_snr3/result.json
+# row ebn0=3.5: RESULTS/isit_ec256/raw/0004_256_128_ec_R10_W128_S1_maxunsat_sg_msa_gi8_snr3.5/result.json
+# row ebn0=4: RESULTS/isit_ec256/raw/0005_256_128_ec_R10_W128_S1_maxunsat_sg_msa_gi8_snr4/result.json
+ebn0 fer fe effort effort_incl
+2 0.0579285 415 17577.2 17878.7
+2.5 0.00769971 464 5939.52 6082.1
+3 0.000516851 434 1556.58 1600.45
+3.5 1.62761e-05 315 254.623 262.207
+4 1.80925e-07 200 24.9412 25.6504

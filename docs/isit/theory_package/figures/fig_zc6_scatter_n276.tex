@@ -1,0 +1,15 @@
+% Z_c = 6 scatter, n = 276 (TCOM scatter_zc=6_n_276 data): # decoders vs required Eb/N0 for a target FER 1e-3, TCOM
+% ensemble points + the S1 beam over B = 32 ... 1024. Styles: zc6_scatter_style.tex (shared with fig_zc6_scatter.tex).
+% Data: data/figzc6_tcom_n276.dat (TCOM .dat, verbatim; note: not traceable to a raw FER.json, see README) and
+% data/figzc6_beam_n276.dat (sweeps/isit_zc6_collect.py). No OSD reference and no AED point for n = 276 in the TCOM data;
+% TCOM split 1/2/3/4 = Delta 1/2/3/6 as for n78/n180 (old variant names 12_split0, 12_split1, 16, 64_nosplit).
+\providecommand{\isitfigdir}{figures}
+\ifdefined\isitstyleloaded\else\input{\isitfigdir/isit_fig_style}\fi
+\ifdefined\zcsixstyleloaded\else\input{\isitfigdir/zc6_scatter_style}\fi
+\begin{tikzpicture}
+\begin{axis}[zc6 axis, ymode=\zcsixymode, zc6 y, xmin=1.8, xmax=3.6,
+  legend style={at={(0.5,1.03)}, anchor=south}, legend columns=3]
+\zcsixtcom{276}{1}{0}
+\isitplot{zc6 beam}{x=requiredsnr, y=B}{figzc6_beam_n276}{Beam (S1)}
+\end{axis}
+\end{tikzpicture}

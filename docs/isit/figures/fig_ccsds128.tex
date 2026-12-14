@@ -1,0 +1,21 @@
+% Fig. 3a -- CCSDS (128,64) LDPC code: FER, one code per plot, per-family markers, legend inside,
+% normal approximation only (no meta-converse). Data: data/figccsds128_*.dat (make_isit_figure_data.py).
+% Usage: \begin{figure}\centering\input{figures/fig_ccsds128}\caption{...}\end{figure}
+\providecommand{\isitfigdir}{figures}
+\ifdefined\isitstyleloaded\else\input{\isitfigdir/isit_fig_style}\fi
+\begin{tikzpicture}[scale=0.92]
+\begin{axis}[%
+  isit axis, isit ebn0,
+  width=.77\columnwidth, height=\ferfigheight,
+  xmin=2, xmax=5, xtick={2,2.5,...,5},
+  ymode=log, ymin=1e-8, ymax=1, ytick={1e-8,1e-7,1e-6,1e-5,1e-4,1e-3,1e-2,1e-1,1},
+  ylabel={FER},
+  legend style={at={(0.015,0.02)}, anchor=south west, font=\scriptsize, inner sep=1pt, nodes={inner sep=0.6pt}},
+]
+\isitplot{isit bp}{x=ebn0, y=fer}{figccsds128_bp155}{NMSA-$155$}
+\isitplot{isit aed}{x=ebn0, y=fer}{figccsds128_aed}{AED-$16$ \cite{stuttgart_ldpc_aed}}
+\isitplot{isit beam256}{x=ebn0, y=fer}{figccsds128_beam256}{Beam, $B=256$}
+\isitplot{isit ml}{x=ebn0, y=fer}{figccsds128_ml}{ML \cite{channelcodes}/OSD-4}
+\isitplot{isit na}{x=ebn0, y=fer}{figccsds128_na}{NA}
+\end{axis}
+\end{tikzpicture}%

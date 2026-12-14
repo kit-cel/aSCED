@@ -1,0 +1,68 @@
+{
+ "note": "Pre-submission core-hour estimates for jobs 607703/607704/607705 (2026-12-10). Throughput measured on login-1 with decode_batch, 16 threads, lib feature/isit-ablation (.venv-isit), T=155, headline config with the listed changes (script: scratchpad tput.py = bacross_common.beam_config + overrides). core-h = (300 / FER_est) * core_s_per_frame / 3600.",
+ "measured_core_s_per_frame": {
+  "headline_3.0dB_4000fr": {
+   "core_s_per_frame": 0.00395,
+   "effort": 109.0,
+   "scored": 4.54
+  },
+  "headline_2.5dB_3000fr": {
+   "core_s_per_frame": 0.00839,
+   "effort": 343.6,
+   "scored": 19.7,
+   "errors": 5
+  },
+  "headline_2.0dB_2000fr": {
+   "core_s_per_frame": 0.0265,
+   "effort": 938.1,
+   "scored": 72.0,
+   "errors": 24
+  },
+  "tc8_3.0dB_1000fr": {
+   "core_s_per_frame": 0.0862,
+   "effort": 2809.8,
+   "scored": 408.0
+  },
+  "tc8_4.0dB_3000fr": {
+   "core_s_per_frame": 0.0183,
+   "effort": 593.5,
+   "scored": 82.7
+  },
+  "ye_asis_2.0dB_3000fr": {
+   "core_s_per_frame": 0.0101,
+   "effort": 319.3,
+   "errors": 118
+  },
+  "ccsds256_G_2.0dB_smoke": {
+   "frames": 1851,
+   "errors": 128,
+   "wall_s_16threads": 58.0
+  },
+  "trigunion_2.0dB_2000fr": {
+   "core_s_total": 69,
+   "beam_errors": 20
+  },
+  "v11_genie_3.0dB_smoke": {
+   "frames": 342907,
+   "errors": 103,
+   "wall_s_16threads": 58.4,
+   "core_s_per_frame": 0.0027
+  }
+ },
+ "fer_estimates": {
+  "tc8_3.0": 0.00044,
+  "tc8_4.0": 8.3e-06,
+  "basis": "tc8 ~ 0.88-1.0x esD5K5 (RESULTS/beam_tc 0021-0024 vs handoff Table I ratios) x headline S1 FER 4.44e-4 / 9.43e-6 [PS]"
+ },
+ "estimates_core_h": {
+  "A_v10_tc8_4.0dB": "~180 (range ~150-250; largest task, submitted, < 200 at the central estimate)",
+  "A_v10_tc8_3.0dB": "~16-18",
+  "A_other_20_tasks": "<= ~3 each (budget_cap headline T105: 0.9 / 1.7 core-h at 3.0 / 4.0 dB)",
+  "B_ye_asis_6_tasks": "<= ~3 each",
+  "C_6_tasks": "< 1 each",
+  "C_trigunion_3_tasks": "~2 / ~3 / ~3",
+  "D_3_tasks": "< 1 each (G 2.0 dB ~0.6)",
+  "total": "~230",
+  "A_v11_genie_2_tasks (job 609032)": "~0.8 (3.0 dB) + ~2 (4.0 dB, FER ~7.8e-6 [PS GA]) = ~3"
+ }
+}

@@ -1,0 +1,36 @@
+% Fig. 3b -- CCSDS (256,128) LDPC code: FER, one code per plot, per-family markers, legends inside (references upper
+% right, beams + NA lower left), normal approximation only (no meta-converse). Data: data/figccsds256_*.dat
+% (make_isit_figure_data.py). Usage: \begin{figure}\centering\input{figures/fig_ccsds256}\caption{...}\end{figure}
+\providecommand{\isitfigdir}{figures}
+\ifdefined\isitstyleloaded\else\input{\isitfigdir/isit_fig_style}\fi
+\begin{tikzpicture}[scale=0.92]
+\begin{axis}[%
+  isit axis, isit ebn0, name=fc256,
+  width=.77\columnwidth, height=\ferfigheight,
+  xmin=2, xmax=4, xtick={2,2.5,...,4},
+  ymode=log, ymin=1e-8, ymax=1, ytick={1e-8,1e-7,1e-6,1e-5,1e-4,1e-3,1e-2,1e-1,1},
+  ylabel={FER},
+  legend style={at={(0.015,0.02)}, anchor=south west, font=\scriptsize, inner sep=1pt, nodes={inner sep=0.6pt}},
+]
+\isitplotf{isit bp}{x=ebn0, y=fer}{figccsds256_bp155}
+\isitplotf{isit aed}{x=ebn0, y=fer}{figccsds256_aed}
+\isitplotf{isit asced31}{x=ebn0, y=fer}{figccsds256_asced31}
+\isitplotf{isit ec}{x=ebn0, y=fer}{figccsds256_ec}
+\isitplot{isit beam256}{x=ebn0, y=fer}{figccsds256_beam256}{Beam, $B=256$}
+\isitplot{isit beam2048}{x=ebn0, y=fer}{figccsds256_beam2048}{Beam, $B=2048$}
+\isitplot{isit ml}{x=ebn0, y=fer}{figccsds256_osd4}{OSD-4}
+\isitplot{isit na}{x=ebn0, y=fer}{figccsds256_na}{NA}
+\end{axis}
+% second legend (references), upper-right corner
+\begin{axis}[%
+  scale only axis, hide axis, at={(fc256.south west)}, anchor=south west,
+  width=.77\columnwidth, height=\ferfigheight, xmin=0, xmax=1, ymin=0, ymax=1,
+  legend style={at={(0.985,0.98)}, anchor=north east, legend cell align=left, align=left, draw=white!15!black,
+    font=\scriptsize, inner sep=1pt, nodes={inner sep=0.6pt}},
+]
+\isitlegend{isit bp}{figccsds256_bp155}{NMSA-$155$}
+\isitlegend{isit aed}{figccsds256_aed}{AED-$32$ \cite{stuttgart_ldpc_aed}}
+\isitlegend{isit asced31}{figccsds256_asced31}{aSCED-$31$}
+\isitlegend{isit ec}{figccsds256_ec}{EC (S1)}
+\end{axis}
+\end{tikzpicture}%

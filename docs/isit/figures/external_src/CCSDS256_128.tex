@@ -1,0 +1,103 @@
+\begin{tikzpicture}[scale=0.92,spy using outlines={rectangle, magnification=2}]
+
+\begin{axis}[%
+width=.9\columnwidth,
+height=\ferfigheight,
+at={(0.758in,0.645in)},
+scale only axis,
+xmin=1,
+xmax=4,
+xlabel style={font=\color{white!15!black}},
+xlabel={$E_{\mathrm{b}}/N_0$ ($\si{dB}$)},
+ymode=log,
+ymin=1e-05,
+ymax=1,
+yminorticks=true,
+ylabel style={font=\color{white!15!black},at={(-0.115,0.4)}},
+ylabel={FER},
+axis background/.style={fill=white},
+xmajorgrids,
+ymajorgrids,
+legend style={at={(0.004,0.005)}, anchor=south west, legend cell align=left, align=left, draw=white!15!black,font=\scriptsize}
+]
+   
+
+
+
+\addplot[color=kit-royalblue80,line width = 1pt,mark=x, mark options={solid}]
+table[row sep=crcr]{
+ 1.00  8.032129e-01\\%0.826302729528536
+ 1.50  6.309148e-01\\%0.5786573146292585
+ 2.00  2.844950e-01\\%0.28569493362232457
+ 2.50  9.881423e-02\\%0.0916939996141231
+ 3.00  2.275313e-02\\%0.020709729223357273
+ 3.50  3.136320e-03\\%0.002943856934055541
+ 4.00  3.009492e-04\\%0.00027921992368706356
+ 4.50  2.150000e-05\\
+};
+\addlegendentry{SPA};
+
+
+
+
+\addplot[color=KITgreen,dashed,line width = 1pt,mark=triangle, mark options={solid}]
+table[row sep=crcr]{
+1.00 8.203e-01\\%0.8107081174438687
+1.50 5.111e-01\\%0.5218742529285202
+2.00 2.153e-01\\%0.22541410865284373
+2.50 5.811e-02\\% 0.05977503322636066
+3.00 9.559e-03\\% 0.009624099800596562
+3.50 8.103e-04\\%0.0007770372679028106
+4.00 4.165e-05\\%3.686256394555908e-05
+};
+\addlegendentry{AED-$32$ \cite{stuttgart_ldpc_aed}};
+
+
+
+
+
+
+
+\addplot[color=KITred!70,line width = 1pt,dotted ,mark=diamond*, mark options={solid}]
+table[row sep=crcr]
+{
+ 1.00  7.886435e-01\\%0.798492117888965
+ 1.50  5.070994e-01\\%0.4888419074465586
+ 2.00  2.055921e-01\\%0.20599850571032127
+ 2.50  5.298855e-02\\%0.053486657821023145
+ 3.00  8.643042e-03\\%0.008393531537811475
+ 3.50  7.548993e-04\\% 0.000789352829132042
+ 4.00  4.552593e-05\\% 4.249276867403788e-05
+};
+\addlegendentry{aSCED-$17$};
+
+
+
+
+\addplot[color=KITred,line width = 1pt,mark=o, mark options={solid}]
+table[row sep=crcr]{
+ 1.00  7.731959e-01\\
+ 1.50  4.559271e-01\\
+ 2.00  1.869159e-01\\
+ 2.50  4.682379e-02\\
+ 3.00  5.830224e-03\\
+ 3.50  5.220742e-04\\
+ 4.00  2.294130e-05\\
+};
+\addlegendentry{aSCED-$31$};
+
+
+
+
+
+
+
+
+
+\end{axis}
+
+
+
+
+\end{tikzpicture}%
+

@@ -1,0 +1,6 @@
+tag,cn_update,split_top_k,ec_explore_rounds,ec_chunks,ec_decim_iters,ec_initial_iters,ec_max_retries,ec_hard_decimation,ec_settle_iters,ec_decim_schedule,ec_decim_first_step,ec_decim_growth,ec_explore_after_initial,ec_initial_gate,ec_initial_gate_threshold,ec_explore_start,ec_decim_degree_alpha,ec_decim_degree_norm,snr,code,split_policy,ec_explore_width,prune_score,prune_score_weights,prune_score_stages,seed
+ec_R10_W128_S1_maxunsat_sg_msa_gi8,msa,1,10,16,5,32,2,1,10,geometric,2,1.5,gated,iterations,8,channel,,,2.0,256_128,max_unsat,128,linear,bethe_msg:1;pm_ch:2,all,2026121520
+ec_R10_W128_S1_maxunsat_sg_msa_gi8,msa,1,10,16,5,32,2,1,10,geometric,2,1.5,gated,iterations,8,channel,,,2.5,256_128,max_unsat,128,linear,bethe_msg:1;pm_ch:2,all,2026121525
+ec_R10_W128_S1_maxunsat_sg_msa_gi8,msa,1,10,16,5,32,2,1,10,geometric,2,1.5,gated,iterations,8,channel,,,3.0,256_128,max_unsat,128,linear,bethe_msg:1;pm_ch:2,all,2026121530
+ec_R10_W128_S1_maxunsat_sg_msa_gi8,msa,1,10,16,5,32,2,1,10,geometric,2,1.5,gated,iterations,8,channel,,,3.5,256_128,max_unsat,128,linear,bethe_msg:1;pm_ch:2,all,2026121535
+ec_R10_W128_S1_maxunsat_sg_msa_gi8,msa,1,10,16,5,32,2,1,10,geometric,2,1.5,gated,iterations,8,channel,,,4.0,256_128,max_unsat,128,linear,bethe_msg:1;pm_ch:2,all,2026121540

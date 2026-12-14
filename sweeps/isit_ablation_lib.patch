@@ -1,0 +1,127 @@
+diff --git a/BEAM_OPTIONS.md b/BEAM_OPTIONS.md
+index 6b2247e..8678cd4 100644
+--- a/BEAM_OPTIONS.md
++++ b/BEAM_OPTIONS.md
+@@ -271,3 +271,20 @@ Bit-identical to feature/ec-prune-score d19b0b0 at defaults (B 0; counters on):
+ converged / oracle outcome / effort / latency on 70k frames (5G plain H: S1 W 64 W0 128 at 2.5 dB 10k + 3.0 dB
+ 20k, S1 W0 64 3.0 dB 20k, old unsat_checks W0 1024 10k, best EC config 10k; aSCED sweeps/beamcap_equiv.py,
+ job 597566). W0 64 + B 128 is identical to W0 64 + B 0 (cap never binds; 20k frames, incl. the counters).
++
++## 9. ISIT ablation options (feature/isit-ablation, off feature/beam-cap @2961076)
++
++Defaults are unchanged (no existing option changes meaning); two additions:
++
++* **`split_policy = "min_abs_sum_llr"`** -- the branching rule of Ye, Wecker, Delfosse (arXiv:2512.07057, Alg. 3
++  l. 9 / 26): the eligible, unclamped VN with the smallest |sum_t LLR_total_j(t)|, t over the BP iterations of
++  the path's last chunk (root: its first chunk; iterations actually run). Same tie-break / split_allowed /
++  split_priority handling as `min_abs_llr`. Turns on the per-VN running sum of the qbeam tracking (chunk run
++  iteration by iteration = identical BP). Falls back to |LLR_total| if no iteration was tracked. Beam only.
++* **`prune_score` / `prune_genie` with `prune_timing = "split_time"`** (previously rejected). The split-time
++  `prune_stage()` ranks the siblings by `prune_features()` on the POST-SPLIT, PRE-RUN state, i.e. the same
++  state and evaluation as the beam-cap pre-run prune (§8): for S1, the Bethe -log Z of the parent's live
++  messages with the child's clamp prior + 2 pm_ch incl. the new clamp's channel term; no BP iteration is run
++  for it. `first_prune_width` applies as usual (W0 limit at the first prune, then beam_width). Counted in
++  `scored_post_last_trial` / `post_prune_stages_last_trial` (the "post" counters count every prune_stage()
++  prune, here at split time).
+diff --git a/include/channel_coding_lib/Decoder/Ensemble/Beam_Search/Split_Policy.h b/include/channel_coding_lib/Decoder/Ensemble/Beam_Search/Split_Policy.h
+index fd00744..980835f 100644
+--- a/include/channel_coding_lib/Decoder/Ensemble/Beam_Search/Split_Policy.h
++++ b/include/channel_coding_lib/Decoder/Ensemble/Beam_Search/Split_Policy.h
+@@ -91,8 +91,16 @@ protected:
+ class Min_Abs_LLR_Split_Policy : public Split_Policy
+ {
+ public:
++    /// use_sum = false (default): |LLR_total| at the last iteration (bit-identical to before).
++    /// use_sum = true (feature/isit-ablation, split_policy = "min_abs_sum_llr"): the Ye-Wecker-Delfosse
++    /// branching rule (arXiv:2512.07057, Alg. 3 l. 9 / 26): |sum_t LLR_total(t)| over the iterations of the
++    /// path's last chunk (Beam_Path_Info::qb_sum, tracked by the decoder whenever this policy is selected);
++    /// falls back to |LLR_total| if no iteration was tracked (qb_iters == 0).
++    explicit Min_Abs_LLR_Split_Policy(bool use_sum = false) : use_sum(use_sum) {}
+     std::vector<size_t> select_split_vns(const BP_Decoder &bp, const Beam_Path_Info &info,
+                                           const std::vector<size_t> &eligible_vns, size_t k) const override;
++
++    bool use_sum;
+ };
+ 
+ /**
+diff --git a/src/Decoder/Ensemble/Beam_Search/Beam_Search_Decoder.cpp b/src/Decoder/Ensemble/Beam_Search/Beam_Search_Decoder.cpp
+index e71e6b2..1702aaf 100644
+--- a/src/Decoder/Ensemble/Beam_Search/Beam_Search_Decoder.cpp
++++ b/src/Decoder/Ensemble/Beam_Search/Beam_Search_Decoder.cpp
+@@ -125,9 +125,10 @@ void Beam_Search_Decoder::init(const Decoder_config &config)
+     track_qbeam = prune_dump_max_records > 0 || prune_score_kind == static_cast<int>(PRUNE_NUM_FEATURES - 1) ||
+                   (prune_score_kind == static_cast<int>(PRUNE_NUM_FEATURES) &&
+                    prune_score_weights[PRUNE_NUM_FEATURES - 1] != 0.0);
+-    if ((prune_score_kind >= 0 || prune_genie) && !iequals(cfg.prune_timing, "after_chunk") &&
+-        !iequals(cfg.architecture, "explore_complete"))
+-        throw std::invalid_argument("Beam_Search_Decoder: prune_score / prune_genie need prune_timing 'after_chunk'");
++    // feature/isit-ablation: prune_score / prune_genie are also allowed with prune_timing 'split_time' (beam).
++    // The split-time prune_stage() then ranks the siblings by prune_features() on the POST-SPLIT, PRE-RUN
++    // state -- exactly the state and feature evaluation of the beam-cap pre-run prune (prerun_cap_stage()):
++    // parent's live messages + the child's clamp prior; pm_tot / pm_ch include the new clamp.
+     if (prune_genie && !cfg.oracle_trace)
+         throw std::invalid_argument("Beam_Search_Decoder: prune_genie needs oracle_trace");
+     if (keep_alive_after_convergence &&
+@@ -168,6 +169,19 @@ void Beam_Search_Decoder::init(const Decoder_config &config)
+         split_policy_impl = std::make_unique<Min_Abs_LLR_Split_Policy>();
+         split_policy_name = "min_abs_llr";
+     }
++    else if (iequals(cfg.split_policy, "min_abs_sum_llr"))
++    {
++        // feature/isit-ablation: Ye-Wecker-Delfosse branching rule, |sum_t LLR_total(t)| over the iterations of
++        // the path's last chunk (root: its first chunk). Needs the per-VN running sum (track_qbeam).
++        if (cfg.split_percentile != 0.0)
++            throw std::invalid_argument("Beam_Search_Decoder: split_percentile is only valid with "
++                                         "split_policy = 'abs_llr_percentile'");
++        if (iequals(cfg.architecture, "explore_complete"))
++            throw std::invalid_argument("Beam_Search_Decoder: split_policy 'min_abs_sum_llr' is beam-only");
++        split_policy_impl = std::make_unique<Min_Abs_LLR_Split_Policy>(true);
++        split_policy_name = "min_abs_sum_llr";
++        track_qbeam = true;
++    }
+     else if (iequals(cfg.split_policy, "abs_llr_percentile"))
+     {
+         split_policy_impl = std::make_unique<Abs_LLR_Percentile_Split_Policy>(cfg.split_percentile);
+@@ -184,8 +198,8 @@ void Beam_Search_Decoder::init(const Decoder_config &config)
+     }
+     else
+         throw std::invalid_argument("Beam_Search_Decoder: unknown split_policy '" + cfg.split_policy +
+-                                     "' (expected 'min_abs_llr', 'abs_llr_percentile', 'max_unsat' or "
+-                                     "'max_unsat_ratio')!");
++                                     "' (expected 'min_abs_llr', 'min_abs_sum_llr', 'abs_llr_percentile', "
++                                     "'max_unsat' or 'max_unsat_ratio')!");
+ 
+     if (iequals(cfg.score_policy, "channel_llr"))
+         score_policy_impl = std::make_unique<Channel_LLR_Discrepancy_Score>();
+diff --git a/src/Decoder/Ensemble/Beam_Search/Split_Policy.cpp b/src/Decoder/Ensemble/Beam_Search/Split_Policy.cpp
+index 9baed25..bee3d38 100644
+--- a/src/Decoder/Ensemble/Beam_Search/Split_Policy.cpp
++++ b/src/Decoder/Ensemble/Beam_Search/Split_Policy.cpp
+@@ -8,6 +8,9 @@ std::vector<size_t> Min_Abs_LLR_Split_Policy::select_split_vns(const BP_Decoder
+                                                                  const std::vector<size_t> &eligible_vns,
+                                                                  size_t k) const
+ {
++    // feature/isit-ablation: use_sum -> iteration-summed posterior LLR of the last chunk (Ye et al.).
++    const bool have_sum = use_sum && info.qb_iters > 0 && info.qb_sum.size() == bp.LLR_total.size();
++    auto rel = [&](size_t vn) { return have_sum ? std::abs(info.qb_sum[vn]) : std::abs(bp.LLR_total[vn]); };
+     if (!priority.empty())
+     {
+         // split_priority: lexicographic (class, |LLR_total|, position) top k.
+@@ -25,7 +28,7 @@ std::vector<size_t> Min_Abs_LLR_Split_Policy::select_split_vns(const BP_Decoder
+             const size_t vn = eligible_vns[pos];
+             if (info.clamped_values[pos] >= 0 || !split_allowed(vn))
+                 continue;
+-            cand.push_back({split_class(vn), std::abs(bp.LLR_total[vn]), pos});
++            cand.push_back({split_class(vn), rel(vn), pos});
+         }
+         const size_t take = std::min(k, cand.size());
+         std::partial_sort(cand.begin(), cand.begin() + static_cast<std::ptrdiff_t>(take), cand.end(),
+@@ -60,7 +63,7 @@ std::vector<size_t> Min_Abs_LLR_Split_Policy::select_split_vns(const BP_Decoder
+         const size_t vn = eligible_vns[pos];
+         if (!split_allowed(vn))
+             continue; // split_allowed mask (always true when the mask is off)
+-        const double a = std::abs(bp.LLR_total[vn]);
++        const double a = rel(vn);
+ 
+         if (selected.size() < k)
+         {

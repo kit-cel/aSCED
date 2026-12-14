@@ -1,0 +1,74 @@
+% Shared styles of the ISIT beam-search figures (fig_pruning.tex, fig_5g.tex, fig_ccsds.tex).
+% Loaded once by each figure file. Needs (as in the TCOM paper preamble): xcolor, tikz, pgfplots (compat 1.17),
+% siunitx, the KIT colours (KITColors.tex: kit-royalblue80, KITgreen, KITblue, KITred, KITorange, KITpurple,
+% KITbrown, KITcyan, kit-red*), and \ferfigheight (TCOM: 4.8cm).
+% Data path: \isitfigdir/data/*.dat; set \newcommand{\isitfigdir}{<dir of this file>} before \input (default: figures).
+\ifdefined\isitstyleloaded\else
+\def\isitstyleloaded{}
+\providecommand{\isitfigdir}{figures}
+% Draft mode: curves whose .dat file does not exist yet get a faded "(pending)" legend entry. \isitdraftfalse for
+% the submission.
+\newif\ifisitdraft
+\isitdrafttrue
+\pgfplotsset{
+  % axis conventions of the TCOM figures (5G_LDPC_132_66.tex, CCSDS256_128.tex)
+  isit axis/.style={
+    scale only axis, axis background/.style={fill=white},
+    xmajorgrids, ymajorgrids, yminorticks=true,
+    xlabel style={font=\color{white!15!black}}, ylabel style={font=\color{white!15!black}},
+    legend style={legend cell align=left, align=left, draw=white!15!black, font=\scriptsize},
+  },
+  isit ebn0/.style={xlabel={$E_{\mathrm{b}}/N_0$ ($\si{dB}$)}},
+  % ---- one colour + marker per decoder family (same in every figure) -------------------------------------
+  % references: dashed / dash-dotted / dotted (TCOM colours and markers where they exist)
+  isit bp/.style={color=kit-royalblue80, line width=1pt, dashdotted, mark=x, mark size=2.5pt, mark options={solid}},
+  isit aed/.style={color=KITgreen, line width=1pt, dashed, mark=triangle, mark options={solid}},
+  isit asced48/.style={color=KITblue, line width=1pt, dashed, mark=diamond, mark options={solid}},
+  isit asced384/.style={color=KITpurple!75, line width=1pt, dashed, mark=pentagon, mark options={solid}},
+  isit asced31/.style={color=KITblue, line width=1pt, dashed, mark=diamond, mark options={solid}},
+  isit ye/.style={color=KITbrown, line width=1pt, dotted, mark=star, mark size=2.5pt, mark options={solid}},
+  isit ml/.style={color=black, line width=1pt, solid},
+  isit na/.style={color=black!50, line width=0.7pt, dashed},
+  isit mc/.style={color=black!50, line width=0.7pt, densely dotted},
+  % proposed beam family: strong colours, solid lines, filled markers
+  isit beam32/.style={color=KITorange!60!KITred, line width=1.2pt, solid, mark=triangle*, mark options={solid}},
+  isit beam64/.style={color=KITorange, line width=1.2pt, solid, mark=square*, mark size=1.8pt, mark options={solid}},
+  isit beam256/.style={color=KITred, line width=1.2pt, solid, mark=*, mark size=2pt, mark options={solid}},
+  isit beam2048/.style={color=KITcyan, line width=1.2pt, solid, mark=diamond*, mark size=2.5pt, mark options={solid}},
+  isit ec/.style={color=KITlightgreen!85!black, line width=1.2pt, solid, mark=triangle*, mark size=2.2pt, mark options={solid}},
+  isit union/.style={color=KITred, line width=1.2pt, densely dotted, mark=o, mark size=2.2pt, mark options={solid, fill=white}},
+  % circle drawn around points with < 200 frame errors
+  isit lowfe/.style={only marks, forget plot, mark=o, mark size=3.6pt, mark options={solid, line width=0.6pt, fill=none}},
+  % square drawn around flagged points (e.g. under re-check; data/<name>_flag.dat, reason in its header)
+  isit flag/.style={only marks, forget plot, mark=square, mark size=3.8pt, mark options={solid, line width=0.6pt, fill=none}},
+}
+% \isitplot{<plot style>}{<table options>}{<data file name w/o .dat>}{<legend>}: plot if the file exists
+% (+ circles from <name>_lowfe.dat); otherwise a faded "(pending)" legend entry in draft mode.
+\newcommand{\isitplot}[4]{%
+  \IfFileExists{\isitfigdir/data/#3.dat}{%
+    \addplot[#1] table[#2]{\isitfigdir/data/#3.dat};
+    \addlegendentry{#4}
+    \IfFileExists{\isitfigdir/data/#3_lowfe.dat}{%
+      \addplot[#1, isit lowfe] table[#2]{\isitfigdir/data/#3_lowfe.dat};}{}%
+    \IfFileExists{\isitfigdir/data/#3_flag.dat}{%
+      \addplot[#1, isit flag] table[#2]{\isitfigdir/data/#3_flag.dat};}{}%
+  }{%
+    \ifisitdraft\addlegendimage{#1, opacity=0.3}\addlegendentry{\textcolor{black!50}{#4 (pending)}}\fi
+  }%
+}
+% same without legend entry (forget plot)
+\newcommand{\isitplotf}[3]{%
+  \IfFileExists{\isitfigdir/data/#3.dat}{%
+    \addplot[#1, forget plot] table[#2]{\isitfigdir/data/#3.dat};
+    \IfFileExists{\isitfigdir/data/#3_lowfe.dat}{%
+      \addplot[#1, isit lowfe] table[#2]{\isitfigdir/data/#3_lowfe.dat};}{}%
+    \IfFileExists{\isitfigdir/data/#3_flag.dat}{%
+      \addplot[#1, isit flag] table[#2]{\isitfigdir/data/#3_flag.dat};}{}%
+  }{}%
+}
+% legend entry only: \isitlegend{<plot style>}{<data file name>}{<legend>} (faded "(pending)" if the file is missing)
+\newcommand{\isitlegend}[3]{%
+  \IfFileExists{\isitfigdir/data/#2.dat}{\addlegendimage{#1}\addlegendentry{#3}}{%
+    \ifisitdraft\addlegendimage{#1, opacity=0.3}\addlegendentry{\textcolor{black!50}{#3 (pending)}}\fi}%
+}
+\fi

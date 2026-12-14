@@ -1,0 +1,20 @@
+% Local preview of table_rules.tex at IEEE conference column width (IEEEtran, 10pt, \columnwidth = 252pt = 3.5in).
+% Same preamble conventions as docs/isit/figures/preview/*.tex (siunitx-v2 because the local TeX Live 2020 kernel is
+% too old for siunitx v3). The table float is typeset into a \columnwidth minipage (caption via \@captype) and the
+% page is cropped to it; the measured width is printed to the log as ISITTAB.
+\documentclass[conference]{IEEEtran}
+\usepackage{amsmath,amsfonts,amssymb}
+\usepackage{xcolor}
+\IfFileExists{siunitx-v2.sty}{\usepackage{siunitx-v2}}{\usepackage{siunitx}}
+\usepackage{booktabs}
+\makeatletter
+\renewenvironment{table}[1][]{\def\@captype{table}\noindent\begin{minipage}{\columnwidth}}{\end{minipage}}
+\makeatother
+\begin{document}
+\setbox1=\vbox{\input{../table_rules}}
+\typeout{ISITTAB table_rules box width=\the\wd1\space height=\the\ht1\space columnwidth=\the\columnwidth}
+\hoffset=\dimexpr-1in+4pt\relax\voffset=\dimexpr-1in+4pt\relax
+\pdfpagewidth=\dimexpr\wd1+8pt\relax
+\pdfpageheight=\dimexpr\ht1+\dp1+8pt\relax
+\shipout\vbox{\box1}
+\end{document}

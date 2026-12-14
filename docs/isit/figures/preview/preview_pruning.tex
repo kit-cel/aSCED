@@ -1,0 +1,26 @@
+% Local preview of fig_pruning.tex at IEEE conference column width (IEEEtran, 10pt, \columnwidth = 252pt = 3.5in).
+% Preamble mirrors the TCOM paper (tcom_asced.tex + jonathan_cleaned_up_definitions.tex): KITColors.tex and
+% personal_colors.tex are verbatim copies from the TCOM repo, \ferfigheight = 4.8cm, pgfplots compat 1.17.
+% Only difference: siunitx-v2 (the local TeX Live 2020 kernel is too old for siunitx v3; the paper loads siunitx).
+\documentclass[conference]{IEEEtran}
+\usepackage{amsmath,amsfonts,amssymb}
+\usepackage{xcolor}
+\IfFileExists{siunitx-v2.sty}{\usepackage{siunitx-v2}}{\usepackage{siunitx}}
+\usepackage{pgf,tikz,pgfplots}
+\pgfplotsset{compat=1.17}
+\usepackage{pgfplotstable}
+\usetikzlibrary{spy}
+\input{KITColors}
+\input{personal_colors}
+\newlength{\ferfigheight}
+\setlength{\ferfigheight}{4.8cm}
+\newcommand{\isitfigdir}{..}
+\begin{document}
+\sbox1{\input{\isitfigdir/fig_pruning}}
+\typeout{ISITFIG fig_pruning width=\the\wd1\space height=\the\ht1\space columnwidth=\the\columnwidth}
+\sbox0{\begin{minipage}{\columnwidth}\centering\usebox1\end{minipage}}
+\hoffset=\dimexpr-1in+4pt\relax\voffset=\dimexpr-1in+4pt\relax
+\pdfpagewidth=\dimexpr\wd0+8pt\relax
+\pdfpageheight=\dimexpr\ht0+\dp0+8pt\relax
+\shipout\vbox{\box0}
+\end{document}

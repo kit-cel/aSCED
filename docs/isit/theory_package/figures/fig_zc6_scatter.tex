@@ -1,0 +1,35 @@
+% Z_c = 6 scatter (TCOM Fig. 5 layout, n = 78 and n = 180): # decoders vs required Eb/N0 for a target FER 1e-3.
+% TCOM ensemble points (NMSA, AED, aSCED Delta = 1/2/3/6; markers/colours/opacity of the TCOM tex
+% combined_scatter_zc_6_n_180_and_n78.tex) + the S1 beam (red filled circles, one line per code over the peak number of
+% concurrent decoders B = 32 ... 1024, W/W0 in RESULTS/isit_zc6/tables.md).
+% Data: data/figzc6_tcom_n{78,180}.dat (TCOM scatter_data .dat; the n180 Delta 3 / 64 paths row, 2.2921875 dB =
+% typo of 2.921875, is removed; see FIGURES_zc6.md) and data/figzc6_beam_n{78,180}.dat, all
+% written by sweeps/isit_zc6_collect.py. Missing beam data -> faded "(pending)" (draft mode).
+% Differences to the TCOM figure: log2 y axis (B reaches 1024; \def\zcsixlinear{} before \input for TCOM's linear
+% axis), x range 2.0 ... 5.8 dB, dashed ML lower-bound line for n = 180, column width, legend above the axis.
+% Usage: \begin{figure}\centering\input{figures/fig_zc6_scatter}\caption{...}\end{figure}
+\providecommand{\isitfigdir}{figures}
+\ifdefined\isitstyleloaded\else\input{\isitfigdir/isit_fig_style}\fi
+\ifdefined\zcsixstyleloaded\else\input{\isitfigdir/zc6_scatter_style}\fi
+\begin{tikzpicture}
+\begin{axis}[zc6 axis, ymode=\zcsixymode, zc6 y, xmin=2.0, xmax=5.8,
+  legend style={at={(0.5,1.03)}, anchor=south}, legend columns=4]
+% reference lines (TCOM Fig. 5)
+\draw[black, thick] (axis cs:5.01,0.01) -- (axis cs:5.01,4000);
+\node[anchor=east, font=\scriptsize\bfseries] at (axis cs:5.0,\zcsixlabely) {OSD-2 (ML) $n{=}78$};
+\draw[black, thick] (axis cs:2.735,0.01) -- (axis cs:2.735,4000);
+\node[anchor=west, font=\scriptsize\bfseries] at (axis cs:2.745,\zcsixlabelyb) {OSD-4 $n{=}180$};
+% ML lower bound n = 180 (FER 1e-3 needs >= 2.196 dB): rate of the beam B 1024's ML-certain errors (output more likely
+% than the sent codeword), log-interpolated between 2.125 dB (279/222867) and 2.25 dB (278/329833);
+% RESULTS/isit_zc6/summary.json beam.n180_B1024.points[*].outcome_counts.ML_ERROR (FIGURES_zc6.md caveats).
+\draw[black, thick, dashed] (axis cs:2.196,0.01) -- (axis cs:2.196,4000);
+\node[rotate=90, anchor=south, font=\scriptsize\bfseries] at (axis cs:2.196,\zcsixmllby) {ML LB $n{=}180$};
+\zcsixtcom{78}{1}{1}
+\zcsixtcom{180}{0}{1}
+\isitplotf{zc6 beam}{x=requiredsnr, y=B}{figzc6_beam_n78}
+\isitplotf{zc6 beam}{x=requiredsnr, y=B}{figzc6_beam_n180}
+\isitlegend{zc6 beam}{figzc6_beam_n78}{Beam (S1)}
+\IfFileExists{\isitfigdir/data/figzc6_beam_n180.dat}{}{\ifisitdraft
+  \node[anchor=north west, font=\scriptsize, text=black!50] at (rel axis cs:0.01,0.98) {beam $n{=}180$: pending};\fi}
+\end{axis}
+\end{tikzpicture}

@@ -1,0 +1,47 @@
+% Shared styles / macros of fig_zc6_scatter.tex and fig_zc6_scatter_n276.tex (TCOM Fig. 5 markers and colours).
+% Read once: \ifdefined\zcsixstyleloaded\else\input{\isitfigdir/zc6_scatter_style}\fi
+% y axis: log2 by default (B reaches 1024); \def\zcsixlinear{} before \input for TCOM's linear axis.
+\def\zcsixstyleloaded{}
+\providecommand{\zcsixwidth}{0.65\columnwidth}
+\pgfplotsset{
+  zc6 nmsa/.style={only marks, mark=x, mark size=3pt, opacity=0.3, draw opacity=1, color=kit-royalblue80},
+  zc6 aed/.style={only marks, mark=*, mark size=2.5pt, opacity=0.3, color=KITorange},
+  zc6 d1/.style={only marks, mark=diamond*, mark size=2.5pt, opacity=0.3, draw opacity=1, color=KITred},
+  zc6 d2/.style={only marks, mark=triangle*, mark size=2.5pt, opacity=0.3, draw opacity=1, color=KITpalegreen},
+  zc6 d3/.style={only marks, mark=square*, mark size=2pt, opacity=0.3, draw opacity=1, color=KITblue},
+  zc6 d6/.style={only marks, mark=pentagon*, mark size=2.5pt, opacity=0.3, draw opacity=1, color=KITgreen},
+  zc6 beam/.style={color=KITred, line width=1.1pt, solid, mark=*, mark size=2.2pt, mark options={solid}},
+  zc6 axis/.style={
+    xlabel={Required $E_{\mathrm{b}}/N_0$ ($\si{dB}$) for a target FER $10^{-3}$},
+    ylabel={Number of paths / peak $B$},
+    tick label style={font=\footnotesize}, label style={font=\footnotesize},
+    minor x tick num=1, xminorticks=true, xmajorgrids, ymajorgrids,
+    width=\zcsixwidth, height=\ferfigheight, scale only axis, axis background/.style={fill=white},
+    legend style={font=\scriptsize, legend cell align=left, cells={align=left}, inner sep=1pt,
+      nodes={inner sep=0.6pt}, draw=white!15!black, /tikz/every even column/.append style={column sep=4pt}},
+  },
+  zc6 logy/.style={log basis y=2, ymin=0.7, ymax=1600, ytick={1,4,16,64,256,1024},
+    yticklabels={1,4,16,64,256,1024}, yminorticks=false},
+  zc6 liny/.style={ymin=-2, ymax=1100, minor y tick num=4, yminorticks=true},
+}
+% \zcsixtcom{<n>}{<1 = add legend entries>}{<1 = has AED rows>}: the TCOM families of code n (split column: 0 NMSA,
+% 5 AED, 1/2/3/4 = Delta 1/2/3/6; the n276 .dat has no AED row)
+\newcommand{\zcsixtcomfam}[4]{% style, split, n, legend
+  \addplot[#1] table[x=requiredsnr, y=numpaths, restrict expr to domain={\thisrow{split}}{#2:#2}]
+    {\isitfigdir/data/figzc6_tcom_n#3.dat};
+  \ifx&#4&\else\addlegendentry{#4}\fi}
+\newcommand{\zcsixtcom}[3]{%
+  \ifnum#2=1
+    \zcsixtcomfam{zc6 nmsa}{0}{#1}{NMSA}\ifnum#3=1 \zcsixtcomfam{zc6 aed}{5}{#1}{AED}\fi%
+    \zcsixtcomfam{zc6 d1}{1}{#1}{$\Delta=1$}\zcsixtcomfam{zc6 d2}{2}{#1}{$\Delta=2$}%
+    \zcsixtcomfam{zc6 d3}{3}{#1}{$\Delta=3$}\zcsixtcomfam{zc6 d6}{4}{#1}{$\Delta=6$}%
+  \else
+    \zcsixtcomfam{zc6 nmsa, forget plot}{0}{#1}{}\ifnum#3=1 \zcsixtcomfam{zc6 aed, forget plot}{5}{#1}{}\fi%
+    \zcsixtcomfam{zc6 d1, forget plot}{1}{#1}{}\zcsixtcomfam{zc6 d2, forget plot}{2}{#1}{}%
+    \zcsixtcomfam{zc6 d3, forget plot}{3}{#1}{}\zcsixtcomfam{zc6 d6, forget plot}{4}{#1}{}%
+  \fi}
+\ifdefined\zcsixlinear
+  \def\zcsixymode{normal}\pgfplotsset{zc6 y/.style={zc6 liny}}\def\zcsixlabely{300}\def\zcsixlabelyb{300}\def\zcsixmllby{600}
+\else
+  \def\zcsixymode{log}\pgfplotsset{zc6 y/.style={zc6 logy}}\def\zcsixlabely{3}\def\zcsixlabelyb{1.4}\def\zcsixmllby{48}
+\fi

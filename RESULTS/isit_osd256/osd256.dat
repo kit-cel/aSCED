@@ -1,0 +1,12 @@
+# CCSDS (256,128): highest complete OSD order per Eb/N0 with >= 200 FE (sweeps/isit_osd256_collect.py)
+# row ebn0=2.0: RESULTS/isit_osd256/raw/ccsds256_osd4/snr2.0_part1/result.json
+# row ebn0=2.5: RESULTS/ccsds_S1/osd/ccsds256_osd4/snr2.5_part1/result.json
+# row ebn0=3.0: RESULTS/ccsds_S1/osd/ccsds256_osd4/snr3.0_part1/result.json, RESULTS/ccsds_S1/osd/ccsds256_osd4/snr3.0_part2/result.json, RESULTS/ccsds_S1/osd/ccsds256_osd4/snr3.0_part3/result.json
+# row ebn0=3.5: RESULTS/isit_osd256/raw/ccsds256_osd4/snr3.5_part1/result.json
+# row ebn0=4.0: RESULTS/ccsds_S1/osd/ccsds256_osd3/snr4.0_part1/result.json
+ebn0 fer fe order ml_lb_fer
+2 0.0191579 364 4 0.000368421
+2.5 0.00388409 315 4 1.23305e-05
+3 0.000525235 307 4 0
+3.5 4.67537e-05 300 4 0
+4 6.48242e-05 300 3 0

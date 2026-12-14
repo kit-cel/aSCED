@@ -1,0 +1,301 @@
+{
+ "code": "CCSDS (256,128)",
+ "rows": [
+  {
+   "order": 3,
+   "snr": 2.0,
+   "fer": 0.06367088607594937,
+   "fe": 503,
+   "trials": 7900,
+   "rel_sigma": 0.04458779620677098,
+   "ml_lb_errors": 1,
+   "ml_lb_fer": 0.00012658227848101267,
+   "core_h": 0.03342222222222222,
+   "complete": true,
+   "ok": true,
+   "beam256_over_osd": 1.4843738767395624,
+   "parts": [
+    {
+     "source": "NEW",
+     "file": "RESULTS/isit_osd256/raw/ccsds256_osd3/snr2.0_part1/result.json",
+     "seed": 6003,
+     "trials": 7900,
+     "errors": 503,
+     "complete": true,
+     "avg_patterns": 343541.4435,
+     "core_s_per_frame": 0.01525
+    }
+   ]
+  },
+  {
+   "order": 3,
+   "snr": 2.5,
+   "fer": 0.02,
+   "fe": 366,
+   "trials": 18300,
+   "rel_sigma": 0.05227083734893167,
+   "ml_lb_errors": 0,
+   "ml_lb_fer": 0.0,
+   "core_h": 0.06177777777777778,
+   "complete": true,
+   "ok": true,
+   "beam256_over_osd": 0.76514,
+   "parts": [
+    {
+     "source": "CS1",
+     "file": "RESULTS/ccsds_S1/osd/ccsds256_osd3/snr2.5_part1/result.json",
+     "seed": 5010,
+     "trials": 18300,
+     "errors": 366,
+     "complete": true,
+     "avg_patterns": 325224.1938,
+     "core_s_per_frame": 0.01216
+    }
+   ]
+  },
+  {
+   "order": 3,
+   "snr": 3.0,
+   "fer": 0.003798076923076923,
+   "fe": 316,
+   "trials": 83200,
+   "rel_sigma": 0.0562543950463012,
+   "ml_lb_errors": 0,
+   "ml_lb_fer": 0.0,
+   "core_h": 0.15511111111111112,
+   "complete": true,
+   "ok": true,
+   "beam256_over_osd": 0.33821326582278477,
+   "parts": [
+    {
+     "source": "CS1",
+     "file": "RESULTS/ccsds_S1/osd/ccsds256_osd3/snr3.0_part1/result.json",
+     "seed": 5011,
+     "trials": 83200,
+     "errors": 316,
+     "complete": true,
+     "avg_patterns": 283932.0071,
+     "core_s_per_frame": 0.006713
+    }
+   ]
+  },
+  {
+   "order": 3,
+   "snr": 3.5,
+   "fer": 0.0006890215893431327,
+   "fe": 300,
+   "trials": 435400,
+   "rel_sigma": 0.05773502691896257,
+   "ml_lb_errors": 0,
+   "ml_lb_fer": 0.0,
+   "core_h": 0.54,
+   "complete": true,
+   "ok": true,
+   "beam256_over_osd": 0.07718756686666667,
+   "parts": [
+    {
+     "source": "CS1",
+     "file": "RESULTS/ccsds_S1/osd/ccsds256_osd3/snr3.5_part1/result.json",
+     "seed": 5012,
+     "trials": 435400,
+     "errors": 300,
+     "complete": true,
+     "avg_patterns": 207446.3273,
+     "core_s_per_frame": 0.0044646
+    }
+   ]
+  },
+  {
+   "order": 3,
+   "snr": 4.0,
+   "fer": 6.482421832796733e-05,
+   "fe": 300,
+   "trials": 4627900,
+   "rel_sigma": 0.05773502691896257,
+   "ml_lb_errors": 0,
+   "ml_lb_fer": 0.0,
+   "core_h": 3.0821333333333336,
+   "complete": true,
+   "ok": true,
+   "beam256_over_osd": 0.012845800866999999,
+   "parts": [
+    {
+     "source": "CS1",
+     "file": "RESULTS/ccsds_S1/osd/ccsds256_osd3/snr4.0_part1/result.json",
+     "seed": 5013,
+     "trials": 4627900,
+     "errors": 300,
+     "complete": true,
+     "avg_patterns": 117391.4106,
+     "core_s_per_frame": 0.0023976
+    }
+   ]
+  },
+  {
+   "order": 4,
+   "snr": 2.0,
+   "fer": 0.019157894736842106,
+   "fe": 364,
+   "trials": 19000,
+   "rel_sigma": 0.052414241836095915,
+   "ml_lb_errors": 7,
+   "ml_lb_fer": 0.00036842105263157896,
+   "core_h": 1.6561777777777777,
+   "complete": true,
+   "ok": true,
+   "beam256_over_osd": 4.933287362637362,
+   "parts": [
+    {
+     "source": "NEW",
+     "file": "RESULTS/isit_osd256/raw/ccsds256_osd4/snr2.0_part1/result.json",
+     "seed": 6001,
+     "trials": 19000,
+     "errors": 364,
+     "complete": true,
+     "avg_patterns": 10059460.2864,
+     "core_s_per_frame": 0.31379
+    }
+   ]
+  },
+  {
+   "order": 4,
+   "snr": 2.5,
+   "fer": 0.003884093711467324,
+   "fe": 315,
+   "trials": 81100,
+   "rel_sigma": 0.0563436169819011,
+   "ml_lb_errors": 1,
+   "ml_lb_fer": 1.2330456226880395e-05,
+   "core_h": 5.290044444444445,
+   "complete": true,
+   "ok": true,
+   "beam256_over_osd": 3.939863746031746,
+   "parts": [
+    {
+     "source": "CS1",
+     "file": "RESULTS/ccsds_S1/osd/ccsds256_osd4/snr2.5_part1/result.json",
+     "seed": 5014,
+     "trials": 81100,
+     "errors": 315,
+     "complete": true,
+     "avg_patterns": 8465768.1874,
+     "core_s_per_frame": 0.23482
+    }
+   ]
+  },
+  {
+   "order": 4,
+   "snr": 3.0,
+   "fer": 0.0005252352437981181,
+   "fe": 307,
+   "trials": 584500,
+   "rel_sigma": 0.05707301455353496,
+   "ml_lb_errors": 0,
+   "ml_lb_fer": 0.0,
+   "core_h": 22.146755555555558,
+   "complete": true,
+   "ok": true,
+   "beam256_over_osd": 2.4456850814332247,
+   "parts": [
+    {
+     "source": "CS1",
+     "file": "RESULTS/ccsds_S1/osd/ccsds256_osd4/snr3.0_part1/result.json",
+     "seed": 5015,
+     "trials": 193600,
+     "errors": 101,
+     "complete": true,
+     "avg_patterns": 5844631.3392,
+     "core_s_per_frame": 0.14048
+    },
+    {
+     "source": "CS1",
+     "file": "RESULTS/ccsds_S1/osd/ccsds256_osd4/snr3.0_part2/result.json",
+     "seed": 5016,
+     "trials": 198300,
+     "errors": 102,
+     "complete": true,
+     "avg_patterns": 5858397.1339,
+     "core_s_per_frame": 0.134
+    },
+    {
+     "source": "CS1",
+     "file": "RESULTS/ccsds_S1/osd/ccsds256_osd4/snr3.0_part3/result.json",
+     "seed": 5017,
+     "trials": 192600,
+     "errors": 104,
+     "complete": true,
+     "avg_patterns": 5872965.9285,
+     "core_s_per_frame": 0.13479
+    }
+   ]
+  },
+  {
+   "order": 4,
+   "snr": 3.5,
+   "fer": 4.6753732506311756e-05,
+   "fe": 300,
+   "trials": 6416600,
+   "rel_sigma": 0.05773502691896257,
+   "ml_lb_errors": 0,
+   "ml_lb_fer": 0.0,
+   "core_h": 108.22684444444445,
+   "complete": true,
+   "ok": true,
+   "beam256_over_osd": 1.1375327091333332,
+   "parts": [
+    {
+     "source": "NEW",
+     "file": "RESULTS/isit_osd256/raw/ccsds256_osd4/snr3.5_part1/result.json",
+     "seed": 6002,
+     "trials": 6416600,
+     "errors": 300,
+     "complete": true,
+     "avg_patterns": 3057081.5249,
+     "core_s_per_frame": 0.06072
+    }
+   ]
+  }
+ ],
+ "highest_order_curve": [
+  {
+   "snr": 2.0,
+   "order": 4,
+   "fer": 0.019157894736842106,
+   "fe": 364
+  },
+  {
+   "snr": 2.5,
+   "order": 4,
+   "fer": 0.003884093711467324,
+   "fe": 315
+  },
+  {
+   "snr": 3.0,
+   "order": 4,
+   "fer": 0.0005252352437981181,
+   "fe": 307
+  },
+  {
+   "snr": 3.5,
+   "order": 4,
+   "fer": 4.6753732506311756e-05,
+   "fe": 300
+  },
+  {
+   "snr": 4.0,
+   "order": 3,
+   "fer": 6.482421832796733e-05,
+   "fe": 300
+  }
+ ],
+ "grid": [
+  2.0,
+  2.5,
+  3.0,
+  3.5,
+  4.0
+ ],
+ "missing_grid_points": [],
+ "min_fe": 200,
+ "beam256_source": "docs/isit/figures/data/figccsds256_beam256.dat"
+}

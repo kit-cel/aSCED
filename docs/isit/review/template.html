@@ -1,0 +1,657 @@
+<title>Beam Search ISIT Figures</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: one reading column (~72ch) inside a 1120px dossier wrapper; figure card + caption side by side on wide screens, stacked below 980px; wide tables scroll in their own boxes. */
+:root {
+  --bg: #f5f7f6;
+  --surface: #ffffff;
+  --fg: #16201d;
+  --muted: #55625e;
+  --rule: #d5ddda;
+  --rule-strong: #a9b7b2;
+  --accent: #00786a;
+  --accent-soft: #e2f1ee;
+  --code-bg: #eaefed;
+  --paper: #ffffff;
+  --paper-edge: #cfd8d5;
+  --pend-bg: #fbe9d3;
+  --pend-fg: #8a4b00;
+  --prov-bg: #fde2dc;
+  --prov-fg: #9b2c17;
+  --note-bg: #e6eaf3;
+  --note-fg: #2f4370;
+  --f-head: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --f-text: "Source Serif 4", "Source Serif Pro", Georgia, "Times New Roman", serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --s-xs: 0.78rem;
+  --s-sm: 0.875rem;
+  --s-md: 1rem;
+  --s-lg: 1.2rem;
+  --s-xl: 1.55rem;
+  --s-xxl: 2.1rem;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #101513;
+    --surface: #161d1a;
+    --fg: #dde6e2;
+    --muted: #97a6a1;
+    --rule: #2b3632;
+    --rule-strong: #46544f;
+    --accent: #45c9b2;
+    --accent-soft: #15302b;
+    --code-bg: #1d2623;
+    --paper: #ffffff;
+    --paper-edge: #3a4743;
+    --pend-bg: #3b2a12;
+    --pend-fg: #f2bf7a;
+    --prov-bg: #3f1d17;
+    --prov-fg: #f4a493;
+    --note-bg: #1c2438;
+    --note-fg: #a9bbe6;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #101513;
+  --surface: #161d1a;
+  --fg: #dde6e2;
+  --muted: #97a6a1;
+  --rule: #2b3632;
+  --rule-strong: #46544f;
+  --accent: #45c9b2;
+  --accent-soft: #15302b;
+  --code-bg: #1d2623;
+  --paper: #ffffff;
+  --paper-edge: #3a4743;
+  --pend-bg: #3b2a12;
+  --pend-fg: #f2bf7a;
+  --prov-bg: #3f1d17;
+  --prov-fg: #f4a493;
+  --note-bg: #1c2438;
+  --note-fg: #a9bbe6;
+  color-scheme: dark;
+}
+body { background: var(--bg); color: var(--fg); font-family: var(--f-text); font-size: var(--s-md); line-height: 1.55; }
+.wrap {
+  max-width: 1120px; margin: 0 auto; box-sizing: border-box;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 2.5rem 3rem;
+}
+h1, h2, h3, h4 { font-family: var(--f-head); text-wrap: balance; color: var(--fg); margin: 0; line-height: 1.2; }
+h1 { font-size: var(--s-xxl); font-weight: 700; letter-spacing: -0.01em; }
+h2 { font-size: var(--s-xl); font-weight: 650; }
+h3 { font-size: var(--s-lg); font-weight: 600; }
+h4 { font-size: var(--s-sm); font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+p { margin: 0; }
+.prose { max-width: 72ch; display: grid; gap: 0.8rem; }
+a { color: var(--accent); text-underline-offset: 2px; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+code, .mono { font-family: var(--f-mono); font-size: 0.86em; }
+code { background: var(--code-bg); padding: 0.05em 0.3em; border-radius: 3px; overflow-wrap: anywhere; }
+.num { font-family: var(--f-mono); font-variant-numeric: tabular-nums; font-size: 0.92em; }
+ul { margin: 0; padding-left: 1.2rem; display: grid; gap: 0.35rem; }
+li { padding-left: 0.1rem; }
+
+/* masthead */
+.masthead { display: grid; gap: 1rem; padding-bottom: 1.6rem; border-bottom: 2px solid var(--fg); }
+.eyebrow { font-family: var(--f-head); font-size: var(--s-xs); text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent); font-weight: 600; }
+.meta { font-family: var(--f-head); font-size: var(--s-sm); color: var(--muted); display: flex; flex-wrap: wrap; gap: 0.3rem 1.4rem; }
+.lede { font-size: 1.06rem; }
+
+/* toc */
+.toc { margin-top: 1.4rem; display: grid; gap: 0.5rem; }
+.toc ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem 0.5rem; }
+.toc a { display: inline-block; font-family: var(--f-head); font-size: var(--s-sm); text-decoration: none; color: var(--fg); border: 1px solid var(--rule-strong); border-radius: 999px; padding: 0.2rem 0.7rem; }
+.toc a:hover { border-color: var(--accent); color: var(--accent); }
+
+/* sections */
+section { padding-block: 2.4rem 0.4rem; display: grid; gap: 1.2rem; scroll-margin-top: 1rem; }
+section + section { border-top: 1px solid var(--rule); }
+.sec-head { display: grid; gap: 0.35rem; }
+.sec-head .file { font-family: var(--f-mono); font-size: var(--s-xs); color: var(--muted); overflow-wrap: anywhere; }
+.chips { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.chip { display: inline-block; font-family: var(--f-head); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; padding: 0.12rem 0.5rem; border-radius: 3px; white-space: nowrap; vertical-align: 0.1em; }
+.chip.pending { background: var(--pend-bg); color: var(--pend-fg); }
+.chip.prov { background: var(--prov-bg); color: var(--prov-fg); }
+.chip.note { background: var(--note-bg); color: var(--note-fg); }
+.chip.ok { background: var(--accent-soft); color: var(--accent); }
+
+/* figure + caption */
+.fig-row { display: grid; gap: 1.4rem; grid-template-columns: minmax(0, 1fr); align-items: start; }
+@media (min-width: 980px) { .fig-row { grid-template-columns: minmax(0, 560px) minmax(0, 1fr); } }
+.paper { background: var(--paper); border: 1px solid var(--paper-edge); border-radius: 4px; padding: 0.75rem; max-width: 560px; box-sizing: border-box; }
+.paper img { display: block; width: 100%; max-width: 100%; height: auto; }
+.paper .src { font-family: var(--f-mono); font-size: 0.7rem; color: #5b6763; margin-top: 0.4rem; overflow-wrap: anywhere; }
+.side { display: grid; gap: 1rem; min-width: 0; max-width: 72ch; }
+.caption { font-size: var(--s-sm); line-height: 1.55; border-left: 2px solid var(--rule-strong); padding-left: 0.85rem; }
+.caption b { font-family: var(--f-head); }
+.takeaway { background: var(--accent-soft); padding: 0.8rem 0.95rem; border-radius: 4px; }
+.takeaway h4 { color: var(--accent); margin-bottom: 0.3rem; }
+.block { display: grid; gap: 0.5rem; min-width: 0; }
+.two { display: grid; gap: 1.4rem; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 980px) { .two { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+.two > .block { max-width: 72ch; }
+.block ul { font-size: 0.95rem; }
+
+/* tables */
+.tbl { overflow-x: auto; border: 1px solid var(--rule); border-radius: 4px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: var(--s-sm); font-variant-numeric: tabular-nums; }
+.wide table { min-width: 1060px; }
+.mid table { min-width: 720px; }
+th, td { text-align: left; vertical-align: top; padding: 0.45rem 0.6rem; border-bottom: 1px solid var(--rule); }
+th { font-family: var(--f-head); font-weight: 600; font-size: var(--s-xs); text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); background: var(--code-bg); white-space: nowrap; }
+tbody tr:last-child td { border-bottom: 0; }
+td.src { font-family: var(--f-mono); font-size: 0.74rem; color: var(--muted); overflow-wrap: anywhere; min-width: 16rem; }
+td.leg { font-family: var(--f-head); font-weight: 600; white-space: nowrap; }
+tr.hl td { background: var(--accent-soft); }
+.tblcap { font-family: var(--f-head); font-size: var(--s-xs); color: var(--muted); }
+.subhead { display: grid; gap: 0.3rem; margin-top: 0.4rem; }
+
+/* lists of text-only / open items */
+dl.items { display: grid; gap: 0.9rem; margin: 0; max-width: 78ch; }
+dl.items dt { font-family: var(--f-head); font-weight: 600; }
+dl.items dd { margin: 0.15rem 0 0; }
+.cols { display: grid; gap: 1.6rem; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 980px) { .cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+
+footer { margin-top: 2.6rem; padding-top: 1.2rem; border-top: 2px solid var(--fg); font-family: var(--f-head); font-size: var(--s-sm); color: var(--muted); display: grid; gap: 0.5rem; max-width: 80ch; }
+@media (max-width: 520px) { h1 { font-size: 1.7rem; } h2 { font-size: 1.35rem; } }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+
+<div class="wrap">
+
+<header class="masthead">
+  <div class="eyebrow">ISIT draft &middot; preliminary figures and tables &middot; review copy</div>
+  <h1>Beam-search BP decoding of short LDPC codes</h1>
+  <div class="meta"><span>Figures draft 3, tables draft 1</span><span>State of 2026-12-10</span><span>Branch <span class="mono">beam_search</span></span><span>For: author and Henry</span></div>
+  <div class="prose lede">
+    <p>Most BP failures on short LDPC codes are detected non-convergence: at least 89&nbsp;% of BP frame errors are detected at every point tested (n = 128 &hellip; 4224). The beam search therefore starts only when BP fails. The root BP runs 5 iterations, and only frames whose root BP has not converged enter the tree (39.9 / 21.6 / 9.2 / 3.1&nbsp;% of 5G frames at 3.0 / 3.5 / 4.0 / 4.5&nbsp;dB). BP's own state picks the split VN (the VN in the most unsatisfied checks), and a training-free score, S1 = Bethe free energy + 2&middot;clamp path metric, picks which paths to keep. The central finding is that pruning quality, not width, is the bottleneck: with S1 the same FER needs 4&ndash;8&times; fewer concurrent decoders than with the old #unsat score.</p>
+    <p>On the 5G (132,66) code the headline beam (B = 256 peak decoders) is 0.42 / 0.28&nbsp;dB better than 8-iteration-gated aSCED-48 at FER 1e-4 / 1e-5 and within 0.20 / 0.26&nbsp;dB of OSD-4, at 0.47&ndash;0.74&times; the mean effort of the gated aSCED-48 for E<sub>b</sub>/N<sub>0</sub> &ge; 3&nbsp;dB. The limits are stated openly: a rare but heavy effort tail (max 12k&ndash;15k BP iterations, worst case 16,635), the stop rule limits the high-SNR end (at 4.5&nbsp;dB 183 of 300 FE are survived-not-found), and on CCSDS (256,128) the ranking at later prunes is the open problem (57&ndash;78&nbsp;% of S1's errors).</p>
+  </div>
+  <nav class="toc" aria-label="Contents">
+    <h4>Contents</h4>
+    <ol>
+      <li><a href="#plan">Plan</a></li>
+      <li><a href="#fig1">Fig. 1 Pruning</a></li>
+      <li><a href="#fig2">Fig. 2 5G</a></li>
+      <li><a href="#fig3">Fig. 3 CCSDS (128,64)</a></li>
+      <li><a href="#fig4">Fig. 4 CCSDS (256,128)</a></li>
+      <li><a href="#tab1">Table I Rules</a></li>
+      <li><a href="#tab2">Table II Complexity</a></li>
+      <li><a href="#text-only">Text only</a></li>
+      <li><a href="#open">Open items</a></li>
+    </ol>
+  </nav>
+</header>
+
+<section id="plan">
+  <div class="sec-head"><h2>Figure and table plan</h2></div>
+  <div class="tbl mid">
+    <table>
+      <thead><tr><th>Element</th><th>Question it answers</th><th>Answer in one line</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td class="leg"><a href="#fig1">Fig. 1</a> Pruning</td><td>Is the beam limited by its width or by the quality of its pruning? Why do the remaining frames fail?</td><td>Pruning quality. S1 needs 4&ndash;8&times; fewer concurrent decoders for the same FER and cuts pruning losses 2&ndash;3&times; vs every other score.</td><td><span class="chip note">1b split approximate</span></td></tr>
+        <tr><td class="leg"><a href="#fig2">Fig. 2</a> 5G (132,66)</td><td>How does the headline beam compare with BP, ensembles, Ye et al. and OSD-4, in FER and in average effort?</td><td>Well below gated aSCED-48, 0.20 / 0.26&nbsp;dB from OSD-4 at FER 1e-4 / 1e-5, at 0.47&ndash;0.74&times; aSCED-48's effort (&ge; 3&nbsp;dB).</td><td><span class="chip prov">aSCED-384 4.0&nbsp;dB &lt; 200 FE</span> <span class="chip pending">aSCED-384 4.5&nbsp;dB</span></td></tr>
+        <tr><td class="leg"><a href="#fig3">Fig. 3</a> CCSDS (128,64)</td><td>Does the decoder transfer to another code without retuning? How far from ML is it?</td><td>9&ndash;350&times; below NMSA-155, but 14&ndash;55&times; above ML (0.71&nbsp;dB at FER 1e-4): limited by pruning.</td><td><span class="chip ok">complete</span></td></tr>
+        <tr><td class="leg"><a href="#fig4">Fig. 4</a> CCSDS (256,128)</td><td>Same question on a longer code; does a larger peak help?</td><td>3&ndash;50&times; below NMSA-155, 2&ndash;28&times; below aSCED-31; B = 2048 gains 0.09&nbsp;dB at FER 1e-4.</td><td><span class="chip pending">B = 2048 at 2.0&nbsp;dB</span></td></tr>
+        <tr><td class="leg"><a href="#tab1">Table I</a> Rules</td><td>Which of split, prune and stop rule matters, and by how much, at equal noise?</td><td>Split rule is the largest factor (2.4&ndash;3.2&times;), prune score next (1.5&ndash;2.0&times;), stop rule 2.9&ndash;4.6&times; vs first codeword.</td><td><span class="chip pending">tc8 at 4.0&nbsp;dB</span></td></tr>
+        <tr><td class="leg"><a href="#tab2">Table II</a> Complexity</td><td>What does the decoder cost: mean, tail, latency, peak decoders, worst case?</td><td>BP on most frames; p99 latency 10 at &ge; 4.0&nbsp;dB; a rare effort tail up to 15,347 BP iterations, worst case 16,635.</td><td><span class="chip ok">complete</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="cols">
+    <div class="block">
+      <h3>Setup shared by all beam curves</h3>
+      <div class="prose" style="font-size:0.95rem">
+        <p>5G NR BG2 Z<sub>c</sub> = 11 plain H (88 &times; 154, 22 punctured state VNs, k = 66, n<sub>tx</sub> = 132, R = 1/2) or CCSDS (128,64) / (256,128) plain H; BPSK/AWGN, random codewords, L<sub>c</sub> = 4R&middot;E<sub>b</sub>/N<sub>0</sub>; NMSA 0.75 flooding, syndrome early stop; root BP 5 it. (frames that converge never split); I = 5 it. per chunk.</p>
+        <p>Split rule <b>max_unsat</b> (VN in most unsatisfied checks, all VNs incl. punctured eligible, children = &plusmn;30 prior); prune <b>after</b> the children's BP chunk, keep W; stop <b>esD5K5</b> (accept first frozen codeword with D &le; 5&middot;L<sub>c</sub>, else stop 5 rounds after the first freeze; output min-D codeword).</p>
+        <p>B = peak number of concurrent BP decoders (= 2&middot;W0 when W0 &ge; W). FE = any of the decoder's n positions wrong (154 on 5G, incl. punctured). &ge; 300 FE per beam point unless circled. Effort = BP iterations summed over all paths, averaged over frames; "+ scored candidates" adds 1 per candidate scored by S1 (D3).</p>
+      </div>
+    </div>
+    <div class="block">
+      <h3>Gated references: 8-iteration gate</h3>
+      <div class="prose" style="font-size:0.95rem">
+        <p>All aSCED references (aSCED-48 in Figs. 1a and 2, aSCED-384 in Fig. 2) are BP-gated with the 8-it. gate: BP-32 runs first; the ensemble decodes only if BP has not converged within 8 iterations. FER and effort come from the same run. BP-fail / BP-32-gated curves are not mixed in.</p>
+        <p>Why 8: BP converges to a wrong codeword within 8 it. in 1.5e-6 of the frames at 4.0&nbsp;dB (12 of 8.1e6) and 2.4e-7 at 4.5&nbsp;dB, vs 1.0e-5 / 1.5e-6 within 32 it.; the beam's own 5-it. root gate: 7.8e-8 at 4.0&nbsp;dB. The beam does not D-test a converged root codeword; it inherits BP-5's undetected errors, which are rarer.</p>
+        <p>Price of the 8-it. gate: aSCED-48 162 / 57 / 17 / 5.8 BP it./frame at 3.0&ndash;4.5&nbsp;dB (vs 36 / 12 / 5.2 / 3.6 with the BP-fail gate); aSCED-384 5593 / 3152 at 2.0 / 2.5&nbsp;dB.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FIG 1 ================= -->
+<section id="fig1">
+  <div class="sec-head">
+    <h2>Fig. 1 &middot; Pruning on the 5G (132,66) code</h2>
+    <div class="file">fig_pruning.tex &middot; preview/preview_pruning.png &middot; data/fig1a_*.dat, data/fig1b_decomp.dat</div>
+    <div class="chips"><span class="chip note">(b) first / later split approximate</span></div>
+  </div>
+  <div class="fig-row">
+    <div class="paper"><img src="{{IMG_PRUNING}}" alt="Fig. 1: (a) FER versus peak number of concurrent BP decoders B for the prune scores #unsat, qbeam, S1 and genie at 3.0 and 4.0 dB with OSD-4 and aSCED-48 lines; (b) stacked bars of FER at 3.0 dB split by error class per prune score." width="720" height="693"><div class="src">preview_pruning.png &middot; IEEEtran column 252 pt</div></div>
+    <div class="side">
+      <p class="caption"><b>Caption (draft).</b> Pruning on the 5G (132,66) code. (a) FER versus the peak number of concurrent BP decoders B for different prune scores at E<sub>b</sub>/N<sub>0</sub> = 3.0&nbsp;dB (filled markers, solid) and 4.0&nbsp;dB (open, dashed); W = 64 except S1 at B = 32/64 (W = W<sub>0</sub> = B/2). Horizontal lines: OSD-4 and aSCED-48 (ensemble only if BP has not converged within 8 iterations). The genie keeps the transmitted path at every prune. (b) FER at 3.0&nbsp;dB (B = 256, the same noise for every score), split by why the frame failed: the correct path was pruned at the first prune; it was pruned at a later prune; it survived, but the stop rule ended the search before it was found; or an ML-type error, i.e. the output is more likely than the transmitted codeword, so even an ML decoder fails. The dashed line is OSD-4 (&asymp; ML); the ML-type part of each bar should match it.</p>
+      <div class="takeaway"><h4>Takeaway</h4><p>Pruning quality, not width, limits the beam: with S1 the same FER needs 4&ndash;8&times; fewer concurrent decoders than with the #unsat score, and B = 256 matches the old B = 2048 beam; S1 cuts the pruning losses 2&ndash;3&times; relative to every other score, so that its remaining errors are mostly ML-type or stop-rule errors.</p></div>
+    </div>
+  </div>
+  <div class="two">
+    <div class="block">
+      <h4>Key observations</h4>
+      <ul>
+        <li>3.0&nbsp;dB: S1 B 64 = <span class="num">7.00e-4</span> &asymp; #unsat B 256 (<span class="num">7.02e-4</span>); S1 B 128 = <span class="num">4.89e-4</span> &asymp; #unsat B 1024 (<span class="num">4.84e-4</span>) &rarr; 4&ndash;8&times; smaller peak. 4.0&nbsp;dB: S1 B 128 = <span class="num">1.12e-5</span> = #unsat B 512 (<span class="num">1.12e-5</span>).</li>
+        <li>S1 B 256 / #unsat B 2048 = <span class="num">4.44e-4 / 4.25e-4 = 1.05</span> (3.0&nbsp;dB), <span class="num">9.43e-6 / 8.22e-6 = 1.15</span> (4.0&nbsp;dB).</li>
+        <li>At equal B = 128: S1 / #unsat = <span class="num">0.53</span> (3.0&nbsp;dB), <span class="num">0.63</span> (4.0&nbsp;dB); qbeam / #unsat = <span class="num">0.94 / 1.08</span> (tie).</li>
+        <li>Genie (B 128) = <span class="num">3.09e-4 / 7.78e-6</span>: <span class="num">0.73 / 0.95&times;</span> the #unsat B 2048 beam; OSD-4 <span class="num">2.25e-4 / 2.96e-6</span>.</li>
+        <li>(b) same noise, B 256, FER (FE): #unsat <span class="num">7.74e-4 (435)</span>, channel LLR <span class="num">9.75e-4 (427)</span>, SCL PM <span class="num">1.00e-3 (437)</span>, qbeam <span class="num">8.22e-4 (449)</span>, Bethe <span class="num">6.03e-4 (427)</span>, S1 <span class="num">5.00e-4 (420)</span>.</li>
+        <li>Pruned frames (first + later): <span class="num">308 / 340 / 351 / 328 / 248 / 193</span>; ML-type <span class="num">99 / 66 / 68 / 94 / 143 / 168</span>; stop rule <span class="num">28 / 21 / 18 / 27 / 36 / 59</span>. With S1, 40&nbsp;% of the FER (<span class="num">2.0e-4</span>) is ML-type &asymp; OSD-4 (<span class="num">2.25e-4</span>). The plain SCL path metric is the worst score.</li>
+      </ul>
+    </div>
+    <div class="block">
+      <h4>Caveats</h4>
+      <ul>
+        <li>(a) S1 at B 32/64 uses W = W0, the other S1 points W = 64; T = 1000 (FER-equivalent to T = 155, D6).</li>
+        <li>The S1 weight was fitted on 5G dumps at 3.0&ndash;4.0&nbsp;dB (FER runs use fresh frames).</li>
+        <li>(b) The ablation rows have no per-frame oracle traces, so the first/later split of PRUNED is approximate: PRUNED &times; <code>prune_loss_first_stage.error</code> / <code>loss_cause_counts.error.prune</code>. Uncertainty = pruned frames that ended ML-type (e.g. S1: 213 prune losses, 193 PRUNED &rarr; first &isin; [128, 148], plotted 134).</li>
+        <li>The ablation's S1 row (<span class="num">5.00e-4</span>, 420 FE, T 155) vs the headline (<span class="num">4.44e-4</span>, 432 FE, T 1000): ratio 1.12, &asymp; 1.7&sigma;, noise.</li>
+        <li>The aSCED-48 horizontal lines use the 8-it. gate (<span class="num">3.50e-3 / 4.38e-5</span>).</li>
+      </ul>
+    </div>
+  </div>
+  <div class="block">
+    <h4>Curves</h4>
+    <div class="tbl wide">
+      <table>
+        <thead><tr><th>Legend entry</th><th>Approach</th><th>Splitting rule</th><th>Pruning rule</th><th>Stopping criterion</th><th>Parameters</th><th>Simulation setup</th><th>Data source</th></tr></thead>
+        <tbody>
+          <tr><td class="leg">#unsat. checks</td><td>beam (old score)</td><td>max_unsat</td><td>#unsatisfied checks (D tie-break), after chunk</td><td>esD5K5</td><td>W 64, W0 64/128/256/512/1024 &rarr; B 128&hellip;2048</td><td>5G, 3.0 / 4.0&nbsp;dB, T 1000</td><td class="src">RESULTS/beam_fpw/0001–0020_*/result.json → data/fig1a_unsat_snr{30,40}.dat</td></tr>
+          <tr><td class="leg">qbeam [Ye]</td><td>beam with the score of Ye–Wecker–Delfosse</td><td>max_unsat</td><td>qbeam score, after chunk</td><td>esD5K5</td><td>W 64, W0 64/128/1024 &rarr; B 128/256/2048</td><td>5G, T 1000</td><td class="src">RESULTS/prune_qbeam/0001–0012_* → fig1a_qbeam_*.dat</td></tr>
+          <tr class="hl"><td class="leg">S1 (proposed)</td><td>beam</td><td>max_unsat</td><td>S1 = bethe_msg + 2&middot;pm_ch, every prune</td><td>esD5K5</td><td>B 32: W = W0 = 16; B 64: W = W0 = 32; B 128: W 64, W0 64; B 256: W 64, W0 128 (headline)</td><td>5G, T 1000</td><td class="src">RESULTS/prune_scores/0009–0012 (B 32), RESULTS/peak64/0001–0004 (B 64, job 601609), RESULTS/prune_scores/0001–0004 (B 128), 0005–0008 (B 256) → fig1a_S1_*.dat</td></tr>
+          <tr><td class="leg">genie</td><td>oracle bound (not a decoder): keeps the correct path at every prune</td><td>max_unsat</td><td>genie every prune (GA)</td><td>esD5K5</td><td>W 64, W0 64 &rarr; B 128</td><td>5G, T 1000</td><td class="src">RESULTS/prune_scores/0029–0032 → fig1a_genie_*.dat</td></tr>
+          <tr><td class="leg">OSD-4 (lines)</td><td>OSD order 4 (&asymp; ML)</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>all-zero cw., &ge; 300 FE</td><td class="src">RESULTS/osd4_5g/snr{3.0,4.0}/result.json → fig1a_osd4_*.dat</td></tr>
+          <tr><td class="leg">aSCED-48 (lines)</td><td>BP-32; aSCED-48 iff BP not converged within 8 it.</td><td>predesigned subcodes</td><td>&ndash;</td><td>ML among converged</td><td>48 paths, NMSA &le; 32 it., full parallel</td><td>random cw., &ge; 300 FE</td><td class="src">RESULTS/isit_baselines/gasced/asced48_fp/snr{3.0,4.0}.json gate8 (job 607673) → fig1a_asced48g_*.dat</td></tr>
+          <tr><td class="leg">(b) bars</td><td>error class of every frame error, 3.0&nbsp;dB</td><td>max_unsat</td><td>#unsat / channel LLR / SCL path metric (pm_tot) / qbeam / Bethe (bethe_msg) / S1, every prune</td><td>esD5K5</td><td>same-noise leave-one-out ablation: W 64, W0 128 (B 256), T 155, seed 2026121030 shared by all bars</td><td>3.0&nbsp;dB, &ge; 420 FE per bar</td><td class="src">RESULTS/isit_ablation/raw/{0001 v00, 0005 v04, 0006 v05, 0007 v06, 0008 v07, 0009 v08}_*_snr3/result.json (job isit_abl 607703) → fig1b_decomp.dat; OSD-4 line fig1b_osd4.dat</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FIG 2 ================= -->
+<section id="fig2">
+  <div class="sec-head">
+    <h2>Fig. 2 &middot; 5G (132,66): FER and effort</h2>
+    <div class="file">fig_5g.tex &middot; preview/preview_5g.png &middot; data/fig5g_*.dat</div>
+    <div class="chips"><span class="chip prov">aSCED-384 4.0&nbsp;dB: 64 FE, provisional &lt; 200 FE</span><span class="chip pending">aSCED-384 4.5&nbsp;dB: pending, not plotted</span><span class="chip note">union = journal-extension candidate</span></div>
+  </div>
+  <div class="fig-row">
+    <div class="paper"><img src="{{IMG_5G}}" alt="Fig. 2: top panel FER versus Eb/N0 from 2.0 to 4.5 dB for NMSA-155, AED-11, aSCED-48, aSCED-384, Ye et al., Beam B = 64, Beam B = 256, Beam plus aSCED-48 union and OSD-4; bottom panel average BP iterations per frame." width="720" height="679"><div class="src">preview_5g.png &middot; 249.8 &times; 237 pt</div></div>
+    <div class="side">
+      <p class="caption"><b>Caption (draft).</b> 5G NR LDPC code (132,66) (BG2, Z<sub>c</sub> = 11), NMSA decoding. Top: FER; bottom: average number of BP iterations per frame (beams: dashed = BP iterations only, solid = including one unit per candidate scored by S1). aSCED-48/384 decode only if BP has not converged within 8 iterations. *Effort-triggered union with aSCED-48 (journal-extension candidate). OSD-4: [stuttgart_ldpc_aed] up to 3.0&nbsp;dB, own simulation above.</p>
+      <div class="takeaway"><h4>Takeaway</h4><p>With B = 256 concurrent decoders the beam is within 0.20 / 0.26&nbsp;dB of OSD-4 at FER 1e-4 / 1e-5, 0.42 / 0.28&nbsp;dB better than 8-it.-gated aSCED-48 and 0.47 / 0.46&nbsp;dB better than Ye et al.'s quantum beam search, at 0.47&ndash;0.74&times; the average effort of the gated aSCED-48 for E<sub>b</sub>/N<sub>0</sub> &ge; 3&nbsp;dB. Against 8-it.-gated aSCED-384 the beam wins at low SNR (0.43&ndash;0.47&times; its FER at 2.0&ndash;3.0&nbsp;dB, 0.73&times; at 3.5&nbsp;dB) at 0.06&ndash;0.18&times; its effort, but the 4.0&nbsp;dB point (64 FE so far) suggests aSCED-384 overtakes it there (1.19&times;). <span class="chip prov">wait for &ge; 200 FE before quoting</span></p></div>
+    </div>
+  </div>
+  <div class="two">
+    <div class="block">
+      <h4>Key observations (2.0 / 2.5 / 3.0 / 3.5 / 4.0 / 4.5&nbsp;dB)</h4>
+      <ul>
+        <li>B 256 / aSCED-48 (8-it. gate) FER = <span class="num">0.195 / 0.151 / 0.127 / 0.139 / 0.215 / 0.371</span>; effort (incl. scoring) ratio = <span class="num">1.47 / 1.04 / 0.74 / 0.53 / 0.47 / 0.68</span>.</li>
+        <li>B 256 / aSCED-384 (8-it. gate) FER = <span class="num">0.451 / 0.433 / 0.467 / 0.734</span> / (<span class="num">1.19</span>, 4.0&nbsp;dB point 64 FE) <span class="chip prov">&lt; 200 FE</span>; effort ratio <span class="num">0.175 / 0.121 / 0.086 / 0.064 / 0.066</span>. B 64 / aSCED-384 = <span class="num">0.59 / 0.64 / 0.74 / 1.15</span> / (<span class="num">1.74</span>) at 0.05&ndash;0.11&times; its effort.</li>
+        <li>aSCED-384 with the 8-it. gate: 3.0&nbsp;dB <span class="num">9.5e-4</span>, 3.5&nbsp;dB <span class="num">9.9e-5</span>, 4.0&nbsp;dB <span class="num">7.9e-6</span> (BP-32-gated run of draft 1: <span class="num">1.03e-3 / 1.19e-4 / 1.44e-5</span>); the shorter gate removes most of BP-32's undetected errors.</li>
+        <li>B 256 / OSD-4 = <span class="num">1.43 / 1.76 / 1.77 / 2.55 / 3.19 / 2.95</span>; B 256 / NMSA-155 = <span class="num">0.11 / 0.059 / 0.033 / 0.029 / 0.027 / 0.021</span>.</li>
+        <li>Ye et al. (as-is) / B 256 = <span class="num">2.6 / 3.5 / 5.1 / 5.6 / 6.8 / 7.6</span> (B 256 is 2.6&ndash;7.6&times; better at the same peak 256).</li>
+        <li>E<sub>b</sub>/N<sub>0</sub> at FER 1e-4 (log-linear interp.): union <span class="num">3.31</span>, B 256 <span class="num">3.41</span>, B 64 <span class="num">3.53</span>, aSCED-48 <span class="num">3.83</span>, Ye <span class="num">3.88</span>, AED-11 <span class="num">4.24</span>, NMSA-155 <span class="num">4.32</span>, OSD-4 <span class="num">3.21</span>&nbsp;dB; at 1e-5: <span class="num">3.84 / 3.99 / 4.07 / 4.27 / 4.45 / 4.76 / 4.86 / 3.73</span>&nbsp;dB.</li>
+        <li>Scoring overhead (solid vs dashed, B 256) = <span class="num">7.9 / 6.0 / 4.3 / 2.8 / 1.1 / 0.15&nbsp;%</span>.</li>
+        <li>Union / B 256 = <span class="num">0.96 / 0.87 / 0.85 / 0.61 / 0.53 / 0.67</span> (2.0&ndash;3.0&nbsp;dB: union run at T 155 vs the B 256 curve; paired values 3.5&ndash;4.5&nbsp;dB <span class="num">0.64 / 0.56 / 0.61</span>); union / OSD-4 = <span class="num">1.37 &hellip; 1.98</span>. The union helps little below 3&nbsp;dB.</li>
+      </ul>
+    </div>
+    <div class="block">
+      <h4>Caveats</h4>
+      <ul>
+        <li>Gated references inherit BP's undetected errors (the beam inherits BP-5's). With the 8-it. gate the gate's own undetected errors are &asymp; 1.5e-6 at 4.0&nbsp;dB (vs 1.0e-5 for BP-32).</li>
+        <li>aSCED-48 3.5&nbsp;dB: the original point (<span class="num">5.74e-4</span>, 354 FE) was rerun (<span class="num">4.81e-4</span>, 323 FE). Consistency check |z| &le; 3 passed (z = 2.30) &rarr; pooled <span class="num">5.26e-4</span> (677 FE). Still 1.13&times; the pooled ungated <span class="num">4.67e-4</span> (the gate costs), fine.</li>
+        <li>aSCED-384 (8-it. gate) is incomplete: 4.0&nbsp;dB has 64 FE (circled, running), 4.5&nbsp;dB not yet plotted. The BP-32-gated run of draft 1 is no longer used.</li>
+        <li>FER at T = 1000 for the beams at 3.0&ndash;4.5&nbsp;dB (identical to T = 155, D6); 2.0/2.5&nbsp;dB points at T = 155.</li>
+        <li>Effort counting: aSCED rows use the lib convention (non-converged run = 33 it.), BP-155 and beams count iterations actually run (&lt; 3&nbsp;% difference).</li>
+        <li>OSD-4 joined curve: literature / ours at 3.0&nbsp;dB = 1.12; our 2.0 / 2.5&nbsp;dB points are 0.90 / 1.06&times; the literature.</li>
+        <li>External curves (AED-11, literature OSD-4) count all codeword positions; FE counts unknown.</li>
+        <li>Union: aSCED-48 ungated on triggered frames; effort excludes the S1 scoring.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="block">
+    <h4>Curves</h4>
+    <div class="tbl wide">
+      <table>
+        <thead><tr><th>Legend entry</th><th>Approach</th><th>Splitting rule</th><th>Pruning rule</th><th>Stopping criterion</th><th>Parameters</th><th>Simulation setup</th><th>Data source</th></tr></thead>
+        <tbody>
+          <tr><td class="leg">NMSA-155</td><td>plain BP (= the beam's root BP)</td><td>&ndash;</td><td>&ndash;</td><td>syndrome</td><td>NMSA 0.75 flooding, &le; 155 it.</td><td>all-zero cw., &ge; 300 FE</td><td class="src">RESULTS/isit_baselines/bp155/5g_bg2_z11_snr*.json caps.155 (job 607672) → fig5g_bp155.dat; effort = mean_iters (actually run)</td></tr>
+          <tr><td class="leg">AED-11 [mandelbaum_subcode_2025]</td><td>automorphism ensemble (author)</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>11 paths</td><td>author's TCOM data</td><td class="src">external_src/5G_LDPC_132_66.tex legend AED-$11$ → fig5g_aed11.dat</td></tr>
+          <tr><td class="leg">aSCED-48</td><td>BP-32; aSCED-48 iff BP not converged within 8 it.</td><td>predesigned subcodes</td><td>&ndash;</td><td>ML among converged</td><td>48 paths, NMSA &le; 32 it., full parallel</td><td>random cw., &ge; 300 FE; 3.5&nbsp;dB pooled with the rerun</td><td class="src">RESULTS/isit_baselines/gasced/asced48_fp/snr*.json gate8 (job 607673) + RESULTS/isit_baselines/gasced_rerun35/asced48_fp/snr3.5.json (job 607775, pooled) → fig5g_asced48g.dat</td></tr>
+          <tr><td class="leg">aSCED-384</td><td>BP-32; aSCED-384 iff BP not converged within 8 it.</td><td>predesigned</td><td>&ndash;</td><td>ML among converged</td><td>384 paths, full parallel</td><td>&ge; 300 FE at 2.0&ndash;3.5&nbsp;dB; 4.0&nbsp;dB 64 FE (running, circled) <span class="chip prov">&lt; 200 FE</span>; 4.5&nbsp;dB &lt; 50 FE (not plotted) <span class="chip pending">pending</span></td><td class="src">RESULTS/isit_baselines/gasced384/asced384_fp/snr*.json gate8 (job isit_gasced384) → fig5g_asced384g.dat</td></tr>
+          <tr><td class="leg">Ye et al. [ye_qbeam]</td><td>quantum beam search as-is (Alg. 3)</td><td>min |&Sigma; LLR|</td><td>qbeam every prune, after chunk</td><td>first codeword (tc1)</td><td>W = W0 = 128 (peak 256), hard clamp 1e6, T 155</td><td>2.0&ndash;4.5&nbsp;dB, &ge; 311 FE</td><td class="src">RESULTS/isit_extension/raw/0001–0006_H_ye_asis_* (job isit_ext 607704) → fig5g_ye.dat</td></tr>
+          <tr><td class="leg">Beam, B = 64</td><td>beam</td><td>max_unsat</td><td>S1 every prune</td><td>esD5K5</td><td>W = W0 = 32 (fixed peak 64)</td><td>3.0&ndash;4.5&nbsp;dB T 1000; 2.0/2.5&nbsp;dB T 155</td><td class="src">RESULTS/peak64/0001–0004 (job 601609) + RESULTS/isit_extension/raw/0008, 0011_H_peak64_* → fig5g_beam64.dat, fig5g_beam64_effort.dat</td></tr>
+          <tr class="hl"><td class="leg">Beam, B = 256 (headline)</td><td>beam</td><td>max_unsat</td><td>S1 every prune</td><td>esD5K5</td><td>W 64, W0 128</td><td>FER 3.0&ndash;4.5&nbsp;dB (T 1000); effort 3.0&ndash;4.5&nbsp;dB from the same decoder with exact scored-candidate counters; 2.0/2.5&nbsp;dB (FER + effort, T 155)</td><td class="src">FER: RESULTS/prune_scores/0005–0008; effort: RESULTS/beam_cap/0009–0012; 2.0/2.5 dB: RESULTS/isit_extension/raw/0007, 0010_H_headline_* → fig5g_beam256.dat, fig5g_beam256_effort.dat</td></tr>
+          <tr><td class="leg">Beam<sub>256</sub> + aSCED-48*</td><td>effort-triggered union: aSCED-48 (ungated) also decodes iff the beam spent &gt; 200 BP it.; output = more likely valid word</td><td></td><td></td><td></td><td>X = 200 fixed a priori</td><td>fresh frames</td><td class="src">3.5–4.5 dB: RESULTS/trig_union/summary.json thresholds['200'] (job 597513); 2.0–3.0 dB: RESULTS/isit_extension/trig_union/raw/snr{2,2.5,3}_s0.npz info.agg (err_union_200, job isit_ext_trigunion) → fig5g_union.dat</td></tr>
+          <tr><td class="leg">OSD-4 [stuttgart_ldpc_aed]</td><td>OSD order 4 (&asymp; ML)</td><td></td><td></td><td></td><td></td><td>lit. &le; 3.0&nbsp;dB; ours 3.5&ndash;4.5&nbsp;dB</td><td class="src">external_src/5G_LDPC_132_66.tex legend OSD-4 (2.0–3.0 dB) + RESULTS/osd4_5g/snr{3.5,4.0,4.5}/result.json → fig5g_osd4.dat</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FIG 3 ================= -->
+<section id="fig3">
+  <div class="sec-head">
+    <h2>Fig. 3 &middot; CCSDS (128,64)</h2>
+    <div class="file">fig_ccsds128.tex &middot; preview/preview_ccsds128.png &middot; data/figccsds128_*.dat &middot; x 2.0&ndash;5.0&nbsp;dB, legend lower left</div>
+    <div class="chips"><span class="chip ok">data complete</span><span class="chip note">bound cross-check open</span></div>
+  </div>
+  <div class="fig-row">
+    <div class="paper"><img src="{{IMG_CCSDS128}}" alt="Fig. 3: FER versus Eb/N0 from 2.0 to 5.0 dB on the CCSDS (128,64) code for NMSA-155, AED-16, Beam B = 256, ML / OSD-4 and the normal approximation." width="720" height="466"><div class="src">preview_ccsds128.png &middot; 246.2 pt wide</div></div>
+    <div class="side">
+      <p class="caption"><b>Caption (draft).</b> CCSDS (128,64) LDPC code. Beam with S1 prune score (weights from the 5G code), W = 64, W<sub>0</sub> = 128 (B = 256), per-path budget 155 BP iterations. AED-16 from [stuttgart_ldpc_aed]; ML from [channelcodes] up to 3.5&nbsp;dB, OSD-4 above; NA: normal approximation.</p>
+      <div class="takeaway"><h4>Takeaway (both CCSDS codes)</h4><p>Without retuning, the beam lowers the FER 9&ndash;350&times; relative to NMSA-155 on (128,64) and 3&ndash;50&times; on (256,128), and beats aSCED-31 2&ndash;28&times; on (256,128); on (128,64) it stays 14&ndash;55&times; above ML (0.71&nbsp;dB at FER 1e-4), so on CCSDS the beam is limited by pruning (87&ndash;100&nbsp;% of its errors are PRUNED), not by the stop rule.</p></div>
+    </div>
+  </div>
+  <div class="two">
+    <div class="block">
+      <h4>Key observations (2.5 / 3.0 / 3.5 / 4.0 / 4.5 / 5.0&nbsp;dB)</h4>
+      <ul>
+        <li>beam / NMSA-155 = <span class="num">0.11 / 0.059 / 0.031 / 0.015 / 0.0075 / 0.0029</span>; / AED-16 = <span class="num">0.135 / 0.076 / 0.039 / 0.020 / 0.010 / 0.004</span>; / ML-OSD-4 = <span class="num">14 / 24.5 / 39 / 50 / 55</span> (2.5&ndash;4.5&nbsp;dB).</li>
+        <li>E<sub>b</sub>/N<sub>0</sub> at FER 1e-4: beam <span class="num">3.76</span>, ML <span class="num">3.05</span>, NA <span class="num">2.92</span>, AED-16 <span class="num">4.59</span>, NMSA-155 <span class="num">4.63</span>&nbsp;dB; at 1e-5: beam <span class="num">4.18</span>, ML <span class="num">3.50</span>, NA <span class="num">3.28</span>&nbsp;dB.</li>
+        <li>Effort (text, T 155, BP it./frame, incl. scoring in brackets): <span class="num">934 (1048) / 275 (304) / 60 (66) / 10.2 (10.7) / 2.6 / 1.6</span> vs NMSA-155 <span class="num">30 / 13.6 / 5.6 / 2.8 / 2.0 / 1.6</span>.</li>
+      </ul>
+    </div>
+    <div class="block">
+      <h4>Caveats</h4>
+      <ul>
+        <li>NMSA-155 uses the all-zero codeword (symmetric decoder), the beam random codewords.</li>
+        <li>AED and ML are external (all codeword positions counted; FE counts unknown except the database ML: 50 FE per point).</li>
+        <li>ML database vs our OSD-4 at the overlap: 0.93 (3.0&nbsp;dB), 0.91 (3.5&nbsp;dB) &rarr; consistent join.</li>
+        <li>NA is an approximation for the best (n,k) code with BPSK, not code-specific. Meta-converse data are generated and validated but not plotted (author decision).</li>
+        <li>The handoff &sect;6.3 numbers use the T = 1000 rows; the figures use the T = 155 rows (FER ratios 0.94&ndash;1.06).</li>
+      </ul>
+    </div>
+  </div>
+  <div class="block">
+    <h4>Curves</h4>
+    <div class="tbl wide">
+      <table>
+        <thead><tr><th>Legend entry</th><th>Approach</th><th>Splitting rule</th><th>Pruning rule</th><th>Stopping criterion</th><th>Parameters</th><th>Simulation setup</th><th>Data source</th></tr></thead>
+        <tbody>
+          <tr><td class="leg">NMSA-155</td><td>plain BP</td><td>&ndash;</td><td>&ndash;</td><td>syndrome</td><td>NMSA 0.75, &le; 155 it.</td><td>all-zero cw., &ge; 300 FE, 2.5&ndash;5.0&nbsp;dB</td><td class="src">RESULTS/isit_baselines/bp155/ccsds_128_snr*.json caps.155 (job 607672) → figccsds128_bp155.dat</td></tr>
+          <tr><td class="leg">AED-16 [stuttgart_ldpc_aed]</td><td>automorphism ensemble (arXiv:2202.00287)</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>16 paths</td><td>external</td><td class="src">external_src/ccsds_results.tikz legend $N=128$, AED-16 → figccsds128_aed.dat</td></tr>
+          <tr class="hl"><td class="leg">Beam, B = 256</td><td>beam (headline)</td><td>max_unsat</td><td>S1</td><td>esD5K5</td><td>W0 128, T 155</td><td>2.5&ndash;5.0&nbsp;dB</td><td class="src">RESULTS/budget_cap/0014–0018 (job 601610) + RESULTS/isit_extension/raw/0014 (2.5 dB) → figccsds128_beam256.dat</td></tr>
+          <tr><td class="leg">ML [channelcodes] / OSD-4</td><td>ML (channel-codes database) &le; 3.5&nbsp;dB, our OSD-4 above</td><td></td><td></td><td></td><td></td><td>database 50 FE/point; OSD-4 &ge; 300 FE</td><td class="src">external_src/ccsds_results.tikz $N=128$, ML (= CCSDS128_64.tex, asserted) + RESULTS/ccsds_S1/summary.json osd['CCSDS128|OSD-4|4.0/4.5'] → figccsds128_ml.dat</td></tr>
+          <tr><td class="leg">NA</td><td>normal approximation, BI-AWGN, n 128, k 64</td><td></td><td></td><td></td><td></td><td>computed</td><td class="src">normal_approx() → figccsds128_na.dat</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="tblcap">Common to the CCSDS beam rows: S1 every prune (5G weights, not refitted), W 64, max_unsat, esD5K5, I 5, &ge; 300 FE. NA: &epsilon; = Q((nC &minus; k + &frac12; log<sub>2</sub> n)/&radic;(nV)) (Polyanskiy&ndash;Poor&ndash;Verd&uacute; 2010); moments by trapezoidal integration on a 4&middot;10<sup>5</sup>-point grid over &plusmn;16&sigma;.</p>
+  </div>
+</section>
+
+<!-- ================= FIG 4 ================= -->
+<section id="fig4">
+  <div class="sec-head">
+    <h2>Fig. 4 &middot; CCSDS (256,128)</h2>
+    <div class="file">fig_ccsds256.tex &middot; preview/preview_ccsds256.png &middot; data/figccsds256_*.dat &middot; x 2.0&ndash;4.5&nbsp;dB (no data beyond 4.0; legend in the upper-right corner)</div>
+    <div class="chips"><span class="chip pending">B = 2048 at 2.0&nbsp;dB pending</span><span class="chip note">x-axis / legend decision open</span></div>
+  </div>
+  <div class="fig-row">
+    <div class="paper"><img src="{{IMG_CCSDS256}}" alt="Fig. 4: FER versus Eb/N0 from 2.0 to 4.5 dB on the CCSDS (256,128) code for NMSA-155, AED-32, aSCED-31, Beam B = 256, Beam B = 2048 and the normal approximation." width="720" height="466"><div class="src">preview_ccsds256.png &middot; 249.8 pt wide</div></div>
+    <div class="side">
+      <p class="caption"><b>Caption (draft).</b> CCSDS (256,128) LDPC code. Beam as for the (128,64) code with W<sub>0</sub> = 128 (B = 256) and W<sub>0</sub> = 1024 (B = 2048). AED-32 from [stuttgart_ldpc_aed]; aSCED-31 [author]; NA: normal approximation.</p>
+      <div class="takeaway"><h4>Takeaway</h4><p>The beam beats aSCED-31 2&ndash;28&times; and NMSA-155 3&ndash;50&times; on this code without retuning. There is no ML reference, and the gap to the normal approximation is 1.14&nbsp;dB at FER 1e-4. Raising the peak from 256 to 2048 gains only 0.09&nbsp;dB, which points at the ranking at later prunes (57&ndash;78&nbsp;% of S1's errors; AUC 0.79&ndash;0.83 vs 0.86&ndash;0.90 at the first prune).</p></div>
+    </div>
+  </div>
+  <div class="two">
+    <div class="block">
+      <h4>Key observations (2.0 / 2.5 / 3.0 / 3.5 / 4.0&nbsp;dB)</h4>
+      <ul>
+        <li>beam B 256 / aSCED-31 = <span class="num">0.51 / 0.33 / 0.22 / 0.10 / 0.036</span>; B 2048 / aSCED-31 = <span class="num">&ndash; / 0.22 / 0.15 / 0.049 / 0.016</span>; B 256 / AED-32 = <span class="num">0.44 / 0.26 / 0.13 / 0.066 / 0.020</span>; / NMSA-155 = <span class="num">0.34 / 0.18 / 0.095 / 0.049 / 0.019</span>.</li>
+        <li>E<sub>b</sub>/N<sub>0</sub> at FER 1e-4: B 256 <span class="num">3.40</span>, B 2048 <span class="num">3.31</span>, aSCED-31 <span class="num">3.76</span>, AED-32 <span class="num">3.85</span>, NMSA-155 <span class="num">3.87</span>, NA <span class="num">2.26</span>&nbsp;dB (1.14&nbsp;dB gap); at 1e-5: B 256 <span class="num">3.70</span>, B 2048 <span class="num">3.61</span>, NA <span class="num">2.55</span>&nbsp;dB.</li>
+        <li>Effort (T 155): B 256 <span class="num">2982 (3404) / 838 (930) / 162 (174) / 22.7 (23.5) / 4.2</span> vs NMSA-155 <span class="num">52 / 20.5 / 7.3 / 3.8 / 2.8</span>. B 2048 effort is at T 1000; do not quote it (D6).</li>
+        <li>Effort A (T 155) / gated aSCED-31, 8-it. gate: <span class="num">4.1 / 2.5 / 1.4 / 0.93</span> at 2.5&ndash;4.0&nbsp;dB; BP-fail gate <span class="num">8.0 / 6.3 / 3.5 / 1.4</span> (handoff &sect;6.3). The beam is cheaper than the 8-it.-gated aSCED-31 only at 4&nbsp;dB.</li>
+      </ul>
+    </div>
+    <div class="block">
+      <h4>Caveats</h4>
+      <ul>
+        <li>No ML reference for (256,128) (OSD-3/4 not ML-certain there) &rarr; no "gap to ML" claim.</li>
+        <li>aSCED-31 is ungated (author's curve), the beam includes BP-5 as its root gate. AED / aSCED-31 are external; FE counts unknown.</li>
+        <li>The B = 2048 row runs at T 1000 (2.0&nbsp;dB at T 155 still pending).</li>
+        <li>The CCSDS (256,128) genie row (0 FE in 1e10 frames at 4.0&nbsp;dB) is a probable artifact; never plot it.</li>
+        <li>The x-axis runs to 4.5&nbsp;dB although data end at 4.0&nbsp;dB; the empty corner holds the legend.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="block">
+    <h4>Curves</h4>
+    <div class="tbl wide">
+      <table>
+        <thead><tr><th>Legend entry</th><th>Approach</th><th>Splitting rule</th><th>Pruning rule</th><th>Stopping criterion</th><th>Parameters</th><th>Simulation setup</th><th>Data source</th></tr></thead>
+        <tbody>
+          <tr><td class="leg">NMSA-155</td><td>plain BP</td><td>&ndash;</td><td>&ndash;</td><td>syndrome</td><td>NMSA 0.75, &le; 155 it.</td><td>all-zero cw., &ge; 300 FE, 2.0&ndash;4.0&nbsp;dB</td><td class="src">RESULTS/isit_baselines/bp155/ccsds_256_snr*.json caps.155 → figccsds256_bp155.dat</td></tr>
+          <tr><td class="leg">AED-32 [stuttgart_ldpc_aed]</td><td>automorphism ensemble (arXiv:2202.00287)</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>32 paths</td><td>external</td><td class="src">external_src/ccsds_results.tikz legend $N=256$, AED-32 → figccsds256_aed.dat</td></tr>
+          <tr><td class="leg">aSCED-31</td><td>affine subcode ensemble (author)</td><td>predesigned</td><td>&ndash;</td><td>ML</td><td>31 paths, ungated</td><td>author's data</td><td class="src">external_src/CCSDS256_128.tex legend aSCED-$31$ → figccsds256_asced31.dat</td></tr>
+          <tr class="hl"><td class="leg">Beam, B = 256</td><td>beam (headline)</td><td>max_unsat</td><td>S1</td><td>esD5K5</td><td>W0 128, T 155</td><td>2.0&ndash;4.0&nbsp;dB</td><td class="src">RESULTS/budget_cap/0023–0026 + RESULTS/isit_extension/raw/0013 (2.0 dB) → figccsds256_beam256.dat</td></tr>
+          <tr><td class="leg">Beam, B = 2048</td><td>beam</td><td>max_unsat</td><td>S1</td><td>esD5K5</td><td>W0 1024, T 1000 (2.0&nbsp;dB at T 155, pending)</td><td>2.5&ndash;4.0&nbsp;dB <span class="chip pending">2.0&nbsp;dB pending</span></td><td class="src">RESULTS/ccsds_S1_followup/0005–0008_CCSDS256_G_* (+ isit_extension row 0015) → figccsds256_beam2048.dat</td></tr>
+          <tr><td class="leg">NA</td><td>normal approximation, n 256, k 128</td><td></td><td></td><td></td><td></td><td>computed</td><td class="src">normal_approx() → figccsds256_na.dat</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TABLE I ================= -->
+<section id="tab1">
+  <div class="sec-head">
+    <h2>Table I &middot; Split, prune and stop rules</h2>
+    <div class="file">table_rules.tex &middot; preview/preview_rules.png &middot; table_numbers.json &middot; job isit_abl 607703</div>
+    <div class="chips"><span class="chip pending">tc8 at 4.0&nbsp;dB pending (2 cells)</span></div>
+  </div>
+  <div class="fig-row">
+    <div class="paper"><img src="{{IMG_RULES}}" alt="Table I preview: rule ablation on the 5G (132,66) code with FER ratios at 3.0 and 4.0 dB, effort ratios and AUC for split, prune-score and stop-rule variants." width="720" height="777"><div class="src">preview_rules.png &middot; one column, 252 pt</div></div>
+    <div class="side">
+      <p class="caption"><b>Caption (in the file).</b> Rule ablation on the 5G NR (132,66) code. Each row changes one rule of the headline decoder (W = 64, W0 = 128, i.e., B = 256; T = 155) and is simulated on the same noise. Headline row: FER and effort (BP iterations per frame incl. one per S1-scored candidate); other rows: ratios to the headline; FER ratio &plusmn;1&sigma; (Poisson, unpaired, hence conservative), grey if within 2&sigma; of 1; &ge; 300 frame errors per cell. AUC: offline ranking quality of the transmitted path among the 256 candidates of the first prune (3.0&nbsp;dB, separate frames).</p>
+      <div class="takeaway"><h4>Takeaway</h4><p>Every rule of the headline decoder matters except the size of the stop list: the split rule is the largest single factor (QEC-style min|L| splitting costs 2.4&ndash;3.2&times; FER), the prune score is next (every standard score costs 1.5&ndash;2.0&times;, S1's channel term alone 1.2&times;), all at equal effort; the esD5K5 stop rule buys 2.9&ndash;4.6&times; over stopping at the first codeword for 1.7&ndash;6.9&times; the effort, and collecting 8 codewords instead gains nothing significant at 3.0&nbsp;dB for 26&times; the effort.</p></div>
+    </div>
+  </div>
+  <div class="two">
+    <div class="block">
+      <h4>Key observations</h4>
+      <ul>
+        <li><b>Split.</b> max_unsat vs min|L|: <span class="num">3.20 / 2.39&times;</span> at only <span class="num">1.26 / 1.08&times;</span> effort ratio (min|L| is both worse and more expensive). Excluding the 22 state VNs: <span class="num">1.17 / 1.17&times;</span>, much smaller than the 1.29&ndash;1.80&times; of the old bw16 config (handoff sentence to update to 1.17&times;).</li>
+        <li><b>Prune score at equal effort</b> (effort ratios 0.96&ndash;1.04): at 3.0&nbsp;dB the FER order is exactly the AUC order: S1 (AUC <span class="num">0.890</span>) &lt; Bethe (<span class="num">0.810</span>, 1.21&times;) &lt; #unsat (<span class="num">0.718</span>, 1.55&times;) &asymp; qbeam (<span class="num">0.716</span>, 1.64&times;; tie) &lt; channel LLR (<span class="num">0.559</span>, 1.95&times;) &lt; SCL path metric (<span class="num">0.487</span> = below chance, 2.00&times;). At 4.0&nbsp;dB #unsat, qbeam and channel LLR tie (1.55&ndash;1.64&times;).</li>
+        <li><b>Stop.</b> tc1: <span class="num">2.94 / 4.59&times;</span> FER at <span class="num">0.14 / 0.59&times;</span> effort (the stop rule matters more at high SNR). tc8 at 3.0&nbsp;dB: <span class="num">0.91 &plusmn; 0.06</span> (not significant) at 26&times; effort.</li>
+        <li>Headline row: FER <span class="num">5.00e-4 (420)</span> at 3.0&nbsp;dB, <span class="num">9.58e-6 (311)</span> at 4.0&nbsp;dB; effort <span class="num">121 / 7.93</span> BP it.; AUC <span class="num">0.890</span>.</li>
+      </ul>
+    </div>
+    <div class="block">
+      <h4>Caveats</h4>
+      <ul>
+        <li><span class="chip pending">pending</span> v10 tc8 at 4.0&nbsp;dB (job 607703 task 22) &rarr; two <code>\isittabpending</code> cells. The generator refuses cells with &lt; 300 FE and never estimates.</li>
+        <li>The ablation headline (T 155, fresh seed) is <span class="num">5.00e-4</span> (420 FE) at 3.0&nbsp;dB vs <span class="num">4.44e-4</span> (432 FE, T 1000) in Fig. 2: ratio 1.12 &asymp; 1.7&sigma;. Table I only uses the same-seed ablation values.</li>
+        <li>All FER cells &ge; 300 FE (min 308). &sigma; is conservative (paired runs); differences of 1.8&ndash;2.5&sigma; (state VNs, Bethe) are likely real under pairing but are not claimed beyond what the table shows.</li>
+        <li>AUC is offline (separate frames, first prune of a W0 = 128 decoder, key F128_bw64); not the handoff &sect;6.2 table (W0 = 64, F64_bw64). Later prunes are not covered.</li>
+        <li>Stop rows change the effort a lot; read their FER ratio together with the effort ratio.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="block">
+    <h4>Rows</h4>
+    <div class="tbl mid">
+      <table>
+        <thead><tr><th>Row</th><th>Variant (task rows 3.0 / 4.0&nbsp;dB)</th><th>The one change</th></tr></thead>
+        <tbody>
+          <tr class="hl"><td class="leg">Headline (B = 256)</td><td class="mono">v00_headline (0001 / 0012)</td><td>&ndash; (S1 every prune, max_unsat, prune after chunk, esD5K5, W 64, W0 128, T 155)</td></tr>
+          <tr><td class="leg">least reliable (min|L|)</td><td class="mono">v01_split_minabs (0002 / 0013)</td><td>split <code>min_abs_llr</code>: QEC-style rule, VN with the smallest |L_tot| (posterior after the chunk), all VNs. Ye et al.'s own rule (min |&Sigma; LLR|) is used only in their as-is curve of Fig. 2.</td></tr>
+          <tr><td class="leg">state VNs excluded</td><td class="mono">v02_no_state_split (0003 / 0014)</td><td>split candidates = the 132 non-punctured VNs only</td></tr>
+          <tr><td class="leg">#unsat. checks</td><td class="mono">v04_score_unsat (0005 / 0016)</td><td>old score <code>unsat_checks</code> (channel-LLR tie-break) = the #unsat curve of Fig. 1</td></tr>
+          <tr><td class="leg">qbeam (Ye et al.)</td><td class="mono">v05_score_qbeam (0006 / 0017)</td><td>prune score <code>qbeam</code> (Alg. 3 l. 27: iteration-averaged &Sigma;|LLR| over unclamped VNs)</td></tr>
+          <tr><td class="leg">channel LLR</td><td class="mono">v06_score_channel_llr (0007 / 0018)</td><td>prune score = channel discrepancy D of the post-chunk hard decision</td></tr>
+          <tr><td class="leg">SCL path metric</td><td class="mono">v07_score_pm_tot (0008 / 0019)</td><td>prune score <code>pm_tot</code> = plain SCL path metric over the clamps with the posterior LLR at split time</td></tr>
+          <tr><td class="leg">Bethe only (no PM_ch)</td><td class="mono">v08_score_bethe_msg (0009 / 0020)</td><td>prune score <code>bethe_msg</code> = S1 without the 2&middot;pm_ch term</td></tr>
+          <tr><td class="leg">first codeword</td><td class="mono">v09_stop_tc1 (0010 / 0021)</td><td>stop at the first frozen codeword (tc1; no D test, no K)</td></tr>
+          <tr><td class="leg">8 distinct codewords</td><td class="mono">v10_stop_tc8 (0011 / 0022)</td><td>stop at 8 distinct frozen codewords (tc8; no D test, no K), else budget T <span class="chip pending">4.0&nbsp;dB pending</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="block">
+    <h4>Columns and data sources</h4>
+    <div class="tbl mid">
+      <table>
+        <thead><tr><th>Column</th><th>Definition</th><th>Source</th></tr></thead>
+        <tbody>
+          <tr><td class="leg">FER ratio</td><td>FER_variant / FER_v00 at the same E<sub>b</sub>/N<sub>0</sub> &plusmn; 1&sigma; (unpaired Poisson delta method &radic;(1/FE_a + 1/FE_b)); headline row: absolute FER. Same seed per SNR (2026121030 / 2026121040).</td><td class="src">RESULTS/isit_ablation/summary.json tasks[*].fer, .fe (← raw/&lt;row&gt;_*/result.json fer, errors)</td></tr>
+          <tr><td class="leg">Effort ratio</td><td>(BP it./frame + scored candidates/frame) / same for v00 (D3, <code>effort_incl</code>); headline row: absolute. #unsat counts 0 scored candidates (syndrome count is a BP by-product).</td><td class="src">same summary.json</td></tr>
+          <tr><td class="leg">AUC</td><td>Offline within-stage AUC of the transmitted path at the first prune of a W0 = 128 decoder (256 candidates), 3.0&nbsp;dB, unpruned dump (600k frames, 616 events).</td><td class="src">RESULTS/prune_scores/offline_pooled.json dumps.dump_fpw1024_snr3.scores.*.F128_bw64.auc; qbeam from RESULTS/prune_qbeam/offline_new.json</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TABLE II ================= -->
+<section id="tab2">
+  <div class="sec-head">
+    <h2>Table II &middot; Complexity and latency</h2>
+    <div class="file">table_complexity.tex &middot; preview/preview_complexity.png &middot; table_numbers.json</div>
+    <div class="chips"><span class="chip ok">data complete</span><span class="chip note">2.0 / 2.5&nbsp;dB tails not recorded (&ndash;)</span></div>
+  </div>
+  <div class="fig-row">
+    <div class="paper"><img src="{{IMG_COMPLEXITY}}" alt="Table II preview: complexity of the beam on the 5G (132,66) code in BP iterations over all frames at 2.0 to 4.5 dB plus worst case, with NMSA-155 and gated aSCED-48 rows." width="720" height="834"><div class="src">preview_complexity.png &middot; one column, 252 pt</div></div>
+    <div class="side">
+      <p class="caption"><b>Caption (in the file).</b> Complexity of the beam search on the 5G NR (132,66) code (W = 64, W0 = 128, T = 155), in BP iterations, over all frames. Last column: worst case implied by the parameters. Footnotes a&ndash;d (scoring, sampled tails, latency definition, aSCED gate) + T = 1000 / T = 155 sentence.</p>
+      <div class="takeaway"><h4>Takeaway</h4><p>The beam is BP on most frames and searches only where BP fails: at &ge; 3.0&nbsp;dB the median frame never splits, the p99 latency is 10 iterations at &ge; 4.0&nbsp;dB (&le; 75 even at 2.0&nbsp;dB), and the latency never exceeds the budget T = 155 that also bounds plain BP-155; the cost is a rare effort tail (p99.9 of 31&ndash;5,747 and max 12k&ndash;15k BP iterations at 3.0&ndash;4.5&nbsp;dB, worst case 16,635), against mean efforts of 3.9&ndash;120 BP iterations, 0.47&ndash;0.74&times; the mean effort of the 8-it.-gated aSCED-48 at 3.0&ndash;4.5&nbsp;dB.</p></div>
+    </div>
+  </div>
+  <div class="two">
+    <div class="block">
+      <h4>Key observations</h4>
+      <ul>
+        <li>Mean effort / aSCED-48 (8-it. gate) = <span class="num">1.47 / 1.04 / 0.74 / 0.53 / 0.47 / 0.68</span> at 2.0 &hellip; 4.5&nbsp;dB (same ratios as Fig. 2).</li>
+        <li>Latency tail: the beam's p99 latency (<span class="num">75 / 65 / 50 / 35 / 10 / 10</span>) is below NMSA-155's p99 iteration count at &le; 3.0&nbsp;dB (155). Mean latency is above NMSA-155's mean iterations (<span class="num">10.3 vs 8.08</span> at 3.0&nbsp;dB), partly by the full-chunk counting.</li>
+        <li>Peak decoders: 256 is reached (all SNRs), but at &ge; 4.0&nbsp;dB 99&nbsp;% of frames use &le; 2 decoders; p99.9 over all frames <span class="num">256 / 248 / 94 / 4</span>.</li>
+        <li>5G frames never ended without a codeword; the 3.5&nbsp;dB latency max 155 is one frame at the budget (an error).</li>
+        <li>Observed effort max at 3.0&nbsp;dB (<span class="num">15,347</span>, latency &le; 145) is close to the latency-145 bound 5&middot;(511 + 20&middot;128) = <span class="num">15,355</span>: that frame kept the full beam for 29 chunks.</li>
+        <li>Worst case at T = 155: 5&middot;(511 + 22&middot;128) = <span class="num">16,635</span> BP iterations, latency 155, peak 256; aSCED-48 worst case 8 + 48&middot;32 = <span class="num">1,544</span>, latency &le; 40.</li>
+      </ul>
+    </div>
+    <div class="block">
+      <h4>Caveats</h4>
+      <ul>
+        <li>Effort tails and peak percentiles are sampled (1e6&ndash;7.3e8 fresh frames; T 1000); maxima depend on the sample size (4.5&nbsp;dB: 7,031 in 2e7 frames vs 12,146 in 7.3e8). Split fraction and latency are exact counters.</li>
+        <li>Tails exclude the scoring cost; the mean includes it.</li>
+        <li>aSCED-48 effort counting is not the realizable 8-it.-gate decoder: BP-32 runs to completion with cap + 1 counting, so its measured max is 1,617, above the stated worst case 1,544. The mean is slightly pessimistic for aSCED-48. Its mean latency is not measured (only the bound 40).</li>
+        <li>NMSA-155 counts iterations actually run (all-zero codeword); the beam counts full chunks for latency.</li>
+        <li>CCSDS is not in the table: unlike 5G, frames without a codeword run to the budget (e.g. (128,64) 3.0&nbsp;dB P(latency = 155) = 3.1e-3; (256,128) 2.5&nbsp;dB 1.5e-2, p99 155). Optional line.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="block">
+    <h4>Rows</h4>
+    <div class="tbl mid">
+      <table>
+        <thead><tr><th>Row</th><th>Definition</th><th>Source (3.0&ndash;4.5&nbsp;dB unless stated)</th><th>T</th></tr></thead>
+        <tbody>
+          <tr><td class="leg">split frames</td><td>root BP-5 not converged</td><td class="src">RESULTS/latency_dist/summary.json beam_full_T155 (exact round histograms of RESULTS/beam_cap/0009–0012)</td><td class="num">155 exact</td></tr>
+          <tr><td class="leg">effort mean</td><td>BP iterations summed over all paths (pruned included) + one unit per S1-scored candidate</td><td class="src">RESULTS/beam_cap/summary.json beam_cap['H|c|&lt;snr&gt;'] effort_incl (rows 0009–0012, job 597568)</td><td class="num">1000</td></tr>
+          <tr><td class="leg">effort p99.9 / max</td><td>BP iterations only (per-frame scoring not recorded); percentile = smallest v with P(X &le; v) &ge; q</td><td class="src">p99.9: RESULTS/split_stats/raw/H.json eff_all (job 598254); max: max of [SS] and [BAX] RESULTS/split_stats/summary.json bax[&lt;snr&gt;].effort_pct_split[-1]</td><td class="num">1000</td></tr>
+          <tr><td class="leg">latency mean / p99 / max</td><td>5&middot;(1 + R) BP iterations for R split rounds (full chunk counted; paths of a round run in parallel)</td><td class="src">RESULTS/latency_dist/summary.json beam_full_T155</td><td class="num">155 exact</td></tr>
+          <tr><td class="leg">peak decoders p99</td><td>max concurrent BP decoders in the frame (1 for non-split frames), over all frames</td><td class="src">RESULTS/split_stats/raw/H.json peak_s</td><td class="num">1000</td></tr>
+          <tr><td class="leg">2.0 / 2.5&nbsp;dB beam cells</td><td>all beam cells; p99.9 / max effort and peak p99 not recorded &rarr; &ndash;</td><td class="src">RESULTS/isit_extension/raw/0007_H_headline_*_snr2, 0010_*_snr2.5 result.json (job isit_ext 607704; 30,699 / 150,380 frames)</td><td class="num">155</td></tr>
+          <tr><td class="leg">NMSA-155 mean / p99 / max</td><td>iterations actually run, all-zero codeword</td><td class="src">RESULTS/isit_baselines/bp155/5g_bg2_z11_snr&lt;snr&gt;.json caps.155 (job 607672)</td><td class="num">&ndash;</td></tr>
+          <tr><td class="leg">aSCED-48 8-it. gate, mean effort</td><td>BP-32 + ensemble on gated frames; 3.5&nbsp;dB pooled with the rerun as in Fig. 2</td><td class="src">RESULTS/isit_baselines/gasced/asced48_fp/snr&lt;snr&gt;.json gate8.effort (job 607673) + gasced_rerun35 (job 607775)</td><td class="num">&ndash;</td></tr>
+          <tr><td class="leg">worst</td><td>every path survives, nothing freezes: chunk k runs min(2<sup>k&minus;1</sup>, 256) paths, then 128 per chunk</td><td class="src">computed and asserted by worst_case() in make_isit_tables.py</td><td class="num">155</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="tblcap">T = 1000 vs T = 155 (D6): the 3.0&ndash;4.5&nbsp;dB effort statistics come from T = 1000 runs; no successfully decoded 5G frame needed a latency &gt; 105, and no sampled tail frame ran past latency 145 / 135, so these values equal those at T = 155.</p>
+  </div>
+</section>
+
+<!-- ================= TEXT ONLY ================= -->
+<section id="text-only">
+  <div class="sec-head"><h2>Results kept in the text only</h2><p class="prose" style="color:var(--muted)">Numbers that support sentences in the paper but get no figure or table row.</p></div>
+  <dl class="items">
+    <div><dt>Explore-then-complete (EC) remark <span class="chip note">remark in Sec. III</span></dt>
+      <dd>EC explores 2<sup>8</sup> unpruned branches and completes each leaf by BP-guided decimation. Sentence: "an explore-then-complete variant reaches 1.4&ndash;1.9&times; OSD-4, 1.3&ndash;2.0&times; below the beam's FER, at 7&ndash;22&times; its BP iterations." Ref EC <span class="num">1.76 / 1.81 / 1.91 / 1.76&times;</span> OSD-4, S1-ranked R10 EC <span class="num">1.50 / 1.40 / 1.56 / 1.82&times;</span>; beam / R10 EC = <span class="num">1.32 / 1.81 / 2.04 / 1.62</span>; EC effort / beam = <span class="num">14.7 / 19.2 / 17.9 / 7.1&times;</span> (ref), <span class="num">17.0 / 22.3 / 20.7 / 8.2&times;</span> (R10). EC with exploration pruned to 32 is dominated by the beam on both axes.</dd></div>
+    <div><dt>Beam + aSCED-48 union <span class="chip note">journal-extension candidate</span></dt>
+      <dd>Plotted in Fig. 2 with an asterisk. Effort-triggered union (aSCED-48 only if the beam spent &gt; 200 BP it.), confirmed on fresh frames with X = 200 fixed a priori: union / beam = <span class="num">0.636 &plusmn; 0.019 / 0.564 &plusmn; 0.020 / 0.605 &plusmn; 0.018</span> at 3.5 / 4.0 / 4.5&nbsp;dB, effort <span class="num">+68 / +41 / +8&nbsp;%</span>, <span class="num">1.56 / 1.69 / 1.98&times;</span> OSD-4. Any X &le; 200 works. ML-certain union errors at 4.5&nbsp;dB = <span class="num">3.4e-7</span>, matching OSD-4's ML lower bound <span class="num">3.47e-7</span>.</dd></div>
+    <div><dt>Other rates (5G BG2 Z<sub>c</sub> 11, k 66)</dt>
+      <dd><b>R 2/3</b> (n<sub>tx</sub> 99): beam <span class="num">7.4e-4 &hellip; 8.3e-7</span> at 4.0&ndash;5.8&nbsp;dB, 3.1&ndash;3.6&times; OSD-4 (= ML), 6&ndash;8&times; below BP-1000, effort 5.8 &rarr; 2.2; about 70&nbsp;% of errors are the early stop accepting a wrong codeword (&tau; = 5&middot;L<sub>c</sub> too loose; rate-aware &tau; untested). <b>R 1/3</b> (n<sub>tx</sub> 198): beam <span class="num">2.05e-3 &hellip; 2.3e-6</span> at 2.0&ndash;3.8&nbsp;dB, 13&ndash;30&times; below BP-1000, 1.25&ndash;1.7&times; its own ML lower bound; OSD-4 is not ML here (5&ndash;11&times; worse than the beam); effort 584 &rarr; 59, vs a gate-20 variant 193 &rarr; 5.1 at 0.94&ndash;1.63&times; FER. No aSCED-48 references at these rates.</dd></div>
+    <div><dt>Chunk size I (iterations per round)</dt>
+      <dd>I &isin; {2, 3, 5, 8, 10}, root gate fixed at 5. FER / (I = 5): I = 2 <span class="num">1.7&ndash;2.1&times;</span>, I = 3 <span class="num">1.2&ndash;1.4&times;</span>, I = 8 <span class="num">0.82&ndash;0.89&times;</span>, I = 10 <span class="num">0.80&ndash;0.95&times;</span>; effort at 3&nbsp;dB <span class="num">97 / 103 / 115 / 136 / 152</span>; latency 7.6 &rarr; 15 at 3&nbsp;dB. Keep I = 5; I = 8 is the one alternative (&asymp; 15&nbsp;% lower FER for +4&ndash;18&nbsp;% effort).</dd></div>
+    <div><dt>Iteration budget T = 155 (D6)</dt>
+      <dd>0 budget-caused frame errors on 5G even at T = 105 (FER ratio 0.91&ndash;1.15) and on both CCSDS codes at T = 155 (FER ratio 0.94&ndash;1.06; mean effort &minus;48&nbsp;% (128,64) / &minus;67&nbsp;% (256,128) at the lowest SNR). T = 55 on 5G costs 1.17&ndash;1.32&times; FER. Worst case drops from 100&ndash;125k to 16,635 BP iterations, latency 155.</dd></div>
+    <div><dt>IR VNs and state-VN split share</dt>
+      <dd>Appending the 22 degree-1 IR VNs (H<sub>ext</sub>) neither helps nor hurts under the final rules (FER ratio H/H<sub>ext</sub> 0.89&ndash;1.23), so the decoder uses the plain H. <span class="num">53.5&nbsp;%</span> of all split operations fall on the 22 punctured state VNs at 3.0&nbsp;dB (5,048,064 of 9,439,188) and <span class="num">44.8&nbsp;%</span> at 4.0&nbsp;dB (6,322,423 of 14,122,012), although they are 14.3&nbsp;% of the 154 VNs; T = 1000 runs: 53.6 / 50.6 / 44.8 / 33.7&nbsp;% at 3.0&ndash;4.5&nbsp;dB; on the transmitted path only 38.7 / 23.9&nbsp;%; min|L| puts 17.9 / 14.4&nbsp;% there. Forbidding them costs 1.17&times; FER. The share counts split operations, so frames with many active paths weigh more.</dd></div>
+    <div><dt>Prune before the BP chunk (ablation v03, excluded from Table I by D7)</dt>
+      <dd>Pruning the 256 children before their BP chunk (S1 on the post-split, pre-run state; peak 128 instead of 256): FER <span class="num">1.38 &plusmn; 0.09</span> (3.0&nbsp;dB, 431 FE) / <span class="num">1.32 &plusmn; 0.11</span> (4.0&nbsp;dB, 323 FE) &times; the headline, effort incl. scoring <span class="num">0.81 / 0.94&times;</span>.</dd></div>
+    <div><dt>Output selection: S1 vs min-D</dt>
+      <dd>Keep min-D for the ML-in-the-list output and the early stop. Selecting by S1 agrees in 99.2&ndash;99.7&nbsp;% of frames but gives 1.26&ndash;1.36&times; worse FER (messages not saturated at freeze; the clamp override shifts S1 by &asymp; +31). S1 is used for pruning only.</dd></div>
+  </dl>
+</section>
+
+<!-- ================= OPEN ================= -->
+<section id="open">
+  <div class="sec-head"><h2>Open items</h2></div>
+  <div class="cols">
+    <div class="block">
+      <h3>Pending simulations</h3>
+      <div class="tbl">
+        <table>
+          <thead><tr><th>Element / curve</th><th>Missing</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td class="leg">Fig. 2 aSCED-384 (8-it. gate)</td><td>4.0&nbsp;dB (64 FE, circled), 4.5&nbsp;dB (&lt; 50 FE, not plotted); job isit_gasced384</td><td><span class="chip prov">&lt; 200 FE</span> <span class="chip pending">pending</span></td></tr>
+            <tr><td class="leg">Fig. 4 Beam B = 2048</td><td>2.0&nbsp;dB (isit_extension variant G_S1_W01024, row 0015)</td><td><span class="chip pending">pending</span></td></tr>
+            <tr><td class="leg">Table I tc8</td><td>4.0&nbsp;dB (job 607703 task 22), two cells</td><td><span class="chip pending">pending</span></td></tr>
+            <tr><td class="leg">Fig. 1b</td><td>exact first/later split (needs per-frame oracle traces of the ablation rows)</td><td><span class="chip note">optional</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tblcap">Curves fill in automatically after <code>build_previews.sh --data</code> (tables: <code>--data --collect</code>).</p>
+    </div>
+    <div class="block">
+      <h3>Decisions still open</h3>
+      <ul>
+        <li><b>CCSDS (256,128) x-axis:</b> cut to 4.0&nbsp;dB (no data beyond) and move the legend, or keep 4.5&nbsp;dB with the legend in the empty corner?</li>
+        <li><b>Headline wording vs aSCED-384:</b> the 4.0 / 4.5&nbsp;dB points decide it. Today the beam is 0.43&ndash;0.47&times; its FER at 2.0&ndash;3.0&nbsp;dB, 0.73&times; at 3.5&nbsp;dB, and the provisional 4.0&nbsp;dB point (64 FE) gives 1.19&times;.</li>
+        <li><b>Bound cross-check:</b> check the normal approximation (and the unplotted meta-converse) against literature values for both CCSDS codes.</li>
+        <li><b>Bib keys:</b> add <code>ye_qbeam</code> (Ye&ndash;Wecker&ndash;Delfosse, arXiv:2512.07057) and <code>channelcodes</code>; <code>CCSDS128_64.tex</code> uses <code>channelcodes</code>, <code>ccsds_results.tikz</code> uses <code>kldatabase</code>: pick one.</li>
+        <li><b>5G x-axis</b> ends at 4.5&nbsp;dB (no beam data at 5.0; NMSA-155 at 5.0&nbsp;dB exists).</li>
+        <li><b>AUC key:</b> Table I uses the W0 = 128 first prune (F128); if the paper also prints the &sect;6.2 AUC table (F64), switch the key or say "W0 = 128" there.</li>
+        <li><b>Union curve in Fig. 2:</b> author to confirm inclusion (T5).</li>
+      </ul>
+    </div>
+  </div>
+  <div class="cols">
+    <div class="block">
+      <h3>Push the beam width (T13)</h3>
+      <p class="prose">Can a larger peak (e.g. S1 with W0 256/512, W 128) close the gap to OSD-4 on 5G and beat gated aSCED-384 by a wider margin? Motivation: against the BP-32-gated aSCED-384 of draft 1, beam B = 256 is 0.43 / 0.61 / 0.65&times; its FER at 3.0 / 3.5 / 4.0&nbsp;dB at 0.44 / 0.48 / 0.57&times; its effort.</p>
+    </div>
+    <div class="block">
+      <h3>Journal extension</h3>
+      <ul>
+        <li><b>J1, long gate + D check on BP's codeword</b> (not run): accept the gate BP's codeword only if D &le; 5&middot;L<sub>c</sub>, otherwise hand the frame to the ensemble or beam. BP converges to a wrong codeword in 1.0e-5 of frames within 32 it. vs 1.5e-6 within 8 it. at 4.0&nbsp;dB; BP-5 &asymp; 7.8e-8. The beam's own 5-it. root BP could use it too.</li>
+        <li><b>Beam + aSCED-48 union</b> (see text-only results).</li>
+        <li>Also open from the handoff: later-prune score for longer codes (T7), latency distributions of the final decoders (T6), rate-aware stop threshold &tau; (T11), literature check (T9).</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Generated 2026-12-10 from <span class="mono">docs/isit/figures/FIGURES.md</span>, <span class="mono">docs/isit/tables/TABLES.md</span>, <span class="mono">docs/isit/tables/table_numbers.json</span> and <span class="mono">docs/isit/ISIT_HANDOFF_beam_search.md</span> (&sect;0, &sect;10) in branch <span class="mono">beam_search</span>.</p>
+  <p>Sources: figures in <span class="mono">docs/isit/figures/</span> (includable <span class="mono">fig_*.tex</span>, data in <span class="mono">data/*.dat</span>, previews in <span class="mono">preview/</span>); tables in <span class="mono">docs/isit/tables/</span> (<span class="mono">table_rules.tex</span>, <span class="mono">table_complexity.tex</span>, previews in <span class="mono">preview/</span>).</p>
+  <p>Rebuild: <span class="mono">docs/isit/figures/build_previews.sh --data</span> and <span class="mono">docs/isit/tables/build_previews.sh --data</span> (add <span class="mono">--collect</span> to refresh the ablation summary). Pending curves and cells fill in automatically.</p>
+</footer>
+
+</div>

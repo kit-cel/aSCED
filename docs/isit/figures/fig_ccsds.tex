@@ -1,0 +1,54 @@
+% UNUSED since draft 3 (2026-12-10): replaced by fig_ccsds128.tex / fig_ccsds256.tex (one code per plot, NA only). Kept for reference.
+% Fig. 3 -- CCSDS (128,64) and (256,128) LDPC codes in one plot (layout of ccsds_results.tikz): marker = code
+% (x: N = 128, square: N = 256), colour / line = decoder. Data: data/figccsds*.dat (make_isit_figure_data.py).
+% Usage: \begin{figure}\centering\input{figures/fig_ccsds}\caption{...}\end{figure}
+\providecommand{\isitfigdir}{figures}
+% \isitccsdsmc = 1: show the meta-converse bound (default); 0: normal approximation only
+\providecommand{\isitccsdsmc}{1}
+\ifdefined\isitstyleloaded\else\input{\isitfigdir/isit_fig_style}\fi
+\begin{tikzpicture}[scale=0.92]
+\begin{axis}[%
+  isit axis, isit ebn0,
+  width=.77\columnwidth, height=1.15\ferfigheight,
+  xmin=2, xmax=5, xtick={2,2.5,...,5},
+  ymode=log, ymin=1e-8, ymax=1, ytick={1e-8,1e-7,1e-6,1e-5,1e-4,1e-3,1e-2,1e-1,1},
+  ylabel={FER},
+  legend columns=3, legend style={at={(1,1.03)}, anchor=south east, /tikz/every even column/.append style={column sep=3pt}},
+  cycle list={{}},
+]
+% ---- legend (decoder = colour / line, code = marker)
+\addlegendimage{isit bp, mark=none}\addlegendentry{NMSA-$155$}
+\addlegendimage{isit aed, mark=none}\addlegendentry{AED \cite{stuttgart_ldpc_aed}}
+\addlegendimage{isit asced31, mark=none}\addlegendentry{aSCED-$31$}
+\addlegendimage{isit beam256, mark=none}\addlegendentry{Beam, $B=256$}
+\addlegendimage{isit beam2048, mark=none}\addlegendentry{Beam, $B=2048$}
+\addlegendimage{isit ml}\addlegendentry{ML \cite{channelcodes}/OSD-4}
+\addlegendimage{isit na}\addlegendentry{NA}
+\ifnum\isitccsdsmc=1
+\addlegendimage{isit mc}\addlegendentry{MC}
+\addlegendimage{only marks, mark=x, mark size=2.5pt, black}\addlegendentry{$N=128$}
+\addlegendimage{empty legend}\addlegendentry{}
+\addlegendimage{empty legend}\addlegendentry{}
+\addlegendimage{only marks, mark=square, mark size=2pt, black}\addlegendentry{$N=256$}
+\else
+\addlegendimage{only marks, mark=x, mark size=2.5pt, black}\addlegendentry{$N=128$}
+\addlegendimage{only marks, mark=square, mark size=2pt, black}\addlegendentry{$N=256$}
+\fi
+% ---- bounds (marker every 0.5 dB)
+\isitplotf{isit na, mark=x, mark size=2pt, mark repeat=5, mark options={solid}}{x=ebn0, y=fer}{figccsds128_na}
+\ifnum\isitccsdsmc=1 \isitplotf{isit mc, mark=x, mark size=2pt, mark repeat=5, mark options={solid}}{x=ebn0, y=fer}{figccsds128_mc}\fi
+\isitplotf{isit na, mark=square, mark size=1.6pt, mark repeat=5, mark options={solid}}{x=ebn0, y=fer}{figccsds256_na}
+\ifnum\isitccsdsmc=1 \isitplotf{isit mc, mark=square, mark size=1.6pt, mark repeat=5, mark options={solid}}{x=ebn0, y=fer}{figccsds256_mc}\fi
+% ---- N = 128 (x)
+\isitplotf{isit bp}{x=ebn0, y=fer}{figccsds128_bp155}
+\isitplotf{isit aed, mark=x, mark size=2.5pt}{x=ebn0, y=fer}{figccsds128_aed}
+\isitplotf{isit beam256, mark=x, mark size=3pt, line width=1.2pt}{x=ebn0, y=fer}{figccsds128_beam256}
+\isitplotf{isit ml, mark=x, mark size=2.5pt}{x=ebn0, y=fer}{figccsds128_ml}
+% ---- N = 256 (square)
+\isitplotf{isit bp, mark=square, mark size=1.8pt}{x=ebn0, y=fer}{figccsds256_bp155}
+\isitplotf{isit aed, mark=square, mark size=1.8pt}{x=ebn0, y=fer}{figccsds256_aed}
+\isitplotf{isit asced31, mark=square, mark size=1.8pt}{x=ebn0, y=fer}{figccsds256_asced31}
+\isitplotf{isit beam256, mark=square*, mark size=1.8pt}{x=ebn0, y=fer}{figccsds256_beam256}
+\isitplotf{isit beam2048, mark=square*, mark size=1.8pt}{x=ebn0, y=fer}{figccsds256_beam2048}
+\end{axis}
+\end{tikzpicture}%

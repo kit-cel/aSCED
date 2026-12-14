@@ -1,0 +1,181 @@
+\begin{tikzpicture}[scale=0.92,spy using outlines={rectangle, magnification=2}]
+
+\begin{axis}[%
+width=.9\columnwidth,
+height=1.2\ferfigheight,
+at={(0.758in,0.645in)},
+scale only axis,
+xmin=1,
+xmax=5,
+xlabel style={font=\color{white!15!black}},
+xlabel={$E_{\mathrm{b}}/N_0$ ($\si{dB}$)},
+ymode=log,
+ymin=1e-06,
+ymax=1,
+yminorticks=true,
+ylabel style={font=\color{white!15!black}},
+ylabel={FER},
+axis background/.style={fill=white},
+xmajorgrids,
+ymajorgrids,
+legend style={at={(0.004,0.005)}, anchor=south west, legend cell align=left, align=left, draw=white!15!black,font=\scriptsize}
+]
+
+
+   
+
+\addplot[color=kit-royalblue80,solid,line width = 1pt,mark=x, mark options={solid}]
+table[row sep=crcr]{
+ 1.0  5.467980e-01\\
+ 1.5  3.553223e-01\\
+ 2.0  1.798365e-01\\
+ 2.5  7.278189e-02\\
+ 3.0  2.111038e-02\\
+ 3.5  4.332920e-03\\
+ 4.0  7.442976e-04\\
+ 4.5  1.148381e-04\\
+ 5.0  1.290430e-05\\
+};
+\addlegendentry{NMSA \cite{mandelbaum_subcode_2025}};
+
+
+
+
+
+
+\addplot[color=kit-royalblue80,dotted,line width = 1pt,mark=x, mark options={solid}]
+table[row sep=crcr]{
+ 1.00  5.141388e-01\\
+ 1.50  2.551020e-01\\
+ 2.00  1.264223e-01\\
+ 2.50  4.380201e-02\\
+3.00  1.090275e-02\\
+ 3.50  2.144956e-03\\
+ 4.00  3.055329e-04\\
+ 4.50  4.053300e-05\\
+ 5.00  4.830237e-06\\
+};
+\addlegendentry{NMSA \cite{mandelbaum_subcode_2025}\\${I_\mathrm{max}=352}$ };
+
+
+
+\addplot[color=KITgreen,dashed,line width = 1pt,mark=triangle, mark options={solid}]
+table[row sep=crcr]{
+ 1.00  4.926108e-01\\
+ 1.50  2.998501e-01\\
+ 2.00  1.362398e-01\\
+ 2.50  4.621072e-02\\
+ 3.00  1.192677e-02\\
+ 3.50  2.103359e-03\\
+ 4.00  2.896100e-04\\
+4.50  3.245119e-05\\
+ 5.00  3.464770e-06\\%200FE
+};
+\addlegendentry{AED-$11$ \cite{mandelbaum_subcode_2025}};
+
+
+
+\addplot[color=KITorange,line width = 1pt,mark=diamond*, mark options={solid}, dashed]
+table[row sep=crcr]{
+ 1.00  4.464286e-01\\
+ 1.50  2.743484e-01\\
+ 2.00  1.147447e-01\\
+ 2.50  4.145078e-02\\
+ 3.00  8.008329e-03\\
+ 3.50  1.445713e-03\\
+ 4.00  1.989583e-04\\
+4.50  1.514168e-05\\
+ 5.00  1.494075e-06\\%146FE
+};
+\addlegendentry{SCED-$11$ \cite{mandelbaum_subcode_2025}};
+
+\addplot[color=KITpurple,dashed,line width = 1pt,mark=square, mark options={solid}]
+table[row sep=crcr]{
+ 1.00  3.960396e-01\\
+ 1.50  2.242152e-01\\
+ 2.00  7.855460e-02\\
+ 2.50  2.734108e-02\\
+ 3.00  5.499945e-03\\
+ 3.50  6.574903e-04\\
+ 4.00  6.791694e-05\\
+4.50  5.026574e-06\\
+};
+\addlegendentry{SCED-43 \cite{mandelbaum_subcode_2025}};
+
+
+\addplot[color=KITred,line width = 1pt,mark=diamond*, mark options={solid}]
+table[row sep=crcr]{
+ 1.00  5.122951e-01\\
+ 1.50  2.467917e-01\\
+ 2.00  1.062473e-01\\
+ 2.50  3.351206e-02\\
+ 3.00  7.658470e-03\\ %
+3.50  1.160389e-03\\%200\textbf{(}
+ 4.00  1.392763e-04\\
+ 4.50  1.281535e-05\\
+ 5.00  1.007620e-06\\
+};
+\addlegendentry{aSCED-11};
+
+
+
+
+
+
+
+
+\addplot[color=KITblue!60,line width = 1pt,mark=triangle, mark options={solid}]
+table[row sep=crcr]{
+1 0.3571035747021082\\
+1.5 0.18488151184881513\\
+2 0.06884949348769899\\
+2.5 0.019854137385318563\\
+3 0.0036196964605847448\\
+3.5 0.000491052420269672\\
+4 4.4328988197752285e-05\\
+4.5  2.965920104771095e-06\\%now >1000 FE
+5 1.3379296624288492e-07\\%403FE
+};
+\addlegendentry{aSCED-48}
+
+
+
+
+
+
+
+
+\addplot[color=KITpurple!30,line width = 1pt,mark=pentagon, mark options={solid}]
+table[row sep=crcr]{
+1 0.23617896631524812\\
+1.5 0.10047980361526444\\
+2 0.030786870657493925\\
+2.5 0.006419873173834153\\
+3 0.0009913115828252789\\
+3.5 9.581785784534925e-05\\
+4 7.385968565865376e-06\\%1133FE
+};
+\addlegendentry{aSCED-384}
+
+
+
+
+\addplot[color=black,line width = 1pt, solid]
+table[col sep=comma]{
+1.00, 1.120e-01
+1.50, 3.609e-02
+2.00, 9.891e-03
+2.50, 1.623e-03
+3.00, 2.514e-04
+};
+\label{plot:5g132_osd}
+\addlegendentry{OSD-4 \cite{stuttgart_ldpc_aed}};
+
+
+\end{axis}
+
+
+
+
+\end{tikzpicture}%
+
