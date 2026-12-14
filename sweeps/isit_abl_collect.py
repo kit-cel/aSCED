@@ -129,6 +129,7 @@ budget T = 155, clamp 30, FER over all n = 154 positions.
 | v08_score_bethe_msg | prune_score bethe_msg (S1 without the 2 pm_ch term) |
 | v09_stop_tc1 | stop at the first frozen codeword (target_converged 1, no K / accept rule) |
 | v10_stop_tc8 | stop at 8 distinct frozen codewords (tc 8 distinct, no K / accept rule), else budget T |
+| v12_split_ye | split_policy min_abs_sum_llr (Ye-Wecker-Delfosse rule, arXiv:2512.07057 Alg. 3: min abs(sum_t LLR_total(t)) over the path's last chunk) instead of max_unsat (rows 25-26, follow-up job 610093) |
 | v11_genie | prune_genie at every prune ([PS] "GA", oracle bound): every path consistent with the transmitted codeword is kept first, S1 ranks the rest (rows 23-24, follow-up job {job_genie}). Its FE can only be ML_ERROR / SURVIVED_NOT_FOUND / FOUND_NOT_SELECTED (no PRUNED) |
 
 Seeds: 2026121030 (3.0 dB), 2026121040 (4.0 dB) (fresh; earlier runs: 0 = random_device, 20261204, 20261207).

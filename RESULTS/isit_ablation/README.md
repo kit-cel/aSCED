@@ -21,10 +21,12 @@ budget T = 155, clamp 30, FER over all n = 154 positions.
 | v08_score_bethe_msg | prune_score bethe_msg (S1 without the 2 pm_ch term) |
 | v09_stop_tc1 | stop at the first frozen codeword (target_converged 1, no K / accept rule) |
 | v10_stop_tc8 | stop at 8 distinct frozen codewords (tc 8 distinct, no K / accept rule), else budget T |
+| v12_split_ye | split_policy min_abs_sum_llr (Ye-Wecker-Delfosse rule, arXiv:2512.07057 Alg. 3: min abs(sum_t LLR_total(t)) over the path's last chunk) instead of max_unsat (rows 25-26, follow-up job 610093) |
+| v11_genie | prune_genie at every prune ([PS] "GA", oracle bound): every path consistent with the transmitted codeword is kept first, S1 ranks the rest (rows 23-24, follow-up job 609032). Its FE can only be ML_ERROR / SURVIVED_NOT_FOUND / FOUND_NOT_SELECTED (no PRUNED) |
 
 Seeds: 2026121030 (3.0 dB), 2026121040 (4.0 dB) (fresh; earlier runs: 0 = random_device, 20261204, 20261207).
 Lib: channel-code-lib2 feature/isit-ablation (local, off feature/beam-cap @2961076; worktree /home/pj9034/channel-code-lib2/.claude/worktrees/isit-ablation), venv .venv-isit. Bit-identical to feature/beam-cap @2961076 for S1 / qbeam / unsat_checks (3 configs x 3000 frames,
-decode_batch codewords / converged / oracle / effort / latency / scored counters). Jobs: isit_abl 607703 (22 tasks).
+decode_batch codewords / converged / oracle / effort / latency / scored counters). Jobs: isit_abl 607703 (rows 1-22), isit_abl 609032 (rows 23-24, v11).
 Scripts: sweeps/generate_isit_manifests.py, sweeps/isit_abl_manifest.csv, sweeps/isit_task_runner.py,
 sweeps/isit_array.sbatch, sweeps/isit_abl_collect.py.
 
@@ -54,6 +56,15 @@ FOUND_NOT_SELECTED (outcome classes). Raw per task: raw/<row>_<tag>_snr<snr>/res
 | v08_score_bethe_msg | 0.000603 (427) | 1.21 ± 0.083 | 116 (121) | 1 | 256 | 50 / 105 | 0.399 | 0.51 / 0.13 / 0.08 / 0.33 / 0.00 | 1.0 |  |
 | v09_stop_tc1 | 0.00147 (435) | 2.94 ± 0.2 | 17.3 (17.5) | 0.145 | 256 | 25 / 90 | 0.4 | 0.06 / 0.01 / 0.82 / 0.11 / 0.00 | 0.0 |  |
 | v10_stop_tc8 | 0.000453 (406) | 0.906 ± 0.063 | 2.78e+03 (3.19e+03) | 26.4 | 256 | 140 / 155 | 0.399 | 0.38 / 0.19 / 0.05 / 0.45 / 0.00 | 39.0 |  |
+| v11_genie | 0.000299 (444) | 0.598 ± 0.041 | 115 (120) | 0.998 | 256 | 50 / 110 | 0.399 | 0.00 / 0.00 / 0.34 / 0.66 / 0.00 | 1.5 |  |
+| v12_split_ye | 0.00132 (455) | 2.63 ± 0.18 | 134 (142) | 1.18 | 256 | 50 / 155 | 0.399 | 0.65 / 0.20 / 0.06 / 0.12 / 0.00 | 0.8 |  |
+
+Genie (v11) vs headline (v00), 3 dB, error classes (counts; ML_ERROR = output more likely than the transmitted word):
+
+| variant | FE | ML_ERROR | SURVIVED_NOT_FOUND (alive at stop / frozen wrong / budget) | FOUND_NOT_SELECTED | PRUNED (1st / later loss) |
+|---|---|---|---|---|---|
+| v00_headline | 420 | 168 | 59 (41 / 18 / 0) | 0 | 193 (148 / 65) |
+| v11_genie | 444 | 295 | 149 (113 / 36 / 0) | 0 | 0 (0 / 0) |
 
 ### 4 dB
 
@@ -70,4 +81,13 @@ FOUND_NOT_SELECTED (outcome classes). Raw per task: raw/<row>_<tag>_snr<snr>/res
 | v08_score_bethe_msg | 1.19e-05 (310) | 1.24 ± 0.1 | 7.84 (7.93) | 1 | 256 | 10 / 95 | 0.0923 | 0.37 / 0.05 / 0.31 / 0.26 / 0.00 | 1.6 |  |
 | v09_stop_tc1 | 4.4e-05 (420) | 4.59 ± 0.34 | 4.7 (4.7) | 0.592 | 256 | 10 / 85 | 0.0923 | 0.02 / 0.01 / 0.90 / 0.07 / 0.00 | 0.3 |  |
 | v10_stop_tc8 | 6.47e-06 (310) | 0.675 ± 0.054 | 569 (649) | 81.8 | 256 | 115 / 155 | 0.0923 | 0.20 / 0.09 / 0.21 / 0.50 / 0.00 | 416.7 |  |
+| v11_genie | 7.91e-06 (311) | 0.826 ± 0.066 | 7.85 (7.93) | 1 | 256 | 10 / 100 | 0.0923 | 0.00 / 0.00 / 0.61 / 0.39 / 0.00 | 2.1 |  |
+| v12_split_ye | 1.84e-05 (346) | 1.92 ± 0.15 | 8.24 (8.38) | 1.06 | 256 | 10 / 155 | 0.0923 | 0.53 / 0.08 / 0.21 / 0.19 / 0.00 | 1.9 |  |
+
+Genie (v11) vs headline (v00), 4 dB, error classes (counts; ML_ERROR = output more likely than the transmitted word):
+
+| variant | FE | ML_ERROR | SURVIVED_NOT_FOUND (alive at stop / frozen wrong / budget) | FOUND_NOT_SELECTED | PRUNED (1st / later loss) |
+|---|---|---|---|---|---|
+| v00_headline | 311 | 95 | 138 (65 / 73 / 0) | 0 | 78 (61 / 17) |
+| v11_genie | 311 | 122 | 189 (108 / 81 / 0) | 0 | 0 (0 / 0) |
 

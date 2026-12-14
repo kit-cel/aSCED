@@ -91,6 +91,50 @@
      "effort_incl_ratio": 1.0840186009821966
     }
    },
+   "v12_split_ye": {
+    "3": {
+     "fer": 0.0013165890216730808,
+     "fe": 455,
+     "trials": 345590,
+     "effort": 134.12826181313116,
+     "scored": 8.07065019242455,
+     "effort_incl": 142.1989120055557,
+     "peak_max": 256,
+     "T": 155,
+     "seed": 2026121030,
+     "latency_mean": 10.45254492317486,
+     "latency_p99": 50,
+     "latency_max": 155,
+     "task": "RESULTS/isit_ablation/raw/0025_H_v12_split_ye_bw64_fpw128_min_abs_sum_llr_after_chunk_linear_tc64d_K5_es_all_c30_T155_snr3/result.json",
+     "flag": "",
+     "fer_ratio": 2.6343880513517948,
+     "sigma": 0.17825980655053356,
+     "z": 9.168573011373004,
+     "insignificant_2sigma": false,
+     "effort_incl_ratio": 1.1793543261648456
+    },
+    "4": {
+     "fer": 1.841191879066686e-05,
+     "fe": 346,
+     "trials": 18792175,
+     "effort": 8.239402304416599,
+     "scored": 0.14198473566790432,
+     "effort_incl": 8.381387040084503,
+     "peak_max": 256,
+     "T": 155,
+     "seed": 2026121040,
+     "latency_mean": 5.620818239506603,
+     "latency_p99": 10,
+     "latency_max": 155,
+     "task": "RESULTS/isit_ablation/raw/0026_H_v12_split_ye_bw64_fpw128_min_abs_sum_llr_after_chunk_linear_tc64d_K5_es_all_c30_T155_snr4/result.json",
+     "flag": "",
+     "fer_ratio": 1.921794345740394,
+     "sigma": 0.1501659099657936,
+     "z": 6.138506042752115,
+     "insignificant_2sigma": false,
+     "effort_incl_ratio": 1.0569305607407138
+    }
+   },
    "v02_no_state_split": {
     "3": {
      "fer": 0.0005828455169767333,

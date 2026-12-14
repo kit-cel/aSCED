@@ -83,6 +83,7 @@ ABL_SNRS = (3.0, 4.0)
 ROWS_I = [
     ("v00_headline", None, r"Headline ($B{=}256$)", "S1"),
     ("v01_split_minabs", "split", r"least reliable (min$|L|$)", None),
+    ("v12_split_ye", "split", r"Ye et al.\ (min$|\sum_t L(t)|$)", None),
     ("v02_no_state_split", "split", r"state VNs excluded", None),
     ("v04_score_unsat", "score", r"\#unsat.\ checks", "unsat_checks"),
     ("v05_score_qbeam", "score", r"qbeam (Ye et al.)", "qbeam"),

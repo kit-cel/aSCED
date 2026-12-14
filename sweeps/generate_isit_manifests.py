@@ -94,6 +94,14 @@ for snr in (3.0, 4.0):
     r = base_row("H", snr)
     r.update(prune_genie="1", variant="v11_genie", group="A", config="v11", seed=str(2026121000 + int(round(10 * snr))))
     abl.append(r)
+# v12 (follow-up 2026-12-14, appended so rows 1-24 are unchanged): Ye-Wecker-Delfosse split rule in our decoder,
+# split_policy min_abs_sum_llr = argmin |sum_t LLR_total(t)| over the path's last chunk (arXiv:2512.07057 Alg. 3);
+# everything else = v00 (S1 prune, clamp 30, esD5K5); same seeds as v00 (paired noise).
+for snr in (3.0, 4.0):
+    r = base_row("H", snr)
+    r.update(split_policy="min_abs_sum_llr", variant="v12_split_ye", group="A", config="v12",
+             seed=str(2026121000 + int(round(10 * snr))))
+    abl.append(r)
 write("isit_abl_manifest.csv", abl)
 
 ext = []

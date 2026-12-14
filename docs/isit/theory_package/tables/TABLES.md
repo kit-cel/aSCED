@@ -40,7 +40,8 @@ any of the 154 decoder positions wrong. Target 300 FE.
 | row | variant (task rows 3.0 / 4.0 dB) | the one change |
 |---|---|---|
 | Headline (B = 256) | v00_headline (0001 / 0012) | – |
-| least reliable (min\|L\|) | v01_split_minabs (0002 / 0013) | split `min_abs_llr`: QEC-style rule, VN with the smallest \|L_tot\| (posterior after the chunk), all VNs. (Ye et al.'s own rule is min \|Σ_iterations LLR\|, `min_abs_sum_llr`; it is used only in the "Ye et al. as-is" curve of Fig. 2, not here.) |
+| least reliable (min\|L\|) | v01_split_minabs (0002 / 0013) | split `min_abs_llr`: QEC-style rule, VN with the smallest \|L_tot\| (posterior after the chunk), all VNs. (Ye et al.'s own rule is the next row.) |
+| Ye et al. (min\|Σ_t L(t)\|) | v12_split_ye (0025 / 0026, job 610093) | split `min_abs_sum_llr`: Ye-Wecker-Delfosse rule (arXiv:2512.07057 Alg. 3), VN with the smallest \|Σ_t L_tot(t)\| summed over the BP iterations of the path's last chunk; everything else = headline, same noise. |
 | state VNs excluded | v02_no_state_split (0003 / 0014) | split candidates = the 132 non-punctured VNs only (`mask normal`) |
 | #unsat. checks | v04_score_unsat (0005 / 0016) | old score `unsat_checks` (# unsatisfied checks, channel-LLR tie-break) = the "#unsat" curve of Fig. 1 |
 | qbeam (Ye et al.) | v05_score_qbeam (0006 / 0017) | prune score `qbeam` (Ye–Wecker–Delfosse Alg. 3 l. 27: iteration-averaged Σ\|LLR\| over unclamped VNs, [QB] implementation) |
@@ -82,6 +83,7 @@ delta method sqrt(1/FE_a + 1/FE_b) → conservative; "grey" = |ratio − 1| < 2�
 |---|---|---|---|---|---|---|
 | Headline | 5.00e-4 (420) | – | 9.58e-6 (311) | – | 121 / 7.93 BP it. (abs.) | 0.890 |
 | min\|L\| split | 1.60e-3 (438) | 3.20 ± 0.22 | 2.29e-5 (355) | 2.39 ± 0.19 | 1.26 / 1.08 | – |
+| Ye et al. split | 1.32e-3 (455) | 2.63 ± 0.18 | 1.84e-5 (346) | 1.92 ± 0.15 | 1.18 / 1.06 | – |
 | state VNs excluded | 5.83e-4 (483) | 1.17 ± 0.08 (2.1σ) | 1.12e-5 (315) | 1.17 ± 0.09 (1.8σ, grey) | 1.05 / 1.02 | – |
 | #unsat | 7.74e-4 (435) | 1.55 ± 0.11 | 1.49e-5 (330) | 1.55 ± 0.12 | 0.96 / 0.99 | 0.718 |
 | qbeam | 8.22e-4 (449) | 1.64 ± 0.11 | 1.57e-5 (309) | 1.64 ± 0.13 | 1.00 / 1.00 | 0.716 |
@@ -100,14 +102,15 @@ grey if within 2σ of 1; ≥ 300 frame errors per cell. AUC: offline ranking qua
 
 ### Main takeaway
 Every rule of the headline decoder matters except the size of the stop list: the split rule is the largest single
-factor (QEC-style min|L| splitting costs 2.4–3.2× FER), the prune score is next (every standard score costs 1.5–2.0×,
+factor (QEC-style reliability splitting costs 1.9–3.2× FER: min|L| 2.4–3.2×, Ye et al.'s iteration-summed rule 1.9–2.6×), the prune score is next (every standard score costs 1.5–2.0×,
 S1's channel term alone 1.2×), all at equal effort; the esD5K5 stop rule buys 2.9–4.6× over stopping at the first
 codeword for 1.7–6.9× the effort; collecting 8 codewords instead gains nothing significant at 3.0 dB (26× effort) and 1.5× at 4.0 dB
 (0.68×, at 82× effort) — the stop rule, not the search, limits the high-SNR end.
 
 ### Key observations (for the text)
 - **Split.** max_unsat vs min|L|: 3.20 / 2.39× at only 1.26 / 1.08× effort ratio (min|L| is *both* worse and more
-  expensive). Excluding the 22 state VNs: 1.17 / 1.17× — much smaller than the 1.29–1.80× of the old bw16 config in
+  expensive). Ye et al.'s rule (min|Σ_t L(t)|) in our decoder: 2.63 / 1.92× at 1.18 / 1.06× effort — summing over
+  the iterations helps a little vs min|L|, but it stays 1.9–2.6× worse than max_unsat. Excluding the 22 state VNs: 1.17 / 1.17× — much smaller than the 1.29–1.80× of the old bw16 config in
   the handoff (§5, §6.4 sentence "forbidding them costs 1.3–1.8× FER" → **update to 1.17×** for the final decoder).
 - **Prune score at equal effort** (effort ratios 0.96–1.04): at 3.0 dB the FER order is exactly the AUC order:
   S1 (AUC 0.890) < Bethe (0.810, 1.21×) < #unsat (0.718, 1.55×) ≈ qbeam (0.716, 1.64×; tie, < 1σ apart) < channel LLR

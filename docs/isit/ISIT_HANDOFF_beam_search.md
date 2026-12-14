@@ -41,7 +41,7 @@ Ratios FER_a/FER_b at equal Eb/N0; ≥ 300 FE per beam point, one σ on a ratio 
 | D9 | **Wording vs aSCED-384:** "the beam beats aSCED-384 by about 2× at low SNR and stays within 1.3× of it at high SNR, at 6–18% of its effort" (FER ratio 0.45 / 0.43 / 0.47 / 0.73 / 1.12 / 1.32, effort ratio 0.18 / 0.12 / 0.09 / 0.06 / 0.07 / 0.16 at 2.0–4.5 dB). vs aSCED-48: 0.13–0.37× FER, at ≥ 3 dB at 0.47–0.74× its effort. (12-12) |
 | D10 | **Figure/table set** (§1): Fig. 1 pruning (a FER vs B per score, b error classes per score incl. same-noise genie bar); Fig. 2 5G FER + effort (union curve dotted = journal candidate); Fig. 3a CCSDS (128,64), Fig. 3b CCSDS (256,128) (separate plots, NA only, x 2.0–4.0 dB for 256, OSD-4 2.0–3.5 dB, EC (S1) curve = option A, job `isit_ec256` done 12-14); Fig. 4 rounds histogram (2.80 dB, FER ≈ 1e-3); Fig. 5 Z_c = 6 scatter (TCOM Fig. 5 style, B = 32…1024, TCOM data kept, n180 typo row removed); Table I same-noise ablation; Table II complexity (no latency rows). (12-11/12-12) |
 | D11 | OSD-4 at 4.0 dB on CCSDS (256,128): skipped. OSD-3 is not used anywhere (the beam beats it from 2.5 dB). (12-12) |
-| D12 | **Journal / future work** (not ISIT results): beam + aSCED-48 union; J1 long gate + D check on BP's codeword; J2 BP/beam + OSD-0/1; T13 push the width; T14 FER vs max work; T11 rate-aware stop (Z_c 6 n78, R 0.77, is stop-rule limited); T7 later-prune score. (12-12) |
+| D12 | **Journal / future work** (not ISIT results): beam + aSCED-48 union; J1 long gate + D check on BP's codeword; J2 BP/beam + OSD-0/1; J3 clamp-LLR sweep; T13 push the width; T14 FER vs max work; T11 rate-aware stop (Z_c 6 n78, R 0.77, is stop-rule limited); T7 later-prune score. (12-12) |
 
 > **Page-budget flag (for the author, not decided).** 6 figure files (Fig. 1 two panels, Fig. 2 two panels, Fig. 3a,
 > 3b, 4, 5 with optional n276 panel) + 2 tables very likely exceed 5 ISIT pages. Candidates: (i) Fig. 1b and Table I
@@ -146,7 +146,8 @@ restricted to the clamped bits with the channel LLR. The **plain SCL path metric
 Table I], because split VNs are the least reliable (L_j ≈ 0 → PM ≈ ln 2 per clamp).
 
 **4.2 Where to split.** `max_unsat`: VN in the most unsatisfied checks (ties → smaller |L_tot|, then index); all VNs
-incl. punctured state VNs eligible. QEC-style min|L| costs 3.20 / 2.39× FER at 1.26 / 1.08× effort (Table I).
+incl. punctured state VNs eligible. QEC-style min|L| costs 3.20 / 2.39× FER at 1.26 / 1.08× effort; **Ye et al.'s rule
+(min|Σ_t L(t)|) tested in our decoder costs 2.63 / 1.92× at 1.18 / 1.06× effort** (Table I, v12).
 State VNs: **53.5% of all split operations at 3.0 dB, 44.8% at 4.0 dB** fall on the 22 punctured state VNs (14.3% of
 the VNs; counter `split_counts_by_vn_type`, ablation v00, T 155); on the transmitted path only 38.7 / 23.9%; min|L|
 puts 17.9 / 14.4% there. Forbidding them: **1.17 ± 0.08 / 1.17 ± 0.09×** FER at 1.05 / 1.02× effort [ABL v02, TAB]
@@ -182,9 +183,9 @@ decimation. One remark here + one results sentence (§8.1). No EC curve in Fig. 
 
 Leave-one-out ablation of the headline (W 64, W0 128, B 256, T 155), same seed per Eb/N0 for all rows, 3.0 and 4.0 dB,
 ≥ 300 FE per cell [ABL job 607703; all cells, AUC and caption in **TAB Table I**]. Rows: headline (abs. FER 5.00e-4 /
-9.58e-6, effort 121 / 7.93 incl. scoring, AUC 0.890), split min|L|, state VNs excluded, scores #unsat / qbeam /
+9.58e-6, effort 121 / 7.93 incl. scoring, AUC 0.890), split min|L|, split Ye et al. (v12, job 610093), state VNs excluded, scores #unsat / qbeam /
 channel LLR / SCL PM / Bethe only, stops tc1 / tc8. Key ratios (FER × headline, 3.0 / 4.0 dB):
-- split min|L| 3.20 / 2.39 (1.26 / 1.08× effort); state VNs excluded 1.17 / 1.17 (grey at 4.0 dB);
+- split min|L| 3.20 / 2.39 (1.26 / 1.08× effort); split Ye et al. min|Σ_t L| 2.63 / 1.92 (1.18 / 1.06×); state VNs excluded 1.17 / 1.17 (grey at 4.0 dB);
 - scores at equal effort (0.96–1.04): Bethe only 1.21 / 1.24, #unsat 1.55 / 1.55, qbeam 1.64 / 1.64, channel LLR
   1.95 / 1.62, SCL PM 2.00 / 1.82; at 3.0 dB the FER order equals the AUC order (0.890 > 0.810 > 0.718 ≈ 0.716 >
   0.559 > 0.487);
@@ -375,6 +376,7 @@ IR-first splitting; learned scores (24 features) 0.92–0.99× S1 → at most ~0
 |---|---|---|
 | EC (S1) on CCSDS (256,128), option A, job `isit_ec256` | **done** 12-14 (4.0 dB at 200 FE; top-up to 300 FE ≈ +165 core-h, optional) | Fig. 3b curve `figccsds256_ec.dat`, §6.3, §8.1 |
 | Beam B 2048 on CCSDS (256,128) at 2.0 dB (`isit_extension` row 0015) | **dropped** (author 12-14): task 607704_15 died OUT_OF_MEMORY; the B 2048 curve stays at 2.5–4.0 dB | Fig. 3b |
+| v12 Ye et al.'s split rule (min \|Σ_t L\|) in our decoder, Table I (job 610093, rows 25-26, same noise as v00) | **done** 12-14: 1.32e-3 (455 FE) / 1.84e-5 (346 FE) = 2.63 / 1.92× headline | Table I split row (author: "we tested their rule in our decoder") |
 | Genie B 256 (job 609032) | **done**: 2.99e-4 / 7.91e-6 | Fig. 1a/1b (data already regenerated) |
 | CCSDS (256,128) OSD-4 3.5 dB | **done**: 4.68e-5 (300 FE, job 609116_2) | Fig. 3b (`figccsds256_osd4.dat`, FIGURES draft 6) |
 | Z_c = 6 sweep (jobs 609034/609133) | **done** (94/94) | Fig. 5; notes in `FIGURES_zc6.md` |
@@ -387,10 +389,22 @@ IR-first splitting; learned scores (24 features) 0.92–0.99× S1 → at most ~0
 | T6 latency distribution of the final decoders | dropped for ISIT (Table II no latency rows; Fig. 4 covers rounds) | journal |
 
 **Journal / future work list (D12):** beam + aSCED-48 union (Fig. 2 dotted); **J1** long gate + D ≤ 5·L_c check on BP's
-codeword (also for the beam's root BP); **J2** BP/beam + OSD-0/1 vs higher-order OSD (Henry); **T13** push the width
+codeword (also for the beam's root BP); **J2** BP/beam + OSD-0/1 vs higher-order OSD (Henry); **J3** sweep of the clamp LLR (below); **T13** push the width
 (W0 256/512, W 128) to close the OSD-4 gap / beat aSCED-384 at high SNR; **T14** FER vs a cap on the per-frame work
 (below the 16,635 worst case); **T11** rate-aware stop threshold (R 2/3, Z_c 6 n78); **T7** later-prune score for longer
 codes (CCSDS(256,128)); completion phase on surviving beam paths (EC option C, lib change).
+
+- *J3 — journal (author, 2026-12-14), not run*: **sweep the LLR the split VN is set to** (today ±30 everywhere, never
+  swept; ISIT text: state the value, no emphasis). Preliminary evidence, old setup only (bw 16, max_it 1000, split-time
+  pruning, tc 6, 5G H_ext; job 575488, lib 719d4fb; `sweeps/plot_data/beam_inventory.md` §2.5), only 30 vs 1e6:
+  (i) with a clamp-blind score (channel LLR) 1e6 / 30 = 1.02 / 1.02 / 0.93 / 1.14 / 1.33× FER at 2.0–4.0 dB, effort
+  1.0–1.5× → no gain, worse at high SNR; neutral with keep-alive (R 5: 0.94–1.01×). (ii) with a score that sees the clamp
+  (total LLR) 1e6 / 30 = 0.70 → 0.36× → **the clamp value acts through the score**, not only through BP. (iii) S1 depends on
+  it too: B_Bethe includes the clamp priors (the ±30 prior absorbs the clamped bit's likelihood, §4.3; a clamp override
+  shifts S1 by ≈ +31 [BSel]), and the weight 2 was fitted at ±30 → a sweep must refit the S1 weight per value. 1e6 is not
+  a truly hard clamp under min-sum (9.2% of clamps still overridden). Untested: soft values (≈ 2–10, BP may undo a wrong
+  split, but siblings may then converge to the same codeword) and a truly hard clamp (decoder change). Sweep e.g.
+  {2, 5, 10, 30, 1e3} × S1 refit on the headline beam (5G, 3.0/4.0 dB, same noise as Table I).
 
 ## 10. Source tags → files (quick reference)
 

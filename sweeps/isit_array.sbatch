@@ -10,6 +10,7 @@
 # ISIT ablation / extension of the headline S1 beam (sweeps/generate_isit_manifests.py, runner sweeps/isit_task_runner.py):
 #   sbatch --array=1-22 sweeps/isit_array.sbatch sweeps/isit_abl_manifest.csv isit_ablation/raw                       (A)
 #   sbatch --array=23-24 sweeps/isit_array.sbatch sweeps/isit_abl_manifest.csv isit_ablation/raw                      (A, v11 genie; job 609032)
+#   sbatch --array=25-26 sweeps/isit_array.sbatch sweeps/isit_abl_manifest.csv isit_ablation/raw                      (A, v12 Ye split; job 610093)
 #   sbatch --job-name=isit_ext --array=1-15 sweeps/isit_array.sbatch sweeps/isit_ext_manifest.csv isit_extension/raw (B, C, D)
 # Target 300 FE; max_transmissions 1e10 is only a safety cap (>= 200 FE policy). 32 threads in every task (the
 # per-thread frame streams depend on (seed, thread): same seed + same thread count = paired noise).

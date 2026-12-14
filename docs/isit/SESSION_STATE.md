@@ -17,7 +17,8 @@ Operational state for resuming (paper content lives in `ISIT_HANDOFF_beam_search
   session scratchpad (worktree path refused).
 
 ## Jobs
-- None running. isit_ec256 (609669) done 12-14 and collected (Fig. 3b EC curve in).
+- None running. isit_abl v12 (job 610093, Ye split rule in our decoder) done 12-14, in Table I.
+- isit_ec256 (609669) done 12-14 and collected (Fig. 3b EC curve in).
 - CCSDS256 beam B 2048 at 2.0 dB: dropped (OOM; author keeps the curve at 2.5–4.0 dB).
 - Optional: EC (S1) 4.0 dB top-up 200 → 300 FE (~+165 core-h).
 
