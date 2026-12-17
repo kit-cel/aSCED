@@ -1,0 +1,773 @@
+{
+ "points": [
+  {
+   "snr": 4.875,
+   "frames": 260000,
+   "batches": [
+    0,
+    12
+   ],
+   "fe": 641,
+   "fer": 0.0024653846153846154,
+   "wrong_root": 219,
+   "wrong_root_ml_certain": 165,
+   "wrong_root_ml_fraction": 0.7534246575342466,
+   "correct_root": 246538,
+   "split_frames": 13243,
+   "mean_effort": 3.35125,
+   "mean_effort_split_frame": 21.307936268217173,
+   "mean_effort_split_correct": 19.475703923250915,
+   "d_wrong_root_quantiles": {
+    "0.01": 0.01575152206234082,
+    "0.1": 0.13101368006416175,
+    "0.5": 0.43159852337071847,
+    "0.9": 0.9132176698588915,
+    "0.99": 1.2754911750408253
+   },
+   "d_wrong_root_not_ml_quantiles": {
+    "0.01": 0.25483983024652934,
+    "0.1": 0.3945544697754349,
+    "0.5": 0.7163773915853038,
+    "0.9": 1.142304640383358,
+    "0.99": 1.352504049372619
+   },
+   "d_correct_root_quantiles": {
+    "0.01": 0.0,
+    "0.1": 0.0,
+    "0.5": 0.08603898899773821,
+    "0.9": 0.4379886810803788,
+    "0.99": 0.7714111655681427
+   },
+   "per_beta": [
+    {
+     "beta_root": 0.25,
+     "wrong_caught": 162,
+     "wrong_caught_not_ml": 53,
+     "detection": 0.7397260273972602,
+     "false_alarms": 63710,
+     "false_alarm_rate": 0.2584185805028028,
+     "fer_gain_upper_bound": 0.08268330733229329,
+     "added_effort_per_frame": 5.221263921723524,
+     "added_effort_rel": 1.5580049001785972
+    },
+    {
+     "beta_root": 0.4,
+     "wrong_caught": 113,
+     "wrong_caught_not_ml": 47,
+     "detection": 0.5159817351598174,
+     "false_alarms": 30389,
+     "false_alarm_rate": 0.12326294526604419,
+     "fer_gain_upper_bound": 0.07332293291731669,
+     "added_effort_per_frame": 2.490487981749429,
+     "added_effort_rel": 0.7431519527786435
+    },
+    {
+     "beta_root": 0.5,
+     "wrong_caught": 93,
+     "wrong_caught_not_ml": 41,
+     "detection": 0.4246575342465753,
+     "false_alarms": 17115,
+     "false_alarm_rate": 0.06942134681063365,
+     "fer_gain_upper_bound": 0.06396255850234009,
+     "added_effort_per_frame": 1.402635881655911,
+     "added_effort_rel": 0.4185411060517452
+    },
+    {
+     "beta_root": 0.6,
+     "wrong_caught": 66,
+     "wrong_caught_not_ml": 34,
+     "detection": 0.3013698630136986,
+     "false_alarms": 8974,
+     "false_alarm_rate": 0.03640006814365331,
+     "fer_gain_upper_bound": 0.0530421216848674,
+     "added_effort_per_frame": 0.7354516156576189,
+     "added_effort_rel": 0.21945590918541408
+    },
+    {
+     "beta_root": 0.75,
+     "wrong_caught": 42,
+     "wrong_caught_not_ml": 24,
+     "detection": 0.1917808219178082,
+     "false_alarms": 2908,
+     "false_alarm_rate": 0.011795341894555809,
+     "fer_gain_upper_bound": 0.0374414976599064,
+     "added_effort_per_frame": 0.23832107179990594,
+     "added_effort_rel": 0.07111408334200849
+    },
+    {
+     "beta_root": 1,
+     "wrong_caught": 13,
+     "wrong_caught_not_ml": 10,
+     "detection": 0.0593607305936073,
+     "false_alarms": 290,
+     "false_alarm_rate": 0.001176289253583626,
+     "fer_gain_upper_bound": 0.015600624024960999,
+     "added_effort_per_frame": 0.023766544299165308,
+     "added_effort_rel": 0.007091844624890805
+    },
+    {
+     "beta_root": 1.25,
+     "wrong_caught": 4,
+     "wrong_caught_not_ml": 4,
+     "detection": 0.0182648401826484,
+     "false_alarms": 26,
+     "false_alarm_rate": 0.000105460415838532,
+     "fer_gain_upper_bound": 0.0062402496099844,
+     "added_effort_per_frame": 0.002130793626821717,
+     "added_effort_rel": 0.000635820552576417
+    },
+    {
+     "beta_root": 1.5,
+     "wrong_caught": 0,
+     "wrong_caught_not_ml": 0,
+     "detection": 0.0,
+     "false_alarms": 0,
+     "false_alarm_rate": 0.0,
+     "fer_gain_upper_bound": 0.0,
+     "added_effort_per_frame": 0.0,
+     "added_effort_rel": 0.0
+    },
+    {
+     "beta_root": 2,
+     "wrong_caught": 0,
+     "wrong_caught_not_ml": 0,
+     "detection": 0.0,
+     "false_alarms": 0,
+     "false_alarm_rate": 0.0,
+     "fer_gain_upper_bound": 0.0,
+     "added_effort_per_frame": 0.0,
+     "added_effort_rel": 0.0
+    },
+    {
+     "beta_root": 3,
+     "wrong_caught": 0,
+     "wrong_caught_not_ml": 0,
+     "detection": 0.0,
+     "false_alarms": 0,
+     "false_alarm_rate": 0.0,
+     "fer_gain_upper_bound": 0.0,
+     "added_effort_per_frame": 0.0,
+     "added_effort_rel": 0.0
+    },
+    {
+     "beta_root": 4,
+     "wrong_caught": 0,
+     "wrong_caught_not_ml": 0,
+     "detection": 0.0,
+     "false_alarms": 0,
+     "false_alarm_rate": 0.0,
+     "fer_gain_upper_bound": 0.0,
+     "added_effort_per_frame": 0.0,
+     "added_effort_rel": 0.0
+    },
+    {
+     "beta_root": 5,
+     "wrong_caught": 0,
+     "wrong_caught_not_ml": 0,
+     "detection": 0.0,
+     "false_alarms": 0,
+     "false_alarm_rate": 0.0,
+     "fer_gain_upper_bound": 0.0,
+     "added_effort_per_frame": 0.0,
+     "added_effort_rel": 0.0
+    },
+    {
+     "beta_root": 6,
+     "wrong_caught": 0,
+     "wrong_caught_not_ml": 0,
+     "detection": 0.0,
+     "false_alarms": 0,
+     "false_alarm_rate": 0.0,
+     "fer_gain_upper_bound": 0.0,
+     "added_effort_per_frame": 0.0,
+     "added_effort_rel": 0.0
+    }
+   ],
+   "seconds": 2.0910820960998535
+  },
+  {
+   "snr": 5.375,
+   "frames": 780000,
+   "batches": [
+    0,
+    38
+   ],
+   "fe": 625,
+   "fer": 0.0008012820512820513,
+   "wrong_root": 308,
+   "wrong_root_ml_certain": 200,
+   "wrong_root_ml_fraction": 0.6493506493506493,
+   "correct_root": 765194,
+   "split_frames": 14498,
+   "mean_effort": 2.3417794871794873,
+   "mean_effort_split_frame": 17.27790040005518,
+   "mean_effort_split_correct": 16.391862351033073,
+   "d_wrong_root_quantiles": {
+    "0.01": 0.007255217845763906,
+    "0.1": 0.14566827002640392,
+    "0.5": 0.4332736147173696,
+    "0.9": 0.9527100139721038,
+    "0.99": 1.5978335423524481
+   },
+   "d_wrong_root_not_ml_quantiles": {
+    "0.01": 0.19593350463096054,
+    "0.1": 0.380514329569276,
+    "0.5": 0.792038818009486,
+    "0.9": 1.2074139962523287,
+    "0.99": 1.678843625383312
+   },
+   "d_correct_root_quantiles": {
+    "0.01": 0.0,
+    "0.1": 0.0,
+    "0.5": 0.02654036152159933,
+    "0.9": 0.34696004509629846,
+    "0.99": 0.679286222836873
+   },
+   "per_beta": [
+    {
+     "beta_root": 0.25,
+     "wrong_caught": 232,
+     "wrong_caught_not_ml": 102,
+     "detection": 0.7532467532467533,
+     "false_alarms": 131890,
+     "false_alarm_rate": 0.17236151877824446,
+     "fer_gain_upper_bound": 0.1632,
+     "added_effort_per_frame": 2.9215157484144587,
+     "added_effort_rel": 1.2475622766399854
+    },
+    {
+     "beta_root": 0.4,
+     "wrong_caught": 171,
+     "wrong_caught_not_ml": 95,
+     "detection": 0.5551948051948052,
+     "false_alarms": 55548,
+     "false_alarm_rate": 0.07259335541052335,
+     "fer_gain_upper_bound": 0.152,
+     "added_effort_per_frame": 1.2304523223362374,
+     "added_effort_rel": 0.5254347512533013
+    },
+    {
+     "beta_root": 0.5,
+     "wrong_caught": 132,
+     "wrong_caught_not_ml": 88,
+     "detection": 0.42857142857142855,
+     "false_alarms": 29015,
+     "false_alarm_rate": 0.03791848864470971,
+     "fer_gain_upper_bound": 0.1408,
+     "added_effort_per_frame": 0.6427157437276937,
+     "added_effort_rel": 0.2744561335712274
+    },
+    {
+     "beta_root": 0.6,
+     "wrong_caught": 101,
+     "wrong_caught_not_ml": 80,
+     "detection": 0.32792207792207795,
+     "false_alarms": 14182,
+     "false_alarm_rate": 0.018533862001008896,
+     "fer_gain_upper_bound": 0.128,
+     "added_effort_per_frame": 0.31414767111997766,
+     "added_effort_rel": 0.13414912584205227
+    },
+    {
+     "beta_root": 0.75,
+     "wrong_caught": 64,
+     "wrong_caught_not_ml": 58,
+     "detection": 0.2077922077922078,
+     "false_alarms": 4181,
+     "false_alarm_rate": 0.005463973841927668,
+     "fer_gain_upper_bound": 0.0928,
+     "added_effort_per_frame": 0.09261397637516758,
+     "added_effort_rel": 0.039548547112228216
+    },
+    {
+     "beta_root": 1,
+     "wrong_caught": 26,
+     "wrong_caught_not_ml": 26,
+     "detection": 0.08441558441558442,
+     "false_alarms": 419,
+     "false_alarm_rate": 0.0005475735565098524,
+     "fer_gain_upper_bound": 0.0416,
+     "added_effort_per_frame": 0.009281333676439898,
+     "added_effort_rel": 0.003963367911988429
+    },
+    {
+     "beta_root": 1.25,
+     "wrong_caught": 10,
+     "wrong_caught_not_ml": 10,
+     "detection": 0.032467532467532464,
+     "false_alarms": 18,
+     "false_alarm_rate": 2.3523446341712036e-05,
+     "fer_gain_upper_bound": 0.016,
+     "added_effort_per_frame": 0.0003987207784628119,
+     "added_effort_rel": 0.0001702640153121521
+    },
+    {
+     "beta_root": 1.5,
+     "wrong_caught": 5,
+     "wrong_caught_not_ml": 5,
+     "detection": 0.016233766233766232,
+     "false_alarms": 0,
+     "false_alarm_rate": 0.0,
+     "fer_gain_upper_bound": 0.008,
+     "added_effort_per_frame": 0.0,
+     "added_effort_rel": 0.0
+    },
+    {
+     "beta_root": 2,
+     "wrong_caught": 0,
+     "wrong_caught_not_ml": 0,
+     "detection": 0.0,
+     "false_alarms": 0,
+     "false_alarm_rate": 0.0,
+     "fer_gain_upper_bound": 0.0,
+     "added_effort_per_frame": 0.0,
+     "added_effort_rel": 0.0
+    },
+    {
+     "beta_root": 3,
+     "wrong_caught": 0,
+     "wrong_caught_not_ml": 0,
+     "detection": 0.0,
+     "false_alarms": 0,
+     "false_alarm_rate": 0.0,
+     "fer_gain_upper_bound": 0.0,
+     "added_effort_per_frame": 0.0,
+     "added_effort_rel": 0.0
+    },
+    {
+     "beta_root": 4,
+     "wrong_caught": 0,
+     "wrong_caught_not_ml": 0,
+     "detection": 0.0,
+     "false_alarms": 0,
+     "false_alarm_rate": 0.0,
+     "fer_gain_upper_bound": 0.0,
+     "added_effort_per_frame": 0.0,
+     "added_effort_rel": 0.0
+    },
+    {
+     "beta_root": 5,
+     "wrong_caught": 0,
+     "wrong_caught_not_ml": 0,
+     "detection": 0.0,
+     "false_alarms": 0,
+     "false_alarm_rate": 0.0,
+     "fer_gain_upper_bound": 0.0,
+     "added_effort_per_frame": 0.0,
+     "added_effort_rel": 0.0
+    },
+    {
+     "beta_root": 6,
+     "wrong_caught": 0,
+     "wrong_caught_not_ml": 0,
+     "detection": 0.0,
+     "false_alarms": 0,
+     "false_alarm_rate": 0.0,
+     "fer_gain_upper_bound": 0.0,
+     "added_effort_per_frame": 0.0,
+     "added_effort_rel": 0.0
+    }
+   ],
+   "seconds": 5.177938461303711
+  },
+  {
+   "snr": 5.875,
+   "frames": 2420000,
+   "batches": [
+    0,
+    120
+   ],
+   "fe": 610,
+   "fer": 0.00025206611570247934,
+   "wrong_root": 367,
+   "wrong_root_ml_certain": 245,
+   "wrong_root_ml_fraction": 0.667574931880109,
+   "correct_root": 2405728,
+   "split_frames": 13905,
+   "mean_effort": 1.835054132231405,
+   "mean_effort_split_frame": 14.839266450916936,
+   "mean_effort_split_correct": 14.420436246523202,
+   "d_wrong_root_quantiles": {
+    "0.01": 0.024278623653705266,
+    "0.1": 0.12480759449119841,
+    "0.5": 0.42540349438320213,
+    "0.9": 0.9351382202740035,
+    "0.99": 1.3495282947588874
+   },
+   "d_wrong_root_not_ml_quantiles": {
+    "0.01": 0.24916606346696069,
+    "0.1": 0.36239174616015646,
+    "0.5": 0.71850557121935,
+    "0.9": 1.1372281274979048,
+    "0.99": 1.4879552013734119
+   },
+   "d_correct_root_quantiles": {
+    "0.01": 0.0,
+    "0.1": 0.0,
+    "0.5": 0.0,
+    "0.9": 0.255468115398341,
+    "0.99": 0.5707686621574571
+   },
+   "per_beta": [
+    {
+     "beta_root": 0.25,
+     "wrong_caught": 274,
+     "wrong_caught_not_ml": 120,
+     "detection": 0.7465940054495913,
+     "false_alarms": 249142,
+     "false_alarm_rate": 0.10356199869644449,
+     "fer_gain_upper_bound": 0.19672131147540983,
+     "added_effort_per_frame": 1.527720876906755,
+     "added_effort_rel": 0.8325208777623708
+    },
+    {
+     "beta_root": 0.4,
+     "wrong_caught": 202,
+     "wrong_caught_not_ml": 104,
+     "detection": 0.5504087193460491,
+     "false_alarms": 89996,
+     "false_alarm_rate": 0.037409050399712686,
+     "fer_gain_upper_bound": 0.17049180327868851,
+     "added_effort_per_frame": 0.5518490179821159,
+     "added_effort_rel": 0.30072628828179243
+    },
+    {
+     "beta_root": 0.5,
+     "wrong_caught": 152,
+     "wrong_caught_not_ml": 93,
+     "detection": 0.4141689373297003,
+     "false_alarms": 42522,
+     "false_alarm_rate": 0.01767531491506937,
+     "fer_gain_upper_bound": 0.15245901639344261,
+     "added_effort_per_frame": 0.2607418545561529,
+     "added_effort_rel": 0.14208946209074158
+    },
+    {
+     "beta_root": 0.6,
+     "wrong_caught": 106,
+     "wrong_caught_not_ml": 75,
+     "detection": 0.2888283378746594,
+     "false_alarms": 18781,
+     "false_alarm_rate": 0.0078067844743877944,
+     "fer_gain_upper_bound": 0.12295081967213115,
+     "added_effort_per_frame": 0.11516374513002933,
+     "added_effort_rel": 0.06275768278834998
+    },
+    {
+     "beta_root": 0.75,
+     "wrong_caught": 71,
+     "wrong_caught_not_ml": 57,
+     "detection": 0.19346049046321526,
+     "false_alarms": 4902,
+     "false_alarm_rate": 0.002037636840075021,
+     "fer_gain_upper_bound": 0.09344262295081968,
+     "added_effort_per_frame": 0.03005871245553505,
+     "added_effort_rel": 0.01638028651448227
+    },
+    {
+     "beta_root": 1,
+     "wrong_caught": 28,
+     "wrong_caught_not_ml": 26,
+     "detection": 0.07629427792915532,
+     "false_alarms": 381,
+     "false_alarm_rate": 0.00015837201878184066,
+     "fer_gain_upper_bound": 0.04262295081967213,
+     "added_effort_per_frame": 0.002336264676776592,
+     "added_effort_rel": 0.001273131204001988
+    },
+    {
+     "beta_root": 1.25,
+     "wrong_caught": 6,
+     "wrong_caught_not_ml": 5,
+     "detection": 0.01634877384196185,
+     "false_alarms": 17,
+     "false_alarm_rate": 7.066468029635935e-06,
+     "fer_gain_upper_bound": 0.00819672131147541,
+     "added_effort_per_frame": 0.00010424278085354873,
+     "added_effort_rel": 5.680637918119107e-05
+    },
+    {
+     "beta_root": 1.5,
+     "wrong_caught": 1,
+     "wrong_caught_not_ml": 1,
+     "detection": 0.0027247956403269754,
+     "false_alarms": 0,
+     "false_alarm_rate": 0.0,
+     "fer_gain_upper_bound": 0.001639344262295082,
+     "added_effort_per_frame": 0.0,
+     "added_effort_rel": 0.0
+    },
+    {
+     "beta_root": 2,
+     "wrong_caught": 0,
+     "wrong_caught_not_ml": 0,
+     "detection": 0.0,
+     "false_alarms": 0,
+     "false_alarm_rate": 0.0,
+     "fer_gain_upper_bound": 0.0,
+     "added_effort_per_frame": 0.0,
+     "added_effort_rel": 0.0
+    },
+    {
+     "beta_root": 3,
+     "wrong_caught": 0,
+     "wrong_caught_not_ml": 0,
+     "detection": 0.0,
+     "false_alarms": 0,
+     "false_alarm_rate": 0.0,
+     "fer_gain_upper_bound": 0.0,
+     "added_effort_per_frame": 0.0,
+     "added_effort_rel": 0.0
+    },
+    {
+     "beta_root": 4,
+     "wrong_caught": 0,
+     "wrong_caught_not_ml": 0,
+     "detection": 0.0,
+     "false_alarms": 0,
+     "false_alarm_rate": 0.0,
+     "fer_gain_upper_bound": 0.0,
+     "added_effort_per_frame": 0.0,
+     "added_effort_rel": 0.0
+    },
+    {
+     "beta_root": 5,
+     "wrong_caught": 0,
+     "wrong_caught_not_ml": 0,
+     "detection": 0.0,
+     "false_alarms": 0,
+     "false_alarm_rate": 0.0,
+     "fer_gain_upper_bound": 0.0,
+     "added_effort_per_frame": 0.0,
+     "added_effort_rel": 0.0
+    },
+    {
+     "beta_root": 6,
+     "wrong_caught": 0,
+     "wrong_caught_not_ml": 0,
+     "detection": 0.0,
+     "false_alarms": 0,
+     "false_alarm_rate": 0.0,
+     "fer_gain_upper_bound": 0.0,
+     "added_effort_per_frame": 0.0,
+     "added_effort_rel": 0.0
+    }
+   ],
+   "seconds": 14.39544939994812
+  },
+  {
+   "snr": 6.375,
+   "frames": 4000000,
+   "batches": [
+    0,
+    199
+   ],
+   "fe": 280,
+   "fer": 7e-05,
+   "wrong_root": 199,
+   "wrong_root_ml_certain": 114,
+   "wrong_root_ml_fraction": 0.5728643216080402,
+   "correct_root": 3994033,
+   "split_frames": 5768,
+   "mean_effort": 1.5305225,
+   "mean_effort_split_frame": 13.231796116504855,
+   "mean_effort_split_correct": 13.005978547564622,
+   "d_wrong_root_quantiles": {
+    "0.01": 0.0,
+    "0.1": 0.13838208568205243,
+    "0.5": 0.3982778453366588,
+    "0.9": 0.9501897625193233,
+    "0.99": 1.6232605436515184
+   },
+   "d_wrong_root_not_ml_quantiles": {
+    "0.01": 0.22120661376104003,
+    "0.1": 0.3435260960696426,
+    "0.5": 0.7377701563238961,
+    "0.9": 1.1421605818036447,
+    "0.99": 1.6336217972979479
+   },
+   "d_correct_root_quantiles": {
+    "0.01": 0.0,
+    "0.1": 0.0,
+    "0.5": 0.0,
+    "0.9": 0.17202476197122415,
+    "0.99": 0.46290510364829784
+   },
+   "per_beta": [
+    {
+     "beta_root": 0.25,
+     "wrong_caught": 144,
+     "wrong_caught_not_ml": 80,
+     "detection": 0.7236180904522613,
+     "false_alarms": 224443,
+     "false_alarm_rate": 0.05619457826212252,
+     "fer_gain_upper_bound": 0.2857142857142857,
+     "added_effort_per_frame": 0.7424460039441747,
+     "added_effort_rel": 0.48509316520611406
+    },
+    {
+     "beta_root": 0.4,
+     "wrong_caught": 98,
+     "wrong_caught_not_ml": 68,
+     "detection": 0.49246231155778897,
+     "false_alarms": 68126,
+     "false_alarm_rate": 0.017056944697252125,
+     "fer_gain_upper_bound": 0.24285714285714285,
+     "added_effort_per_frame": 0.22535733555825244,
+     "added_effort_rel": 0.14724209252608336
+    },
+    {
+     "beta_root": 0.5,
+     "wrong_caught": 77,
+     "wrong_caught_not_ml": 59,
+     "detection": 0.3869346733668342,
+     "false_alarms": 28886,
+     "false_alarm_rate": 0.007232288766767826,
+     "fer_gain_upper_bound": 0.21071428571428572,
+     "added_effort_per_frame": 0.09555341565533981,
+     "added_effort_rel": 0.06243189215143182
+    },
+    {
+     "beta_root": 0.6,
+     "wrong_caught": 62,
+     "wrong_caught_not_ml": 55,
+     "detection": 0.31155778894472363,
+     "false_alarms": 11541,
+     "false_alarm_rate": 0.0028895605018786777,
+     "fer_gain_upper_bound": 0.19642857142857142,
+     "added_effort_per_frame": 0.03817703974514563,
+     "added_effort_rel": 0.024943795171352024
+    },
+    {
+     "beta_root": 0.75,
+     "wrong_caught": 42,
+     "wrong_caught_not_ml": 41,
+     "detection": 0.21105527638190955,
+     "false_alarms": 2581,
+     "false_alarm_rate": 0.0006462139897191636,
+     "fer_gain_upper_bound": 0.14642857142857144,
+     "added_effort_per_frame": 0.008537816444174758,
+     "added_effort_rel": 0.0055783671551217036
+    },
+    {
+     "beta_root": 1,
+     "wrong_caught": 18,
+     "wrong_caught_not_ml": 18,
+     "detection": 0.09045226130653267,
+     "false_alarms": 140,
+     "false_alarm_rate": 3.50522892524924e-05,
+     "fer_gain_upper_bound": 0.06428571428571428,
+     "added_effort_per_frame": 0.00046311286407766994,
+     "added_effort_rel": 0.0003025848127535988
+    },
+    {
+     "beta_root": 1.25,
+     "wrong_caught": 5,
+     "wrong_caught_not_ml": 5,
+     "detection": 0.02512562814070352,
+     "false_alarms": 7,
+     "false_alarm_rate": 1.7526144626246202e-06,
+     "fer_gain_upper_bound": 0.017857142857142856,
+     "added_effort_per_frame": 2.3155643203883497e-05,
+     "added_effort_rel": 1.512924063767994e-05
+    },
+    {
+     "beta_root": 1.5,
+     "wrong_caught": 3,
+     "wrong_caught_not_ml": 3,
+     "detection": 0.01507537688442211,
+     "false_alarms": 0,
+     "false_alarm_rate": 0.0,
+     "fer_gain_upper_bound": 0.010714285714285714,
+     "added_effort_per_frame": 0.0,
+     "added_effort_rel": 0.0
+    },
+    {
+     "beta_root": 2,
+     "wrong_caught": 0,
+     "wrong_caught_not_ml": 0,
+     "detection": 0.0,
+     "false_alarms": 0,
+     "false_alarm_rate": 0.0,
+     "fer_gain_upper_bound": 0.0,
+     "added_effort_per_frame": 0.0,
+     "added_effort_rel": 0.0
+    },
+    {
+     "beta_root": 3,
+     "wrong_caught": 0,
+     "wrong_caught_not_ml": 0,
+     "detection": 0.0,
+     "false_alarms": 0,
+     "false_alarm_rate": 0.0,
+     "fer_gain_upper_bound": 0.0,
+     "added_effort_per_frame": 0.0,
+     "added_effort_rel": 0.0
+    },
+    {
+     "beta_root": 4,
+     "wrong_caught": 0,
+     "wrong_caught_not_ml": 0,
+     "detection": 0.0,
+     "false_alarms": 0,
+     "false_alarm_rate": 0.0,
+     "fer_gain_upper_bound": 0.0,
+     "added_effort_per_frame": 0.0,
+     "added_effort_rel": 0.0
+    },
+    {
+     "beta_root": 5,
+     "wrong_caught": 0,
+     "wrong_caught_not_ml": 0,
+     "detection": 0.0,
+     "false_alarms": 0,
+     "false_alarm_rate": 0.0,
+     "fer_gain_upper_bound": 0.0,
+     "added_effort_per_frame": 0.0,
+     "added_effort_rel": 0.0
+    },
+    {
+     "beta_root": 6,
+     "wrong_caught": 0,
+     "wrong_caught_not_ml": 0,
+     "detection": 0.0,
+     "false_alarms": 0,
+     "false_alarm_rate": 0.0,
+     "fer_gain_upper_bound": 0.0,
+     "added_effort_per_frame": 0.0,
+     "added_effort_rel": 0.0
+    }
+   ],
+   "seconds": 21.806184768676758
+  }
+ ],
+ "provenance": {
+  "lib_worktree": "/home/pj9034/channel-code-lib2/.claude/worktrees/isit-ablation",
+  "lib_head": "06e3651341456c9d1408ede009a90991e0c1a44b",
+  "lib_branch": "feature/isit-transfer-noms",
+  "lib_tracked_dirty": "",
+  "so_path": "/home/pj9034/channel-code-lib2/.claude/worktrees/isit-ablation/build/noms-cp313/pkg/channel_code_lib2/channel_coding.cpython-313-x86_64-linux-gnu.so",
+  "so_md5": "26032045a3a0721e2de570a79ba45a33",
+  "ccl_file": "/home/pj9034/channel-code-lib2/.claude/worktrees/isit-ablation/build/noms-cp313/pkg/channel_code_lib2/__init__.py",
+  "asced_worktree": "/home/pj9034/aSCED/.claude/worktrees/beam_search",
+  "asced_head": "902b18e9a530e6267dfef7d7915853820c2705b7",
+  "asced_branch": "beam_search",
+  "study_script_md5": {
+   "isit_transfer_alpha_collect.py": "d6a0ca1b67d583bdc8d881fbe12cf7db",
+   "isit_transfer_alpha_run.py": "7e06bb4ca0aeccf2f1eb32c2d9280e1c",
+   "isit_transfer_common.py": "6fd86f5c0d78d96864d502512ecd2830",
+   "isit_transfer_dump.py": "32b6b23830a2b5303d48b2218a4db56b",
+   "isit_transfer_generate_p1_manifest.py": "4333e3639f65aa018a5c85343e15ef74",
+   "isit_transfer_generate_p1b_manifest.py": "3de9454000a22e55ef587be9fe77363a",
+   "isit_transfer_generate_p2_manifest.py": "fafc6f3df0747f46d349bf3a1572be88",
+   "isit_transfer_p0.py": "14feeb020469bb429792edc5b50db3c1",
+   "isit_transfer_p1_collect.py": "845aa07a96c2c82138933c612074b11f",
+   "isit_transfer_p1_run.py": "2401b0dcab95e76b294759aeb2a239e8",
+   "isit_transfer_replay.py": "6ea28dabc1d11999a515b7d805d7bf1e",
+   "isit_transfer_repro_check.py": "7b1cc14fb5adecfceb1d95166774f207",
+   "isit_transfer_root_gate_diag.py": "93932be52e70eb62efb30c49942b2810"
+  }
+ },
+ "config": "transfer (alpha 2, beta 5, T 155, NMSA 0.75, offset 0)",
+ "stream": "search (P1 frames)"
+}
