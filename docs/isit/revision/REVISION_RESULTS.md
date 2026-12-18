@@ -182,7 +182,7 @@ union vs every reference): `REVISION_TABLES.md`.
 | 5G B 256 | Ye et al. | +0.46 | +0.50 | +0.45 |
 | 5G B 256 | AED-11 | +0.91 | +0.86 | +0.76 |
 | 5G B 256 | NMSA-155 | +0.95 | +0.94 | +0.86 |
-| 5G B 256 | OSD-4 | −0.15 | −0.17 | −0.27 |
+| 5G B 256 | OSD-4 | −0.15 | −0.18 | −0.27 |
 | 5G B 256 | B 64 | +0.12 | +0.11 | +0.07 |
 | 5G B 64 | aSCED-48 (5-it.) | +0.41 | +0.35 | +0.19 |
 | 5G union | B 256 | +0.05 | +0.09 | +0.15 |
@@ -201,7 +201,7 @@ union vs every reference): `REVISION_TABLES.md`.
 
 Required Eb/N0 (dB) at 1e-3 / 1e-4 / 1e-5, 5G: B 256 2.782 / 3.381 / 4.002; B 64 2.904 / 3.487 / 4.073; union 2.728 /
 3.293 / 3.849; aSCED-48 3.317 / 3.837 / 4.268; aSCED-384 3.011* / 3.498* / 3.965*; Ye 3.237 / 3.879 / 4.448; AED-11
-3.688 / 4.243 / 4.763; NMSA-155 3.736 / 4.321 / 4.860; OSD-4 2.630 / 3.212 / 3.731.
+3.688 / 4.243 / 4.763; NMSA-155 3.736 / 4.321 / 4.860; OSD-4 2.634 / 3.196 / 3.731 ([rev 12-18] own OSD-4 over the whole range).
 
 ## 9. Effort at equal Eb/N0 (5G (132,66), mean BP iterations per frame)
 
@@ -232,7 +232,7 @@ CCSDS effort at equal SNR: (256,128) B 2048 / B 256 = 2.3 / 2.0 / 1.6 / 1.1× (2
 | handoff §6.3 | gated aSCED-31 effort ratios on (256,128) (4.1 / 2.5 / 1.4 / 0.93×) | 8-it. gate, old counter (not rerun) | text flag |
 | Fig. 3b | B 2048 T 1000 | superseded by the T 155 run | not plotted (`_T1000.dat` kept) |
 | Fig. 1(a) | #unsat B 128–2048, qbeam B 128/256/2048, S1 B 128, genie B 128 | T 1000 runs, **exact** at T 155 (0 frames past latency 155) | not flagged |
-| external | AED-11, lit. OSD-4 (≤ 3.0 dB), AED-16/32, aSCED-31 (ungated), ML database (50 FE/pt), Fig. 5 TCOM data | FE unknown / different gate | caveats |
+| external | AED-11, AED-16/32, aSCED-31 (ungated), ML database (50 FE/pt), Fig. 5 TCOM data | FE unknown / different gate | caveats |
 | Table I | ablation rows | T 155, unchanged; S1/Bethe-only scoring units only | ok |
 
 ## 11. Remaining gaps

@@ -201,17 +201,17 @@ references upper right, proposed + OSD-4 lower left.
 | Beam, B = 64 [rev 12-18] | beam | max_unsat | S1 every prune | esD5K5 | W = W0 = 32 (fixed peak 64) | all T 155 | 3.0–4.5 dB: `RESULTS/isit_revision/beam/summary.json` `B64@<snr>` (jobs 617202/617203; FER + effort incl. scoring); 2.0/2.5 dB `RESULTS/isit_extension/raw/0008, 0011_H_peak64_*` → `fig5g_beam64.dat`, `fig5g_beam64_effort.dat` |
 | **Beam, B = 256** (headline) [rev 12-18] | beam | max_unsat | S1 every prune | esD5K5 | W 64, W0 128 | all T 155 | 3.0–4.5 dB (FER + effort, exact counters): `RESULTS/isit_revision/beam/summary.json` `B256@<snr>` (jobs 617202/617203); 2.0/2.5 dB: `RESULTS/isit_extension/raw/0007, 0010_H_headline_*` → `fig5g_beam256.dat`, `fig5g_beam256_effort.dat` |
 | Beam₂₅₆ + aSCED-48* [rev 12-18] | effort-triggered union: aSCED-48 (ungated) also decodes iff the beam spent > 200 BP it.; output = more likely valid word | | | | X = 200 fixed a priori | fresh frames, T 155 | 3.0–4.5 dB: `RESULTS/isit_revision/beam/summary.json` `union@<snr>` `.union` (lib union-bpfix @6fbc291, fixed aSCED counter; cols `effort` = BP only, `effort_incl` = incl. S1 scoring); 2.0/2.5 dB: `RESULTS/isit_extension/trig_union/raw/snr{2,2.5}_s0.npz` (**old aSCED counter, BP only**; CAVEAT) → `fig5g_union.dat` |
-| OSD-4 [stuttgart_ldpc_aed] | OSD order 4 (≈ ML) | | | | | lit. ≤ 3.0 dB; ours 3.5–4.5 dB | `external_src/5G_LDPC_132_66.tex` legend `OSD-4` (2.0–3.0 dB) + `RESULTS/osd4_5g/snr{3.5,4.0,4.5}/result.json` → `fig5g_osd4.dat` |
+| OSD-4 [rev 12-18: own over the whole range] | OSD order 4 (Fossorier–Lin; not called ML) | | | | | all-zero cw., 2.0–4.5 dB, 336 / 307 / 301 / 300 / 300 / 300 FE | `RESULTS/osd4_5g/snr{2.0,…,4.5}/result.json` (job 594005, seeds 1003–1008; verified `RESULTS/osd4_5g/verify_isit.json`) → `fig5g_osd4.dat` (same points as the Fig. 1 OSD-4 lines) |
 
 **Caption (draft).** 5G NR LDPC code (132,66) (BG2, Z_c = 11), NMSA decoding. Top: FER; bottom: average number of BP
 iterations per frame (beams: dashed = BP iterations only, solid = including one unit per candidate scored by S1).
 aSCED-48/384 decode only if BP has not converged within 5 iterations (BP stops at the gate) [rev 12-18]. *Effort-triggered union with aSCED-48
-(journal-extension candidate). OSD-4: [stuttgart_ldpc_aed] up to 3.0 dB, own simulation above.
+(journal-extension candidate). OSD-4: own simulation (OSD order 4 [OSD method reference]) over the whole range.
 Caption note (optional) [rev 12-18, provisional until job 617756]: the beam beats aSCED-384 by about 2× at low SNR
 (FER ratio 0.46 / 0.42 / 0.42 at 2.0 / 2.5 / 3.0 dB, 5-it. gate) at 2.5–10% of its effort; at 3.5–4.5 dB the
 comparison still uses the 8-it. points (ratio up to 1.39 at 4.5 dB).
 
-**Takeaway [rev 12-18].** With B = 256 concurrent decoders the beam is within 0.15 / 0.17 / 0.27 dB of OSD-4 at FER
+**Takeaway [rev 12-18].** With B = 256 concurrent decoders the beam is within 0.15 / 0.18 / 0.27 dB of OSD-4 at FER
 1e-3 / 1e-4 / 1e-5, **0.53 / 0.46 / 0.27 dB better than 5-it.-gated aSCED-48** and 0.46 / 0.50 / 0.45 dB better than
 Ye et al.'s quantum beam search, at **0.065–0.23× the average effort of the gated aSCED-48 for Eb/N0 ≥ 3 dB** (0.93 /
 0.47× at 2.0 / 2.5 dB). **aSCED-384 (D9, provisional):** FER ratio beam / aSCED-384 0.46 / 0.42 / 0.42 at 2.0 / 2.5 / 3.0 dB
@@ -228,15 +228,15 @@ table: `docs/isit/revision/REVISION_TABLES.md`):
   0.025 / 0.011p / 0.0071p / 0.0105p. B 64 / aSCED-384 FER = 0.606 / 0.619 / 0.673 / 0.956* / 1.66* / 1.81* at
   0.064 / 0.034 / 0.018 / 0.009p / 0.006p / 0.010p × its effort. aSCED-384 5-it. gate: 3.06e-2 / 6.80e-3 / 1.05e-3 at
   2.0 / 2.5 / 3.0 dB (8-it.: 3.0 dB 9.5e-4 → ×1.11); 8-it. gate (plotted at 3.5–4.5 dB): 9.9e-5 / 8.4e-6 / 8.0e-7.
-- B 256 / OSD-4 = 1.43 / 1.76 / 1.77 / 2.20 / 3.42 / 3.11; B 256 / NMSA-155 = 0.106 / 0.059 / 0.033 / 0.025 / 0.029 / 0.022.
+- B 256 / OSD-4 = 1.59 / 1.66 / 1.98 / 2.20 / 3.42 / 3.11; B 256 / NMSA-155 = 0.106 / 0.059 / 0.033 / 0.025 / 0.029 / 0.022.
 - Ye et al. (as-is) / B 256 = 2.6 / 3.5 / 5.1 / 6.5 / 6.3 / 7.2 (B 256 is 2.6–7.2× better at the same peak 256).
 - Eb/N0 (dB) at FER 1e-3 / 1e-4 / 1e-5 (log-linear interp.): B 256 2.78 / 3.38 / 4.00; B 64 2.90 / 3.49 / 4.07; union
   2.73 / 3.29 / 3.85; aSCED-48 (5-it.) 3.32 / 3.84 / 4.27; aSCED-384 3.01* / 3.50* / 3.97*; Ye 3.24 / 3.88 / 4.45;
-  AED-11 3.69 / 4.24 / 4.76; NMSA-155 3.74 / 4.32 / 4.86; OSD-4 2.63 / 3.21 / 3.73.
+  AED-11 3.69 / 4.24 / 4.76; NMSA-155 3.74 / 4.32 / 4.86; OSD-4 2.63 / 3.20 / 3.73.
 - Scoring overhead (solid vs dashed, B 256) = 7.9 / 6.0 / 4.4 / 2.8 / 1.1 / 0.15%.
 - Union / B 256 (curve vs curve) = 0.96 / 0.87 / 0.77 / 0.67 / 0.53 / 0.56; paired on the union run's own beam
   (identical frames, 3.0–4.5 dB) 0.766 / 0.638 / 0.568 / 0.570 (rescued 104 / 204 / 308 / 247, new errors 0 / 1 / 1 / 0);
-  union effort / B 256 = 1.63 / 1.65 / 1.40 / 1.08 (incl. scoring, 3.0–4.5 dB); union / OSD-4 = 1.35 … 1.82. The union
+  union effort / B 256 = 1.63 / 1.65 / 1.40 / 1.08 (incl. scoring, 3.0–4.5 dB); union / OSD-4 = 1.43 … 1.82. The union
   helps little below 3 dB.
 
 **Caveats.**
@@ -253,8 +253,13 @@ table: `docs/isit/revision/REVISION_TABLES.md`):
 - [rev 12-18] All beam points at T = 155 (3.0–4.5 dB new runs; 2.0/2.5 dB isit_extension).
 - [rev 12-18] Effort counting: aSCED (5-it. gate) with the fixed counter; NMSA-155 and beams count iterations actually
   run. **Union at 2.0/2.5 dB still uses the old aSCED counter (cap + 1) and has no scoring units** (`caveats`).
-- OSD-4 joined curve: literature / ours at 3.0 dB = 1.12; our 2.0 / 2.5 dB points are 0.90 / 1.06× the literature.
-- External curves (AED-11, literature OSD-4) count all codeword positions (author); FE counts unknown.
+- [rev 12-18] OSD-4 is now our own simulation at all six SNRs (job 594005; FER = errors / trials, the ML lower bound is
+  not plotted). The literature OSD-4 points (≤ 3.0 dB) are no longer used; ours were 0.90 / 1.06 / 0.89× them at
+  2.0 / 2.5 / 3.0 dB. Verification (`sweeps/osd/verify_osd4_5g_isit.py` → `RESULTS/osd4_5g/verify_isit.json`): same
+  BG2 code as the beam (Z_c 11, 22 punctured VNs, 132 tx bits, k 66, sigma from R = 1/2), the projection on the
+  transmitted bits is injective (rank 66) so a transmitted-bit error is a full-word error, genie mode = plain OSD-4
+  frame by frame (validation job 593996 at 2/3/4 dB, fresh recheck `RESULTS/osd4_5g/validation/recheck_isit_2026-12-18.log`).
+- External curves (AED-11) count all codeword positions (author); FE counts unknown.
 - Union: aSCED-48 ungated on triggered frames; [rev 12-18] effort at 3.0–4.5 dB incl. the S1 scoring (`effort_incl`).
 
 ---

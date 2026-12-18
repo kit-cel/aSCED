@@ -424,7 +424,7 @@ def fig1():
     for s in SNRS:
         o = jl(R / "osd4_5g" / f"snr{s:.1f}" / "result.json")
         write_dat(f"fig1a_osd4_snr{int(s * 10)}", ["B", "fer", "fe"],
-                  [dict(B=B, fer=o["fer"], fe=o["errors"]) for B in (16, 4096)], [rel(R / "osd4_5g" / f"snr{s:.1f}" / "result.json")],
+                  [dict(B=B, fer=o["errors"] / o["trials"], fe=o["errors"]) for B in (16, 4096)], [rel(R / "osd4_5g" / f"snr{s:.1f}" / "result.json")],
                   note="horizontal line (two x values span the axis)", circle=False)
     # aSCED-48 lines: 8-it. gate (kept, no longer plotted) and 5-it. gate (ISIT revision, plotted)
     g48 = {r["ebn0"]: r for r in gated_curve("fig5g_asced48g", "asced48", R / "isit_baselines" / "gasced" / "asced48_fp")[0]}
@@ -510,7 +510,7 @@ def fig1():
               rows, srcs, note=note + "\nfirst/later/snf/ml = FER contribution x 1e4: correct path pruned at the first prune / at a later prune / "
               "survived but not found (stop rule) / ML-type (output more likely than transmitted)", circle=False)
     o = jl(R / "osd4_5g" / "snr3.0" / "result.json")
-    write_dat("fig1b_osd4", ["idx", "fer1e4"], [dict(idx=-0.6, fer1e4=o["fer"] * 1e4), dict(idx=len(bars) - 0.4, fer1e4=o["fer"] * 1e4)],
+    write_dat("fig1b_osd4", ["idx", "fer1e4"], [dict(idx=-0.6, fer1e4=o["errors"] / o["trials"] * 1e4), dict(idx=len(bars) - 0.4, fer1e4=o["errors"] / o["trials"] * 1e4)],
               [rel(R / "osd4_5g" / "snr3.0" / "result.json")], note="OSD-4 at 3.0 dB in units of 1e-4 (horizontal line)", circle=False)
 
 
@@ -643,22 +643,22 @@ def fig2():
                    "(3.0-4.5 dB only)")
     CAVEATS.append("fig5g_aed11: external (author's TCOM data, FE unknown)")
 
-    # OSD-4: author's literature curve (Stuttgart, <= 3.0 dB) joined with our OSD-4 (> 3.0 dB)
-    lit = ext_curve("5G_LDPC_132_66.tex", r"^OSD-4")
-    rows = [dict(ebn0=x, fer=y, fe=float("nan"), src="lit") for x, y in lit if 2.0 <= x <= 3.0]
-    srcs = ["docs/isit/figures/external_src/5G_LDPC_132_66.tex legend 'OSD-4 \\cite{stuttgart_ldpc_aed}' (<= 3.0 dB)"]
-    for s in (3.5, 4.0, 4.5, 5.0):
+    # OSD-4: our OSD-4 over the whole range (job 594005, RESULTS/osd4_5g; verified 12-18 by
+    # sweeps/osd/verify_osd4_5g_isit.py -> RESULTS/osd4_5g/verify_isit.json). [rev 12-18] The literature points
+    # (<= 3.0 dB) are no longer used; FER = errors / trials (OSD-4 decisions), the ML lower bound is NOT plotted here.
+    ver = jl(R / "osd4_5g" / "verify_isit.json")
+    assert ver["all_ok"], "OSD-4 verification failed (RESULTS/osd4_5g/verify_isit.json)"
+    rows, srcs = [], []
+    for s in (2.0, 2.5, 3.0, 3.5, 4.0, 4.5):
         f = R / "osd4_5g" / f"snr{s:.1f}" / "result.json"
-        if f.exists():
-            o = jl(f)
-            rows.append(dict(ebn0=s, fer=o["fer"], fe=o["errors"], src=rel(f)))
-            srcs.append(rel(f))
-    o3 = jl(R / "osd4_5g" / "snr3.0" / "result.json")
-    l3 = dict(lit)[3.0]
+        o = jl(f)
+        assert o["mode"] == "genie" and o["order"] == 4 and o["complete"] and o["errors"] >= 200
+        rows.append(dict(ebn0=s, fer=o["errors"] / o["trials"], fe=o["errors"], src=rel(f)))
+        srcs.append(rel(f) + f" (job 594005, seed {o['seed']})")
     write_dat("fig5g_osd4", ["ebn0", "fer", "fe"], rows, srcs,
-              note=f"join at 3.0 dB: literature {l3:.4g} / ours {o3['fer']:.4g} = {l3 / o3['fer']:.3f}")
-    CAVEATS.append("fig5g_osd4: ebn0 2.0-3.0 dB: external literature curve (stuttgart_ldpc_aed, FE unknown); 3.5-4.5 dB own OSD-4")
-    MANIFEST["fig5g_osd4"]["join_ratio_3dB"] = l3 / o3["fer"]
+              note="own OSD order 4 (Fossorier-Lin), genie mode (= plain OSD-4 decisions, checked frame by frame), all-zero "
+                   "codeword, BPSK/AWGN, R 1/2; FER = errors / trials; same points as the Fig. 1 references (fig1a_osd4_snr*, "
+                   "fig1b_osd4); verification RESULTS/osd4_5g/verify_isit.json")
 
 
 # ================================================================================================ Fig. 3

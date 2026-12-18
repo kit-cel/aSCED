@@ -53,7 +53,7 @@ CURVES = {
         ("fig5g_asced48g5", "aSCED-48, 5-it. gate", False), ("fig5g_asced384g5", "aSCED-384, 5-it. gate (8-it. fallback where *)", False),
         ("fig5g_asced48g", "aSCED-48, 8-it. gate (superseded)", False), ("fig5g_asced384g", "aSCED-384, 8-it. gate (superseded)", False),
         ("fig5g_ye", "Ye et al. (as-is)", False), ("fig5g_aed11", "AED-11 (author)", False),
-        ("fig5g_bp155", "NMSA-155", False), ("fig5g_osd4", "OSD-4 (lit. <= 3.0 dB + own)", False)],
+        ("fig5g_bp155", "NMSA-155", False), ("fig5g_osd4", "OSD-4 (own, 2.0-4.5 dB)", False)],
     "CCSDS (128,64)": [
         ("figccsds128_beam256", "Beam B 256", True), ("figccsds128_bp155", "NMSA-155", False),
         ("figccsds128_aed", "AED-16", False), ("figccsds128_ml", "ML database / OSD-4", False)],

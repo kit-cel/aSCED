@@ -18,7 +18,7 @@ Rules: Eb/N0 at a target FER only where two neighbouring points bracket it; log1
 | Ye et al. (as-is) | `fig5g_ye` | 3.237 | 3.879 | 4.448 |
 | AED-11 (author) | `fig5g_aed11` | 3.688 | 4.243 | 4.763 |
 | NMSA-155 | `fig5g_bp155` | 3.736 | 4.321 | 4.860 |
-| OSD-4 (lit. <= 3.0 dB + own) | `fig5g_osd4` | 2.630 | 3.212 | 3.731 |
+| OSD-4 (own, 2.0-4.5 dB) | `fig5g_osd4` | 2.634 | 3.196 | 3.731 |
 
 ### Horizontal gains (dB) of the proposed curves
 
@@ -33,7 +33,7 @@ Rules: Eb/N0 at a target FER only where two neighbouring points bracket it; log1
 | Beam B 256 (proposed) | Ye et al. (as-is) | +0.46 | +0.50 | +0.45 |
 | Beam B 256 (proposed) | AED-11 (author) | +0.91 | +0.86 | +0.76 |
 | Beam B 256 (proposed) | NMSA-155 | +0.95 | +0.94 | +0.86 |
-| Beam B 256 (proposed) | OSD-4 (lit. <= 3.0 dB + own) | -0.15 | -0.17 | -0.27 |
+| Beam B 256 (proposed) | OSD-4 (own, 2.0-4.5 dB) | -0.15 | -0.18 | -0.27 |
 | Beam B 64 | Beam B 256 (proposed) | -0.12 | -0.11 | -0.07 |
 | Beam B 64 | Beam256 + aSCED-48 union (journal cand.) | -0.18 | -0.19 | -0.22 |
 | Beam B 64 | aSCED-48, 5-it. gate | +0.41 | +0.35 | +0.19 |
@@ -43,7 +43,7 @@ Rules: Eb/N0 at a target FER only where two neighbouring points bracket it; log1
 | Beam B 64 | Ye et al. (as-is) | +0.33 | +0.39 | +0.37 |
 | Beam B 64 | AED-11 (author) | +0.78 | +0.76 | +0.69 |
 | Beam B 64 | NMSA-155 | +0.83 | +0.83 | +0.79 |
-| Beam B 64 | OSD-4 (lit. <= 3.0 dB + own) | -0.27 | -0.28 | -0.34 |
+| Beam B 64 | OSD-4 (own, 2.0-4.5 dB) | -0.27 | -0.29 | -0.34 |
 | Beam256 + aSCED-48 union (journal cand.) | Beam B 256 (proposed) | +0.05 | +0.09 | +0.15 |
 | Beam256 + aSCED-48 union (journal cand.) | Beam B 64 | +0.18 | +0.19 | +0.22 |
 | Beam256 + aSCED-48 union (journal cand.) | aSCED-48, 5-it. gate | +0.59 | +0.54 | +0.42 |
@@ -53,7 +53,7 @@ Rules: Eb/N0 at a target FER only where two neighbouring points bracket it; log1
 | Beam256 + aSCED-48 union (journal cand.) | Ye et al. (as-is) | +0.51 | +0.59 | +0.60 |
 | Beam256 + aSCED-48 union (journal cand.) | AED-11 (author) | +0.96 | +0.95 | +0.91 |
 | Beam256 + aSCED-48 union (journal cand.) | NMSA-155 | +1.01 | +1.03 | +1.01 |
-| Beam256 + aSCED-48 union (journal cand.) | OSD-4 (lit. <= 3.0 dB + own) | -0.10 | -0.08 | -0.12 |
+| Beam256 + aSCED-48 union (journal cand.) | OSD-4 (own, 2.0-4.5 dB) | -0.09 | -0.10 | -0.12 |
 
 ## CCSDS (128,64)
 
@@ -124,9 +124,9 @@ Beam: BP only / incl. one unit per S1-scored candidate. aSCED: incl. the initial
 
 | Eb/N0 | FER B256/aSCED-48₅ | effort B256/aSCED-48₅ | FER B256/aSCED-384 | effort B256/aSCED-384₅ | FER B64/aSCED-384 | effort B64/aSCED-384₅ | FER union/B256 | effort union/B256 (+scor.) | FER B256/OSD-4 | FER B256/NMSA-155 |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 2 | 0.217 | 0.928 | 0.462 | 0.1042 | 0.606 | 0.0639 | 0.961 | 1.492 (BP only) | 1.43 | 0.106 |
-| 2.5 | 0.146 | 0.474 | 0.420 | 0.0521 | 0.619 | 0.0343 | 0.865 | 1.612 (BP only) | 1.76 | 0.059 |
-| 3 | 0.124 | 0.232 | 0.421 | 0.0251 | 0.673 | 0.0179 | 0.766 | 1.632 | 1.77 | 0.033 |
+| 2 | 0.217 | 0.928 | 0.462 | 0.1042 | 0.606 | 0.0639 | 0.961 | 1.492 (BP only) | 1.59 | 0.106 |
+| 2.5 | 0.146 | 0.474 | 0.420 | 0.0521 | 0.619 | 0.0343 | 0.865 | 1.612 (BP only) | 1.66 | 0.059 |
+| 3 | 0.124 | 0.232 | 0.421 | 0.0251 | 0.673 | 0.0179 | 0.766 | 1.632 | 1.98 | 0.033 |
 | 3.5 | 0.131 | 0.106 | 0.632* | 0.0114p | 0.956* | 0.0090p | 0.672 | 1.647 | 2.20 | 0.025 |
 | 4 | 0.216 | 0.065 | 1.201* | 0.0071p | 1.657* | 0.0064p | 0.532 | 1.401 | 3.42 | 0.029 |
 | 4.5 | 0.424 | 0.093 | 1.388* | 0.0105p | 1.806* | 0.0104p | 0.557 | 1.082 | 3.11 | 0.022 |

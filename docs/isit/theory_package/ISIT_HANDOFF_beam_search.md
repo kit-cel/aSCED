@@ -241,16 +241,16 @@ later-prune losses 9× vs #unsat (W0 64, 3.0 dB) [PS, QB].
 ### 6.2 Fig. 2 — 5G (132,66): FER + effort (`fig_5g.tex`; FIG "Fig. 2")
 Curves: NMSA-155, AED-11 (author), aSCED-48 and aSCED-384 ([rev 12-18] 5-it. gate; aSCED-384 3.5–4.5 dB still
 8-it. points, squares, pending job 617756), Ye et al. as-is, Beam B 64, **Beam B 256**,
-Beam₂₅₆ + aSCED-48 union (dotted, journal candidate), OSD-4 (literature ≤ 3.0 dB, own 3.5–4.5 dB). Curve table: FIG.
+Beam₂₅₆ + aSCED-48 union (dotted, journal candidate), OSD-4 (own, 2.0–4.5 dB, job 594005; [rev 12-18] literature points dropped). Curve table: FIG.
 **Claim (D9) [rev 12-18].** Beam B 256 is **0.12–0.42× the FER of 5-it.-gated aSCED-48** (0.217 / 0.146 / 0.124 /
 0.131 / 0.216 / 0.424 at 2.0–4.5 dB) at **0.065–0.23× its effort** at ≥ 3 dB (0.232 / 0.106 / 0.065 / 0.093; 0.928 /
 0.474 at 2.0 / 2.5); horizontal gain **+0.53 / +0.46 / +0.27 dB** at FER 1e-3 / 1e-4 / 1e-5. vs aSCED-384: FER 0.46 /
 0.42 / 0.42 at 2.0 / 2.5 / 3.0 dB (5-it. gate) at 0.10 / 0.05 / 0.025× its effort; 3.5–4.5 dB **provisional** (vs the
 old 8-it. points: 0.63 / 1.20 / 1.39; +0.23 / +0.12 / −0.04 dB at 1e-3 / 1e-4 / 1e-5; job 617756 pending) — see D9. Within 0.15 /
-0.17 / 0.27 dB of OSD-4 at FER 1e-3 / 1e-4 / 1e-5 (B 256 / OSD-4 = 1.43 / 1.76 / 1.77 / 2.20 / 3.42 / 3.11), +0.46 /
+0.18 / 0.27 dB of OSD-4 at FER 1e-3 / 1e-4 / 1e-5 (B 256 / OSD-4 = 1.59 / 1.66 / 1.98 / 2.20 / 3.42 / 3.11), +0.46 /
 +0.50 / +0.45 dB vs Ye et al., +0.91 / +0.86 / +0.76 dB vs AED-11, +0.95 / +0.94 / +0.86 dB vs NMSA-155 (FER ratio
 0.106 … 0.022) [FIG key observations, `revision/REVISION_TABLES.md`].
-Eb/N0 at FER 1e-4: union 3.29, B 256 3.38, B 64 3.49, aSCED-48 3.84, Ye 3.88, AED-11 4.24, NMSA-155 4.32, OSD-4 3.21.
+Eb/N0 at FER 1e-4: union 3.29, B 256 3.38, B 64 3.49, aSCED-48 3.84, Ye 3.88, AED-11 4.24, NMSA-155 4.32, OSD-4 3.20.
 Beam B 256 FER 1.41e-2 / 2.86e-3 / 4.44e-4 / 6.27e-5 / 1.01e-5 / 1.11e-6 at 2.0–4.5 dB [EXT 0007/0010; REV B256,
 T 155, 326–444 FE]. B 64 (W = W0 = 32): 1.30–1.60× the B 256 FER; vs aSCED-384 0.61 / 0.62 / 0.67 (2.0 / 2.5 / 3.0 dB) at 0.06 /
 0.03 / 0.02× effort; +0.41 / +0.35 / +0.19 dB vs aSCED-48. Scoring overhead (solid vs dashed): 7.9 / 6.0 / 4.4 / 2.8 / 1.1 /
@@ -263,7 +263,7 @@ counter); +0.05 / +0.09 / +0.15 dB over B 256 at 1e-3 / 1e-4 / 1e-5; helps littl
 ML lower bound 3.47e-7 (old [TU] run).
 **Caveats.** Gain over aSCED shrinks with SNR (stop rule, Table I tc8; 4.5 dB: SURVIVED_NOT_FOUND 183 of 300 FE [PS]).
 Gated references inherit BP's undetected errors (beam: BP-5's, rarer; [rev 12-18] 0 such FE in the 5-it.-gated
-aSCED-48 runs). External curves (AED-11, lit. OSD-4) have unknown FE counts. [rev 12-18] aSCED effort is now the
+aSCED-48 runs). External curves (AED-11) have unknown FE counts. [rev 12-18] aSCED effort is now the
 realizable 5-it.-gate decoder with the fixed counter; **flagged:** aSCED-384 3.5–4.5 dB (8-it. gate, old counter,
 square, pending 617756) and union 2.0 / 2.5 dB (old aSCED counter, BP only).
 
@@ -366,7 +366,7 @@ line at 2.196 dB (author decision 12-14) [FIGURES_zc6.md caveats]. (iii) The n27
    the remaining loss is stop rule + ML-type.
 4. [rev 12-18] 5G (132,66): 0.12–0.42× the FER of 5-it.-gated aSCED-48 (+0.27…0.53 dB) at 0.065–0.23× its effort
    (≥ 3 dB); ~2× better than aSCED-384 at low SNR at 5–10% of its effort (high SNR: D9, pending job 617756); 1.4–3.4×
-   OSD-4 (0.15 / 0.17 / 0.27 dB at 1e-3 / 1e-4 / 1e-5); 2.6–7.2× better than the quantum beam search of Ye et al. at
+   OSD-4 (0.15 / 0.18 / 0.27 dB at 1e-3 / 1e-4 / 1e-5); 2.6–7.2× better than the quantum beam search of Ye et al. at
    the same peak.
 5. Transfers without retuning to CCSDS (2–28× below aSCED-31 on (256,128)) and to the Z_c = 6 codes (beam B 32 beats
    the best 128-path aSCED at n = 180); limited by later-prune ranking on (256,128) and by the stop rule at high rate.

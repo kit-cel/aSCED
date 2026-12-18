@@ -397,16 +397,17 @@
   },
   "fig5g_osd4": {
    "sources": [
-    "RESULTS/osd4_5g/snr3.5/result.json",
-    "RESULTS/osd4_5g/snr4.0/result.json",
-    "RESULTS/osd4_5g/snr4.5/result.json",
-    "docs/isit/figures/external_src/5G_LDPC_132_66.tex legend 'OSD-4 \\cite{stuttgart_ldpc_aed}' (<= 3.0 dB)"
+    "RESULTS/osd4_5g/snr2.0/result.json (job 594005, seed 1003)",
+    "RESULTS/osd4_5g/snr2.5/result.json (job 594005, seed 1004)",
+    "RESULTS/osd4_5g/snr3.0/result.json (job 594005, seed 1005)",
+    "RESULTS/osd4_5g/snr3.5/result.json (job 594005, seed 1006)",
+    "RESULTS/osd4_5g/snr4.0/result.json (job 594005, seed 1007)",
+    "RESULTS/osd4_5g/snr4.5/result.json (job 594005, seed 1008)"
    ],
-   "note": "join at 3.0 dB: literature 0.0002514 / ours 0.0002245 = 1.120",
+   "note": "own OSD order 4 (Fossorier-Lin), genie mode (= plain OSD-4 decisions, checked frame by frame), all-zero codeword, BPSK/AWGN, R 1/2; FER = errors / trials; same points as the Fig. 1 references (fig1a_osd4_snr*, fig1b_osd4); verification RESULTS/osd4_5g/verify_isit.json",
    "points": 6,
    "lowfe": [],
-   "file": "data/fig5g_osd4.dat",
-   "join_ratio_3dB": 1.1196906553931543
+   "file": "data/fig5g_osd4.dat"
   },
   "figccsds128_bp155": {
    "sources": [
@@ -616,7 +617,6 @@
   "fig5g_union: ebn0=2.5: ISIT-extension run (job isit_ext_trigunion): aSCED-48 members with the OLD cap+1 counter (<= +48 BP it. per triggered frame), effort BP-only (scoring not recorded -> effort_incl nan); FER unaffected",
   "fig5g_union: ebn0=2: ISIT-extension run (job isit_ext_trigunion): aSCED-48 members with the OLD cap+1 counter (<= +48 BP it. per triggered frame), effort BP-only (scoring not recorded -> effort_incl nan); FER unaffected",
   "fig5g_aed11: external (author's TCOM data, FE unknown)",
-  "fig5g_osd4: ebn0 2.0-3.0 dB: external literature curve (stuttgart_ldpc_aed, FE unknown); 3.5-4.5 dB own OSD-4",
   "figccsds128_ml: ebn0 <= 3.5 dB: external ML database (50 FE per point); above: own OSD-4",
   "figccsds256_ec: all points: EC (S1) uses its own 8-it. BP gate (gi8, MSA), not the beam's 5-it. root; no T budget (R10 exploration + decimation); effort only quoted in the text",
   "figccsds256_aed / figccsds128_aed: external (arXiv:2202.00287), FE unknown",
