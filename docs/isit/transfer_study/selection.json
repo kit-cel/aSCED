@@ -1,0 +1,12 @@
+{
+ "_rule": "validation stream (RESULTS/isit_transfer/val/summary.json): minimize geometric-mean FE ratio vs transfer (a2_s0.75, beta 5, T 155) subject to mean BP effort <= transfer at every SNR; beta 0..8 step 0.25, T 25..155 step 5 by exact replay; 2026-12-17",
+ "CCSDS_128_64": {"tag": "a1_s0.675", "beta": 5, "T": 130, "gm": 0.828,
+                  "val_fe": {"3.0": [383, 456], "3.5": [309, 407], "4.0": [353, 397]},
+                  "val_ratio": {"3.0": 0.840, "3.5": 0.759, "4.0": 0.889},
+                  "val_effort_ratio": {"3.0": 0.898, "3.5": 0.915, "4.0": 0.936}},
+ "CCSDS_256_128": {"tag": "a1_s0.65", "beta": 7.5, "T": 125, "gm": 0.701,
+                   "val_fe": {"2.5": [451, 591], "3.0": [307, 457], "3.5": [248, 369]},
+                   "val_ratio": {"2.5": 0.763, "3.0": 0.672, "3.5": 0.672},
+                   "val_effort_ratio": {"2.5": 0.880, "3.0": 0.929, "3.5": 0.955}},
+ "ZC6_78_60": {"tag": "a2_s0.75", "beta": 5, "T": 155, "note": "strict rule: no candidate within the effort budget; transfer kept (author 2026-12-17)"}
+}

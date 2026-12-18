@@ -1,0 +1,100 @@
+{
+ "points": [
+  {
+   "snr": 3.0,
+   "frames": 720000,
+   "paired": true,
+   "fe_alpha1_9": 306,
+   "fe_alpha2": 310,
+   "fer_alpha1_9": 0.000425,
+   "fer_alpha2": 0.00043055555555555555,
+   "fer_ratio_1_9_over_2": {
+    "ratio": 0.9870967741935484,
+    "lo": 0.9746132993410238,
+    "hi": 0.9997401454321565
+   },
+   "discordant": {
+    "corrected_by_1_9": 4,
+    "lost_by_1_9": 0,
+    "mcnemar_exact_p": 0.125
+   },
+   "effort_ratio_bp": {
+    "ratio": 0.9999962280616883,
+    "lo": 0.9998923771105295,
+    "hi": 1.0001000790128471,
+    "mean_a": 115.9876736111111,
+    "mean_b": 115.98811111111111
+   },
+   "effort_ratio_incl_scoring": {
+    "ratio": 0.9999952370636784,
+    "lo": 0.9998758710721726,
+    "hi": 1.0001146030551842,
+    "mean_a": 121.014875,
+    "mean_b": 121.01545138888889
+   },
+   "frames_reaching_prune": 8699,
+   "frames_reaching_prune_equal": true,
+   "prunes_alpha2_run": 20351,
+   "prunes_changed_alpha2_run": 14113,
+   "frames_survivors_changed": 7475,
+   "survivor_change_sets_agree": true,
+   "frames_ambiguous_ties": 0,
+   "frames_output_or_effort_differ": 310,
+   "frames_differ_without_survivor_change": 0,
+   "provenance": {
+    "lib": "06e3651341456c9d1408ede009a90991e0c1a44b",
+    "so_md5": "26032045a3a0721e2de570a79ba45a33",
+    "asced": "902b18e9a530e6267dfef7d7915853820c2705b7"
+   },
+   "ok_min_300fe_better": true
+  },
+  {
+   "snr": 4.0,
+   "frames": 37600000,
+   "paired": true,
+   "fe_alpha1_9": 366,
+   "fe_alpha2": 367,
+   "fer_alpha1_9": 9.734042553191489e-06,
+   "fer_alpha2": 9.760638297872341e-06,
+   "fer_ratio_1_9_over_2": {
+    "ratio": 0.997275204359673,
+    "lo": 0.9880804451850321,
+    "hi": 1.0065555270091218
+   },
+   "discordant": {
+    "corrected_by_1_9": 2,
+    "lost_by_1_9": 1,
+    "mcnemar_exact_p": 1.0
+   },
+   "effort_ratio_bp": {
+    "ratio": 0.9999817138193381,
+    "lo": 0.9999617870297829,
+    "hi": 1.0000016406088934,
+    "mean_a": 7.863892659574468,
+    "mean_b": 7.864036462765958
+   },
+   "effort_ratio_incl_scoring": {
+    "ratio": 0.999978325377381,
+    "lo": 0.9999546759458368,
+    "hi": 1.0000019748089253,
+    "mean_a": 7.951081462765957,
+    "mean_b": 7.95125380319149
+   },
+   "frames_reaching_prune": 9036,
+   "frames_reaching_prune_equal": true,
+   "prunes_alpha2_run": 17503,
+   "prunes_changed_alpha2_run": 11704,
+   "frames_survivors_changed": 7419,
+   "survivor_change_sets_agree": true,
+   "frames_ambiguous_ties": 0,
+   "frames_output_or_effort_differ": 253,
+   "frames_differ_without_survivor_change": 0,
+   "provenance": {
+    "lib": "06e3651341456c9d1408ede009a90991e0c1a44b",
+    "so_md5": "26032045a3a0721e2de570a79ba45a33",
+    "asced": "902b18e9a530e6267dfef7d7915853820c2705b7"
+   },
+   "ok_min_300fe_better": true
+  }
+ ]
+}

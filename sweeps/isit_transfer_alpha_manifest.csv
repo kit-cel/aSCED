@@ -1,0 +1,5 @@
+task,stage,code,snr,role,alpha,alpha_other,batch_size,n_batches,frames,fer_ref,fer_ref_source,expected_fe,est_core_h,lib_commit,lib_so_md5,asced_head
+1,alpha_check,BG2_132_66,3.0,alpha_check,2.0,1.9,20000,36,720000,5.00e-4,TABLES.md Table (isit_abl 0001),360,1.0,06e3651,26032045a3a0721e2de570a79ba45a33,902b18e+uncommitted sweeps/isit_transfer_*
+2,alpha_check,BG2_132_66,3.0,alpha_check,1.9,2.0,20000,36,720000,5.00e-4,TABLES.md Table (isit_abl 0001),360,1.0,06e3651,26032045a3a0721e2de570a79ba45a33,902b18e+uncommitted sweeps/isit_transfer_*
+3,alpha_check,BG2_132_66,4.0,alpha_check,2.0,1.9,20000,1880,37600000,9.58e-6,TABLES.md Table (isit_abl 0012),360,3.5,06e3651,26032045a3a0721e2de570a79ba45a33,902b18e+uncommitted sweeps/isit_transfer_*
+4,alpha_check,BG2_132_66,4.0,alpha_check,1.9,2.0,20000,1880,37600000,9.58e-6,TABLES.md Table (isit_abl 0012),360,3.5,06e3651,26032045a3a0721e2de570a79ba45a33,902b18e+uncommitted sweeps/isit_transfer_*

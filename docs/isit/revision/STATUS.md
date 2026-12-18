@@ -83,3 +83,5 @@ Request: writing agent's "Simulation request for the ISIT revision" (items 1–7
   617756 at update time: 3.0 dB done (270 FE, 1.055e-3, effort 4818 → plotted, unflagged); 3.5–4.5 dB running
   (8-it. points flagged). When it finishes: figures `build_previews.sh --data`, `make_revision_numbers.py`,
   `sync_package.sh --check`, re-word D9.
+- 12-18: package update committed ab785cf (local, not pushed); share copy refreshed to ab785cf. Remaining: aSCED-384 3.5–4.5 dB (617756) → rerun build_previews.sh --data, make_revision_numbers.py, sync_package.sh --check, re-word D9, commit, refresh share.
+- 12-18: transfer-study files committed (p1/val summary.json not committed: 28.7 / 3.8 MB replay grids; regenerate with sweeps/isit_transfer_p1_collect.py [--out RESULTS/isit_transfer/val]). Pushed beam_search + lib branches fix/bpcount-on-452b949, fix/isit-union-bpfix, feature/bethe-clamp-prior.
