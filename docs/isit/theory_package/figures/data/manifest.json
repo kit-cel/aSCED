@@ -2,72 +2,72 @@
  "manifest": {
   "fig1a_unsat_snr30": {
    "sources": [
-    "RESULTS/beam_fpw/0001_H_bw64_acu_maxunsat_fpw64_esD5K5_snr3/result.json",
-    "RESULTS/beam_fpw/0005_H_bw64_acu_maxunsat_fpw128_esD5K5_snr3/result.json",
-    "RESULTS/beam_fpw/0009_H_bw64_acu_maxunsat_fpw256_esD5K5_snr3/result.json",
-    "RESULTS/beam_fpw/0013_H_bw64_acu_maxunsat_fpw512_esD5K5_snr3/result.json",
-    "RESULTS/beam_fpw/0017_H_bw64_acu_maxunsat_fpw1024_esD5K5_snr3/result.json"
+    "RESULTS/beam_fpw/0001_H_bw64_acu_maxunsat_fpw64_esD5K5_snr3/result.json (T 1000 run; no frame past latency 155 -> identical to T 155)",
+    "RESULTS/beam_fpw/0005_H_bw64_acu_maxunsat_fpw128_esD5K5_snr3/result.json (T 1000 run; no frame past latency 155 -> identical to T 155)",
+    "RESULTS/beam_fpw/0009_H_bw64_acu_maxunsat_fpw256_esD5K5_snr3/result.json (T 1000 run; no frame past latency 155 -> identical to T 155)",
+    "RESULTS/beam_fpw/0013_H_bw64_acu_maxunsat_fpw512_esD5K5_snr3/result.json (T 1000 run; no frame past latency 155 -> identical to T 155)",
+    "RESULTS/beam_fpw/0017_H_bw64_acu_maxunsat_fpw1024_esD5K5_snr3/result.json (T 1000 run; no frame past latency 155 -> identical to T 155)"
    ],
-   "note": "5G BG2 Zc11 R1/2, Eb/N0 3.0 dB; B = peak concurrent decoders (prune_stats.peak_active_paths_max, asserted)",
+   "note": "5G BG2 Zc11 R1/2, Eb/N0 3.0 dB; B = peak concurrent decoders (prune_stats.peak_active_paths_max, asserted); budget T 155: revision runs (S1 B 32/64/256) native, T 1000 runs reused only where no frame ran past latency 155 (exact T 155 result; docs/isit/revision/STATUS.md inventory)",
    "points": 5,
    "lowfe": [],
    "file": "data/fig1a_unsat_snr30.dat"
   },
   "fig1a_unsat_snr40": {
    "sources": [
-    "RESULTS/beam_fpw/0003_H_bw64_acu_maxunsat_fpw64_esD5K5_snr4/result.json",
-    "RESULTS/beam_fpw/0007_H_bw64_acu_maxunsat_fpw128_esD5K5_snr4/result.json",
-    "RESULTS/beam_fpw/0011_H_bw64_acu_maxunsat_fpw256_esD5K5_snr4/result.json",
-    "RESULTS/beam_fpw/0015_H_bw64_acu_maxunsat_fpw512_esD5K5_snr4/result.json",
-    "RESULTS/beam_fpw/0019_H_bw64_acu_maxunsat_fpw1024_esD5K5_snr4/result.json"
+    "RESULTS/beam_fpw/0003_H_bw64_acu_maxunsat_fpw64_esD5K5_snr4/result.json (T 1000 run; no frame past latency 155 -> identical to T 155)",
+    "RESULTS/beam_fpw/0007_H_bw64_acu_maxunsat_fpw128_esD5K5_snr4/result.json (T 1000 run; no frame past latency 155 -> identical to T 155)",
+    "RESULTS/beam_fpw/0011_H_bw64_acu_maxunsat_fpw256_esD5K5_snr4/result.json (T 1000 run; no frame past latency 155 -> identical to T 155)",
+    "RESULTS/beam_fpw/0015_H_bw64_acu_maxunsat_fpw512_esD5K5_snr4/result.json (T 1000 run; no frame past latency 155 -> identical to T 155)",
+    "RESULTS/beam_fpw/0019_H_bw64_acu_maxunsat_fpw1024_esD5K5_snr4/result.json (T 1000 run; no frame past latency 155 -> identical to T 155)"
    ],
-   "note": "5G BG2 Zc11 R1/2, Eb/N0 4.0 dB; B = peak concurrent decoders (prune_stats.peak_active_paths_max, asserted)",
+   "note": "5G BG2 Zc11 R1/2, Eb/N0 4.0 dB; B = peak concurrent decoders (prune_stats.peak_active_paths_max, asserted); budget T 155: revision runs (S1 B 32/64/256) native, T 1000 runs reused only where no frame ran past latency 155 (exact T 155 result; docs/isit/revision/STATUS.md inventory)",
    "points": 5,
    "lowfe": [],
    "file": "data/fig1a_unsat_snr40.dat"
   },
   "fig1a_qbeam_snr30": {
    "sources": [
-    "RESULTS/prune_qbeam/0001_H_bw64_fpw64_esD5K5_QB_snr3/result.json",
-    "RESULTS/prune_qbeam/0005_H_bw64_fpw128_esD5K5_QB_snr3/result.json",
-    "RESULTS/prune_qbeam/0009_H_bw64_fpw1024_esD5K5_QB_snr3/result.json"
+    "RESULTS/prune_qbeam/0001_H_bw64_fpw64_esD5K5_QB_snr3/result.json (T 1000 run; no frame past latency 155 -> identical to T 155)",
+    "RESULTS/prune_qbeam/0005_H_bw64_fpw128_esD5K5_QB_snr3/result.json (T 1000 run; no frame past latency 155 -> identical to T 155)",
+    "RESULTS/prune_qbeam/0009_H_bw64_fpw1024_esD5K5_QB_snr3/result.json (T 1000 run; no frame past latency 155 -> identical to T 155)"
    ],
-   "note": "5G BG2 Zc11 R1/2, Eb/N0 3.0 dB; B = peak concurrent decoders (prune_stats.peak_active_paths_max, asserted)",
+   "note": "5G BG2 Zc11 R1/2, Eb/N0 3.0 dB; B = peak concurrent decoders (prune_stats.peak_active_paths_max, asserted); budget T 155: revision runs (S1 B 32/64/256) native, T 1000 runs reused only where no frame ran past latency 155 (exact T 155 result; docs/isit/revision/STATUS.md inventory)",
    "points": 3,
    "lowfe": [],
    "file": "data/fig1a_qbeam_snr30.dat"
   },
   "fig1a_qbeam_snr40": {
    "sources": [
-    "RESULTS/prune_qbeam/0003_H_bw64_fpw64_esD5K5_QB_snr4/result.json",
-    "RESULTS/prune_qbeam/0007_H_bw64_fpw128_esD5K5_QB_snr4/result.json",
-    "RESULTS/prune_qbeam/0011_H_bw64_fpw1024_esD5K5_QB_snr4/result.json"
+    "RESULTS/prune_qbeam/0003_H_bw64_fpw64_esD5K5_QB_snr4/result.json (T 1000 run; no frame past latency 155 -> identical to T 155)",
+    "RESULTS/prune_qbeam/0007_H_bw64_fpw128_esD5K5_QB_snr4/result.json (T 1000 run; no frame past latency 155 -> identical to T 155)",
+    "RESULTS/prune_qbeam/0011_H_bw64_fpw1024_esD5K5_QB_snr4/result.json (T 1000 run; no frame past latency 155 -> identical to T 155)"
    ],
-   "note": "5G BG2 Zc11 R1/2, Eb/N0 4.0 dB; B = peak concurrent decoders (prune_stats.peak_active_paths_max, asserted)",
+   "note": "5G BG2 Zc11 R1/2, Eb/N0 4.0 dB; B = peak concurrent decoders (prune_stats.peak_active_paths_max, asserted); budget T 155: revision runs (S1 B 32/64/256) native, T 1000 runs reused only where no frame ran past latency 155 (exact T 155 result; docs/isit/revision/STATUS.md inventory)",
    "points": 3,
    "lowfe": [],
    "file": "data/fig1a_qbeam_snr40.dat"
   },
   "fig1a_S1_snr30": {
    "sources": [
-    "RESULTS/peak64/0001_H_p64_bw32_fpw32_B0_esD5K5_S1_snr3/result.json",
-    "RESULTS/prune_scores/0001_H_bw64_fpw64_esD5K5_S1_snr3/result.json",
-    "RESULTS/prune_scores/0005_H_bw64_fpw128_esD5K5_S1_snr3/result.json",
-    "RESULTS/prune_scores/0009_H_bw16_fpw16_esD5K5_S1_snr3/result.json"
+    "RESULTS/isit_revision/beam/summary.json points['B256@3'] (jobs 617202/617203, sweeps/isit_rev_beam_run.py, decode_batch, stream role 5, T 155)",
+    "RESULTS/isit_revision/beam/summary.json points['B32@3'] (jobs 617202/617203, sweeps/isit_rev_beam_run.py, decode_batch, stream role 5, T 155)",
+    "RESULTS/isit_revision/beam/summary.json points['B64@3'] (jobs 617202/617203, sweeps/isit_rev_beam_run.py, decode_batch, stream role 5, T 155)",
+    "RESULTS/prune_scores/0001_H_bw64_fpw64_esD5K5_S1_snr3/result.json (T 1000 run; no frame past latency 155 -> identical to T 155)"
    ],
-   "note": "5G BG2 Zc11 R1/2, Eb/N0 3.0 dB; B = peak concurrent decoders (prune_stats.peak_active_paths_max, asserted)",
+   "note": "5G BG2 Zc11 R1/2, Eb/N0 3.0 dB; B = peak concurrent decoders (prune_stats.peak_active_paths_max, asserted); budget T 155: revision runs (S1 B 32/64/256) native, T 1000 runs reused only where no frame ran past latency 155 (exact T 155 result; docs/isit/revision/STATUS.md inventory)",
    "points": 4,
    "lowfe": [],
    "file": "data/fig1a_S1_snr30.dat"
   },
   "fig1a_S1_snr40": {
    "sources": [
-    "RESULTS/peak64/0003_H_p64_bw32_fpw32_B0_esD5K5_S1_snr4/result.json",
-    "RESULTS/prune_scores/0003_H_bw64_fpw64_esD5K5_S1_snr4/result.json",
-    "RESULTS/prune_scores/0007_H_bw64_fpw128_esD5K5_S1_snr4/result.json",
-    "RESULTS/prune_scores/0011_H_bw16_fpw16_esD5K5_S1_snr4/result.json"
+    "RESULTS/isit_revision/beam/summary.json points['B256@4'] (jobs 617202/617203, sweeps/isit_rev_beam_run.py, decode_batch, stream role 5, T 155)",
+    "RESULTS/isit_revision/beam/summary.json points['B32@4'] (jobs 617202/617203, sweeps/isit_rev_beam_run.py, decode_batch, stream role 5, T 155)",
+    "RESULTS/isit_revision/beam/summary.json points['B64@4'] (jobs 617202/617203, sweeps/isit_rev_beam_run.py, decode_batch, stream role 5, T 155)",
+    "RESULTS/prune_scores/0003_H_bw64_fpw64_esD5K5_S1_snr4/result.json (T 1000 run; no frame past latency 155 -> identical to T 155)"
    ],
-   "note": "5G BG2 Zc11 R1/2, Eb/N0 4.0 dB; B = peak concurrent decoders (prune_stats.peak_active_paths_max, asserted)",
+   "note": "5G BG2 Zc11 R1/2, Eb/N0 4.0 dB; B = peak concurrent decoders (prune_stats.peak_active_paths_max, asserted); budget T 155: revision runs (S1 B 32/64/256) native, T 1000 runs reused only where no frame ran past latency 155 (exact T 155 result; docs/isit/revision/STATUS.md inventory)",
    "points": 4,
    "lowfe": [],
    "file": "data/fig1a_S1_snr40.dat"
@@ -75,9 +75,9 @@
   "fig1a_genie_snr30": {
    "sources": [
     "RESULTS/isit_ablation/raw/0023_H_v11_genie_bw64_fpw128_max_unsat_after_chunk_linear_tc64d_K5_es_all_c30_T155_snr3/result.json (ablation v11_genie: genie every prune, W 64, W0 128, T 155)",
-    "RESULTS/prune_scores/0029_H_bw64_fpw64_esD5K5_GA_snr3/result.json"
+    "RESULTS/prune_scores/0029_H_bw64_fpw64_esD5K5_GA_snr3/result.json (T 1000 run; no frame past latency 155 -> identical to T 155)"
    ],
-   "note": "5G BG2 Zc11 R1/2, Eb/N0 3.0 dB; B = peak concurrent decoders (prune_stats.peak_active_paths_max, asserted)",
+   "note": "5G BG2 Zc11 R1/2, Eb/N0 3.0 dB; B = peak concurrent decoders (prune_stats.peak_active_paths_max, asserted); budget T 155: revision runs (S1 B 32/64/256) native, T 1000 runs reused only where no frame ran past latency 155 (exact T 155 result; docs/isit/revision/STATUS.md inventory)",
    "points": 2,
    "lowfe": [],
    "file": "data/fig1a_genie_snr30.dat"
@@ -85,9 +85,9 @@
   "fig1a_genie_snr40": {
    "sources": [
     "RESULTS/isit_ablation/raw/0024_H_v11_genie_bw64_fpw128_max_unsat_after_chunk_linear_tc64d_K5_es_all_c30_T155_snr4/result.json (ablation v11_genie: genie every prune, W 64, W0 128, T 155)",
-    "RESULTS/prune_scores/0031_H_bw64_fpw64_esD5K5_GA_snr4/result.json"
+    "RESULTS/prune_scores/0031_H_bw64_fpw64_esD5K5_GA_snr4/result.json (T 1000 run; no frame past latency 155 -> identical to T 155)"
    ],
-   "note": "5G BG2 Zc11 R1/2, Eb/N0 4.0 dB; B = peak concurrent decoders (prune_stats.peak_active_paths_max, asserted)",
+   "note": "5G BG2 Zc11 R1/2, Eb/N0 4.0 dB; B = peak concurrent decoders (prune_stats.peak_active_paths_max, asserted); budget T 155: revision runs (S1 B 32/64/256) native, T 1000 runs reused only where no frame ran past latency 155 (exact T 155 result; docs/isit/revision/STATUS.md inventory)",
    "points": 2,
    "lowfe": [],
    "file": "data/fig1a_genie_snr40.dat"
@@ -114,19 +114,37 @@
    "sources": [
     "RESULTS/isit_baselines/gasced/asced48_fp/snr3.0.json gate8"
    ],
-   "note": "aSCED-48 behind the 8-it gate (BP-32 first; 48 paths full parallel, ML among converged, iff BP not converged within 8 it.); horizontal line",
+   "note": "SUPERSEDED (kept for comparison, not plotted): aSCED-48 behind the 8-it gate (BP-32 first, old cap+1 counter; 48 paths full parallel, ML among converged, iff BP not converged within 8 it.); horizontal line",
    "points": 2,
    "lowfe": [],
    "file": "data/fig1a_asced48g_snr30.dat"
+  },
+  "fig1a_asced48g5_snr30": {
+   "sources": [
+    "RESULTS/isit_revision/gasced5/asced48_fp/snr3.0.json (job 617187)"
+   ],
+   "note": "aSCED-48 behind the 5-it gate (BP cap 5, stops at the gate; 48 paths full parallel, members cap 32, ML among converged, iff BP not converged within 5 it.; fixed counter); horizontal line",
+   "points": 2,
+   "lowfe": [],
+   "file": "data/fig1a_asced48g5_snr30.dat"
   },
   "fig1a_asced48g_snr40": {
    "sources": [
     "RESULTS/isit_baselines/gasced/asced48_fp/snr4.0.json gate8"
    ],
-   "note": "aSCED-48 behind the 8-it gate (BP-32 first; 48 paths full parallel, ML among converged, iff BP not converged within 8 it.); horizontal line",
+   "note": "SUPERSEDED (kept for comparison, not plotted): aSCED-48 behind the 8-it gate (BP-32 first, old cap+1 counter; 48 paths full parallel, ML among converged, iff BP not converged within 8 it.); horizontal line",
    "points": 2,
    "lowfe": [],
    "file": "data/fig1a_asced48g_snr40.dat"
+  },
+  "fig1a_asced48g5_snr40": {
+   "sources": [
+    "RESULTS/isit_revision/gasced5/asced48_fp/snr4.0.json (job 617189)"
+   ],
+   "note": "aSCED-48 behind the 5-it gate (BP cap 5, stops at the gate; 48 paths full parallel, members cap 32, ML among converged, iff BP not converged within 5 it.; fixed counter); horizontal line",
+   "points": 2,
+   "lowfe": [],
+   "file": "data/fig1a_asced48g5_snr40.dat"
   },
   "fig1b_decomp": {
    "sources": [
@@ -186,7 +204,7 @@
     "RESULTS/isit_baselines/gasced/asced48_fp/snr4.5.json gate8 (job 607696)",
     "RESULTS/isit_baselines/gasced_rerun35/asced48_fp/snr3.5.json gate8 (job 607775) POOLED, z = 2.30"
    ],
-   "note": "BP-32 first; aSCED-48 (48 paths, NMSA max 32 it., full parallel + ML among converged) iff BP did not converge within 8 it. (gate8); effort = gate8.effort (BP it./frame, lib counting: non-converged run = 33)",
+   "note": "SUPERSEDED (kept, not plotted; ISIT revision uses fig5g_asced48g5): BP-32 first; aSCED-48 (48 paths, NMSA max 32 it., full parallel + ML among converged) iff BP did not converge within 8 it. (gate8); effort = gate8.effort (BP it./frame, old lib counting: non-converged run = 33; BP-32 run to the end)",
    "points": 6,
    "lowfe": [],
    "file": "data/fig5g_asced48g.dat"
@@ -200,10 +218,98 @@
     "RESULTS/isit_baselines/gasced384/asced384_fp/snr4.0.json gate8 (job 607774)",
     "RESULTS/isit_baselines/gasced384/asced384_fp/snr4.5.json gate8 (job 607768)"
    ],
-   "note": "BP-32 first; aSCED-384 full parallel iff BP not converged within 8 it. (gate8)",
+   "note": "SUPERSEDED (kept, not plotted; ISIT revision uses fig5g_asced384g5): BP-32 first; aSCED-384 full parallel iff BP not converged within 8 it. (gate8), old cap+1 counter",
    "points": 6,
    "lowfe": [],
    "file": "data/fig5g_asced384g.dat"
+  },
+  "fig5g_asced48g5": {
+   "sources": [
+    "RESULTS/isit_revision/gasced5/asced48_fp/snr2.0.json (job 617185)",
+    "RESULTS/isit_revision/gasced5/asced48_fp/snr2.5.json (job 617186)",
+    "RESULTS/isit_revision/gasced5/asced48_fp/snr3.0.json (job 617187)",
+    "RESULTS/isit_revision/gasced5/asced48_fp/snr3.5.json (job 617188)",
+    "RESULTS/isit_revision/gasced5/asced48_fp/snr4.0.json (job 617189)",
+    "RESULTS/isit_revision/gasced5/asced48_fp/snr4.5.json (job 617182)"
+   ],
+   "note": "aSCED-48, 5-it. gate (BP cap 5, stops at the gate; ensemble iff not converged; 48 members full parallel, NMSA cap 32, ML among converged); fixed counter (lib bpcount-fix e756c3e); effort = mean BP it./frame incl. the initial BP (effort_bp + effort_ens); p_gate = fraction of frames sent to the ensemble",
+   "points": 6,
+   "lowfe": [],
+   "file": "data/fig5g_asced48g5.dat"
+  },
+  "_asced384_5it_progress": {
+   "3": {
+    "shards": "1/1",
+    "running": false,
+    "fe": 270,
+    "frames": 255936,
+    "effort": 4817.892781789197,
+    "files": [
+     "RESULTS/isit_revision/gasced5/asced384_fp/snr3.0__shard0.json"
+    ]
+   },
+   "3.5": {
+    "shards": "1/1",
+    "running": true,
+    "fe": 73,
+    "frames": 873056,
+    "effort": 2607.5524628431626,
+    "files": [
+     "RESULTS/isit_revision/gasced5/asced384_fp/snr3.5__shard0.json"
+    ]
+   },
+   "4": {
+    "shards": "2/2",
+    "running": true,
+    "fe": 18,
+    "frames": 3372800,
+    "effort": 1117.4810492765655,
+    "files": [
+     "RESULTS/isit_revision/gasced5/asced384_fp/snr4.0__shard0.json",
+     "RESULTS/isit_revision/gasced5/asced384_fp/snr4.0__shard1.json"
+    ]
+   },
+   "4.5": {
+    "shards": "4/4",
+    "running": true,
+    "fe": 6,
+    "frames": 15187264,
+    "effort": 372.7853157751126,
+    "files": [
+     "RESULTS/isit_revision/gasced5/asced384_fp/snr4.5__shard0.json",
+     "RESULTS/isit_revision/gasced5/asced384_fp/snr4.5__shard1.json",
+     "RESULTS/isit_revision/gasced5/asced384_fp/snr4.5__shard2.json",
+     "RESULTS/isit_revision/gasced5/asced384_fp/snr4.5__shard3.json"
+    ]
+   }
+  },
+  "fig5g_asced384g5": {
+   "sources": [
+    "RESULTS/isit_baselines/gasced384/asced384_fp/snr3.5.json [8-it. gate fallback]",
+    "RESULTS/isit_baselines/gasced384/asced384_fp/snr4.0.json [8-it. gate fallback]",
+    "RESULTS/isit_baselines/gasced384/asced384_fp/snr4.5.json [8-it. gate fallback]",
+    "RESULTS/isit_revision/gasced5/asced384_fp/snr3.0__shard0.json (job 617757, 1 shards pooled)",
+    "RESULTS/isit_revision/gasced5/asced384_fp_pilot/snr2.0.json (job 617190, pilot reached its FE target)",
+    "RESULTS/isit_revision/gasced5/asced384_fp_pilot/snr2.5.json (job 617191, pilot reached its FE target)"
+   ],
+   "note": "aSCED-384, 5-it. gate (as aSCED-48 above). 2.0/2.5 dB: pilot job 617183 (>= 300 FE). 3.0-4.5 dB: job 617756 shards (pooled) once finished; until then the OLD 8-it.-gate points (old counter; FER and effort) are plotted with a square; effort5_pilot = 5-it.-gate mean effort of the pilot at that SNR (FE too low for its FER)",
+   "points": 6,
+   "lowfe": [],
+   "file": "data/fig5g_asced384g5.dat",
+   "flagged": [
+    [
+     3.5,
+     "OLD 8-it. gate + old cap+1 counter (FER and effort, RESULTS/isit_baselines/gasced384/asced384_fp/snr3.5.json); 5-it. gate pending job 617756 (shards 1/1, 73 FE / 873056 frames so far)"
+    ],
+    [
+     4.0,
+     "OLD 8-it. gate + old cap+1 counter (FER and effort, RESULTS/isit_baselines/gasced384/asced384_fp/snr4.0.json); 5-it. gate pending job 617756 (shards 2/2, 18 FE / 3372800 frames so far)"
+    ],
+    [
+     4.5,
+     "OLD 8-it. gate + old cap+1 counter (FER and effort, RESULTS/isit_baselines/gasced384/asced384_fp/snr4.5.json); 5-it. gate pending job 617756 (shards 4/4, 6 FE / 15187264 frames so far)"
+    ]
+   ]
   },
   "fig5g_ye": {
    "sources": [
@@ -223,10 +329,10 @@
    "sources": [
     "RESULTS/isit_extension/raw/0008_H_peak64_bw32_fpw32_max_unsat_after_chunk_linear_tc64d_K5_es_all_c30_T155_snr2/result.json (T 155 extension)",
     "RESULTS/isit_extension/raw/0011_H_peak64_bw32_fpw32_max_unsat_after_chunk_linear_tc64d_K5_es_all_c30_T155_snr2.5/result.json (T 155 extension)",
-    "RESULTS/peak64/0001_H_p64_bw32_fpw32_B0_esD5K5_S1_snr3/result.json",
-    "RESULTS/peak64/0002_H_p64_bw32_fpw32_B0_esD5K5_S1_snr3.5/result.json",
-    "RESULTS/peak64/0003_H_p64_bw32_fpw32_B0_esD5K5_S1_snr4/result.json",
-    "RESULTS/peak64/0004_H_p64_bw32_fpw32_B0_esD5K5_S1_snr4.5/result.json"
+    "RESULTS/isit_revision/beam/summary.json points['B64@3'] (jobs 617202/617203, sweeps/isit_rev_beam_run.py, decode_batch, stream role 5, T 155)",
+    "RESULTS/isit_revision/beam/summary.json points['B64@3.5'] (jobs 617202/617203, sweeps/isit_rev_beam_run.py, decode_batch, stream role 5, T 155)",
+    "RESULTS/isit_revision/beam/summary.json points['B64@4'] (jobs 617202/617203, sweeps/isit_rev_beam_run.py, decode_batch, stream role 5, T 155)",
+    "RESULTS/isit_revision/beam/summary.json points['B64@4.5'] (jobs 617202/617203, sweeps/isit_rev_beam_run.py, decode_batch, stream role 5, T 155)"
    ],
    "note": "",
    "points": 6,
@@ -237,10 +343,10 @@
    "sources": [
     "RESULTS/isit_extension/raw/0008_H_peak64_bw32_fpw32_max_unsat_after_chunk_linear_tc64d_K5_es_all_c30_T155_snr2/result.json (T 155 extension)",
     "RESULTS/isit_extension/raw/0011_H_peak64_bw32_fpw32_max_unsat_after_chunk_linear_tc64d_K5_es_all_c30_T155_snr2.5/result.json (T 155 extension)",
-    "RESULTS/peak64/0001_H_p64_bw32_fpw32_B0_esD5K5_S1_snr3/result.json",
-    "RESULTS/peak64/0002_H_p64_bw32_fpw32_B0_esD5K5_S1_snr3.5/result.json",
-    "RESULTS/peak64/0003_H_p64_bw32_fpw32_B0_esD5K5_S1_snr4/result.json",
-    "RESULTS/peak64/0004_H_p64_bw32_fpw32_B0_esD5K5_S1_snr4.5/result.json"
+    "RESULTS/isit_revision/beam/summary.json points['B64@3'] (jobs 617202/617203, sweeps/isit_rev_beam_run.py, decode_batch, stream role 5, T 155)",
+    "RESULTS/isit_revision/beam/summary.json points['B64@3.5'] (jobs 617202/617203, sweeps/isit_rev_beam_run.py, decode_batch, stream role 5, T 155)",
+    "RESULTS/isit_revision/beam/summary.json points['B64@4'] (jobs 617202/617203, sweeps/isit_rev_beam_run.py, decode_batch, stream role 5, T 155)",
+    "RESULTS/isit_revision/beam/summary.json points['B64@4.5'] (jobs 617202/617203, sweeps/isit_rev_beam_run.py, decode_batch, stream role 5, T 155)"
    ],
    "note": "effort = BP iterations / frame (average_beam_search_effort); effort_incl = + scored candidates / frame (D3)",
    "points": 6,
@@ -251,10 +357,10 @@
    "sources": [
     "RESULTS/isit_extension/raw/0007_H_headline_bw64_fpw128_max_unsat_after_chunk_linear_tc64d_K5_es_all_c30_T155_snr2/result.json (T 155 extension)",
     "RESULTS/isit_extension/raw/0010_H_headline_bw64_fpw128_max_unsat_after_chunk_linear_tc64d_K5_es_all_c30_T155_snr2.5/result.json (T 155 extension)",
-    "RESULTS/prune_scores/0005_H_bw64_fpw128_esD5K5_S1_snr3/result.json",
-    "RESULTS/prune_scores/0006_H_bw64_fpw128_esD5K5_S1_snr3.5/result.json",
-    "RESULTS/prune_scores/0007_H_bw64_fpw128_esD5K5_S1_snr4/result.json",
-    "RESULTS/prune_scores/0008_H_bw64_fpw128_esD5K5_S1_snr4.5/result.json"
+    "RESULTS/isit_revision/beam/summary.json points['B256@3'] (jobs 617202/617203, sweeps/isit_rev_beam_run.py, decode_batch, stream role 5, T 155)",
+    "RESULTS/isit_revision/beam/summary.json points['B256@3.5'] (jobs 617202/617203, sweeps/isit_rev_beam_run.py, decode_batch, stream role 5, T 155)",
+    "RESULTS/isit_revision/beam/summary.json points['B256@4'] (jobs 617202/617203, sweeps/isit_rev_beam_run.py, decode_batch, stream role 5, T 155)",
+    "RESULTS/isit_revision/beam/summary.json points['B256@4.5'] (jobs 617202/617203, sweeps/isit_rev_beam_run.py, decode_batch, stream role 5, T 155)"
    ],
    "note": "",
    "points": 6,
@@ -263,12 +369,12 @@
   },
   "fig5g_beam256_effort": {
    "sources": [
-    "RESULTS/beam_cap/0009_H_c_bw64_fpw128_B0_esD5K5_S1_snr3/result.json",
-    "RESULTS/beam_cap/0010_H_c_bw64_fpw128_B0_esD5K5_S1_snr3.5/result.json",
-    "RESULTS/beam_cap/0011_H_c_bw64_fpw128_B0_esD5K5_S1_snr4/result.json",
-    "RESULTS/beam_cap/0012_H_c_bw64_fpw128_B0_esD5K5_S1_snr4.5/result.json",
     "RESULTS/isit_extension/raw/0007_H_headline_bw64_fpw128_max_unsat_after_chunk_linear_tc64d_K5_es_all_c30_T155_snr2/result.json (T 155 extension)",
-    "RESULTS/isit_extension/raw/0010_H_headline_bw64_fpw128_max_unsat_after_chunk_linear_tc64d_K5_es_all_c30_T155_snr2.5/result.json (T 155 extension)"
+    "RESULTS/isit_extension/raw/0010_H_headline_bw64_fpw128_max_unsat_after_chunk_linear_tc64d_K5_es_all_c30_T155_snr2.5/result.json (T 155 extension)",
+    "RESULTS/isit_revision/beam/summary.json points['B256@3'] (jobs 617202/617203, sweeps/isit_rev_beam_run.py, decode_batch, stream role 5, T 155)",
+    "RESULTS/isit_revision/beam/summary.json points['B256@3.5'] (jobs 617202/617203, sweeps/isit_rev_beam_run.py, decode_batch, stream role 5, T 155)",
+    "RESULTS/isit_revision/beam/summary.json points['B256@4'] (jobs 617202/617203, sweeps/isit_rev_beam_run.py, decode_batch, stream role 5, T 155)",
+    "RESULTS/isit_revision/beam/summary.json points['B256@4.5'] (jobs 617202/617203, sweeps/isit_rev_beam_run.py, decode_batch, stream role 5, T 155)"
    ],
    "note": "effort = BP iterations / frame (average_beam_search_effort); effort_incl = + scored candidates / frame (D3)",
    "points": 6,
@@ -279,10 +385,12 @@
    "sources": [
     "RESULTS/isit_extension/trig_union/raw/snr2.5_s0.npz",
     "RESULTS/isit_extension/trig_union/raw/snr2_s0.npz",
-    "RESULTS/isit_extension/trig_union/raw/snr3_s0.npz",
-    "RESULTS/trig_union/summary.json (job 597513) thresholds['200']"
+    "RESULTS/isit_revision/beam/summary.json points['union@3'] (jobs 617202/617203, sweeps/isit_rev_beam_run.py, decode_batch, stream role 5, T 155) .union (lib union-bpfix 6fbc291)",
+    "RESULTS/isit_revision/beam/summary.json points['union@3.5'] (jobs 617202/617203, sweeps/isit_rev_beam_run.py, decode_batch, stream role 5, T 155) .union (lib union-bpfix 6fbc291)",
+    "RESULTS/isit_revision/beam/summary.json points['union@4'] (jobs 617202/617203, sweeps/isit_rev_beam_run.py, decode_batch, stream role 5, T 155) .union (lib union-bpfix 6fbc291)",
+    "RESULTS/isit_revision/beam/summary.json points['union@4.5'] (jobs 617202/617203, sweeps/isit_rev_beam_run.py, decode_batch, stream role 5, T 155) .union (lib union-bpfix 6fbc291)"
    ],
-   "note": "beam B 256 on every frame; aSCED-48 (ungated ensemble) also decodes iff the beam spent > 200 BP it.; output = more likely valid codeword; effort = beam + aSCED-48 BP it./frame, excl. S1 scoring",
+   "note": "beam B 256 on every frame; aSCED-48 (ungated ensemble) also decodes iff the beam spent > 200 BP it.; output = more likely valid codeword; effort = beam + aSCED-48 BP it./frame excl. S1 scoring (plotted); effort_incl = incl. one unit per S1-scored candidate (3.0-4.5 dB only)",
    "points": 6,
    "lowfe": [],
    "file": "data/fig5g_union.dat"
@@ -307,10 +415,11 @@
     "RESULTS/isit_baselines/bp155/ccsds_128_snr3.50.json caps.155 (job 607683)",
     "RESULTS/isit_baselines/bp155/ccsds_128_snr4.00.json caps.155 (job 607684)",
     "RESULTS/isit_baselines/bp155/ccsds_128_snr4.50.json caps.155 (job 607685)",
-    "RESULTS/isit_baselines/bp155/ccsds_128_snr5.00.json caps.155 (job 607686)"
+    "RESULTS/isit_baselines/bp155/ccsds_128_snr5.00.json caps.155 (job 607686)",
+    "RESULTS/isit_revision/ccsds/nmsa155/ccsds_128_snr2.00.json caps.155 (job None)"
    ],
    "note": "NMSA 0.75 flooding, syndrome stop, max 155 it. (same BP as the beam)",
-   "points": 6,
+   "points": 7,
    "lowfe": [],
    "file": "data/figccsds128_bp155.dat"
   },
@@ -330,10 +439,11 @@
     "RESULTS/budget_cap/0016_CCSDS128_T155_bw64_fpw128_B0_esD5K5_S1_snr4/result.json",
     "RESULTS/budget_cap/0017_CCSDS128_T155_bw64_fpw128_B0_esD5K5_S1_snr4.5/result.json",
     "RESULTS/budget_cap/0018_CCSDS128_T155_bw64_fpw128_B0_esD5K5_S1_snr5/result.json",
-    "RESULTS/isit_extension/raw/0014_CCSDS128_A_S1_W0128_bw64_fpw128_max_unsat_after_chunk_linear_tc64d_K5_es_all_c30_T155_snr2.5/result.json (extension)"
+    "RESULTS/isit_extension/raw/0014_CCSDS128_A_S1_W0128_bw64_fpw128_max_unsat_after_chunk_linear_tc64d_K5_es_all_c30_T155_snr2.5/result.json (extension)",
+    "RESULTS/isit_revision/ccsds/beam/0001_CCSDS128_A_S1_W0128_bw64_fpw128_max_unsat_after_chunk_linear_tc64d_K5_es_all_c30_T155_snr2/result.json (ISIT revision)"
    ],
    "note": "S1 every prune, W 64, W0 128 (peak 256), esD5K5, max_unsat, I 5, T 155 (D6)",
-   "points": 6,
+   "points": 7,
    "lowfe": [],
    "file": "data/figccsds128_beam256.dat"
   },
@@ -404,14 +514,26 @@
    "lowfe": [],
    "file": "data/figccsds256_beam256.dat"
   },
+  "figccsds256_beam2048_T1000": {
+   "sources": [
+    "RESULTS/ccsds_S1_followup/0005_CCSDS256_G_bw64_fpw1024_esD5K5_S1_snr2.5/result.json (T 1000)",
+    "RESULTS/ccsds_S1_followup/0006_CCSDS256_G_bw64_fpw1024_esD5K5_S1_snr3/result.json (T 1000)",
+    "RESULTS/ccsds_S1_followup/0007_CCSDS256_G_bw64_fpw1024_esD5K5_S1_snr3.5/result.json (T 1000)",
+    "RESULTS/ccsds_S1_followup/0008_CCSDS256_G_bw64_fpw1024_esD5K5_S1_snr4/result.json (T 1000)"
+   ],
+   "note": "SUPERSEDED (kept for comparison, not plotted): B 2048 at T 1000 (job 595422); replaced by the T 155 runs (figccsds256_beam2048.dat); effort at T 1000 not for quoting",
+   "points": 4,
+   "lowfe": [],
+   "file": "data/figccsds256_beam2048_T1000.dat"
+  },
   "figccsds256_beam2048": {
    "sources": [
-    "RESULTS/ccsds_S1_followup/0005_CCSDS256_G_bw64_fpw1024_esD5K5_S1_snr2.5/result.json (T 1000; FER equivalent at T 155 per D6)",
-    "RESULTS/ccsds_S1_followup/0006_CCSDS256_G_bw64_fpw1024_esD5K5_S1_snr3/result.json (T 1000; FER equivalent at T 155 per D6)",
-    "RESULTS/ccsds_S1_followup/0007_CCSDS256_G_bw64_fpw1024_esD5K5_S1_snr3.5/result.json (T 1000; FER equivalent at T 155 per D6)",
-    "RESULTS/ccsds_S1_followup/0008_CCSDS256_G_bw64_fpw1024_esD5K5_S1_snr4/result.json (T 1000; FER equivalent at T 155 per D6)"
+    "RESULTS/isit_revision/ccsds/b2048_t155/0002_CCSDS256_G_S1_W01024_bw64_fpw1024_max_unsat_after_chunk_linear_tc64d_K5_es_all_c30_T155_snr2.5/result.json (ISIT revision, job 617177, T 155)",
+    "RESULTS/isit_revision/ccsds/b2048_t155/0003_CCSDS256_G_S1_W01024_bw64_fpw1024_max_unsat_after_chunk_linear_tc64d_K5_es_all_c30_T155_snr3/result.json (ISIT revision, job 617177, T 155)",
+    "RESULTS/isit_revision/ccsds/b2048_t155/0004_CCSDS256_G_S1_W01024_bw64_fpw1024_max_unsat_after_chunk_linear_tc64d_K5_es_all_c30_T155_snr3.5/result.json (ISIT revision, job 617177, T 155)",
+    "RESULTS/isit_revision/ccsds/b2048_t155/0005_CCSDS256_G_S1_W01024_bw64_fpw1024_max_unsat_after_chunk_linear_tc64d_K5_es_all_c30_T155_snr4/result.json (ISIT revision, job 617177, T 155)"
    ],
-   "note": "S1 every prune, W 64, W0 1024 (peak 2048), esD5K5; effort at T 1000 (not for quoting, D6)",
+   "note": "S1 every prune, W 64, W0 1024 (peak 2048), esD5K5, T 155 (ISIT revision; 2.0 dB dropped: OOM)",
    "points": 4,
    "lowfe": [],
    "file": "data/figccsds256_beam2048.dat"
@@ -430,9 +552,13 @@
   },
   "figccsds256_ec": {
    "sources": [
-    "RESULTS/isit_ec256/ec256.dat"
+    "RESULTS/isit_revision/ccsds/summary.json series ccsds256_ec snr 2 (isit_ec256/raw/0001_256_128_ec_R10_W128_S1_maxunsat_sg_msa_gi8_snr2)",
+    "RESULTS/isit_revision/ccsds/summary.json series ccsds256_ec snr 2.5 (isit_ec256/raw/0002_256_128_ec_R10_W128_S1_maxunsat_sg_msa_gi8_snr2.5)",
+    "RESULTS/isit_revision/ccsds/summary.json series ccsds256_ec snr 3 (isit_ec256/raw/0003_256_128_ec_R10_W128_S1_maxunsat_sg_msa_gi8_snr3)",
+    "RESULTS/isit_revision/ccsds/summary.json series ccsds256_ec snr 3.5 (isit_ec256/raw/0004_256_128_ec_R10_W128_S1_maxunsat_sg_msa_gi8_snr3.5)",
+    "RESULTS/isit_revision/ccsds/summary.json series ccsds256_ec snr 4 (POOLED isit_ec256/raw/0005 + isit_revision/ccsds/ec256_topup/0001)"
    ],
-   "note": "EC (S1): Ziv's explore-then-complete with max_unsat split, S1-pruned exploration (R10, W 128), completion by decimation",
+   "note": "EC (S1): Ziv's explore-then-complete with max_unsat split, S1-pruned exploration (R10, W 128), completion by decimation; MSA with an 8-it. BP gate (gi8); 4.0 dB pooled to 300 FE (ISIT revision)",
    "points": 5,
    "lowfe": [],
    "file": "data/figccsds256_ec.dat"
@@ -478,10 +604,22 @@
    "frac_peak_256": 0.002705
   }
  },
- "pending": [
-  "figccsds256_beam2048: 2.0 dB extension point (job isit_ext, variant G_S1_W01024) not finished"
- ],
+ "pending": [],
  "lowfe": [],
  "running": [],
- "flagged": []
+ "flagged": [
+  "fig5g_asced384g5: ebn0=3.5: OLD 8-it. gate + old cap+1 counter (FER and effort, RESULTS/isit_baselines/gasced384/asced384_fp/snr3.5.json); 5-it. gate pending job 617756 (shards 1/1, 73 FE / 873056 frames so far)",
+  "fig5g_asced384g5: ebn0=4: OLD 8-it. gate + old cap+1 counter (FER and effort, RESULTS/isit_baselines/gasced384/asced384_fp/snr4.0.json); 5-it. gate pending job 617756 (shards 2/2, 18 FE / 3372800 frames so far)",
+  "fig5g_asced384g5: ebn0=4.5: OLD 8-it. gate + old cap+1 counter (FER and effort, RESULTS/isit_baselines/gasced384/asced384_fp/snr4.5.json); 5-it. gate pending job 617756 (shards 4/4, 6 FE / 15187264 frames so far)"
+ ],
+ "caveats": [
+  "fig5g_union: ebn0=2.5: ISIT-extension run (job isit_ext_trigunion): aSCED-48 members with the OLD cap+1 counter (<= +48 BP it. per triggered frame), effort BP-only (scoring not recorded -> effort_incl nan); FER unaffected",
+  "fig5g_union: ebn0=2: ISIT-extension run (job isit_ext_trigunion): aSCED-48 members with the OLD cap+1 counter (<= +48 BP it. per triggered frame), effort BP-only (scoring not recorded -> effort_incl nan); FER unaffected",
+  "fig5g_aed11: external (author's TCOM data, FE unknown)",
+  "fig5g_osd4: ebn0 2.0-3.0 dB: external literature curve (stuttgart_ldpc_aed, FE unknown); 3.5-4.5 dB own OSD-4",
+  "figccsds128_ml: ebn0 <= 3.5 dB: external ML database (50 FE per point); above: own OSD-4",
+  "figccsds256_ec: all points: EC (S1) uses its own 8-it. BP gate (gi8, MSA), not the beam's 5-it. root; no T budget (R10 exploration + decimation); effort only quoted in the text",
+  "figccsds256_aed / figccsds128_aed: external (arXiv:2202.00287), FE unknown",
+  "figccsds256_asced31: external (author's data), UNGATED aSCED-31, FE unknown"
+ ]
 }

@@ -24,6 +24,17 @@ Sources (paths relative to the worktree root):
            RESULTS/isit_baselines/bp155/5g_bg2_z11_snr*.json (caps.155; job 607672),
            RESULTS/isit_baselines/gasced/asced48_fp/snr*.json gate8 (job 607673) + gasced_rerun35 (3.5 dB, pooled
            frame-weighted as in docs/isit/figures/make_isit_figure_data.py)
+
+ISIT revision (2026-12-18, docs/isit/revision/REVISION_RESULTS.md):
+  Table I  effort units: one unit per scored candidate only for the Bethe-based scores (S1 = manuscript S2, Bethe only =
+           S0); the #unsat / qbeam / channel LLR / SCL PM rows use BP iterations only (NO_SCORING_UNIT).
+           Paired re-runs on common frames (headline vs tc8 at 3.0 dB, vs state VNs excluded at 4.0 dB; T 105 vs T 155):
+           RESULTS/isit_revision/beam/summary.json pairs (jobs 617202/617203) -> footnote + table_numbers.json.
+  Table II beam 3.0-4.5 dB: RESULTS/isit_revision/beam/summary.json points['B256@<snr>'] (T 155, decode_batch, exact
+           per-frame histograms incl. S1 scoring, scored candidates per prune step); 2.0 / 2.5 dB unchanged (extension).
+           aSCED-48: 5-it. gate, fixed counter: RESULTS/isit_revision/gasced5/asced48_fp/snr*.json (job 617182).
+           The pre-revision Table II sources (beam_cap / split_stats / latency_dist / gasced gate8) are still read and
+           kept in table_numbers.json (table_II_pre_revision) for comparison.
 """
 import argparse
 import ast
@@ -102,6 +113,11 @@ AUC_SRC = {"S1": "offline_pooled:bethe_msg+2pm_ch", "unsat_checks": "offline_poo
            "channel_llr": "offline_pooled:channel_llr", "pm_tot": "offline_pooled:pm_tot",
            "bethe_msg": "offline_pooled:bethe_msg", "qbeam": "offline_new:qbeam"}
 AUC_KEY = "F128_bw64"  # first prune of a W0 = 128 decoder (256 candidates), as in the ablation
+# ISIT revision: these prune scores get NO scoring unit (only the Bethe-based S1 / Bethe-only scores do); their effort
+# ratio = BP iterations / headline effort incl. scoring
+NO_SCORING_UNIT = {"v04_score_unsat", "v05_score_qbeam", "v06_score_channel_llr", "v07_score_pm_tot"}
+REV_BEAM = R / "isit_revision/beam/summary.json"
+REV_JOBS = "jobs 617202/617203 (sweeps/isit_rev_beam_run.py, decode_batch, stream role 5, T 155)"
 
 
 def auc_values():
@@ -190,7 +206,10 @@ def table_rules():
                 eff_cells.append(sig3(t["effort_incl"]))
             else:
                 r, sg = ratio(t["fer"], t["fe"], h["fer"], h["fe"])
-                er = t["effort_incl"] / h["effort_incl"]
+                own = t["effort"] if var in NO_SCORING_UNIT else t["effort_incl"]
+                er = own / h["effort_incl"]
+                d.update(effort_incl_ratio_with_all_scoring_units=t["effort_incl"] / h["effort_incl"],
+                         effort_counted=("BP only (no scoring unit)" if var in NO_SCORING_UNIT else "BP + 1 per scored candidate"))
                 insig = abs(r - 1) < 2 * sg
                 d.update(fer_ratio=r, sigma=sg, z=(r - 1) / sg, insignificant_2sigma=insig, effort_incl_ratio=er)
                 txt = (f"${r:.2f}\\,{{\\scriptstyle\\pm{sg:.2f}}}$" if r < 9.995 else f"${r:.1f}\\,{{\\scriptstyle\\pm{sg:.1f}}}$")
@@ -217,6 +236,16 @@ def table_rules():
     NUM["text_v03_prune_before_bp"] = v03
     NUM["text_state_vn_split_share"] = state_split_share()
     NUM["table_I"]["pending"] = pend
+    paired = paired_rows()
+    NUM["table_I_paired"] = paired
+    pst, ptc = paired["v02_nostate@4"], paired["v10_tc8@3"]
+
+    def pfmt(p, lab):
+        return (rf"{lab}: {p['fe_variant']} vs {p['fe_headline']} FE on {tex_sci(p['frames'], 1)} common frames "
+                rf"(only variant / only headline wrong {p['only_variant']} / {p['only_headline']}), ratio "
+                rf"{p['ratio']:.2f} [{p['ci95'][0]:.2f}, {p['ci95'][1]:.2f}], McNemar $p={p_tex(p['mcnemar_p'])}$")
+    paired_note = (r"Paired re-runs (common frames; exact conditional 95\,\% CI): " + pfmt(pst, r"state VNs excluded, 4.0\,dB")
+                   + "; " + pfmt(ptc, r"8 distinct codewords, 3.0\,dB") + ".")
 
     body = "\n".join(L)
     tex = rf"""% Table I (ISIT beam search): leave-one-out ablation of the split / prune / stop rules, 5G NR (132,66).
@@ -232,7 +261,8 @@ def table_rules():
 ($W{{=}}64$, $W_0{{=}}128$, i.e., $B{{=}}256$; $T{{=}}155$) and is simulated on the same noise.
 Headline row: FER and effort (BP iterations per frame incl.\ one per S1-scored candidate); other rows:
 ratios to the headline; FER ratio $\pm1\sigma$ (Poisson, unpaired, hence conservative), grey if within $2\sigma$
-of~1; $\ge 300$ frame errors per cell. AUC: offline ranking quality of the transmitted path among the 256
+of~1; $\ge 300$ frame errors per cell. Effort: one extra unit per evaluation of S1 or the Bethe-only score; the
+other scores add none. AUC: offline ranking quality of the transmitted path among the 256
 candidates of the first prune (3.0\,dB, separate frames).}}
 \label{{tab:rules}}
 \centering\footnotesize
@@ -245,10 +275,46 @@ Rule & 3.0\,dB & 4.0\,dB & 3.0\,dB & 4.0\,dB & AUC \\
 {body}
 \bottomrule
 \end{{tabular}}
+
+\vspace{{2pt}}
+\parbox{{\columnwidth}}{{\scriptsize {paired_note}}}
 \end{{table}}
 """
     (HERE / "table_rules.tex").write_text(tex)
     return pend
+
+
+def p_tex(p):
+    if p >= 0.01:
+        return f"{p:.2f}"
+    if p >= 0.001:
+        return f"{p:.3f}"
+    e = int(math.floor(math.log10(p)))
+    return f"{p / 10 ** e:.0f}{{\\cdot}}10^{{{e}}}"
+
+
+def paired_rows():
+    """Table I paired re-runs + T 105 vs T 155 (RESULTS/isit_revision/beam/summary.json pairs), as variant / headline
+    (the collector stores A / B with A = headline for the Table I pairs; inverted here, CI bounds inverted)."""
+    out = {}
+    for p in load(REV_BEAM)["pairs"]:
+        key = f"{p['B'] if p['A'] == 'B256' else p['A']}@{p['snr']:g}"
+        if p["A"] == "B256":  # Table I pairs: variant = B
+            d = dict(fe_variant=p["fe_B"], fe_headline=p["fe_A"], only_variant=p["only_B_wrong"], only_headline=p["only_A_wrong"],
+                     both=p["both_wrong"], ratio=1 / p["ratio"], ci95=[1 / p["ci95"][1], 1 / p["ci95"][0]],
+                     effort_bp_variant=p["effort_B"], effort_bp_headline=p["effort_A"], effort_incl_variant=p["effort_incl_B"],
+                     effort_incl_headline=p["effort_incl_A"])
+        else:  # T105 (A) vs T155 (B)
+            d = dict(fe_variant=p["fe_A"], fe_headline=p["fe_B"], only_variant=p["only_A_wrong"], only_headline=p["only_B_wrong"],
+                     both=p["both_wrong"], ratio=p["ratio"], ci95=p["ci95"], effort_bp_variant=p["effort_A"],
+                     effort_bp_headline=p["effort_B"], effort_incl_variant=p["effort_incl_A"], effort_incl_headline=p["effort_incl_B"])
+        d.update(label=p["label"], snr=p["snr"], frames=p["frames"], mcnemar_p=p["mcnemar_p"],
+                 fer_variant=d["fe_variant"] / p["frames"], fer_headline=d["fe_headline"] / p["frames"],
+                 effort_incl_ratio=d["effort_incl_variant"] / d["effort_incl_headline"],
+                 source=f"RESULTS/isit_revision/beam/summary.json pairs[{p['label']!r}, {p['snr']:g} dB] ({REV_JOBS})",
+                 ci_note="exact conditional 95% CI (Clopper-Pearson on the discordant split, both-wrong count fixed)")
+        out[key] = d
+    return out
 
 
 # ======================================================================================================= Table II
@@ -330,6 +396,50 @@ def beam_rows():
     return out
 
 
+def beam_rows_rev(pre):
+    """ISIT revision: 3.0-4.5 dB from the T 155 decode_batch runs (B256 points); 2.0 / 2.5 dB = the pre-revision
+    (extension, T 155) cells."""
+    pts = load(REV_BEAM)["points"]
+    out = {}
+    for s in SNRS_II:
+        p = pts.get(f"B256@{s:g}")
+        if p is None:
+            b = dict(pre[s])
+            b.update(effort_bp=b["effort"], effort_p99=None, peak_max=b.get("peak_max"), cand_first=None, cand_later=None,
+                     frac_pruned=None)
+            out[s] = b
+            continue
+        steps = p["per_step"]
+        later = [(v["frames"], v["cand_mean"]) for k, v in steps.items() if int(k) >= 2]
+        assert p["peak_max"] == 256 and p["latency_max"] <= T155
+        out[s] = dict(split_frac=p["split_fraction"], effort_bp=p["effort_mean"], effort=p["effort_mean"],
+                      effort_incl=p["effort_incl_mean"], scored=p["scored_per_frame"],
+                      effort_p99=p["effort_pct"]["p99"], effort_p999=p["effort_pct"]["p99.9"], effort_max=p["effort_pct"]["max"],
+                      effort_incl_p99=p["effort_incl_pct"]["p99"], effort_incl_p999=p["effort_incl_pct"]["p99.9"],
+                      effort_incl_max=p["effort_incl_pct"]["max"],
+                      peak_mean=p["peak_pct"]["mean"], peak_p99=p["peak_pct"]["p99"], peak_p999=p["peak_pct"]["p99.9"],
+                      peak_max=p["peak_max"], latency_max=p["latency_max"],
+                      frac_pruned=steps["1"]["frac_of_frames"], cand_first=steps["1"]["cand_mean"], cand_first_max=steps["1"]["cand_max"],
+                      cand_later=sum(f * c for f, c in later) / sum(f for f, _ in later),
+                      cand_per_step={k: dict(frames=v["frames"], mean=v["cand_mean"], max=v["cand_max"]) for k, v in steps.items()},
+                      frames=p["frames"], fe=p["fe"], fer=p["fer"],
+                      src=f"RESULTS/isit_revision/beam/summary.json points['B256@{s:g}'] ({REV_JOBS})")
+    return out
+
+
+def asced5_rows():
+    """aSCED-48 behind the 5-it. gate (BP cap 5, stops at the gate), fixed counter (job 617182)."""
+    out = {}
+    for s in SNRS_II:
+        p = R / f"isit_revision/gasced5/asced48_fp/snr{s:.1f}.json"
+        d = load(p)
+        assert d["gate_it"] == 5 and d["stop"] == "target", p
+        out[s] = dict(effort=d["mean_effort"], effort_bp=d["mean_effort_bp"], effort_ens=d["mean_effort_ens"], p_gate=d["p_gate"],
+                      p999=d["total_effort_pct"]["99.9"], max=d["total_effort_pct"]["100"], frames=d["frames"],
+                      fe=d["frame_errors"], fer=d["fer"], source=rel(p) + f" (job {d['slurm_job']})")
+    return out
+
+
 def bp_rows():
     out = {}
     for s in SNRS_II:
@@ -363,22 +473,30 @@ def asced_rows():
 
 
 def table_complexity():
-    beam, bp, asc = beam_rows(), bp_rows(), asced_rows()
+    pre, bp, asc8 = beam_rows(), bp_rows(), asced_rows()
+    beam, asc = beam_rows_rev(pre), asced5_rows()
     wc_eff, wc_lat, wc_peak, wc_scored = worst_case()
     assert (wc_eff, wc_lat, wc_peak) == (16635, 155, 256), (wc_eff, wc_lat, wc_peak)
-    asced_wc_eff, asced_wc_lat = 8 + 48 * 32, 8 + 32
+    asced_wc_eff, asced_wc_lat = 5 + 48 * 32, 5 + 32
     B = [beam[s] for s in SNRS_II]
     ov = [b["scored"] / b["effort"] for b in B]
     NUM["table_II"] = dict(beam={f"{k:g}": v for k, v in beam.items()}, nmsa155={f"{k:g}": v for k, v in bp.items()},
-                           asced48_gate8={f"{k:g}": v for k, v in asc.items()},
+                           asced48_gate5={f"{k:g}": v for k, v in asc.items()},
                            scoring_overhead_pct={f"{s:g}": 100 * o for s, o in zip(SNRS_II, ov)},
                            worst_case_beam_T155=dict(effort=wc_eff, latency=wc_lat, peak=wc_peak,
                                                      s1_evaluations_upper_bound=wc_scored,
                                                      source="make_isit_tables.py worst_case() (= handoff 6.5)"),
-                           worst_case_asced48_gate8=dict(effort=asced_wc_eff, latency_full_parallel=asced_wc_lat,
-                                                         note="8 gate it. + 48 members x 32 it.; latency 8 + 32"))
+                           worst_case_asced48_gate5=dict(effort=asced_wc_eff, latency_full_parallel=asced_wc_lat,
+                                                         note="5 gate it. (BP stops at the gate) + 48 members x 32 it.; latency 5 + 32"))
+    NUM["table_II_pre_revision"] = dict(
+        note="Table II before the ISIT revision (3.0-4.5 dB from T 1000 runs [CAP]/[SS]/[BAX]; aSCED-48 8-it. gate, old counter)",
+        beam={f"{k:g}": v for k, v in pre.items()}, asced48_gate8={f"{k:g}": v for k, v in asc8.items()},
+        worst_case_asced48_gate8=dict(effort=8 + 48 * 32, note="8 gate it. + 48 x 32 (the old runner ran BP-32 to the end and "
+                                                              "counted cap+1: measured max 1,617)"))
     lo, hi = 100 * min(ov), 100 * max(ov)
     ovtxt = f"{lo:.1f}--{hi:.1f}"
+    fr = [b["frames"] for b in B[2:]]
+    nfr = f"{tex_sci(min(fr), 0)}--{tex_sci(max(fr), 0)}".replace("$--$", "$--$")
 
     def row(label, vals, bound="", fmt=sig3):
         return f"{label} & " + " & ".join("--" if v is None else fmt(v) for v in vals) + f" & {bound}\\\\"
@@ -388,16 +506,22 @@ def table_complexity():
         r"\multicolumn{8}{@{}l}{\textit{Beam search, $B{=}256$}}\\",
         row(r"Split frames (\%)", [b["split_frac"] for b in B], "", pct),
         r"Effort & & & & & & & \\",
-        row(r"\quad mean$^\mathrm{a}$", [b["effort_incl"] for b in B]),
+        row(r"\quad mean, BP only", [b["effort_bp"] for b in B]),
+        row(r"\quad mean, + scoring$^\mathrm{a}$", [b["effort_incl"] for b in B]),
+        row(r"\quad p99$^\mathrm{b}$", [b["effort_p99"] for b in B], "", intc),
         row(r"\quad p99.9$^\mathrm{b}$", [b["effort_p999"] for b in B], "", intc),
         row(r"\quad max$^\mathrm{b}$", [b["effort_max"] for b in B], intc(wc_eff), intc),
         row(r"Peak decoders, p99$^\mathrm{b}$", [b["peak_p99"] for b in B], intc(wc_peak), intc),
+        row(r"Pruned fr.\ (\%)$^\mathrm{b}$", [b["frac_pruned"] for b in B], "", lambda x: f"{100 * x:.2g}"),
+        row(r"Cand./prune: 1st$^\mathrm{b}$", [b["cand_first"] for b in B], "256", lambda x: f"{x:.0f}"),
+        row(r"\quad later$^\mathrm{b}$", [b["cand_later"] for b in B], "128", lambda x: f"{x:.0f}"),
         r"\midrule",
         r"\multicolumn{8}{@{}l}{\textit{NMSA-155}}\\",
         row(r"\quad mean effort", [bp[s]["mean"] for s in SNRS_II]),
         row(r"\quad max effort", [bp[s]["max"] for s in SNRS_II], intc(155), intc),
         r"\midrule",
-        r"\multicolumn{8}{@{}l}{\textit{aSCED-48, 8-it.\ gate}$^\mathrm{c}$}\\",
+        r"\multicolumn{8}{@{}l}{\textit{aSCED-48, 5-it.\ gate}$^\mathrm{c}$}\\",
+        row(r"\quad ensemble (\%)", [asc[s]["p_gate"] for s in SNRS_II], "", pct),
         row(r"\quad mean effort", [asc[s]["effort"] for s in SNRS_II], intc(asced_wc_eff)),
     ]
     body = "\n".join(L)
@@ -421,11 +545,10 @@ $E_\mathrm{{b}}/N_0$ (dB) & 2.0 & 2.5 & 3.0 & 3.5 & 4.0 & 4.5 & worst\\
 \vspace{{2pt}}
 \parbox{{\columnwidth}}{{\scriptsize
 $^\mathrm{{a}}$Incl.\ one unit per S1-scored candidate (+{ovtxt}\,\%).
-$^\mathrm{{b}}$BP iterations only; $10^6$--$7\cdot10^8$ sampled frames per point (the max depends on the sample
-size); not recorded at 2.0 and 2.5\,dB.
-$^\mathrm{{c}}$BP-32 first; 48 decoders ($\le 32$ it.\ each) iff BP has not converged within 8 it.
-3.0--4.5\,dB statistics from $T{{=}}1000$ runs, identical at $T{{=}}155$ (no frame needed more than 105 iterations
-per path to succeed). The latency of the beam is at most $T{{=}}155$ BP iterations.}}
+$^\mathrm{{b}}$BP iterations only; {nfr} frames per point (the max depends on the sample size); not recorded at 2.0
+and 2.5\,dB. Peak max 256 at every $E_\mathrm{{b}}/N_0$. Pruned fr.: frames with $\ge 1$ prune; Cand./prune: mean number of S1-scored candidates per prune.
+$^\mathrm{{c}}$BP stops after 5 it.; iff it has not converged, 48 decoders ($\le 32$ it.\ each) run; effort incl.\
+the 5 gate iterations. The latency of the beam is at most $T{{=}}155$ BP iterations.}}
 \end{{table}}
 """
     (HERE / "table_complexity.tex").write_text(tex)

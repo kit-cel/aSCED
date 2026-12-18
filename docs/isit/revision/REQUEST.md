@@ -1,0 +1,18 @@
+# Simulation request for the ISIT revision (writing agent, pasted by the author 2026-12-17; verbatim)
+
+Please update the theory package for the following comparisons. Keep current results reproducible and return the shared commit, source paths and any remaining gaps. Figure numbers below follow the revised manuscript. The package still uses the earlier numbers, so use the data names to identify each study.
+
+## Matched 5G comparison
+
+1. For 5G BG2 $(132,66)$, run aSCED-$48$ and aSCED-$384$ with a five-iteration BP gate over $2$ to $4.5$ dB in $0.5$ dB increments. Trigger the ensemble only if the syndrome is nonzero after five iterations. Keep the ensemble members and their $32$-iteration caps fixed. Specify whether the initial BP decoder continues after the gate and count only work actually performed, with no double counting of shared iterations. Preserve the eight-iteration results for comparison.
+2. Correct the extra iteration recorded on nonconvergence for the initial BP decoder and every ensemble member. A run capped at $32$ must contribute at most $32$. Verify the corrected totals on a small sample before running the full grid. Provide FER, frame and error counts, gate activation rate, and mean effort including the initial BP. Update Fig. 1(a) horizontal lines, Fig. 2 and Table II. The union is separately triggered by $200$ BP iterations. Report its BP-only and scoring-inclusive effort separately.
+3. For the common budget comparison, use $T=155$ including the root. Reuse matching points. For the 5G $(132,66)$ headline decoder, also check $T=105$ against $155$ on identical frames, reporting discordant errors and effort. Indicate which variants have direct evidence for $105$. Keep $155$ as the reference for CCSDS. No rerun is needed for the Bethe prior comparison.
+4. For Fig. 1(a) at $3$ and $4$ dB, replace the $T=1000$ points using the original $(W_0,W)$ settings. Cover syndrome weight at $B=128,256,512,1024,2048$, the Ye score at $128,256,2048$, $S_2$ (simulation name S1) at $32,64,128,256$, and the genie at $128$. Reuse the $B=256$ genie and matching points in Table I and Fig. 1(b). For Fig. 2 and Table II, check BSD-$64$, BSD-$256$ and the union at $3$ to $4.5$ dB. Return BP iterations, scored candidates by pruning step, peak concurrency and Table II percentiles.
+
+## CCSDS and scoring comparisons
+
+5. Extend Fig. 5(a) (package figccsds128) to $2$ dB for BSD-$256$ with the unchanged 5G parameters and NMSA-$155$. Buchberger's NBP-D$(10,4,4)$ already has a point there. For Fig. 5(b), check BSD-$2048$ with $T=155$ from $2.5$ to $4$ dB and top up the EC point at $4$ dB from $200$ to at least $300$ errors if feasible.
+6. For the Table I ablation, prioritize more matched frames for the headline, the exclusion of state VNs at $4$ dB and the eight-codeword stop at $3$ dB. Target $3000$ frame errors per variant for these comparisons and estimate the cost of extending this to all simulated curves. Report paired error counts and confidence intervals on a common sample. Record any caps. A result consistent with no difference is informative. Keep one extra effort unit per evaluation of $S_0$ or $S_2$ only.
+7. For Table III, supply the missing five-iteration 5G $(132,66)$ root count at $5$ dB if available. Return the number of incorrect converged outputs and the total number converged at that cap.
+
+Report horizontal gains at common FERs of $10^{-3}$, $10^{-4}$ and $10^{-5}$ only where bracketed. Interpolate log FER linearly in dB and subtract before rounding. Report effort comparisons at equal SNR. Flag every point still using an older gate, counter or budget.

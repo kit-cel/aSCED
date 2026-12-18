@@ -6,6 +6,8 @@
 # source: RESULTS/budget_cap/0017_CCSDS128_T155_bw64_fpw128_B0_esD5K5_S1_snr4.5/result.json
 # source: RESULTS/budget_cap/0018_CCSDS128_T155_bw64_fpw128_B0_esD5K5_S1_snr5/result.json
 # source: RESULTS/isit_extension/raw/0014_CCSDS128_A_S1_W0128_bw64_fpw128_max_unsat_after_chunk_linear_tc64d_K5_es_all_c30_T155_snr2.5/result.json (extension)
+# source: RESULTS/isit_revision/ccsds/beam/0001_CCSDS128_A_S1_W0128_bw64_fpw128_max_unsat_after_chunk_linear_tc64d_K5_es_all_c30_T155_snr2/result.json (ISIT revision)
+# row ebn0=2: RESULTS/isit_revision/ccsds/beam/0001_CCSDS128_A_S1_W0128_bw64_fpw128_max_unsat_after_chunk_linear_tc64d_K5_es_all_c30_T155_snr2/result.json
 # row ebn0=2.5: RESULTS/isit_extension/raw/0014_CCSDS128_A_S1_W0128_bw64_fpw128_max_unsat_after_chunk_linear_tc64d_K5_es_all_c30_T155_snr2.5/result.json
 # row ebn0=3: RESULTS/budget_cap/0014_CCSDS128_T155_bw64_fpw128_B0_esD5K5_S1_snr3/result.json
 # row ebn0=3.5: RESULTS/budget_cap/0015_CCSDS128_T155_bw64_fpw128_B0_esD5K5_S1_snr3.5/result.json
@@ -13,6 +15,7 @@
 # row ebn0=4.5: RESULTS/budget_cap/0017_CCSDS128_T155_bw64_fpw128_B0_esD5K5_S1_snr4.5/result.json
 # row ebn0=5: RESULTS/budget_cap/0018_CCSDS128_T155_bw64_fpw128_B0_esD5K5_S1_snr5/result.json
 ebn0 fer fe effort effort_incl
+2 0.0705601 325 2465.27 2810.53
 2.5 0.0166335 452 933.922 1048.49
 3 0.00323208 444 274.827 304.156
 3.5 0.0003987 427 60.3057 65.5258

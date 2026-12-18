@@ -1,0 +1,183 @@
+{
+ "a48_snr3.0": {
+  "old_so_md5": "78aa3d3b52d66f79d20227fb0672a9ba",
+  "new_so_md5": "62754bc853fd6c022a0df0dfb25beb54",
+  "frames": 20000,
+  "paths": 48,
+  "same_frames": true,
+  "identical_b32w": true,
+  "identical_b32c": true,
+  "identical_b5w": true,
+  "identical_b5c": true,
+  "identical_ew": true,
+  "identical_ec": true,
+  "identical_mw": true,
+  "identical_mc": true,
+  "new_max_b32e": 32,
+  "old_max_b32e": 33,
+  "new_b32e_le_cap": true,
+  "new_max_b5e": 5,
+  "old_max_b5e": 6,
+  "new_b5e_le_cap": true,
+  "new_max_me": 32,
+  "old_max_me": 33,
+  "new_me_le_cap": true,
+  "b32_nonconv_frames": 417,
+  "b32_nonconv_old_values": [
+   33
+  ],
+  "b32_nonconv_new_values": [
+   32
+  ],
+  "b32_old_minus_new_eq_nonconv": true,
+  "b5_nonconv_frames": 8013,
+  "b5_nonconv_old_values": [
+   6
+  ],
+  "b5_nonconv_new_values": [
+   5
+  ],
+  "b5_old_minus_new_eq_nonconv": true,
+  "member_nonconv_runs": 761938,
+  "member_runs": 960000,
+  "member_old_minus_new_eq_nonconv": true,
+  "member_nonconv_new_values": [
+   32
+  ],
+  "member_nonconv_old_values": [
+   33
+  ],
+  "new_ens_total_eq_member_sum": true,
+  "old_ens_total_eq_member_sum": true,
+  "ens_old_minus_new_eq_nonconv_members": true,
+  "ens_effort_sum_old": 26237060,
+  "ens_effort_sum_new": 25475122,
+  "ens_effort_drop_total": 761938,
+  "new_ens_max_le_P_times_32": true,
+  "gate5_frames": 8013,
+  "gate5_mean_effort_new": 524.89515,
+  "gate5_mean_effort_old_convention": 540.6359,
+  "ALL_OK": true
+ },
+ "a48_snr2.0": {
+  "old_so_md5": "78aa3d3b52d66f79d20227fb0672a9ba",
+  "new_so_md5": "62754bc853fd6c022a0df0dfb25beb54",
+  "frames": 4000,
+  "paths": 48,
+  "same_frames": true,
+  "identical_b32w": true,
+  "identical_b32c": true,
+  "identical_b5w": true,
+  "identical_b5c": true,
+  "identical_ew": true,
+  "identical_ec": true,
+  "identical_mw": true,
+  "identical_mc": true,
+  "new_max_b32e": 32,
+  "old_max_b32e": 33,
+  "new_b32e_le_cap": true,
+  "new_max_b5e": 5,
+  "old_max_b5e": 6,
+  "new_b5e_le_cap": true,
+  "new_max_me": 32,
+  "old_max_me": 33,
+  "new_me_le_cap": true,
+  "b32_nonconv_frames": 695,
+  "b32_nonconv_old_values": [
+   33
+  ],
+  "b32_nonconv_new_values": [
+   32
+  ],
+  "b32_old_minus_new_eq_nonconv": true,
+  "b5_nonconv_frames": 3110,
+  "b5_nonconv_old_values": [
+   6
+  ],
+  "b5_nonconv_new_values": [
+   5
+  ],
+  "b5_old_minus_new_eq_nonconv": true,
+  "member_nonconv_runs": 157009,
+  "member_runs": 192000,
+  "member_old_minus_new_eq_nonconv": true,
+  "member_nonconv_new_values": [
+   32
+  ],
+  "member_nonconv_old_values": [
+   33
+  ],
+  "new_ens_total_eq_member_sum": true,
+  "old_ens_total_eq_member_sum": true,
+  "ens_old_minus_new_eq_nonconv_members": true,
+  "ens_effort_sum_old": 5463590,
+  "ens_effort_sum_new": 5306581,
+  "ens_effort_drop_total": 157009,
+  "new_ens_max_le_P_times_32": true,
+  "gate5_frames": 3110,
+  "gate5_mean_effort_new": 1051.22125,
+  "gate5_mean_effort_old_convention": 1082.804,
+  "ALL_OK": true
+ },
+ "a384_snr3.0": {
+  "old_so_md5": "78aa3d3b52d66f79d20227fb0672a9ba",
+  "new_so_md5": "62754bc853fd6c022a0df0dfb25beb54",
+  "frames": 400,
+  "paths": 384,
+  "same_frames": true,
+  "identical_b32w": true,
+  "identical_b32c": true,
+  "identical_b5w": true,
+  "identical_b5c": true,
+  "identical_ew": true,
+  "identical_ec": true,
+  "identical_mw": true,
+  "identical_mc": true,
+  "new_max_b32e": 32,
+  "old_max_b32e": 33,
+  "new_b32e_le_cap": true,
+  "new_max_b5e": 5,
+  "old_max_b5e": 6,
+  "new_b5e_le_cap": true,
+  "new_max_me": 32,
+  "old_max_me": 33,
+  "new_me_le_cap": true,
+  "b32_nonconv_frames": 9,
+  "b32_nonconv_old_values": [
+   33
+  ],
+  "b32_nonconv_new_values": [
+   32
+  ],
+  "b32_old_minus_new_eq_nonconv": true,
+  "b5_nonconv_frames": 149,
+  "b5_nonconv_old_values": [
+   6
+  ],
+  "b5_nonconv_new_values": [
+   5
+  ],
+  "b5_old_minus_new_eq_nonconv": true,
+  "member_nonconv_runs": 150094,
+  "member_runs": 153600,
+  "member_old_minus_new_eq_nonconv": true,
+  "member_nonconv_new_values": [
+   32
+  ],
+  "member_nonconv_old_values": [
+   33
+  ],
+  "new_ens_total_eq_member_sum": true,
+  "old_ens_total_eq_member_sum": true,
+  "ens_old_minus_new_eq_nonconv_members": true,
+  "ens_effort_sum_old": 4975177,
+  "ens_effort_sum_new": 4825083,
+  "ens_effort_drop_total": 150094,
+  "new_ens_max_le_P_times_32": true,
+  "gate5_frames": 149,
+  "gate5_mean_effort_new": 4503.9475,
+  "gate5_mean_effort_old_convention": 4644.11,
+  "ALL_OK": true
+ },
+ "note": "old = hungry-benz-b765c0 .venv channel-code-lib2 452b949 (so md5 78aa3d3b...); new = bpcount-fix overlay e756c3e (so md5 62754bc8...). Same deterministic frames (seed [99001, 1000 snr, worker]). verify_dump.py / verify_compare.py in this dir."
+}

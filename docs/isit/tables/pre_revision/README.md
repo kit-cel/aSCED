@@ -1,0 +1,1 @@
+# Snapshot of Table I / II (.tex + table_numbers.json) taken 2026-12-18 before the ISIT revision update (aSCED-48 8-it. gate, Table II 3.0-4.5 dB from T 1000 runs, Table I effort ratios with scoring units for every score).

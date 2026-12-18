@@ -1,4 +1,15 @@
-# ISIT tables (beam-search BP decoding): draft 2, 2026-12-11 (Table II without latency rows; tc8 4.0 dB filled)
+# ISIT tables (beam-search BP decoding): draft 3, 2026-12-18 (ISIT revision; draft 2 of 2026-12-11)
+
+> **[rev 12-18] What changed in draft 3** (details: `docs/isit/revision/REVISION_RESULTS.md`; changed passages tagged):
+> - **Table I:** effort ratios of the qbeam / channel LLR / SCL PM rows without scoring units (only S1 and Bethe-only
+>   get one unit per evaluation): 0.96 / 0.99, 0.99 / 0.99, 0.97 / 0.99 (3.0 / 4.0 dB); caption sentence added;
+>   paired re-run footnote (state VNs excluded at 4.0 dB, 8 distinct codewords at 3.0 dB).
+> - **Table II:** beam columns 3.0–4.5 dB from the revision T = 155 runs (exact per-frame counters: BP-only and
+>   incl.-scoring means, p99 / p99.9 / max, peak p99, pruned frames, candidates per prune); aSCED-48 with the **5-it.
+>   gate** and fixed counter (ensemble rate + mean effort, worst case 5 + 48·32 = 1,541).
+> - Old values: `table_numbers.json` `table_II_pre_revision`; old .tex + json snapshot in `pre_revision/`.
+> - New file `ROOT_CONV.md` (copy of `RESULTS/root_conv/README.md`): P(wrong | BP converged), incl. the new 5G
+>   BP-5 row at 5.0 dB (4 of 1.49e9 converged frames).
 
 | file | content |
 |---|---|
@@ -16,7 +27,7 @@ tasks are finished (tc8 4.0 dB included since draft 2); no pending cells. Both p
 `\input{tables/table_complexity}` where the floats should be placed. Draft macros (defined in `table_rules.tex` with
 `\providecommand`): `\isittabpending` (red *pending*; prints `--` after `\isittabdraftfalse`), `\isittabns{..}` (grey
 = not significant). Names follow `docs/isit/figures/FIGURES.md`: S1, #unsat, qbeam (Ye et al.), channel LLR, SCL path
-metric (= "SCL PM"), Bethe; NMSA-155; aSCED-48 with the 8-it. gate. "Ye et al." is plain text; cite `ye_qbeam` in the
+metric (= "SCL PM"), Bethe; NMSA-155; aSCED-48 with the 5-it. gate [rev 12-18]. "Ye et al." is plain text; cite `ye_qbeam` in the
 text or caption if wanted.
 
 ---
@@ -64,8 +75,11 @@ delta method sqrt(1/FE_a + 1/FE_b) → conservative; "grey" = |ratio − 1| < 2�
 - **FER ratio** = FER_variant / FER_v00 at the same Eb/N0 ± 1σ; headline row: absolute FER. Source
   `RESULTS/isit_ablation/summary.json` `tasks[*].fer, .fe` (← `raw/<row>_*/result.json` `fer`, `errors`).
 - **Effort ratio** = (BP it./frame + scored candidates/frame) / same for v00 (D3: one unit per candidate scored by the
-  prune score; `effort_incl`). Headline row: absolute effort incl. scoring. The #unsat row has 0 scored candidates
-  (the syndrome count is a BP by-product; the lib does not count it), all other score rows count their evaluations.
+  prune score; `effort_incl`). Headline row: absolute effort incl. scoring. **[rev 12-18]** Scoring units only for S1
+  and the Bethe-only score: the #unsat, qbeam, channel LLR and SCL PM rows use BP it./frame only, divided by the
+  headline's `effort_incl` (`NO_SCORING_UNIT` in the script; the old all-units ratios are kept in
+  `table_numbers.json` as `effort_incl_ratio_with_all_scoring_units`). Caption: "Effort: one extra unit per
+  evaluation of S1 or the Bethe-only score; the other scores add none."
 - **AUC** (score rows + headline): offline within-stage AUC of the transmitted (consistent) path at the **first prune
   of a W0 = 128 decoder** (key `F128_bw64`: the 256 candidates of the round after 7 unpruned splits), 3.0 dB,
   unpruned dump `dump_fpw1024_snr3` (600k frames, T 1000 — irrelevant before the first prune, 616 events). Sources:
@@ -86,38 +100,56 @@ delta method sqrt(1/FE_a + 1/FE_b) → conservative; "grey" = |ratio − 1| < 2�
 | Ye et al. split | 1.32e-3 (455) | 2.63 ± 0.18 | 1.84e-5 (346) | 1.92 ± 0.15 | 1.18 / 1.06 | – |
 | state VNs excluded | 5.83e-4 (483) | 1.17 ± 0.08 (2.1σ) | 1.12e-5 (315) | 1.17 ± 0.09 (1.8σ, grey) | 1.05 / 1.02 | – |
 | #unsat | 7.74e-4 (435) | 1.55 ± 0.11 | 1.49e-5 (330) | 1.55 ± 0.12 | 0.96 / 0.99 | 0.718 |
-| qbeam | 8.22e-4 (449) | 1.64 ± 0.11 | 1.57e-5 (309) | 1.64 ± 0.13 | 1.00 / 1.00 | 0.716 |
-| channel LLR | 9.75e-4 (427) | 1.95 ± 0.13 | 1.55e-5 (308) | 1.62 ± 0.13 | 1.04 / 1.00 | 0.559 |
-| SCL path metric | 1.00e-3 (437) | 2.00 ± 0.14 | 1.74e-5 (333) | 1.82 ± 0.14 | 1.02 / 1.00 | 0.487 |
+| qbeam | 8.22e-4 (449) | 1.64 ± 0.11 | 1.57e-5 (309) | 1.64 ± 0.13 | **0.96 / 0.99** [rev 12-18; was 1.00 / 1.00] | 0.716 |
+| channel LLR | 9.75e-4 (427) | 1.95 ± 0.13 | 1.55e-5 (308) | 1.62 ± 0.13 | **0.99 / 0.99** [rev 12-18; was 1.04 / 1.00] | 0.559 |
+| SCL path metric | 1.00e-3 (437) | 2.00 ± 0.14 | 1.74e-5 (333) | 1.82 ± 0.14 | **0.97 / 0.99** [rev 12-18; was 1.02 / 1.00] | 0.487 |
 | Bethe only | 6.03e-4 (427) | 1.21 ± 0.08 (2.5σ) | 1.19e-5 (310) | 1.24 ± 0.10 (2.4σ) | 1.00 / 1.00 | 0.810 |
 | first codeword | 1.47e-3 (435) | 2.94 ± 0.20 | 4.40e-5 (420) | 4.59 ± 0.34 | 0.14 / 0.59 | – |
 | 8 distinct codewords | 4.53e-4 (406) | 0.91 ± 0.06 (1.5σ, grey) | 6.47e-6 (310) | 0.68 ± 0.05 (6.0σ) | 26.4 / 81.8 | – |
+
+**[rev 12-18] Paired re-runs** (`table_numbers.json` `table_I_paired`; source `RESULTS/isit_revision/beam/summary.json`
+`pairs`, jobs 617202/617203, T 155, common frames; exact conditional 95 % CI = Clopper–Pearson on the discordant
+split with the both-wrong count fixed; McNemar exact p). Printed as a footnote under Table I:
+
+| pair | Eb/N0 | frames | FE variant / headline | only variant / only headline | FER ratio variant/headline [95 % CI] | McNemar p | effort (incl. scoring) variant / headline |
+|---|---|---|---|---|---|---|---|
+| state VNs excluded | 4.0 dB | 4.0e7 | 459 / 404 | 231 / 176 | 1.14 [1.03, 1.25] | 0.007 | 8.16 / 7.97 (1.02×) |
+| 8 distinct codewords (tc8) | 3.0 dB | 8.4e5 | 321 / 359 | 6 / 44 | 0.89 [0.87, 0.93] | 3e-8 | 3183 / 121 (26.3×; BP only 2777 / 116) |
+| T = 105 vs T = 155 (text, not a row) | 3.0 / 4.0 dB | 1e6 / 4e7 | 444 / 444, 404 / 404 | 0 / 0, 0 / 0 | 1 (identical decisions) | 1 | 120.86 / 120.88, 7.967 / 7.968 |
+
+Consequence for the table's grey marks (author decision, not changed by the script): under pairing both previously
+grey cells are significant — state VNs excluded at 4.0 dB (unpaired 1.17 ± 0.09, grey) is 1.14 [1.03, 1.25] paired,
+and tc8 at 3.0 dB (unpaired 0.91 ± 0.06, grey) is 0.89 [0.87, 0.93] paired (p = 3e-8): tc8 gains ≈ 11 % at 3.0 dB at
+26× effort. The paired re-run uses a different noise stream than the ablation, so its headline FE (404 at 4.0 dB,
+359 of the first 8.4e5 frames at 3.0 dB) differ from the table's ablation headline.
 
 ### Caption (in the file)
 Rule ablation on the 5G NR (132,66) code. Each row changes one rule of the headline decoder (W = 64, W0 = 128, i.e.,
 B = 256; T = 155) and is simulated on the same noise. Headline row: FER and effort (BP iterations per frame incl. one
 per S1-scored candidate); other rows: ratios to the headline; FER ratio ±1σ (Poisson, unpaired, hence conservative),
 grey if within 2σ of 1; ≥ 300 frame errors per cell. AUC: offline ranking quality of the transmitted path among the
-256 candidates of the first prune (3.0 dB, separate frames).
+256 candidates of the first prune (3.0 dB, separate frames). [rev 12-18] + "Effort: one extra unit per evaluation of
+S1 or the Bethe-only score; the other scores add none." + paired footnote (above).
 
 ### Main takeaway
 Every rule of the headline decoder matters except the size of the stop list: the split rule is the largest single
 factor (QEC-style reliability splitting costs 1.9–3.2× FER: min|L| 2.4–3.2×, Ye et al.'s iteration-summed rule 1.9–2.6×), the prune score is next (every standard score costs 1.5–2.0×,
 S1's channel term alone 1.2×), all at equal effort; the esD5K5 stop rule buys 2.9–4.6× over stopping at the first
-codeword for 1.7–6.9× the effort; collecting 8 codewords instead gains nothing significant at 3.0 dB (26× effort) and 1.5× at 4.0 dB
-(0.68×, at 82× effort) — the stop rule, not the search, limits the high-SNR end.
+codeword for 1.7–6.9× the effort; collecting 8 codewords instead gains little at 3.0 dB (unpaired n.s.; paired
+[rev 12-18] 0.89 [0.87, 0.93], at 26× effort) and 1.5× at 4.0 dB (0.68×, at 82× effort) — the stop rule, not the
+search, limits the high-SNR end.
 
 ### Key observations (for the text)
 - **Split.** max_unsat vs min|L|: 3.20 / 2.39× at only 1.26 / 1.08× effort ratio (min|L| is *both* worse and more
   expensive). Ye et al.'s rule (min|Σ_t L(t)|) in our decoder: 2.63 / 1.92× at 1.18 / 1.06× effort — summing over
   the iterations helps a little vs min|L|, but it stays 1.9–2.6× worse than max_unsat. Excluding the 22 state VNs: 1.17 / 1.17× — much smaller than the 1.29–1.80× of the old bw16 config in
   the handoff (§5, §6.4 sentence "forbidding them costs 1.3–1.8× FER" → **update to 1.17×** for the final decoder).
-- **Prune score at equal effort** (effort ratios 0.96–1.04): at 3.0 dB the FER order is exactly the AUC order:
+- **Prune score at equal effort** (effort ratios 0.96–1.00 [rev 12-18; was 0.96–1.04]): at 3.0 dB the FER order is exactly the AUC order:
   S1 (AUC 0.890) < Bethe (0.810, 1.21×) < #unsat (0.718, 1.55×) ≈ qbeam (0.716, 1.64×; tie, < 1σ apart) < channel LLR
   (0.559, 1.95×) < SCL path metric (0.487 = below chance, 2.00×). At 4.0 dB #unsat, qbeam and channel LLR tie
   (1.55–1.64×); the SCL path metric is the worst score at both SNRs.
 - **Stop.** tc1: 2.94 / 4.59× FER at 0.14 / 0.59× effort (the stop rule matters more at high SNR). tc8: 0.91 ± 0.06
-  (not significant) at 26× effort at 3.0 dB, but 0.68 ± 0.05 at 82× effort (649 BP it./frame) at 4.0 dB: esD5K5 captures
+  (not significant unpaired; paired [rev 12-18] 0.89 [0.87, 0.93], p = 3e-8) at 26× effort at 3.0 dB, but 0.68 ± 0.05 at 82× effort (649 BP it./frame) at 4.0 dB: esD5K5 captures
   the benefit of a longer list at 3.0 dB, not at 4.0 dB (consistent with handoff §6.4: SURVIVED_NOT_FOUND dominates at
   high SNR).
 - **Prune timing (v03, text only).** Pruning the 256 children before their BP chunk: 1.38 / 1.32× FER (peak 128 instead
@@ -157,15 +189,19 @@ iterations"); NMSA-155 rows are now mean / max *effort* (BP iterations), its p99
 latency bound (≤ 40) was dropped with the latency rows (still documented below).
 
 ### Layout
-Transposed (columns = Eb/N0 2.0 … 4.5 dB + "worst" = worst case implied by the parameters). Rows: beam (split
-fraction; effort mean / p99.9 / max; peak decoders p99), NMSA-155 (mean / max effort), aSCED-48 with the 8-it. gate
-(mean effort). All statistics are **over all frames** (not only split frames). CCSDS is not in the table.
+Transposed (columns = Eb/N0 2.0 … 4.5 dB + "worst" = worst case implied by the parameters). **[rev 12-18]** Rows: beam
+(split frames; effort mean BP only / mean + scoring / p99 / p99.9 / max; peak decoders p99; pruned frames; S1-scored
+candidates per prune, 1st prune and later prunes), NMSA-155 (mean / max effort), aSCED-48 with the **5-it. gate**
+(ensemble rate, mean effort). All statistics are **over all frames** (not only split frames). CCSDS is not in the table.
 
 ### Definitions
 - **Beam** = headline (Table I config, B = 256). *Split frame* = root BP-5 not converged.
-- **Effort** = BP iterations summed over all paths of the frame (pruned paths included); mean row incl. one unit per
-  S1-scored candidate (D3; +7.9 / 6.0 / 4.3 / 2.8 / 1.1 / 0.15 % at 2.0 … 4.5 dB); p99.9 and max rows are BP iterations
-  only (per-frame scoring counts were not recorded in the sampled runs).
+- **Effort** = BP iterations summed over all paths of the frame (pruned paths included). [rev 12-18] Two mean rows:
+  BP only, and + one unit per S1-scored candidate (D3; +7.9 / 6.0 / 4.4 / 2.8 / 1.1 / 0.15 % at 2.0 … 4.5 dB); p99 /
+  p99.9 / max rows are BP iterations only (the incl.-scoring tails are in `table_numbers.json`, e.g. max 18,034 at
+  3.0 dB).
+- **[rev 12-18] Pruned fr.** = frames with ≥ 1 prune; **Cand./prune** = mean number of S1-scored candidates per prune
+  at the 1st prune (≤ 256) and at later prunes (≤ 128; frame-weighted over prune steps ≥ 2).
 - **Peak decoders** = max number of concurrent BP decoders in the frame (1 for frames that do not split).
 - **Percentile** = smallest v with P(X ≤ v) ≥ q (as `sweeps/splitstats_collect.py`).
 - **Worst case (T = 155)**: every path survives and nothing freezes; chunk k runs min(2^(k−1), 256) paths, then 128 per
@@ -173,35 +209,42 @@ fraction; effort mean / p99.9 / max; peak decoders p99), NMSA-155 (mean / max ef
   `worst_case()`); latency 155 (footnote only). S1 scoring would add at most 3,072 evaluations (upper bound,
   `table_numbers.json`), not in the table.
 - **NMSA-155**: iterations actually run; max = 155 at every SNR (non-converged frames run to the cap).
-- **aSCED-48 worst case** 8 + 48·32 = **1,544** BP iterations (gate BP 8 it., then 48 decoders ≤ 32 it.); latency
-  ≤ 8 + 32 = 40 in full parallel (no longer in the table).
+- **aSCED-48 worst case [rev 12-18]** 5 + 48·32 = **1,541** BP iterations (gate BP 5 it., BP stops there, then 48
+  decoders ≤ 32 it.); latency ≤ 5 + 32 = 37 in full parallel (not in the table). (8-it. gate: 1,544 / 40.)
 
 ### Data source per cell group
 | cells | source | T |
 |---|---|---|
-| split frames, 3.0–4.5 dB | `RESULTS/latency_dist/summary.json` `beam_full_T155` (5G rows) `frac_split` (= [CAP] `RESULTS/beam_cap/0009–0012`, exact counters, 9.4e5 / 6.3e6 / 3.2e7 / 2.7e8 frames) | 155 / 1000 (identical) |
-| effort mean (incl. scoring), 3.0–4.5 dB | `RESULTS/beam_cap/summary.json` `beam_cap['H\|c\|<snr>']` `effort_incl` (rows 0009–0012, job 597568) | 1000 |
-| effort p99.9, peak p99, 3.0–4.5 dB | `RESULTS/split_stats/raw/H.json` per-frame histograms `eff_all`, `peak_s` (+ non-split frames at 1), job 598254, seed 20261208, 1e6 / 2e6 / 5e6 / 2e7 frames | 1000 |
-| effort max, 3.0–4.5 dB | max of [SS] (above) and [BAX] `RESULTS/split_stats/summary.json` `bax[<snr>].effort_pct_split[-1]` (1e6 / 7.4e6 / 6.4e7 / 7.3e8 frames): 15,347 [SS] / 14,703 [SS] / 12,786 [SS] / 12,146 [BAX] ([SS] alone at 4.5 dB: 7,031) | 1000 |
+| **[rev 12-18]** every beam cell, 3.0–4.5 dB | `RESULTS/isit_revision/beam/summary.json` `points['B256@<snr>']` (jobs 617202/617203, `sweeps/isit_rev_beam_run.py`, decode_batch, stream role 5, lib 06e3651 abl build; exact per-frame counters over 1e6 / 5.2e6 / 4e7 / 3.56e8 frames; 444 / 326 / 404 / 396 FE) | 155 |
+| *(pre-revision, kept in `table_II_pre_revision`)* 3.0–4.5 dB | split: `RESULTS/latency_dist` `beam_full_T155`; mean: `RESULTS/beam_cap` rows 0009–0012; p99.9 / peak: [SS] `RESULTS/split_stats/raw/H.json`; max: [SS] / [BAX] | 1000 |
 | beam cells, 2.0 / 2.5 dB | `RESULTS/isit_extension/raw/0007_H_headline_*_snr2`, `0010_*_snr2.5` `result.json` (`latency_dist.hist['5']` for the split fraction, `average_beam_search_effort`, `oracle.prune_stats.scored_candidates_*`), job isit_ext 607704, 30,699 / 150,380 frames; p99.9 / max effort and peak p99 not recorded → "--" | 155 |
 | NMSA-155 | `RESULTS/isit_baselines/bp155/5g_bg2_z11_snr<snr>.json` `caps.155` (`mean_iters`, `hist`), job 607672 | – |
-| aSCED-48 8-it. gate | `RESULTS/isit_baselines/gasced/asced48_fp/snr<snr>.json` `gate8.effort` (job 607673); 3.5 dB pooled frame-weighted with `gasced_rerun35/asced48_fp/snr3.5.json` (job 607775) exactly as Fig. 2 (56.56 = `fig5g_asced48g.dat`) | – |
+| **[rev 12-18]** aSCED-48 5-it. gate | `RESULTS/isit_revision/gasced5/asced48_fp/snr<snr>.json` `p_gate`, `mean_effort` (job 617182; lib e756c3e; 303–358 FE) = `fig5g_asced48g5.dat` | – |
+| *(superseded)* aSCED-48 8-it. gate | `RESULTS/isit_baselines/gasced/asced48_fp/snr<snr>.json` `gate8.effort` (job 607673) + 3.5 dB rerun 607775 | – |
 
-**T = 1000 vs T = 155 (D6).** The 3.0–4.5 dB statistics come from T = 1000 runs; the 5G decoder is identical up to the
+**T = 1000 vs T = 155 (D6).** [rev 12-18: superseded — every beam cell is now a T = 155 run; paragraph kept for the
+pre-revision values.] The 3.0–4.5 dB statistics came from T = 1000 runs; the 5G decoder is identical up to the
 budget and no successfully decoded frame needed more than 105 iterations per path ([BC], [CAP]). In the sampled tail
 runs no frame ran past latency 145 ([SS]) / 135 ([BAX]) (asserted by the script), so their effort values are exactly
 those of T = 155. 2.0 / 2.5 dB are T = 155 runs.
 
-### Values (current)
+### Values (current) [rev 12-18]
 | Eb/N0 | 2.0 | 2.5 | 3.0 | 3.5 | 4.0 | 4.5 | worst |
 |---|---|---|---|---|---|---|---|
-| split frames | 77.7 % | 60.1 % | 39.9 % | 21.6 % | 9.2 % | 3.1 % | |
-| effort mean (incl. scoring) | 980 | 382 | 120 | 30.1 | 7.93 | 3.94 | |
-| effort p99.9 / max | – / – | – / – | 5,747 / 15,347 | 3,753 / 14,703 | 951 / 12,786 | 31 / 12,146 | 16,635 |
-| peak decoders p99 (all frames) | – | – | 240 | 32 | 2 | 2 | 256 |
-| (peak p99 over split frames, text) | – | – | 250 | 224 | 96 | 32 | |
+| split frames | 77.7 % | 60.1 % | 39.8 % | 21.6 % | 9.2 % | 3.1 % | |
+| effort mean, BP only | 908 | 360 | 116 | 29.1 | 7.88 | 3.94 | |
+| effort mean, + scoring | 980 | 382 | 121 | 30.0 | 7.97 | 3.94 | |
+| effort p99 / p99.9 / max | – | – | 3,039 / 5,747 / 15,350 | 325 / 3,752 / 14,059 | 14 / 950 / 14,066 | 11 / 31 / 12,135 | 16,635 |
+| peak decoders p99 (all frames; p99.9 text) | – | – | 240 (256) | 32 (248) | 2 (94) | 2 (4) | 256 |
+| pruned frames | – | – | 1.2 % | 0.21 % | 0.025 % | 0.0017 % | |
+| S1 candidates per prune, 1st / later | – | – | 245 / 128 | 244 / 128 | 243 / 128 | 242 / 128 | 256 / 128 |
 | NMSA-155 mean / max effort | 30.5 / 155 | 15.3 / 155 | 8.08 / 155 | 5.20 / 155 | 4.06 / 155 | 3.48 / 155 | 155 |
-| aSCED-48 8-it. gate, mean effort | 665 | 368 | 162 | 56.6 | 16.8 | 5.83 | 1,544 |
+| aSCED-48 5-it. gate: ensemble rate | 78.0 % | 60.8 % | 39.9 % | 21.6 % | 9.2 % | 3.1 % | |
+| aSCED-48 5-it. gate: mean effort | 1,056 | 805 | 522 | 282 | 122 | 42.4 | 1,541 |
+
+Pre-revision row values (8-it. gate / T 1000 tails; `table_II_pre_revision`): beam mean incl. scoring 980 / 382 / 120 /
+30.1 / 7.93 / 3.94; p99.9 / max 5,747 / 15,347, 3,753 / 14,703, 951 / 12,786, 31 / 12,146; aSCED-48 8-it. gate mean
+665 / 368 / 162 / 56.6 / 16.8 / 5.83 (worst 1,544).
 
 Latency values (removed from the table, kept for the rounds figure / text; exact at T = 155, `RESULTS/latency_dist/
 summary.json` `beam_full_T155` and the 2.0/2.5 dB result.json `latency_dist`): mean / p99 / max = 26.3 / 75 / 120,
@@ -210,33 +253,36 @@ summary.json` `beam_full_T155` and the 2.0/2.5 dB result.json `latency_dist`): m
 
 ### Caption (in the file)
 Complexity of the beam search on the 5G NR (132,66) code (W = 64, W0 = 128, T = 155), in BP iterations, over all
-frames. Last column: worst case implied by the parameters. Footnotes a (scoring), b (sampled tails), c (aSCED gate) +
-the T = 1000 / T = 155 sentence and "the latency of the beam is at most T = 155 BP iterations".
+frames. Last column: worst case implied by the parameters. Footnotes a (scoring), b (BP only; 1e6–4e8 frames per point;
+peak max 256 at every SNR; definitions of pruned frames / candidates per prune), c (5-it. gate: BP stops after 5 it.,
+48 decoders ≤ 32 it. iff not converged, effort incl. the gate iterations) + "the latency of the beam is at most
+T = 155 BP iterations" [rev 12-18: the T = 1000 sentence was removed].
 
 ### Main takeaway
 The beam is BP on most frames and searches only where BP fails (split on 3–40 % of frames at 3.0–4.5 dB); its mean
-effort (3.9–120 BP iterations) is 0.47–0.74× that of the 8-it.-gated aSCED-48 at 3.0–4.5 dB, at the price of a rare
+effort (3.9–121 BP iterations incl. scoring) is **0.065–0.23× that of the 5-it.-gated aSCED-48 at 3.0–4.5 dB** (0.93 /
+0.47× at 2.0 / 2.5 dB) [rev 12-18; was 0.47–0.74× vs the 8-it. gate], at the price of a rare
 effort tail (p99.9 of 31–5,747 and max 12k–15k BP iterations, worst case 16,635) and a peak of 256 decoders that
 99 % of the frames at ≥ 4.0 dB never approach (≤ 2 decoders).
 
 ### Key observations
-- Mean effort / aSCED-48 (8-it. gate) = 1.47 / 1.04 / 0.74 / 0.53 / 0.47 / 0.68 at 2.0 … 4.5 dB (same ratios as Fig. 2b).
+- [rev 12-18] Mean effort (incl. scoring) / aSCED-48 (5-it. gate) = 0.928 / 0.474 / 0.232 / 0.106 / 0.065 / 0.093 at
+  2.0 … 4.5 dB (same ratios as Fig. 2b). The beam splits on fewer frames than aSCED-48 gates (the same BP-5 test;
+  77.7 vs 78.0 % … 3.05 vs 3.05 %), so the difference is the cost per searched frame: aSCED-48 always runs 48 members.
 - Peak decoders: 256 is reached at every SNR, but at ≥ 4.0 dB 99 % of frames use ≤ 2 decoders; p99.9 over all frames
-  256 / 248 / 94 / 4 at 3.0–4.5 dB.
-- More than 0.1 % of the frames exceed aSCED-48's worst case (1,544) at 3.0–3.5 dB (p99.9 5,747 / 3,753), fewer than
-  0.1 % at 4.0–4.5 dB (p99.9 951 / 31).
-- Observed effort max at 3.0 dB (15,347, latency ≤ 145) is close to the latency-145 bound 5·(511 + 20·128) = 15,355:
+  256 / 248 / 94 / 4 at 3.0–4.5 dB. Only 1.2 % / 0.21 % / 0.025 % / 0.0017 % of the frames reach a prune.
+- More than 0.1 % of the frames exceed aSCED-48's worst case (1,541) at 3.0–3.5 dB (p99.9 5,747 / 3,752), fewer than
+  0.1 % at 4.0–4.5 dB (p99.9 950 / 31). At 3.0 dB the beam's p99 (3,039) also exceeds it.
+- Observed effort max at 3.0 dB (15,350, latency ≤ 145) is close to the latency-145 bound 5·(511 + 20·128) = 15,355:
   that frame kept the full beam for 29 chunks.
 
 ### Caveats
-- Effort tails / peak percentiles are **sampled** (1e6–7.3e8 fresh frames; T 1000); the maxima depend on the sample
-  size (4.5 dB: 7,031 in 2e7 [SS] frames vs 12,146 in 7.3e8 [BAX] frames). The split fraction is an exact counter.
+- Effort tails / peak percentiles are **sampled** ([rev 12-18] 1e6 / 5.2e6 / 4e7 / 3.56e8 frames, T 155, exact
+  per-frame counters); the maxima depend on the sample size.
 - Tails exclude the scoring cost; the mean includes it.
-- **aSCED-48 effort counting is not the realizable 8-it.-gate decoder:** `sweeps/isit_gasced_run.py` runs BP-32 to
-  completion and adds the ensemble effort on gated frames, with the lib's cap + 1 counting (non-converged = 33), so
-  its measured max is 33 + 48·33 = 1,617 (`gate8.total_effort_pct['100']`), above the stated worst case 1,544 of a
-  decoder that stops BP after 8 it. The mean is therefore slightly pessimistic for aSCED-48; same convention as Fig. 2
-  and [GATED].
+- [rev 12-18] **Resolved:** aSCED-48 is now the realizable 5-it.-gate decoder (`sweeps/isit_gasced5_run.py`: BP stops
+  at the gate; fixed lib counter, non-converged = cap), measured max = 1,541 = the stated worst case. *(Old caveat, 8-it.
+  gate: BP-32 ran to completion with cap + 1 counting, measured max 1,617 > 1,544, mean slightly pessimistic.)*
 - NMSA-155 uses the all-zero codeword (symmetric decoder), the beam random codewords.
 - **CCSDS (optional line, not in the table).** Same decoder at T = 155 ([BC], `RESULTS/budget_cap/summary.json`):
   unlike 5G, frames without a codeword run to the budget (e.g. (128,64) 3.0 dB: 3.1e-3 of the frames;

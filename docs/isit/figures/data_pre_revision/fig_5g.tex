@@ -1,0 +1,60 @@
+% Fig. 2 -- 5G NR BG2 (132,66) (Z_c = 11, plain H 88x154): FER (top, tall) and average effort in BP iterations per
+% frame (bottom, shorter); legends inside the FER panel. Data: data/fig5g_*.dat (make_isit_figure_data.py).
+% Curves without data are dropped (draft: faded "(pending)" legend entry).
+% Usage: \begin{figure}\centering\input{figures/fig_5g}\caption{...}\end{figure}
+\providecommand{\isitfigdir}{figures}
+\ifdefined\isitstyleloaded\else\input{\isitfigdir/isit_fig_style}\fi
+\begin{tikzpicture}[scale=0.92]
+% ------------------------------------------------------------------------------------------------- FER
+\begin{axis}[%
+  isit axis, name=ffer,
+  width=.77\columnwidth, height=\ferfigheight,
+  xmin=2, xmax=4.5, xtick={2,2.5,...,4.5}, xticklabels={,,},
+  ymode=log, ymin=1e-8, ymax=1, ytick={1e-8,1e-7,1e-6,1e-5,1e-4,1e-3,1e-2,1e-1,1},
+  ylabel={FER},
+  legend style={at={(0.015,0.02)}, anchor=south west, font=\scriptsize, inner sep=1pt, nodes={inner sep=0.6pt}},
+]
+% references without legend here (legend in the upper-right box below)
+\isitplotf{isit bp}{x=ebn0, y=fer}{fig5g_bp155}
+\isitplotf{isit aed}{x=ebn0, y=fer}{fig5g_aed11}
+\isitplotf{isit asced48}{x=ebn0, y=fer}{fig5g_asced48g}
+\isitplotf{isit asced384}{x=ebn0, y=fer}{fig5g_asced384g}
+% lower-left legend: Ye et al., beams, union, OSD-4
+\isitplot{isit ye}{x=ebn0, y=fer}{fig5g_ye}{Ye et al.\ \cite{ye_qbeam}}
+\isitplot{isit beam64}{x=ebn0, y=fer}{fig5g_beam64}{Beam, $B=64$}
+\isitplot{isit beam256}{x=ebn0, y=fer}{fig5g_beam256}{Beam, $B=256$}
+\isitplot{isit union}{x=ebn0, y=fer}{fig5g_union}{Beam${}_{256}$ + aSCED-$48^{\ast}$}
+\isitplot{isit ml}{x=ebn0, y=fer}{fig5g_osd4}{OSD-4 \cite{stuttgart_ldpc_aed}}
+\end{axis}
+% second legend (references), upper-right corner of the FER panel
+\begin{axis}[%
+  scale only axis, hide axis, at={(ffer.south west)}, anchor=south west,
+  width=.77\columnwidth, height=\ferfigheight, xmin=0, xmax=1, ymin=0, ymax=1,
+  legend style={at={(0.985,0.98)}, anchor=north east, legend cell align=left, align=left, draw=white!15!black,
+    font=\scriptsize, inner sep=1pt, nodes={inner sep=0.6pt}},
+]
+\isitlegend{isit bp}{fig5g_bp155}{NMSA-$155$}
+\isitlegend{isit aed}{fig5g_aed11}{AED-$11$ \cite{mandelbaum_subcode_2025}}
+\isitlegend{isit asced48}{fig5g_asced48g}{aSCED-$48$}
+\isitlegend{isit asced384}{fig5g_asced384g}{aSCED-$384$}
+\end{axis}
+% ------------------------------------------------------------------------------------------------- effort
+\begin{axis}[%
+  isit axis, isit ebn0, name=feff, at={(ffer.south west)}, anchor=north west, yshift=-0.3cm,
+  width=.77\columnwidth, height=0.55\ferfigheight,
+  xmin=2, xmax=4.5, xtick={2,2.5,...,4.5},
+  ymode=log, ymin=2, ymax=1e4, ytick={1e1,1e2,1e3},
+  ylabel={Avg.\ BP it./frame},
+]
+\isitplotf{isit bp}{x=ebn0, y=effort}{fig5g_bp155}
+\isitplotf{isit asced48}{x=ebn0, y=effort}{fig5g_asced48g}
+\isitplotf{isit asced384}{x=ebn0, y=effort}{fig5g_asced384g}
+\isitplotf{isit beam64, dashed, mark=none}{x=ebn0, y=effort}{fig5g_beam64_effort}
+\isitplotf{isit beam64}{x=ebn0, y=effort_incl}{fig5g_beam64_effort}
+\isitplotf{isit beam256, dashed, mark=none}{x=ebn0, y=effort}{fig5g_beam256_effort}
+\isitplotf{isit beam256}{x=ebn0, y=effort_incl}{fig5g_beam256_effort}
+\isitplotf{isit union}{x=ebn0, y=effort}{fig5g_union}
+\node[font=\scriptsize, anchor=north east, align=right, fill=white, inner sep=1.5pt] at (rel axis cs:0.985,0.97)
+  {beams: solid = BP it.\ + scored cand.\\ dashed = BP it.\ only};
+\end{axis}
+\end{tikzpicture}%

@@ -1,0 +1,535 @@
+{
+ "total_est_core_h": 243.42000000000002,
+ "per_point": {
+  "B256@3.0": {
+   "frames": 1000000,
+   "est_core_h": 2.8333333333333335,
+   "tasks": [
+    1
+   ],
+   "fer_source": "prune_scores 0005 (T1000; 5.00e-4 in isit_ablation 0001 T155)",
+   "fer_est": 0.000444,
+   "core_s_per_frame": 0.0102,
+   "expected_fe": 444.0
+  },
+  "B256_T105@3.0": {
+   "frames": 1000000,
+   "est_core_h": 2.8333333333333335,
+   "tasks": [
+    1
+   ],
+   "fer_source": "prune_scores 0005 (T1000; 5.00e-4 in isit_ablation 0001 T155)",
+   "fer_est": 0.000444,
+   "core_s_per_frame": 0.0102,
+   "expected_fe": 444.0
+  },
+  "B64@3.0": {
+   "frames": 1000000,
+   "est_core_h": 1.6277777777777778,
+   "tasks": [
+    1
+   ],
+   "fer_source": "peak64 0001",
+   "fer_est": 0.0007,
+   "core_s_per_frame": 0.00586,
+   "expected_fe": 700.0
+  },
+  "B32@3.0": {
+   "frames": 1000000,
+   "est_core_h": 1.5333333333333334,
+   "tasks": [
+    1
+   ],
+   "fer_source": "prune_scores 0009",
+   "fer_est": 0.001136,
+   "core_s_per_frame": 0.00552,
+   "expected_fe": 1136.0
+  },
+  "v10_tc8@3.0": {
+   "frames": 840000,
+   "est_core_h": 73.26666666666667,
+   "tasks": [
+    2,
+    3,
+    4
+   ],
+   "fer_source": "isit_ablation 0011",
+   "fer_est": 0.000453,
+   "core_s_per_frame": 0.314,
+   "expected_fe": 380.52
+  },
+  "union@3.0": {
+   "frames": 1000000,
+   "est_core_h": 4.37878787878788,
+   "tasks": [
+    5
+   ],
+   "fer_source": "isit_extension/trig_union snr3",
+   "fer_est": 0.000378,
+   "core_s_per_frame": 0.015763636363636365,
+   "expected_fe": 378.0
+  },
+  "B256@3.5": {
+   "frames": 5200000,
+   "est_core_h": 3.668888888888889,
+   "tasks": [
+    6
+   ],
+   "fer_source": "prune_scores 0006",
+   "fer_est": 7.28e-05,
+   "core_s_per_frame": 0.00254,
+   "expected_fe": 378.55999999999995
+  },
+  "B64@3.5": {
+   "frames": 3500000,
+   "est_core_h": 1.3494444444444444,
+   "tasks": [
+    7
+   ],
+   "fer_source": "peak64 0002",
+   "fer_est": 0.000114,
+   "core_s_per_frame": 0.001388,
+   "expected_fe": 399.0
+  },
+  "union@3.5": {
+   "frames": 8500000,
+   "est_core_h": 9.72406746031746,
+   "tasks": [
+    8
+   ],
+   "fer_source": "trig_union X200",
+   "fer_est": 4.47e-05,
+   "core_s_per_frame": 0.0041184285714285715,
+   "expected_fe": 379.95000000000005
+  },
+  "B256@4.0": {
+   "frames": 40000000,
+   "est_core_h": 5.977777777777778,
+   "tasks": [
+    9
+   ],
+   "fer_source": "prune_scores 0007 (9.58e-6 abl 0012)",
+   "fer_est": 9.43e-06,
+   "core_s_per_frame": 0.000538,
+   "expected_fe": 377.2
+  },
+  "B256_T105@4.0": {
+   "frames": 40000000,
+   "est_core_h": 5.977777777777778,
+   "tasks": [
+    9
+   ],
+   "fer_source": "prune_scores 0007 (9.58e-6 abl 0012)",
+   "fer_est": 9.43e-06,
+   "core_s_per_frame": 0.000538,
+   "expected_fe": 377.2
+  },
+  "v02_nostate@4.0": {
+   "frames": 40000000,
+   "est_core_h": 6.644444444444445,
+   "tasks": [
+    9
+   ],
+   "fer_source": "isit_ablation 0014",
+   "fer_est": 1.12e-05,
+   "core_s_per_frame": 0.000598,
+   "expected_fe": 448.0
+  },
+  "B64@4.0": {
+   "frames": 28000000,
+   "est_core_h": 2.473333333333333,
+   "tasks": [
+    10
+   ],
+   "fer_source": "peak64 0003",
+   "fer_est": 1.37e-05,
+   "core_s_per_frame": 0.000318,
+   "expected_fe": 383.59999999999997
+  },
+  "B32@4.0": {
+   "frames": 17000000,
+   "est_core_h": 2.0305555555555554,
+   "tasks": [
+    11
+   ],
+   "fer_source": "prune_scores 0011",
+   "fer_est": 2.25e-05,
+   "core_s_per_frame": 0.00043,
+   "expected_fe": 382.5
+  },
+  "union@4.0": {
+   "frames": 75200000,
+   "est_core_h": 17.134820301783265,
+   "tasks": [
+    12
+   ],
+   "fer_source": "trig_union X200",
+   "fer_est": 4.99e-06,
+   "core_s_per_frame": 0.000820283950617284,
+   "expected_fe": 375.248
+  },
+  "B256@4.5": {
+   "frames": 356000000,
+   "est_core_h": 23.733333333333334,
+   "tasks": [
+    13,
+    14
+   ],
+   "fer_source": "prune_scores 0008",
+   "fer_est": 1.055e-06,
+   "core_s_per_frame": 0.00024,
+   "expected_fe": 375.58000000000004
+  },
+  "B64@4.5": {
+   "frames": 248000000,
+   "est_core_h": 16.533333333333335,
+   "tasks": [
+    15
+   ],
+   "fer_source": "peak64 0004",
+   "fer_est": 1.52e-06,
+   "core_s_per_frame": 0.00024,
+   "expected_fe": 376.96000000000004
+  },
+  "union@4.5": {
+   "frames": 529000000,
+   "est_core_h": 61.71666666666667,
+   "tasks": [
+    16,
+    17,
+    18,
+    19
+   ],
+   "fer_source": "trig_union X200",
+   "fer_est": 7.09e-07,
+   "core_s_per_frame": 0.00042,
+   "expected_fe": 375.061
+  }
+ },
+ "tasks": [
+  {
+   "task": 1,
+   "stage": "ISIT_REVISION",
+   "snr": "3.0",
+   "variants": "B256;B256_T105;B64;B32",
+   "lib": "abl",
+   "batch_size": 20000,
+   "shard": 0,
+   "batch0": 0,
+   "batch1": 50,
+   "frames": 1000000,
+   "expected_fe": "B256:444;B256_T105:444;B64:700;B32:1136",
+   "est_core_h": "8.83",
+   "cpus": 32,
+   "lib_commit": "06e3651",
+   "lib_so_md5": "26032045a3a0721e2de570a79ba45a33"
+  },
+  {
+   "task": 2,
+   "stage": "ISIT_REVISION",
+   "snr": "3.0",
+   "variants": "v10_tc8",
+   "lib": "abl",
+   "batch_size": 20000,
+   "shard": 0,
+   "batch0": 0,
+   "batch1": 14,
+   "frames": 280000,
+   "expected_fe": "v10_tc8:127",
+   "est_core_h": "24.42",
+   "cpus": 32,
+   "lib_commit": "06e3651",
+   "lib_so_md5": "26032045a3a0721e2de570a79ba45a33"
+  },
+  {
+   "task": 3,
+   "stage": "ISIT_REVISION",
+   "snr": "3.0",
+   "variants": "v10_tc8",
+   "lib": "abl",
+   "batch_size": 20000,
+   "shard": 1,
+   "batch0": 14,
+   "batch1": 28,
+   "frames": 280000,
+   "expected_fe": "v10_tc8:127",
+   "est_core_h": "24.42",
+   "cpus": 32,
+   "lib_commit": "06e3651",
+   "lib_so_md5": "26032045a3a0721e2de570a79ba45a33"
+  },
+  {
+   "task": 4,
+   "stage": "ISIT_REVISION",
+   "snr": "3.0",
+   "variants": "v10_tc8",
+   "lib": "abl",
+   "batch_size": 20000,
+   "shard": 2,
+   "batch0": 28,
+   "batch1": 42,
+   "frames": 280000,
+   "expected_fe": "v10_tc8:127",
+   "est_core_h": "24.42",
+   "cpus": 32,
+   "lib_commit": "06e3651",
+   "lib_so_md5": "26032045a3a0721e2de570a79ba45a33"
+  },
+  {
+   "task": 5,
+   "stage": "ISIT_REVISION",
+   "snr": "3.0",
+   "variants": "union",
+   "lib": "union",
+   "batch_size": 20000,
+   "shard": 0,
+   "batch0": 0,
+   "batch1": 50,
+   "frames": 1000000,
+   "expected_fe": "union:378",
+   "est_core_h": "4.38",
+   "cpus": 32,
+   "lib_commit": "6fbc291",
+   "lib_so_md5": "28856482215c33273c4f908322c1dfb9"
+  },
+  {
+   "task": 6,
+   "stage": "ISIT_REVISION",
+   "snr": "3.5",
+   "variants": "B256",
+   "lib": "abl",
+   "batch_size": 50000,
+   "shard": 0,
+   "batch0": 0,
+   "batch1": 104,
+   "frames": 5200000,
+   "expected_fe": "B256:379",
+   "est_core_h": "3.67",
+   "cpus": 8,
+   "lib_commit": "06e3651",
+   "lib_so_md5": "26032045a3a0721e2de570a79ba45a33"
+  },
+  {
+   "task": 7,
+   "stage": "ISIT_REVISION",
+   "snr": "3.5",
+   "variants": "B64",
+   "lib": "abl",
+   "batch_size": 50000,
+   "shard": 0,
+   "batch0": 0,
+   "batch1": 70,
+   "frames": 3500000,
+   "expected_fe": "B64:399",
+   "est_core_h": "1.35",
+   "cpus": 8,
+   "lib_commit": "06e3651",
+   "lib_so_md5": "26032045a3a0721e2de570a79ba45a33"
+  },
+  {
+   "task": 8,
+   "stage": "ISIT_REVISION",
+   "snr": "3.5",
+   "variants": "union",
+   "lib": "union",
+   "batch_size": 50000,
+   "shard": 0,
+   "batch0": 0,
+   "batch1": 170,
+   "frames": 8500000,
+   "expected_fe": "union:380",
+   "est_core_h": "9.72",
+   "cpus": 32,
+   "lib_commit": "6fbc291",
+   "lib_so_md5": "28856482215c33273c4f908322c1dfb9"
+  },
+  {
+   "task": 9,
+   "stage": "ISIT_REVISION",
+   "snr": "4.0",
+   "variants": "B256;B256_T105;v02_nostate",
+   "lib": "abl",
+   "batch_size": 200000,
+   "shard": 0,
+   "batch0": 0,
+   "batch1": 200,
+   "frames": 40000000,
+   "expected_fe": "B256:377;B256_T105:377;v02_nostate:448",
+   "est_core_h": "18.60",
+   "cpus": 32,
+   "lib_commit": "06e3651",
+   "lib_so_md5": "26032045a3a0721e2de570a79ba45a33"
+  },
+  {
+   "task": 10,
+   "stage": "ISIT_REVISION",
+   "snr": "4.0",
+   "variants": "B64",
+   "lib": "abl",
+   "batch_size": 200000,
+   "shard": 0,
+   "batch0": 0,
+   "batch1": 140,
+   "frames": 28000000,
+   "expected_fe": "B64:384",
+   "est_core_h": "2.47",
+   "cpus": 8,
+   "lib_commit": "06e3651",
+   "lib_so_md5": "26032045a3a0721e2de570a79ba45a33"
+  },
+  {
+   "task": 11,
+   "stage": "ISIT_REVISION",
+   "snr": "4.0",
+   "variants": "B32",
+   "lib": "abl",
+   "batch_size": 200000,
+   "shard": 0,
+   "batch0": 0,
+   "batch1": 85,
+   "frames": 17000000,
+   "expected_fe": "B32:382",
+   "est_core_h": "2.03",
+   "cpus": 8,
+   "lib_commit": "06e3651",
+   "lib_so_md5": "26032045a3a0721e2de570a79ba45a33"
+  },
+  {
+   "task": 12,
+   "stage": "ISIT_REVISION",
+   "snr": "4.0",
+   "variants": "union",
+   "lib": "union",
+   "batch_size": 200000,
+   "shard": 0,
+   "batch0": 0,
+   "batch1": 376,
+   "frames": 75200000,
+   "expected_fe": "union:375",
+   "est_core_h": "17.13",
+   "cpus": 32,
+   "lib_commit": "6fbc291",
+   "lib_so_md5": "28856482215c33273c4f908322c1dfb9"
+  },
+  {
+   "task": 13,
+   "stage": "ISIT_REVISION",
+   "snr": "4.5",
+   "variants": "B256",
+   "lib": "abl",
+   "batch_size": 200000,
+   "shard": 0,
+   "batch0": 0,
+   "batch1": 890,
+   "frames": 178000000,
+   "expected_fe": "B256:188",
+   "est_core_h": "11.87",
+   "cpus": 32,
+   "lib_commit": "06e3651",
+   "lib_so_md5": "26032045a3a0721e2de570a79ba45a33"
+  },
+  {
+   "task": 14,
+   "stage": "ISIT_REVISION",
+   "snr": "4.5",
+   "variants": "B256",
+   "lib": "abl",
+   "batch_size": 200000,
+   "shard": 1,
+   "batch0": 890,
+   "batch1": 1780,
+   "frames": 178000000,
+   "expected_fe": "B256:188",
+   "est_core_h": "11.87",
+   "cpus": 32,
+   "lib_commit": "06e3651",
+   "lib_so_md5": "26032045a3a0721e2de570a79ba45a33"
+  },
+  {
+   "task": 15,
+   "stage": "ISIT_REVISION",
+   "snr": "4.5",
+   "variants": "B64",
+   "lib": "abl",
+   "batch_size": 200000,
+   "shard": 0,
+   "batch0": 0,
+   "batch1": 1240,
+   "frames": 248000000,
+   "expected_fe": "B64:377",
+   "est_core_h": "16.53",
+   "cpus": 32,
+   "lib_commit": "06e3651",
+   "lib_so_md5": "26032045a3a0721e2de570a79ba45a33"
+  },
+  {
+   "task": 16,
+   "stage": "ISIT_REVISION",
+   "snr": "4.5",
+   "variants": "union",
+   "lib": "union",
+   "batch_size": 200000,
+   "shard": 0,
+   "batch0": 0,
+   "batch1": 661,
+   "frames": 132200000,
+   "expected_fe": "union:94",
+   "est_core_h": "15.42",
+   "cpus": 32,
+   "lib_commit": "6fbc291",
+   "lib_so_md5": "28856482215c33273c4f908322c1dfb9"
+  },
+  {
+   "task": 17,
+   "stage": "ISIT_REVISION",
+   "snr": "4.5",
+   "variants": "union",
+   "lib": "union",
+   "batch_size": 200000,
+   "shard": 1,
+   "batch0": 661,
+   "batch1": 1322,
+   "frames": 132200000,
+   "expected_fe": "union:94",
+   "est_core_h": "15.42",
+   "cpus": 32,
+   "lib_commit": "6fbc291",
+   "lib_so_md5": "28856482215c33273c4f908322c1dfb9"
+  },
+  {
+   "task": 18,
+   "stage": "ISIT_REVISION",
+   "snr": "4.5",
+   "variants": "union",
+   "lib": "union",
+   "batch_size": 200000,
+   "shard": 2,
+   "batch0": 1322,
+   "batch1": 1984,
+   "frames": 132400000,
+   "expected_fe": "union:94",
+   "est_core_h": "15.45",
+   "cpus": 32,
+   "lib_commit": "6fbc291",
+   "lib_so_md5": "28856482215c33273c4f908322c1dfb9"
+  },
+  {
+   "task": 19,
+   "stage": "ISIT_REVISION",
+   "snr": "4.5",
+   "variants": "union",
+   "lib": "union",
+   "batch_size": 200000,
+   "shard": 3,
+   "batch0": 1984,
+   "batch1": 2645,
+   "frames": 132200000,
+   "expected_fe": "union:94",
+   "est_core_h": "15.42",
+   "cpus": 32,
+   "lib_commit": "6fbc291",
+   "lib_so_md5": "28856482215c33273c4f908322c1dfb9"
+  }
+ ],
+ "model": "2 x Simulation_Env cluster rate of the published run; union see docstring"
+}

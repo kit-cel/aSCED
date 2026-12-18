@@ -42,6 +42,16 @@ OWN_PREFIXES = ("fig1a_", "fig1b_", "fig5g_", "figccsds", "figrounds")
 SNR_5G = [2.0, 2.5, 3.0, 3.5, 4.0, 4.5, 5.0]
 
 MANIFEST, PENDING, LOWFE, RUNNING, FLAGGED = {}, [], [], [], []
+# points that still use an older gate / counter / budget, or external curves, that are NOT drawn with a square (FER
+# unaffected, or the whole curve is external): listed in manifest.json "caveats" and printed
+CAVEATS = []
+
+# ---- ISIT revision (2026-12-17/18; docs/isit/revision/REVISION_RESULTS.md): T = 155 decode_batch beam runs,
+# aSCED behind a 5-it. gate with the fixed BP iteration counter, CCSDS extensions.
+REV = R / "isit_revision"
+REV_BEAM_JOBS = "jobs 617202/617203, sweeps/isit_rev_beam_run.py, decode_batch, stream role 5, T 155"
+GASCED5_384_MANIFEST = ROOT / "sweeps" / "isit_gasced5_384_manifest.csv"
+GASCED5_384_JOB = "617756"
 
 
 # ------------------------------------------------------------------------------------------------ helpers
@@ -260,6 +270,116 @@ def gated_curve(name, scheme, primary_dir):
     _GATED[name] = (rows, srcs)
     return rows, srcs
 
+# ------------------------------------------------------------------------------ ISIT revision readers
+_REVB = {}
+
+
+def rev_beam(var, snr):
+    """Point '<variant>@<snr:g>' of RESULTS/isit_revision/beam/summary.json (sweeps/isit_rev_beam_collect.py)."""
+    if not _REVB:
+        _REVB.update(jl(REV / "beam" / "summary.json")["points"])
+    p = _REVB[f"{var}@{snr:g}"]
+    assert p["fe_flag"] == "OK" and p["fe"] >= FE_OK, (var, snr, p["fe_flag"], p["fe"])
+    return p
+
+
+def rev_src(var, snr):
+    return f"RESULTS/isit_revision/beam/summary.json points['{var}@{snr:g}'] ({REV_BEAM_JOBS})"
+
+
+def gasced5_load(cfg, pattern="snr*.json"):
+    """{snr: [(path, json)]} of 5-it.-gated aSCED runs (sweeps/isit_gasced5_run.py: BP cap 5, initial BP STOPS at the
+    gate; converged -> BP output, else full-parallel ensemble, members NMSA cap 32; fixed lib counter: a non-converged run
+    counts its cap) under RESULTS/isit_revision/gasced5/<cfg>."""
+    out = {}
+    for f in sorted((REV / "gasced5" / cfg).glob(pattern)):
+        d = jl(f)
+        assert d["gate_it"] == 5 and d["member_cap"] == 32 and d["sched"] == "fp", f
+        out.setdefault(round(float(d["snr_db"]), 2), []).append((f, d))
+    return out
+
+
+def pool5(lst):
+    """Pools runs / shards of one SNR: frames, FE, gate counts and effort sums added; means frame-weighted."""
+    F = sum(d["frames"] for _, d in lst)
+    w = lambda k: sum(d[k] * d["frames"] for _, d in lst) / F  # noqa: E731
+    return dict(frames=F, fe=sum(d["frame_errors"] for _, d in lst), p_gate=sum(d["gate_count"] for _, d in lst) / F,
+                effort=w("mean_effort"), effort_bp=w("mean_effort_bp"), effort_ens=w("mean_effort_ens"),
+                running=any(d.get("stop") == "running" for _, d in lst), n=len(lst),
+                jobs=sorted({str(d.get("slurm_job")) for _, d in lst}), files=[rel(f) for f, _ in lst])
+
+
+def gated5_row(snr, p, src_extra=""):
+    return dict(ebn0=snr, fer=p["fe"] / p["frames"], fe=p["fe"], effort=p["effort"], effort_bp=p["effort_bp"],
+                effort_ens=p["effort_ens"], p_gate=p["p_gate"], frames=p["frames"],
+                src=" + ".join(p["files"]) + f" (job {','.join(p['jobs'])}{src_extra})" + (" RUNNING" if p["running"] else ""))
+
+
+_G5 = {}
+
+
+def gated5_asced48():
+    """aSCED-48 behind the 5-it. gate (job 617182, >= 300 FE at 2.0-4.5 dB)."""
+    if "48" not in _G5:
+        rows = []
+        for snr, lst in sorted(gasced5_load("asced48_fp").items()):
+            p = pool5(lst)
+            if keep("fig5g_asced48g5", snr, p["fe"], p["running"]):
+                rows.append(gated5_row(snr, p))
+        _G5["48"] = rows
+    return _G5["48"]
+
+
+def gated5_asced384():
+    """aSCED-384 behind the 5-it. gate. Per SNR, in this order: (1) the job-617756 shards
+    (RESULTS/isit_revision/gasced5/asced384_fp/snr<s>__shard<k>.json) once ALL shards of the SNR listed in
+    sweeps/isit_gasced5_384_manifest.csv are present and finished -> pooled (FE / frames / effort sums added);
+    (2) the pilot (asced384_fp_pilot, job 617183) if it reached its FE target (>= 200 FE); (3) otherwise the OLD
+    8-it.-gate point (old cap+1 counter), flagged (square) as pending; its row also carries the 5-it. pilot effort
+    (column effort5_pilot; mean effort over the pilot frames, valid as an effort estimate, FE too low for the FER)."""
+    if "384" in _G5:
+        return _G5["384"]
+    expected = {}
+    for line in GASCED5_384_MANIFEST.read_text().splitlines()[1:]:
+        if line.strip():
+            c = line.split(",")
+            expected[round(float(c[1]), 2)] = expected.get(round(float(c[1]), 2), 0) + 1
+    shards = gasced5_load("asced384_fp", "snr*__shard*.json")
+    pilot = {s: v[0][1] for s, v in gasced5_load("asced384_fp_pilot").items()}
+    pilot_f = {s: v[0][0] for s, v in gasced5_load("asced384_fp_pilot").items()}
+    old8 = {r["ebn0"]: r for r in gated_curve("fig5g_asced384g", "asced384", R / "isit_baselines" / "gasced" / "asced384_fp")[0]}
+    rows, progress = [], {}
+    for snr in SNR_5G[:6]:
+        sh = shards.get(snr, [])
+        if sh:
+            p = pool5(sh)
+            progress[snr] = dict(shards=f"{p['n']}/{expected.get(snr, '?')}", running=p["running"], fe=p["fe"], frames=p["frames"],
+                                 effort=p["effort"], files=p["files"])
+            if p["n"] == expected.get(snr) and not p["running"]:
+                if keep("fig5g_asced384g5", snr, p["fe"]):
+                    rows.append(gated5_row(snr, p, f", {p['n']} shards pooled"))
+                continue
+        pl = pilot.get(snr)
+        if pl is not None and pl.get("stop") == "target" and pl["frame_errors"] >= FE_OK:
+            rows.append(gated5_row(snr, pool5([(pilot_f[snr], pl)]), ", pilot reached its FE target"))
+            continue
+        o = old8.get(snr)
+        if o is None:
+            pend("fig5g_asced384g5", f"{snr} dB: no 5-it.-gate point and no 8-it.-gate fallback")
+            continue
+        pr = progress.get(snr)
+        prog = (f"shards {pr['shards']}, {pr['fe']} FE / {pr['frames']} frames so far" if pr else "no shard output yet")
+        r = dict(o)
+        r.update(flag=f"OLD 8-it. gate + old cap+1 counter (FER and effort, {o['src']}); 5-it. gate pending job "
+                      f"{GASCED5_384_JOB} ({prog})",
+                 effort5_pilot=pl["mean_effort"] if pl is not None else float("nan"),
+                 src=o["src"] + " [8-it. gate fallback]")
+        rows.append(r)
+    MANIFEST.setdefault("_asced384_5it_progress", {}).update({f"{k:g}": v for k, v in progress.items()})
+    _G5["384"] = rows
+    return rows
+
+
 # ================================================================================================ Fig. 1
 def fig1():
     SNRS = (3.0, 4.0)
@@ -267,8 +387,9 @@ def fig1():
         # name: [(B, task glob), ...]
         "unsat": [(2 * w0, f"beam_fpw/*_H_bw64_acu_maxunsat_fpw{w0}_esD5K5_snr{{s}}") for w0 in (64, 128, 256, 512, 1024)],
         "qbeam": [(2 * w0, f"prune_qbeam/*_H_bw64_fpw{w0}_esD5K5_QB_snr{{s}}") for w0 in (64, 128, 1024)],
-        "S1": [(32, "prune_scores/*_H_bw16_fpw16_esD5K5_S1_snr{s}"), (64, "peak64/*_H_p64_bw32_fpw32_B0_esD5K5_S1_snr{s}"),
-               (128, "prune_scores/*_H_bw64_fpw64_esD5K5_S1_snr{s}"), (256, "prune_scores/*_H_bw64_fpw128_esD5K5_S1_snr{s}")],
+        # S1 B 32 / 64 / 256: ISIT revision runs (T 155, decode_batch); B 128: T 1000 run reused (0 frames past latency 155)
+        "S1": [(32, ("rev", "B32")), (64, ("rev", "B64")), (128, "prune_scores/*_H_bw64_fpw64_esD5K5_S1_snr{s}"),
+               (256, ("rev", "B256"))],
         "genie": [(128, "prune_scores/*_H_bw64_fpw64_esD5K5_GA_snr{s}")],
     }
     abl_all = ext_runs("isit_ablation")
@@ -277,10 +398,16 @@ def fig1():
         for s in SNRS:
             rows, srcs = [], []
             for B, g in lst:
+                if isinstance(g, tuple):  # ISIT revision point (T 155)
+                    q = rev_beam(g[1], s)
+                    assert q["peak_max"] == B, (g, q["peak_max"], B)
+                    rows.append(dict(B=B, fer=q["fer"], fe=q["fe"], effort=q["effort_mean"], src=rev_src(g[1], s)))
+                    srcs.append(rev_src(g[1], s))
+                    continue
                 p = beam_point(glob1(g.format(s=f"{s:g}")))
                 assert p["peak"] == B, (g, p["peak"], B)
-                rows.append(dict(B=B, fer=p["fer"], fe=p["fe"], effort=p["effort"], src=p["src"]))
-                srcs.append(p["src"])
+                rows.append(dict(B=B, fer=p["fer"], fe=p["fe"], effort=p["effort"], src=p["src"] + " (T 1000, 0 frames past latency 155 = exact T 155)"))
+                srcs.append(p["src"] + (" (T 1000 run; no frame past latency 155 -> identical to T 155)" if p["T"] != 155 else ""))
             if sc == "genie" and s in genie_abl and keep(f"fig1a_genie_snr{int(s * 10)}", 256, genie_abl[s]["fe"]):
                 p = genie_abl[s]
                 assert p["peak"] == 256, p["peak"]
@@ -289,7 +416,9 @@ def fig1():
             elif sc == "genie":
                 pend(f"fig1a_genie_snr{int(s * 10)}", f"B 256 genie point ({s} dB, ablation variant v11_genie) not available")
             write_dat(f"fig1a_{sc}_snr{int(s * 10)}", ["B", "fer", "fe", "effort"], rows, srcs,
-                      note=f"5G BG2 Zc11 R1/2, Eb/N0 {s} dB; B = peak concurrent decoders (prune_stats.peak_active_paths_max, asserted)",
+                      note=f"5G BG2 Zc11 R1/2, Eb/N0 {s} dB; B = peak concurrent decoders (prune_stats.peak_active_paths_max, asserted); "
+                           "budget T 155: revision runs (S1 B 32/64/256) native, T 1000 runs reused only where no frame ran past latency 155 "
+                           "(exact T 155 result; docs/isit/revision/STATUS.md inventory)",
                       xcol=0)
     # horizontal references: OSD-4 and gated aSCED-48 (BP-fail gate, full parallel) at each SNR
     for s in SNRS:
@@ -297,17 +426,22 @@ def fig1():
         write_dat(f"fig1a_osd4_snr{int(s * 10)}", ["B", "fer", "fe"],
                   [dict(B=B, fer=o["fer"], fe=o["errors"]) for B in (16, 4096)], [rel(R / "osd4_5g" / f"snr{s:.1f}" / "result.json")],
                   note="horizontal line (two x values span the axis)", circle=False)
+    # aSCED-48 lines: 8-it. gate (kept, no longer plotted) and 5-it. gate (ISIT revision, plotted)
     g48 = {r["ebn0"]: r for r in gated_curve("fig5g_asced48g", "asced48", R / "isit_baselines" / "gasced" / "asced48_fp")[0]}
+    g48_5 = {r["ebn0"]: r for r in gated5_asced48()}
     for s in SNRS:
-        r = g48.get(s)
-        if r is None:
-            pend(f"fig1a_asced48g_snr{int(s * 10)}", "no 8-it-gated aSCED-48 point")
-            continue
-        write_dat(f"fig1a_asced48g_snr{int(s * 10)}", ["B", "fer", "fe"], [dict(B=B, fer=r["fer"], fe=r["fe"]) for B in (16, 4096)],
-                  [r["src"] + " gate8"], circle=False,
-                  note="aSCED-48 behind the 8-it gate (BP-32 first; 48 paths full parallel, ML among converged, iff BP not converged within 8 it.); horizontal line")
-        if r["fe"] < FE_OK:
-            LOWFE.append(f"fig1a_asced48g_snr{int(s * 10)}: FE={r['fe']}")
+        for tag, gg, note in (("asced48g", g48, "SUPERSEDED (kept for comparison, not plotted): aSCED-48 behind the 8-it gate (BP-32 first, old cap+1 counter; "
+                                                  "48 paths full parallel, ML among converged, iff BP not converged within 8 it.); horizontal line"),
+                              ("asced48g5", g48_5, "aSCED-48 behind the 5-it gate (BP cap 5, stops at the gate; 48 paths full parallel, members cap 32, "
+                                                   "ML among converged, iff BP not converged within 5 it.; fixed counter); horizontal line")):
+            r = gg.get(s)
+            if r is None:
+                pend(f"fig1a_{tag}_snr{int(s * 10)}", f"no {tag} aSCED-48 point")
+                continue
+            write_dat(f"fig1a_{tag}_snr{int(s * 10)}", ["B", "fer", "fe"], [dict(B=B, fer=r["fer"], fe=r["fe"]) for B in (16, 4096)],
+                      [r["src"] + (" gate8" if tag == "asced48g" else "")], circle=False, note=note)
+            if r["fe"] < FE_OK:
+                LOWFE.append(f"fig1a_{tag}_snr{int(s * 10)}: FE={r['fe']}")
 
     # ---- (b) error decomposition at 3.0 dB
     def decomp(task_dir, w0):
@@ -398,18 +532,36 @@ def fig2():
     write_dat("fig5g_aed11", ["ebn0", "fer", "fe"], [dict(ebn0=x, fer=y, fe=float("nan")) for x, y in pts],
               ["docs/isit/figures/external_src/5G_LDPC_132_66.tex legend 'AED-$11$ \\cite{mandelbaum_subcode_2025}' (author's TCOM data)"])
 
-    # aSCED-48 / aSCED-384 behind the 8-it gate (FER and effort from the same run, gate8 fields)
+    # aSCED-48 / aSCED-384 behind the 8-it gate (FER and effort from the same run, gate8 fields): SUPERSEDED by the
+    # 5-it. gate (ISIT revision); kept for comparison, no longer plotted
     rows, srcs = gated_curve("fig5g_asced48g", "asced48", R / "isit_baselines" / "gasced" / "asced48_fp")
     write_dat("fig5g_asced48g", ["ebn0", "fer", "fe", "effort"], rows, srcs,
-              note="BP-32 first; aSCED-48 (48 paths, NMSA max 32 it., full parallel + ML among converged) iff BP did not converge "
-                   "within 8 it. (gate8); effort = gate8.effort (BP it./frame, lib counting: non-converged run = 33)")
+              note="SUPERSEDED (kept, not plotted; ISIT revision uses fig5g_asced48g5): BP-32 first; aSCED-48 (48 paths, NMSA max 32 it., "
+                   "full parallel + ML among converged) iff BP did not converge within 8 it. (gate8); effort = gate8.effort (BP it./frame, "
+                   "old lib counting: non-converged run = 33; BP-32 run to the end)")
     rows, srcs = gated_curve("fig5g_asced384g", "asced384", R / "isit_baselines" / "gasced" / "asced384_fp")
     if not any(r["fe"] >= FE_OK for r in rows):
         pend("fig5g_asced384g", "no 8-it-gated aSCED-384 run with >= 200 FE (job isit_gasced384); curve pending "
                                 "(the hungry-benz BP-32-gated run is NOT mixed in)")
         rows, srcs = [], []
     write_dat("fig5g_asced384g", ["ebn0", "fer", "fe", "effort"], rows, srcs,
-              note="BP-32 first; aSCED-384 full parallel iff BP not converged within 8 it. (gate8)")
+              note="SUPERSEDED (kept, not plotted; ISIT revision uses fig5g_asced384g5): BP-32 first; aSCED-384 full parallel iff BP not "
+                   "converged within 8 it. (gate8), old cap+1 counter")
+
+    # aSCED-48 / aSCED-384 behind the 5-it. gate (ISIT revision item 1/2): initial BP capped at 5 it. and STOPPED at the
+    # gate; converged -> BP output, else the ensemble (members unchanged, NMSA cap 32 each); fixed lib counter;
+    # effort = gate BP it. (<= 5) + member it. (each <= 32), no double counting
+    rows = gated5_asced48()
+    write_dat("fig5g_asced48g5", ["ebn0", "fer", "fe", "effort", "effort_bp", "effort_ens", "p_gate", "frames"], rows,
+              [r["src"] for r in rows],
+              note="aSCED-48, 5-it. gate (BP cap 5, stops at the gate; ensemble iff not converged; 48 members full parallel, NMSA cap 32, "
+                   "ML among converged); fixed counter (lib bpcount-fix e756c3e); effort = mean BP it./frame incl. the initial BP "
+                   "(effort_bp + effort_ens); p_gate = fraction of frames sent to the ensemble")
+    rows = gated5_asced384()
+    write_dat("fig5g_asced384g5", ["ebn0", "fer", "fe", "effort", "p_gate", "effort5_pilot"], rows, [r["src"] for r in rows],
+              note="aSCED-384, 5-it. gate (as aSCED-48 above). 2.0/2.5 dB: pilot job 617183 (>= 300 FE). 3.0-4.5 dB: job "
+                   f"{GASCED5_384_JOB} shards (pooled) once finished; until then the OLD 8-it.-gate points (old counter; FER and "
+                   "effort) are plotted with a square; effort5_pilot = 5-it.-gate mean effort of the pilot at that SNR (FE too low for its FER)")
 
     # Ye et al. as-is (extension job, variant ye_asis)
     ext = ext_runs("isit_extension")
@@ -420,19 +572,17 @@ def fig2():
     if not rows:
         pend("fig5g_ye", "job isit_ext (variant ye_asis, 2.0-4.5 dB) not finished")
 
-    # beams: B = 64 (fixed peak, W = W0 = 32) and B = 256 (headline, W 64, W0 128)
-    def beam_curve(name, fer_tasks, eff_tasks, ext_variant, peak):
+    # beams: B = 64 (fixed peak, W = W0 = 32) and B = 256 (headline, W 64, W0 128). 3.0-4.5 dB: ISIT revision runs
+    # (T 155, FER and effort from the same run); 2.0 / 2.5 dB: isit_extension (native T 155)
+    def beam_curve(name, rev_variant, ext_variant, peak):
         rows, erows, srcs, esrcs = [], [], [], []
-        for t in fer_tasks:
-            p = beam_point(t)
-            assert p["peak"] == peak, (t, p["peak"])
-            rows.append(dict(ebn0=p["ebn0"], fer=p["fer"], fe=p["fe"], src=p["src"]))
-            srcs.append(p["src"])
-        for t in eff_tasks:
-            p = beam_point(t)
-            assert p["peak"] == peak
-            erows.append(dict(ebn0=p["ebn0"], effort=p["effort"], effort_incl=p["effort_incl"], src=p["src"]))
-            esrcs.append(p["src"])
+        for s in (3.0, 3.5, 4.0, 4.5):
+            q = rev_beam(rev_variant, s)
+            assert q["peak_max"] == peak, (rev_variant, s, q["peak_max"])
+            rows.append(dict(ebn0=s, fer=q["fer"], fe=q["fe"], src=rev_src(rev_variant, s)))
+            erows.append(dict(ebn0=s, effort=q["effort_mean"], effort_incl=q["effort_incl_mean"], src=rev_src(rev_variant, s)))
+            srcs.append(rev_src(rev_variant, s))
+            esrcs.append(rev_src(rev_variant, s))
         have = {r["ebn0"] for r in rows}
         for p in ext:
             if p["variant"] == ext_variant and p["pcm"] == "H" and p["ebn0"] not in have and keep(name, p["ebn0"], p["fe"]):
@@ -448,18 +598,18 @@ def fig2():
         write_dat(name + "_effort", ["ebn0", "effort", "effort_incl"], erows, esrcs, circle=False,
                   note="effort = BP iterations / frame (average_beam_search_effort); effort_incl = + scored candidates / frame (D3)")
 
-    beam_curve("fig5g_beam64", [glob1(f"peak64/*_snr{s:g}") for s in (3.0, 3.5, 4.0, 4.5)],
-               [glob1(f"peak64/*_snr{s:g}") for s in (3.0, 3.5, 4.0, 4.5)], "peak64", 64)
-    beam_curve("fig5g_beam256", [glob1(f"prune_scores/*_H_bw64_fpw128_esD5K5_S1_snr{s:g}") for s in (3.0, 3.5, 4.0, 4.5)],
-               [glob1(f"beam_cap/*_H_c_bw64_fpw128_B0_esD5K5_S1_snr{s:g}") for s in (3.0, 3.5, 4.0, 4.5)], "headline", 256)
+    beam_curve("fig5g_beam64", "B64", "peak64", 64)
+    beam_curve("fig5g_beam256", "B256", "headline", 256)
 
-    # effort-triggered union beam (B 256) + aSCED-48 (X = 200): [TU] 3.5-4.5 dB + ISIT extension 2.0-3.0 dB
+    # effort-triggered union beam (B 256) + aSCED-48 (X = 200 BP it. of the beam): 3.0-4.5 dB ISIT revision (fixed
+    # aSCED counter, BP-only and scoring-inclusive effort); 2.0 / 2.5 dB ISIT extension (old aSCED cap+1 counter, BP-only)
     rows, srcs = [], []
-    for p in jl(R / "trig_union" / "summary.json"):
-        t = p["thresholds"]["200"]
-        if p["final"] and keep("fig5g_union", p["snr"], t["errors"]):
-            rows.append(dict(ebn0=p["snr"], fer=t["fer"], fe=t["errors"], effort=t["effort"], src="RESULTS/trig_union/summary.json thresholds.200"))
-            srcs.append("RESULTS/trig_union/summary.json (job 597513) thresholds['200']")
+    for s in (3.0, 3.5, 4.0, 4.5):
+        u = rev_beam("union", s)["union"]
+        assert u["fe_flag"] == "OK" and u["fe"] >= FE_OK, (s, u["fe"])
+        rows.append(dict(ebn0=s, fer=u["fer"], fe=u["fe"], effort=u["effort_total_bp"], effort_incl=u["effort_total_incl_scoring"],
+                         effort_asced=u["effort_asced"], trig=u["trig_fraction"], src=rev_src("union", s) + " .union"))
+        srcs.append(rev_src("union", s) + " .union (lib union-bpfix 6fbc291)")
     tu = R / "isit_extension" / "trig_union" / "raw"
     if tu.exists():
         import numpy as np  # noqa: PLC0415
@@ -475,16 +625,23 @@ def fig2():
             a["eff"] += g["b_eff_sum_all"] + g["a_eff_sum_200"]
             a["final"] &= bool(info["final"])
             a["files"].append(rel(f))
+        have = {r["ebn0"] for r in rows}
         for s, a in agg.items():
+            if s in have:
+                continue  # 3.0 dB: superseded by the revision run
             if a["frames"] and keep("fig5g_union", s, a["err"], not a["final"]):
-                rows.append(dict(ebn0=s, fer=a["err"] / a["frames"], fe=a["err"], effort=a["eff"] / a["frames"],
+                rows.append(dict(ebn0=s, fer=a["err"] / a["frames"], fe=a["err"], effort=a["eff"] / a["frames"], effort_incl=float("nan"),
                                  src=",".join(a["files"]) + ("" if a["final"] else " RUNNING")))
                 srcs += a["files"]
-    if not any(r["ebn0"] <= 3.0 for r in rows):
-        pend("fig5g_union", "2.0-3.0 dB (RESULTS/isit_extension/trig_union, job isit_ext_trigunion) not available")
-    write_dat("fig5g_union", ["ebn0", "fer", "fe", "effort"], rows, srcs,
+                CAVEATS.append(f"fig5g_union: ebn0={s:g}: ISIT-extension run (job isit_ext_trigunion): aSCED-48 members with the OLD cap+1 "
+                               "counter (<= +48 BP it. per triggered frame), effort BP-only (scoring not recorded -> effort_incl nan); FER unaffected")
+    if not any(r["ebn0"] <= 2.5 for r in rows):
+        pend("fig5g_union", "2.0-2.5 dB (RESULTS/isit_extension/trig_union, job isit_ext_trigunion) not available")
+    write_dat("fig5g_union", ["ebn0", "fer", "fe", "effort", "effort_incl"], rows, srcs,
               note="beam B 256 on every frame; aSCED-48 (ungated ensemble) also decodes iff the beam spent > 200 BP it.; output = more likely valid codeword; "
-                   "effort = beam + aSCED-48 BP it./frame, excl. S1 scoring")
+                   "effort = beam + aSCED-48 BP it./frame excl. S1 scoring (plotted); effort_incl = incl. one unit per S1-scored candidate "
+                   "(3.0-4.5 dB only)")
+    CAVEATS.append("fig5g_aed11: external (author's TCOM data, FE unknown)")
 
     # OSD-4: author's literature curve (Stuttgart, <= 3.0 dB) joined with our OSD-4 (> 3.0 dB)
     lit = ext_curve("5G_LDPC_132_66.tex", r"^OSD-4")
@@ -500,6 +657,7 @@ def fig2():
     l3 = dict(lit)[3.0]
     write_dat("fig5g_osd4", ["ebn0", "fer", "fe"], rows, srcs,
               note=f"join at 3.0 dB: literature {l3:.4g} / ours {o3['fer']:.4g} = {l3 / o3['fer']:.3f}")
+    CAVEATS.append("fig5g_osd4: ebn0 2.0-3.0 dB: external literature curve (stuttgart_ldpc_aed, FE unknown); 3.5-4.5 dB own OSD-4")
     MANIFEST["fig5g_osd4"]["join_ratio_3dB"] = l3 / o3["fer"]
 
 
@@ -513,7 +671,9 @@ def fig3(validate=False):
     for code, n, k in (("128", 128, 64), ("256", 256, 128)):
         # BP-155
         rows, srcs = [], []
-        for f in sorted((R / "isit_baselines" / "bp155").glob(f"ccsds_{code}_snr*.json")):
+        # 2.0 dB (128,64): ISIT revision run (RESULTS/isit_revision/ccsds/nmsa155, same runner / format as bp155)
+        for f in sorted((R / "isit_baselines" / "bp155").glob(f"ccsds_{code}_snr*.json")) + sorted(
+                (REV / "ccsds" / "nmsa155").glob(f"ccsds_{code}_snr*.json")):
             d = jl(f)
             c = d["caps"]["155"]
             if keep(f"figccsds{code}_bp155", d["snr"], c["fe"], c["stop"] == "running"):
@@ -537,27 +697,42 @@ def fig3(validate=False):
             if p["variant"] == "A_S1_W0128" and p["pcm"] == ccsds_pcm(code) and keep(f"figccsds{code}_beam256", p["ebn0"], p["fe"]):
                 rows.append(dict(ebn0=p["ebn0"], fer=p["fer"], fe=p["fe"], effort=p["effort"], effort_incl=p["effort_incl"], src=p["src"]))
                 srcs.append(p["src"] + " (extension)")
-        lo = {"128": 2.5, "256": 2.0}[code]
+        # ISIT revision item 5: (128,64) at 2.0 dB, unchanged 5G parameters, T 155 (local run, seed 2026121720)
+        for t in sorted((REV / "ccsds" / "beam").glob(f"*_{ccsds_pcm(code)}_A_S1_W0128_*_T155_snr*")):
+            p = beam_point(t)
+            assert p["peak"] == 256 and p["T"] == 155, (t, p["peak"], p["T"])
+            assert p["ebn0"] not in {r["ebn0"] for r in rows}, t
+            if keep(f"figccsds{code}_beam256", p["ebn0"], p["fe"]):
+                rows.append(dict(ebn0=p["ebn0"], fer=p["fer"], fe=p["fe"], effort=p["effort"], effort_incl=p["effort_incl"], src=p["src"]))
+                srcs.append(p["src"] + " (ISIT revision)")
+        lo = {"128": 2.0, "256": 2.0}[code]
         if lo not in {r["ebn0"] for r in rows}:
             pend(f"figccsds{code}_beam256", f"{lo} dB extension point (job isit_ext, variant A_S1_W0128) not finished")
         write_dat(f"figccsds{code}_beam256", ["ebn0", "fer", "fe", "effort", "effort_incl"], rows, srcs,
                   note="S1 every prune, W 64, W0 128 (peak 256), esD5K5, max_unsat, I 5, T 155 (D6)")
-        # beam G: S1, W0 1024 (B 2048), (256,128) only -- CS1F rows 0005-0008 (T 1000) + extension (T 155)
+        # beam G: S1, W0 1024 (B 2048), (256,128) only. ISIT revision item 5: T 155 runs 2.5-4.0 dB (job 617177) replace
+        # the T 1000 curve (CS1F rows 0005-0008), which is kept as figccsds256_beam2048_T1000.dat (superseded, not plotted)
         if code == "256":
             rows, srcs = [], []
             for t in sorted(R.glob("ccsds_S1_followup/*_CCSDS256_G_bw64_fpw1024_esD5K5_S1_snr*")):
                 p = beam_point(t)
                 assert p["peak"] == 2048, p["peak"]
                 rows.append(dict(ebn0=p["ebn0"], fer=p["fer"], fe=p["fe"], effort=p["effort"], src=p["src"] + " (T 1000)"))
-                srcs.append(p["src"] + " (T 1000; FER equivalent at T 155 per D6)")
-            for p in ext:
-                if p["variant"] == "G_S1_W01024" and p["pcm"] == "CCSDS256" and keep("figccsds256_beam2048", p["ebn0"], p["fe"]):
-                    rows.append(dict(ebn0=p["ebn0"], fer=p["fer"], fe=p["fe"], effort=p["effort"], src=p["src"] + " (T 155 ext.)"))
-                    srcs.append(p["src"] + " (extension, T 155)")
-            if 2.0 not in {r["ebn0"] for r in rows}:
-                pend("figccsds256_beam2048", "2.0 dB extension point (job isit_ext, variant G_S1_W01024) not finished")
-            write_dat("figccsds256_beam2048", ["ebn0", "fer", "fe", "effort"], rows, srcs,
-                      note="S1 every prune, W 64, W0 1024 (peak 2048), esD5K5; effort at T 1000 (not for quoting, D6)")
+                srcs.append(p["src"] + " (T 1000)")
+            write_dat("figccsds256_beam2048_T1000", ["ebn0", "fer", "fe", "effort"], rows, srcs,
+                      note="SUPERSEDED (kept for comparison, not plotted): B 2048 at T 1000 (job 595422); replaced by the T 155 runs "
+                           "(figccsds256_beam2048.dat); effort at T 1000 not for quoting")
+            rows, srcs = [], []
+            for t in sorted((REV / "ccsds" / "b2048_t155").glob("*_CCSDS256_G_S1_W01024_*_T155_snr*")):
+                p = beam_point(t)
+                assert p["peak"] == 2048 and p["T"] == 155, (t, p["peak"], p["T"])
+                if keep("figccsds256_beam2048", p["ebn0"], p["fe"]):
+                    rows.append(dict(ebn0=p["ebn0"], fer=p["fer"], fe=p["fe"], effort=p["effort"], effort_incl=p["effort_incl"], src=p["src"]))
+                    srcs.append(p["src"] + " (ISIT revision, job 617177, T 155)")
+            if not rows:
+                pend("figccsds256_beam2048", "T 155 runs (RESULTS/isit_revision/ccsds/b2048_t155, job 617177) not available")
+            write_dat("figccsds256_beam2048", ["ebn0", "fer", "fe", "effort", "effort_incl"], rows, srcs,
+                      note="S1 every prune, W 64, W0 1024 (peak 2048), esD5K5, T 155 (ISIT revision; 2.0 dB dropped: OOM)")
             # OSD-4 reference (job isit_osd256; summary of sweeps/isit_osd256_collect.py). OSD-4 only (OSD-3 rows are
             # beaten by the beam and are not a useful reference); not ML-certain on this code.
             osd = jl(R / "isit_osd256" / "summary.json")
@@ -573,8 +748,29 @@ def fig3(validate=False):
                       note="OSD order 4, all-zero codeword, genie mode; NOT ML on this code (ML-certain errors only 7 / 1 / 0 of the FE)")
             # EC (S1): explore-then-complete, max_unsat split, S1-pruned exploration (job isit_ec256, other agent)
             rows, srcs = ec256_points()
-            write_dat("figccsds256_ec", ["ebn0", "fer", "fe", "effort"], rows, srcs,
-                      note="EC (S1): Ziv's explore-then-complete with max_unsat split, S1-pruned exploration (R10, W 128), completion by decimation")
+            # ISIT revision: RESULTS/isit_revision/ccsds/summary.json series ccsds256_ec (2.0-3.5 dB = isit_ec256 rows,
+            # 4.0 dB POOLED 200 FE (job 609669_5) + 100 FE top-up (job 617178) -> 300 FE); efforts BP-only / incl. scoring
+            ccs = REV / "ccsds" / "summary.json"
+            if ccs.exists():
+                byx = {r["ebn0"]: r for r in rows}
+                for e in jl(ccs)["series"].get("ccsds256_ec", []):
+                    if e.get("status") != "ok":
+                        continue
+                    x = float(e["snr"])
+                    old = byx.get(x)
+                    if old is None or e["fe"] >= old["fe"]:
+                        byx[x] = dict(ebn0=x, fer=e["fer"], fe=e["fe"], effort=e["effort_bp"], effort_incl=e["effort_incl_scoring"],
+                                      src=f"RESULTS/isit_revision/ccsds/summary.json series ccsds256_ec snr {x:g} "
+                                          f"({e.get('source') or 'POOLED isit_ec256/raw/0005 + isit_revision/ccsds/ec256_topup/0001'})")
+                rows = [byx[x] for x in sorted(byx) if keep("figccsds256_ec", x, byx[x]["fe"])]
+                srcs = [r["src"] for r in rows]
+            write_dat("figccsds256_ec", ["ebn0", "fer", "fe", "effort", "effort_incl"], rows, srcs,
+                      note="EC (S1): Ziv's explore-then-complete with max_unsat split, S1-pruned exploration (R10, W 128), completion by decimation; "
+                           "MSA with an 8-it. BP gate (gi8); 4.0 dB pooled to 300 FE (ISIT revision)")
+            CAVEATS.append("figccsds256_ec: all points: EC (S1) uses its own 8-it. BP gate (gi8, MSA), not the beam's 5-it. root; "
+                           "no T budget (R10 exploration + decimation); effort only quoted in the text")
+            CAVEATS.append("figccsds256_aed / figccsds128_aed: external (arXiv:2202.00287), FE unknown")
+            CAVEATS.append("figccsds256_asced31: external (author's data), UNGATED aSCED-31, FE unknown")
             if not rows:
                 pend("figccsds256_ec", "EC (S1) results (RESULTS/isit_ec256, job isit_ec256) not available")
             # aSCED-31 (author)
@@ -600,6 +796,7 @@ def fig3(validate=False):
                     rows.append(dict(ebn0=s, fer=e["fer"], fe=e["fe"], src="RESULTS/ccsds_S1/summary.json osd CCSDS128|OSD-4"))
             srcs.append("RESULTS/ccsds_S1/summary.json osd['CCSDS128|OSD-4|<snr>'] (> 3.5 dB)")
             jr = {s: dict(ml)[s] / join[s] for s in join if s in dict(ml)}
+            CAVEATS.append("figccsds128_ml: ebn0 <= 3.5 dB: external ML database (50 FE per point); above: own OSD-4")
             write_dat("figccsds128_ml", ["ebn0", "fer", "fe"], rows, srcs,
                       note="ML (database) <= 3.5 dB joined with our OSD-4 above; ML/OSD-4 at the overlap: "
                            + ", ".join(f"{s:g} dB {v:.3f}" for s, v in jr.items()))
@@ -831,7 +1028,8 @@ def main():
     fig2()
     fig3(validate="--validate-mc" in sys.argv)
     fig_rounds()
-    json.dump(dict(manifest=MANIFEST, pending=PENDING, lowfe=LOWFE, running=RUNNING, flagged=FLAGGED), open(OUT / "manifest.json", "w"), indent=1, default=str)
+    json.dump(dict(manifest=MANIFEST, pending=PENDING, lowfe=LOWFE, running=RUNNING, flagged=FLAGGED, caveats=CAVEATS),
+              open(OUT / "manifest.json", "w"), indent=1, default=str)
     print(f"wrote {len(list(OUT.glob('*.dat')))} .dat files to {rel(OUT)}")
     print("\nPENDING / NOT PLOTTED:")
     for p in PENDING:
@@ -841,6 +1039,9 @@ def main():
         print("  -", p)
     print("\nFLAGGED (square marker):")
     for p in FLAGGED:
+        print("  -", p)
+    print("\nCAVEATS (older gate / counter / budget or external; no square):")
+    for p in CAVEATS:
         print("  -", p)
     print("\nLOW-FE (< 200 FE, circled):")
     for p in LOWFE:

@@ -390,5 +390,19 @@
    7.050473125550564e-07
   ],
   "source": "RESULTS/isit_transfer/p1/raw/CCSDS_256_128/snr3.5/a2_s0.75.npz"
+ },
+ {
+  "code": "5g_bg2_z11 (132,66)",
+  "snr": 5.0,
+  "iterations": 5,
+  "frames": 1500000000,
+  "converged": 1488394419,
+  "wrong": 4,
+  "p_wrong_given_conv": 2.6874596873908327e-09,
+  "ci95": [
+   7.32242314075974e-10,
+   6.880964174996476e-09
+  ],
+  "source": "RESULTS/isit_revision/root5/pooled.json (job 617184, BP cap 5, 8 seeds)"
  }
 ]

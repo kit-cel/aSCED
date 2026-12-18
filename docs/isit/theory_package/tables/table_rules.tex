@@ -11,7 +11,8 @@
 ($W{=}64$, $W_0{=}128$, i.e., $B{=}256$; $T{=}155$) and is simulated on the same noise.
 Headline row: FER and effort (BP iterations per frame incl.\ one per S1-scored candidate); other rows:
 ratios to the headline; FER ratio $\pm1\sigma$ (Poisson, unpaired, hence conservative), grey if within $2\sigma$
-of~1; $\ge 300$ frame errors per cell. AUC: offline ranking quality of the transmitted path among the 256
+of~1; $\ge 300$ frame errors per cell. Effort: one extra unit per evaluation of S1 or the Bethe-only score; the
+other scores add none. AUC: offline ranking quality of the transmitted path among the 256
 candidates of the first prune (3.0\,dB, separate frames).}
 \label{tab:rules}
 \centering\footnotesize
@@ -31,9 +32,9 @@ Headline ($B{=}256$) & $5.00{\cdot}10^{-4}$ & $9.58{\cdot}10^{-6}$ & 121 & 7.93 
 \midrule
 \multicolumn{6}{@{}l}{\textit{Prune score} (headline: S1 $=$ Bethe $+\,2\,$PM$_\mathrm{ch}$)}\\
 \quad \#unsat.\ checks & $1.55\,{\scriptstyle\pm.11}$ & $1.55\,{\scriptstyle\pm.12}$ & 0.96 & 0.99 & 0.718\\
-\quad qbeam (Ye et al.) & $1.64\,{\scriptstyle\pm.11}$ & $1.64\,{\scriptstyle\pm.13}$ & 1.00 & 1.00 & 0.716\\
-\quad channel LLR & $1.95\,{\scriptstyle\pm.13}$ & $1.62\,{\scriptstyle\pm.13}$ & 1.04 & 1.00 & 0.559\\
-\quad SCL path metric & $2.00\,{\scriptstyle\pm.14}$ & $1.82\,{\scriptstyle\pm.14}$ & 1.02 & 1.00 & 0.487\\
+\quad qbeam (Ye et al.) & $1.64\,{\scriptstyle\pm.11}$ & $1.64\,{\scriptstyle\pm.13}$ & 0.96 & 0.99 & 0.716\\
+\quad channel LLR & $1.95\,{\scriptstyle\pm.13}$ & $1.62\,{\scriptstyle\pm.13}$ & 0.99 & 0.99 & 0.559\\
+\quad SCL path metric & $2.00\,{\scriptstyle\pm.14}$ & $1.82\,{\scriptstyle\pm.14}$ & 0.97 & 0.99 & 0.487\\
 \quad Bethe only (no PM$_\mathrm{ch}$) & $1.21\,{\scriptstyle\pm.08}$ & $1.24\,{\scriptstyle\pm.10}$ & 1.00 & 1.00 & 0.810\\
 \midrule
 \multicolumn{6}{@{}l}{\textit{Stop rule} (headline: accept $D\le 5L_c$, else $K{=}5$)}\\
@@ -41,4 +42,7 @@ Headline ($B{=}256$) & $5.00{\cdot}10^{-4}$ & $9.58{\cdot}10^{-6}$ & 121 & 7.93 
 \quad 8 distinct codewords & \isittabns{$0.91\,{\scriptstyle\pm.06}$} & $0.68\,{\scriptstyle\pm.05}$ & 26.4 & 81.8 & --\\
 \bottomrule
 \end{tabular}
+
+\vspace{2pt}
+\parbox{\columnwidth}{\scriptsize Paired re-runs (common frames; exact conditional 95\,\% CI): state VNs excluded, 4.0\,dB: 459 vs 404 FE on $4.0{\cdot}10^{7}$ common frames (only variant / only headline wrong 231 / 176), ratio 1.14 [1.03, 1.25], McNemar $p=0.007$; 8 distinct codewords, 3.0\,dB: 321 vs 359 FE on $8.4{\cdot}10^{5}$ common frames (only variant / only headline wrong 6 / 44), ratio 0.89 [0.87, 0.93], McNemar $p=3{\cdot}10^{-8}$.}
 \end{table}

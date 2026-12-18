@@ -1,0 +1,487 @@
+{
+ "manifest": {
+  "fig1a_unsat_snr30": {
+   "sources": [
+    "RESULTS/beam_fpw/0001_H_bw64_acu_maxunsat_fpw64_esD5K5_snr3/result.json",
+    "RESULTS/beam_fpw/0005_H_bw64_acu_maxunsat_fpw128_esD5K5_snr3/result.json",
+    "RESULTS/beam_fpw/0009_H_bw64_acu_maxunsat_fpw256_esD5K5_snr3/result.json",
+    "RESULTS/beam_fpw/0013_H_bw64_acu_maxunsat_fpw512_esD5K5_snr3/result.json",
+    "RESULTS/beam_fpw/0017_H_bw64_acu_maxunsat_fpw1024_esD5K5_snr3/result.json"
+   ],
+   "note": "5G BG2 Zc11 R1/2, Eb/N0 3.0 dB; B = peak concurrent decoders (prune_stats.peak_active_paths_max, asserted)",
+   "points": 5,
+   "lowfe": [],
+   "file": "data/fig1a_unsat_snr30.dat"
+  },
+  "fig1a_unsat_snr40": {
+   "sources": [
+    "RESULTS/beam_fpw/0003_H_bw64_acu_maxunsat_fpw64_esD5K5_snr4/result.json",
+    "RESULTS/beam_fpw/0007_H_bw64_acu_maxunsat_fpw128_esD5K5_snr4/result.json",
+    "RESULTS/beam_fpw/0011_H_bw64_acu_maxunsat_fpw256_esD5K5_snr4/result.json",
+    "RESULTS/beam_fpw/0015_H_bw64_acu_maxunsat_fpw512_esD5K5_snr4/result.json",
+    "RESULTS/beam_fpw/0019_H_bw64_acu_maxunsat_fpw1024_esD5K5_snr4/result.json"
+   ],
+   "note": "5G BG2 Zc11 R1/2, Eb/N0 4.0 dB; B = peak concurrent decoders (prune_stats.peak_active_paths_max, asserted)",
+   "points": 5,
+   "lowfe": [],
+   "file": "data/fig1a_unsat_snr40.dat"
+  },
+  "fig1a_qbeam_snr30": {
+   "sources": [
+    "RESULTS/prune_qbeam/0001_H_bw64_fpw64_esD5K5_QB_snr3/result.json",
+    "RESULTS/prune_qbeam/0005_H_bw64_fpw128_esD5K5_QB_snr3/result.json",
+    "RESULTS/prune_qbeam/0009_H_bw64_fpw1024_esD5K5_QB_snr3/result.json"
+   ],
+   "note": "5G BG2 Zc11 R1/2, Eb/N0 3.0 dB; B = peak concurrent decoders (prune_stats.peak_active_paths_max, asserted)",
+   "points": 3,
+   "lowfe": [],
+   "file": "data/fig1a_qbeam_snr30.dat"
+  },
+  "fig1a_qbeam_snr40": {
+   "sources": [
+    "RESULTS/prune_qbeam/0003_H_bw64_fpw64_esD5K5_QB_snr4/result.json",
+    "RESULTS/prune_qbeam/0007_H_bw64_fpw128_esD5K5_QB_snr4/result.json",
+    "RESULTS/prune_qbeam/0011_H_bw64_fpw1024_esD5K5_QB_snr4/result.json"
+   ],
+   "note": "5G BG2 Zc11 R1/2, Eb/N0 4.0 dB; B = peak concurrent decoders (prune_stats.peak_active_paths_max, asserted)",
+   "points": 3,
+   "lowfe": [],
+   "file": "data/fig1a_qbeam_snr40.dat"
+  },
+  "fig1a_S1_snr30": {
+   "sources": [
+    "RESULTS/peak64/0001_H_p64_bw32_fpw32_B0_esD5K5_S1_snr3/result.json",
+    "RESULTS/prune_scores/0001_H_bw64_fpw64_esD5K5_S1_snr3/result.json",
+    "RESULTS/prune_scores/0005_H_bw64_fpw128_esD5K5_S1_snr3/result.json",
+    "RESULTS/prune_scores/0009_H_bw16_fpw16_esD5K5_S1_snr3/result.json"
+   ],
+   "note": "5G BG2 Zc11 R1/2, Eb/N0 3.0 dB; B = peak concurrent decoders (prune_stats.peak_active_paths_max, asserted)",
+   "points": 4,
+   "lowfe": [],
+   "file": "data/fig1a_S1_snr30.dat"
+  },
+  "fig1a_S1_snr40": {
+   "sources": [
+    "RESULTS/peak64/0003_H_p64_bw32_fpw32_B0_esD5K5_S1_snr4/result.json",
+    "RESULTS/prune_scores/0003_H_bw64_fpw64_esD5K5_S1_snr4/result.json",
+    "RESULTS/prune_scores/0007_H_bw64_fpw128_esD5K5_S1_snr4/result.json",
+    "RESULTS/prune_scores/0011_H_bw16_fpw16_esD5K5_S1_snr4/result.json"
+   ],
+   "note": "5G BG2 Zc11 R1/2, Eb/N0 4.0 dB; B = peak concurrent decoders (prune_stats.peak_active_paths_max, asserted)",
+   "points": 4,
+   "lowfe": [],
+   "file": "data/fig1a_S1_snr40.dat"
+  },
+  "fig1a_genie_snr30": {
+   "sources": [
+    "RESULTS/isit_ablation/raw/0023_H_v11_genie_bw64_fpw128_max_unsat_after_chunk_linear_tc64d_K5_es_all_c30_T155_snr3/result.json (ablation v11_genie: genie every prune, W 64, W0 128, T 155)",
+    "RESULTS/prune_scores/0029_H_bw64_fpw64_esD5K5_GA_snr3/result.json"
+   ],
+   "note": "5G BG2 Zc11 R1/2, Eb/N0 3.0 dB; B = peak concurrent decoders (prune_stats.peak_active_paths_max, asserted)",
+   "points": 2,
+   "lowfe": [],
+   "file": "data/fig1a_genie_snr30.dat"
+  },
+  "fig1a_genie_snr40": {
+   "sources": [
+    "RESULTS/isit_ablation/raw/0024_H_v11_genie_bw64_fpw128_max_unsat_after_chunk_linear_tc64d_K5_es_all_c30_T155_snr4/result.json (ablation v11_genie: genie every prune, W 64, W0 128, T 155)",
+    "RESULTS/prune_scores/0031_H_bw64_fpw64_esD5K5_GA_snr4/result.json"
+   ],
+   "note": "5G BG2 Zc11 R1/2, Eb/N0 4.0 dB; B = peak concurrent decoders (prune_stats.peak_active_paths_max, asserted)",
+   "points": 2,
+   "lowfe": [],
+   "file": "data/fig1a_genie_snr40.dat"
+  },
+  "fig1a_osd4_snr30": {
+   "sources": [
+    "RESULTS/osd4_5g/snr3.0/result.json"
+   ],
+   "note": "horizontal line (two x values span the axis)",
+   "points": 2,
+   "lowfe": [],
+   "file": "data/fig1a_osd4_snr30.dat"
+  },
+  "fig1a_osd4_snr40": {
+   "sources": [
+    "RESULTS/osd4_5g/snr4.0/result.json"
+   ],
+   "note": "horizontal line (two x values span the axis)",
+   "points": 2,
+   "lowfe": [],
+   "file": "data/fig1a_osd4_snr40.dat"
+  },
+  "fig1a_asced48g_snr30": {
+   "sources": [
+    "RESULTS/isit_baselines/gasced/asced48_fp/snr3.0.json gate8"
+   ],
+   "note": "aSCED-48 behind the 8-it gate (BP-32 first; 48 paths full parallel, ML among converged, iff BP not converged within 8 it.); horizontal line",
+   "points": 2,
+   "lowfe": [],
+   "file": "data/fig1a_asced48g_snr30.dat"
+  },
+  "fig1a_asced48g_snr40": {
+   "sources": [
+    "RESULTS/isit_baselines/gasced/asced48_fp/snr4.0.json gate8"
+   ],
+   "note": "aSCED-48 behind the 8-it gate (BP-32 first; 48 paths full parallel, ML among converged, iff BP not converged within 8 it.); horizontal line",
+   "points": 2,
+   "lowfe": [],
+   "file": "data/fig1a_asced48g_snr40.dat"
+  },
+  "fig1b_decomp": {
+   "sources": [
+    "RESULTS/isit_ablation/raw/0001_H_v00_headline_bw64_fpw128_max_unsat_after_chunk_linear_tc64d_K5_es_all_c30_T155_snr3/result.json (aggregate counters)",
+    "RESULTS/isit_ablation/raw/0005_H_v04_score_unsat_bw64_fpw128_max_unsat_after_chunk_unsat_checks_tc64d_K5_es_all_c30_T155_snr3/result.json (aggregate counters)",
+    "RESULTS/isit_ablation/raw/0006_H_v05_score_qbeam_bw64_fpw128_max_unsat_after_chunk_qbeam_tc64d_K5_es_all_c30_T155_snr3/result.json (aggregate counters)",
+    "RESULTS/isit_ablation/raw/0007_H_v06_score_channel_llr_bw64_fpw128_max_unsat_after_chunk_disc_tc64d_K5_es_all_c30_T155_snr3/result.json (aggregate counters)",
+    "RESULTS/isit_ablation/raw/0008_H_v07_score_pm_tot_bw64_fpw128_max_unsat_after_chunk_pm_tot_tc64d_K5_es_all_c30_T155_snr3/result.json (aggregate counters)",
+    "RESULTS/isit_ablation/raw/0009_H_v08_score_bethe_msg_bw64_fpw128_max_unsat_after_chunk_bethe_msg_tc64d_K5_es_all_c30_T155_snr3/result.json (aggregate counters)",
+    "RESULTS/isit_ablation/raw/0023_H_v11_genie_bw64_fpw128_max_unsat_after_chunk_linear_tc64d_K5_es_all_c30_T155_snr3/result.json (aggregate counters)"
+   ],
+   "note": "SOURCE = same-noise ablation (B = 256, W 64, W0 128, T 155), 3.0 dB\nfirst/later/snf/ml = FER contribution x 1e4: correct path pruned at the first prune / at a later prune / survived but not found (stop rule) / ML-type (output more likely than transmitted)",
+   "points": 7,
+   "lowfe": [],
+   "file": "data/fig1b_decomp.dat"
+  },
+  "fig1b_osd4": {
+   "sources": [
+    "RESULTS/osd4_5g/snr3.0/result.json"
+   ],
+   "note": "OSD-4 at 3.0 dB in units of 1e-4 (horizontal line)",
+   "points": 2,
+   "lowfe": [],
+   "file": "data/fig1b_osd4.dat"
+  },
+  "fig5g_bp155": {
+   "sources": [
+    "RESULTS/isit_baselines/bp155/5g_bg2_z11_snr2.00.json caps.155 (job 607674)",
+    "RESULTS/isit_baselines/bp155/5g_bg2_z11_snr2.50.json caps.155 (job 607675)",
+    "RESULTS/isit_baselines/bp155/5g_bg2_z11_snr3.00.json caps.155 (job 607676)",
+    "RESULTS/isit_baselines/bp155/5g_bg2_z11_snr3.50.json caps.155 (job 607677)",
+    "RESULTS/isit_baselines/bp155/5g_bg2_z11_snr4.00.json caps.155 (job 607678)",
+    "RESULTS/isit_baselines/bp155/5g_bg2_z11_snr4.50.json caps.155 (job 607679)",
+    "RESULTS/isit_baselines/bp155/5g_bg2_z11_snr5.00.json caps.155 (job 607680)"
+   ],
+   "note": "NMSA 0.75 flooding, syndrome stop, max 155 it.; effort = iterations actually run (caps.155.mean_iters); FE over all 154 VNs",
+   "points": 7,
+   "lowfe": [],
+   "file": "data/fig5g_bp155.dat"
+  },
+  "fig5g_aed11": {
+   "sources": [
+    "docs/isit/figures/external_src/5G_LDPC_132_66.tex legend 'AED-$11$ \\cite{mandelbaum_subcode_2025}' (author's TCOM data)"
+   ],
+   "note": "",
+   "points": 9,
+   "lowfe": [],
+   "file": "data/fig5g_aed11.dat"
+  },
+  "fig5g_asced48g": {
+   "sources": [
+    "RESULTS/isit_baselines/gasced/asced48_fp/snr2.0.json gate8 (job 607691)",
+    "RESULTS/isit_baselines/gasced/asced48_fp/snr2.5.json gate8 (job 607692)",
+    "RESULTS/isit_baselines/gasced/asced48_fp/snr3.0.json gate8 (job 607693)",
+    "RESULTS/isit_baselines/gasced/asced48_fp/snr3.5.json gate8 (job 607694)",
+    "RESULTS/isit_baselines/gasced/asced48_fp/snr4.0.json gate8 (job 607695)",
+    "RESULTS/isit_baselines/gasced/asced48_fp/snr4.5.json gate8 (job 607696)",
+    "RESULTS/isit_baselines/gasced_rerun35/asced48_fp/snr3.5.json gate8 (job 607775) POOLED, z = 2.30"
+   ],
+   "note": "BP-32 first; aSCED-48 (48 paths, NMSA max 32 it., full parallel + ML among converged) iff BP did not converge within 8 it. (gate8); effort = gate8.effort (BP it./frame, lib counting: non-converged run = 33)",
+   "points": 6,
+   "lowfe": [],
+   "file": "data/fig5g_asced48g.dat"
+  },
+  "fig5g_asced384g": {
+   "sources": [
+    "RESULTS/isit_baselines/gasced384/asced384_fp/snr2.0.json gate8 (job 607770)",
+    "RESULTS/isit_baselines/gasced384/asced384_fp/snr2.5.json gate8 (job 607771)",
+    "RESULTS/isit_baselines/gasced384/asced384_fp/snr3.0.json gate8 (job 607772)",
+    "RESULTS/isit_baselines/gasced384/asced384_fp/snr3.5.json gate8 (job 607773)",
+    "RESULTS/isit_baselines/gasced384/asced384_fp/snr4.0.json gate8 (job 607774)",
+    "RESULTS/isit_baselines/gasced384/asced384_fp/snr4.5.json gate8 (job 607768)"
+   ],
+   "note": "BP-32 first; aSCED-384 full parallel iff BP not converged within 8 it. (gate8)",
+   "points": 6,
+   "lowfe": [],
+   "file": "data/fig5g_asced384g.dat"
+  },
+  "fig5g_ye": {
+   "sources": [
+    "RESULTS/isit_extension/raw/0001_H_ye_asis_bw128_fpw128_min_abs_sum_llr_after_chunk_qbeam_tc1_K0_all_c1000000_T155_snr2/result.json",
+    "RESULTS/isit_extension/raw/0002_H_ye_asis_bw128_fpw128_min_abs_sum_llr_after_chunk_qbeam_tc1_K0_all_c1000000_T155_snr2.5/result.json",
+    "RESULTS/isit_extension/raw/0003_H_ye_asis_bw128_fpw128_min_abs_sum_llr_after_chunk_qbeam_tc1_K0_all_c1000000_T155_snr3/result.json",
+    "RESULTS/isit_extension/raw/0004_H_ye_asis_bw128_fpw128_min_abs_sum_llr_after_chunk_qbeam_tc1_K0_all_c1000000_T155_snr3.5/result.json",
+    "RESULTS/isit_extension/raw/0005_H_ye_asis_bw128_fpw128_min_abs_sum_llr_after_chunk_qbeam_tc1_K0_all_c1000000_T155_snr4/result.json",
+    "RESULTS/isit_extension/raw/0006_H_ye_asis_bw128_fpw128_min_abs_sum_llr_after_chunk_qbeam_tc1_K0_all_c1000000_T155_snr4.5/result.json"
+   ],
+   "note": "Ye-Wecker-Delfosse Alg. 3 as-is: split min |sum LLR|, qbeam score at every prune after the chunk, W = W0 = 128 (peak 256), tc1, hard clamp 1e6, T 155",
+   "points": 6,
+   "lowfe": [],
+   "file": "data/fig5g_ye.dat"
+  },
+  "fig5g_beam64": {
+   "sources": [
+    "RESULTS/isit_extension/raw/0008_H_peak64_bw32_fpw32_max_unsat_after_chunk_linear_tc64d_K5_es_all_c30_T155_snr2/result.json (T 155 extension)",
+    "RESULTS/isit_extension/raw/0011_H_peak64_bw32_fpw32_max_unsat_after_chunk_linear_tc64d_K5_es_all_c30_T155_snr2.5/result.json (T 155 extension)",
+    "RESULTS/peak64/0001_H_p64_bw32_fpw32_B0_esD5K5_S1_snr3/result.json",
+    "RESULTS/peak64/0002_H_p64_bw32_fpw32_B0_esD5K5_S1_snr3.5/result.json",
+    "RESULTS/peak64/0003_H_p64_bw32_fpw32_B0_esD5K5_S1_snr4/result.json",
+    "RESULTS/peak64/0004_H_p64_bw32_fpw32_B0_esD5K5_S1_snr4.5/result.json"
+   ],
+   "note": "",
+   "points": 6,
+   "lowfe": [],
+   "file": "data/fig5g_beam64.dat"
+  },
+  "fig5g_beam64_effort": {
+   "sources": [
+    "RESULTS/isit_extension/raw/0008_H_peak64_bw32_fpw32_max_unsat_after_chunk_linear_tc64d_K5_es_all_c30_T155_snr2/result.json (T 155 extension)",
+    "RESULTS/isit_extension/raw/0011_H_peak64_bw32_fpw32_max_unsat_after_chunk_linear_tc64d_K5_es_all_c30_T155_snr2.5/result.json (T 155 extension)",
+    "RESULTS/peak64/0001_H_p64_bw32_fpw32_B0_esD5K5_S1_snr3/result.json",
+    "RESULTS/peak64/0002_H_p64_bw32_fpw32_B0_esD5K5_S1_snr3.5/result.json",
+    "RESULTS/peak64/0003_H_p64_bw32_fpw32_B0_esD5K5_S1_snr4/result.json",
+    "RESULTS/peak64/0004_H_p64_bw32_fpw32_B0_esD5K5_S1_snr4.5/result.json"
+   ],
+   "note": "effort = BP iterations / frame (average_beam_search_effort); effort_incl = + scored candidates / frame (D3)",
+   "points": 6,
+   "lowfe": [],
+   "file": "data/fig5g_beam64_effort.dat"
+  },
+  "fig5g_beam256": {
+   "sources": [
+    "RESULTS/isit_extension/raw/0007_H_headline_bw64_fpw128_max_unsat_after_chunk_linear_tc64d_K5_es_all_c30_T155_snr2/result.json (T 155 extension)",
+    "RESULTS/isit_extension/raw/0010_H_headline_bw64_fpw128_max_unsat_after_chunk_linear_tc64d_K5_es_all_c30_T155_snr2.5/result.json (T 155 extension)",
+    "RESULTS/prune_scores/0005_H_bw64_fpw128_esD5K5_S1_snr3/result.json",
+    "RESULTS/prune_scores/0006_H_bw64_fpw128_esD5K5_S1_snr3.5/result.json",
+    "RESULTS/prune_scores/0007_H_bw64_fpw128_esD5K5_S1_snr4/result.json",
+    "RESULTS/prune_scores/0008_H_bw64_fpw128_esD5K5_S1_snr4.5/result.json"
+   ],
+   "note": "",
+   "points": 6,
+   "lowfe": [],
+   "file": "data/fig5g_beam256.dat"
+  },
+  "fig5g_beam256_effort": {
+   "sources": [
+    "RESULTS/beam_cap/0009_H_c_bw64_fpw128_B0_esD5K5_S1_snr3/result.json",
+    "RESULTS/beam_cap/0010_H_c_bw64_fpw128_B0_esD5K5_S1_snr3.5/result.json",
+    "RESULTS/beam_cap/0011_H_c_bw64_fpw128_B0_esD5K5_S1_snr4/result.json",
+    "RESULTS/beam_cap/0012_H_c_bw64_fpw128_B0_esD5K5_S1_snr4.5/result.json",
+    "RESULTS/isit_extension/raw/0007_H_headline_bw64_fpw128_max_unsat_after_chunk_linear_tc64d_K5_es_all_c30_T155_snr2/result.json (T 155 extension)",
+    "RESULTS/isit_extension/raw/0010_H_headline_bw64_fpw128_max_unsat_after_chunk_linear_tc64d_K5_es_all_c30_T155_snr2.5/result.json (T 155 extension)"
+   ],
+   "note": "effort = BP iterations / frame (average_beam_search_effort); effort_incl = + scored candidates / frame (D3)",
+   "points": 6,
+   "lowfe": [],
+   "file": "data/fig5g_beam256_effort.dat"
+  },
+  "fig5g_union": {
+   "sources": [
+    "RESULTS/isit_extension/trig_union/raw/snr2.5_s0.npz",
+    "RESULTS/isit_extension/trig_union/raw/snr2_s0.npz",
+    "RESULTS/isit_extension/trig_union/raw/snr3_s0.npz",
+    "RESULTS/trig_union/summary.json (job 597513) thresholds['200']"
+   ],
+   "note": "beam B 256 on every frame; aSCED-48 (ungated ensemble) also decodes iff the beam spent > 200 BP it.; output = more likely valid codeword; effort = beam + aSCED-48 BP it./frame, excl. S1 scoring",
+   "points": 6,
+   "lowfe": [],
+   "file": "data/fig5g_union.dat"
+  },
+  "fig5g_osd4": {
+   "sources": [
+    "RESULTS/osd4_5g/snr3.5/result.json",
+    "RESULTS/osd4_5g/snr4.0/result.json",
+    "RESULTS/osd4_5g/snr4.5/result.json",
+    "docs/isit/figures/external_src/5G_LDPC_132_66.tex legend 'OSD-4 \\cite{stuttgart_ldpc_aed}' (<= 3.0 dB)"
+   ],
+   "note": "join at 3.0 dB: literature 0.0002514 / ours 0.0002245 = 1.120",
+   "points": 6,
+   "lowfe": [],
+   "file": "data/fig5g_osd4.dat",
+   "join_ratio_3dB": 1.1196906553931543
+  },
+  "figccsds128_bp155": {
+   "sources": [
+    "RESULTS/isit_baselines/bp155/ccsds_128_snr2.50.json caps.155 (job 607681)",
+    "RESULTS/isit_baselines/bp155/ccsds_128_snr3.00.json caps.155 (job 607682)",
+    "RESULTS/isit_baselines/bp155/ccsds_128_snr3.50.json caps.155 (job 607683)",
+    "RESULTS/isit_baselines/bp155/ccsds_128_snr4.00.json caps.155 (job 607684)",
+    "RESULTS/isit_baselines/bp155/ccsds_128_snr4.50.json caps.155 (job 607685)",
+    "RESULTS/isit_baselines/bp155/ccsds_128_snr5.00.json caps.155 (job 607686)"
+   ],
+   "note": "NMSA 0.75 flooding, syndrome stop, max 155 it. (same BP as the beam)",
+   "points": 6,
+   "lowfe": [],
+   "file": "data/figccsds128_bp155.dat"
+  },
+  "figccsds128_aed": {
+   "sources": [
+    "docs/isit/figures/external_src/ccsds_results.tikz legend '\\$N=128\\$, AED-16' (arXiv:2202.00287)"
+   ],
+   "note": "",
+   "points": 9,
+   "lowfe": [],
+   "file": "data/figccsds128_aed.dat"
+  },
+  "figccsds128_beam256": {
+   "sources": [
+    "RESULTS/budget_cap/0014_CCSDS128_T155_bw64_fpw128_B0_esD5K5_S1_snr3/result.json",
+    "RESULTS/budget_cap/0015_CCSDS128_T155_bw64_fpw128_B0_esD5K5_S1_snr3.5/result.json",
+    "RESULTS/budget_cap/0016_CCSDS128_T155_bw64_fpw128_B0_esD5K5_S1_snr4/result.json",
+    "RESULTS/budget_cap/0017_CCSDS128_T155_bw64_fpw128_B0_esD5K5_S1_snr4.5/result.json",
+    "RESULTS/budget_cap/0018_CCSDS128_T155_bw64_fpw128_B0_esD5K5_S1_snr5/result.json",
+    "RESULTS/isit_extension/raw/0014_CCSDS128_A_S1_W0128_bw64_fpw128_max_unsat_after_chunk_linear_tc64d_K5_es_all_c30_T155_snr2.5/result.json (extension)"
+   ],
+   "note": "S1 every prune, W 64, W0 128 (peak 256), esD5K5, max_unsat, I 5, T 155 (D6)",
+   "points": 6,
+   "lowfe": [],
+   "file": "data/figccsds128_beam256.dat"
+  },
+  "figccsds128_ml": {
+   "sources": [
+    "RESULTS/ccsds_S1/summary.json osd['CCSDS128|OSD-4|<snr>'] (> 3.5 dB)",
+    "docs/isit/figures/external_src/ccsds_results.tikz legend '$N=128$, ML \\cite{kldatabase}' (= CCSDS128_64.tex 'ML \\cite{channelcodes}'; 50 FE per point per its comments)"
+   ],
+   "note": "ML (database) <= 3.5 dB joined with our OSD-4 above; ML/OSD-4 at the overlap: 3 dB 0.925, 3.5 dB 0.907",
+   "points": 8,
+   "lowfe": [],
+   "file": "data/figccsds128_ml.dat",
+   "join_ratio": {
+    "3.0": 0.9252266445182725,
+    "3.5": 0.9073861066666667
+   }
+  },
+  "figccsds128_na": {
+   "sources": [
+    "computed: normal approximation (Polyanskiy-Poor-Verdu 2010) for the BI-AWGN channel, see normal_approx()"
+   ],
+   "note": "n 128, k 64, BPSK, sigma^2 = 1/(2 R Eb/N0); eps = Q((nC - k + 0.5 log2 n)/sqrt(nV))",
+   "points": 38,
+   "lowfe": [],
+   "file": "data/figccsds128_na.dat"
+  },
+  "figccsds128_mc": {
+   "sources": [
+    "computed: meta-converse (Polyanskiy-Poor-Verdu 2010, Thm. 28) with the capacity-achieving output distribution, evaluated by the Lugannani-Rice saddlepoint approximation (Font-Segura et al. 2018), see meta_converse_sp()"
+   ],
+   "note": "n 128, k 64; lower bound on the FER of any (n,k) code with BPSK on the AWGN channel",
+   "points": 36,
+   "lowfe": [],
+   "file": "data/figccsds128_mc.dat"
+  },
+  "figccsds256_bp155": {
+   "sources": [
+    "RESULTS/isit_baselines/bp155/ccsds_256_snr2.00.json caps.155 (job 607687)",
+    "RESULTS/isit_baselines/bp155/ccsds_256_snr2.50.json caps.155 (job 607688)",
+    "RESULTS/isit_baselines/bp155/ccsds_256_snr3.00.json caps.155 (job 607689)",
+    "RESULTS/isit_baselines/bp155/ccsds_256_snr3.50.json caps.155 (job 607690)",
+    "RESULTS/isit_baselines/bp155/ccsds_256_snr4.00.json caps.155 (job 607672)"
+   ],
+   "note": "NMSA 0.75 flooding, syndrome stop, max 155 it. (same BP as the beam)",
+   "points": 5,
+   "lowfe": [],
+   "file": "data/figccsds256_bp155.dat"
+  },
+  "figccsds256_aed": {
+   "sources": [
+    "docs/isit/figures/external_src/ccsds_results.tikz legend '\\$N=256\\$, AED-32' (arXiv:2202.00287)"
+   ],
+   "note": "",
+   "points": 7,
+   "lowfe": [],
+   "file": "data/figccsds256_aed.dat"
+  },
+  "figccsds256_beam256": {
+   "sources": [
+    "RESULTS/budget_cap/0023_CCSDS256_T155_bw64_fpw128_B0_esD5K5_S1_snr2.5/result.json",
+    "RESULTS/budget_cap/0024_CCSDS256_T155_bw64_fpw128_B0_esD5K5_S1_snr3/result.json",
+    "RESULTS/budget_cap/0025_CCSDS256_T155_bw64_fpw128_B0_esD5K5_S1_snr3.5/result.json",
+    "RESULTS/budget_cap/0026_CCSDS256_T155_bw64_fpw128_B0_esD5K5_S1_snr4/result.json",
+    "RESULTS/isit_extension/raw/0013_CCSDS256_A_S1_W0128_bw64_fpw128_max_unsat_after_chunk_linear_tc64d_K5_es_all_c30_T155_snr2/result.json (extension)"
+   ],
+   "note": "S1 every prune, W 64, W0 128 (peak 256), esD5K5, max_unsat, I 5, T 155 (D6)",
+   "points": 5,
+   "lowfe": [],
+   "file": "data/figccsds256_beam256.dat"
+  },
+  "figccsds256_beam2048": {
+   "sources": [
+    "RESULTS/ccsds_S1_followup/0005_CCSDS256_G_bw64_fpw1024_esD5K5_S1_snr2.5/result.json (T 1000; FER equivalent at T 155 per D6)",
+    "RESULTS/ccsds_S1_followup/0006_CCSDS256_G_bw64_fpw1024_esD5K5_S1_snr3/result.json (T 1000; FER equivalent at T 155 per D6)",
+    "RESULTS/ccsds_S1_followup/0007_CCSDS256_G_bw64_fpw1024_esD5K5_S1_snr3.5/result.json (T 1000; FER equivalent at T 155 per D6)",
+    "RESULTS/ccsds_S1_followup/0008_CCSDS256_G_bw64_fpw1024_esD5K5_S1_snr4/result.json (T 1000; FER equivalent at T 155 per D6)"
+   ],
+   "note": "S1 every prune, W 64, W0 1024 (peak 2048), esD5K5; effort at T 1000 (not for quoting, D6)",
+   "points": 4,
+   "lowfe": [],
+   "file": "data/figccsds256_beam2048.dat"
+  },
+  "figccsds256_osd4": {
+   "sources": [
+    "RESULTS/isit_osd256/summary.json rows[order 4, 2.0 dB] <- RESULTS/isit_osd256/raw/ccsds256_osd4/snr2.0_part1/result.json",
+    "RESULTS/isit_osd256/summary.json rows[order 4, 2.5 dB] <- RESULTS/ccsds_S1/osd/ccsds256_osd4/snr2.5_part1/result.json",
+    "RESULTS/isit_osd256/summary.json rows[order 4, 3.0 dB] <- RESULTS/ccsds_S1/osd/ccsds256_osd4/snr3.0_part1/result.json, RESULTS/ccsds_S1/osd/ccsds256_osd4/snr3.0_part2/result.json, RESULTS/ccsds_S1/osd/ccsds256_osd4/snr3.0_part3/result.json",
+    "RESULTS/isit_osd256/summary.json rows[order 4, 3.5 dB] <- RESULTS/isit_osd256/raw/ccsds256_osd4/snr3.5_part1/result.json"
+   ],
+   "note": "OSD order 4, all-zero codeword, genie mode; NOT ML on this code (ML-certain errors only 7 / 1 / 0 of the FE)",
+   "points": 4,
+   "lowfe": [],
+   "file": "data/figccsds256_osd4.dat"
+  },
+  "figccsds256_ec": {
+   "sources": [
+    "RESULTS/isit_ec256/ec256.dat"
+   ],
+   "note": "EC (S1): Ziv's explore-then-complete with max_unsat split, S1-pruned exploration (R10, W 128), completion by decimation",
+   "points": 5,
+   "lowfe": [],
+   "file": "data/figccsds256_ec.dat"
+  },
+  "figccsds256_asced31": {
+   "sources": [
+    "docs/isit/figures/external_src/CCSDS256_128.tex legend 'aSCED-$31$' (author's data)"
+   ],
+   "note": "",
+   "points": 7,
+   "lowfe": [],
+   "file": "data/figccsds256_asced31.dat"
+  },
+  "figccsds256_na": {
+   "sources": [
+    "computed: normal approximation (Polyanskiy-Poor-Verdu 2010) for the BI-AWGN channel, see normal_approx()"
+   ],
+   "note": "n 256, k 128, BPSK, sigma^2 = 1/(2 R Eb/N0); eps = Q((nC - k + 0.5 log2 n)/sqrt(nV))",
+   "points": 29,
+   "lowfe": [],
+   "file": "data/figccsds256_na.dat"
+  },
+  "figccsds256_mc": {
+   "sources": [
+    "computed: meta-converse (Polyanskiy-Poor-Verdu 2010, Thm. 28) with the capacity-achieving output distribution, evaluated by the Lugannani-Rice saddlepoint approximation (Font-Segura et al. 2018), see meta_converse_sp()"
+   ],
+   "note": "n 256, k 128; lower bound on the FER of any (n,k) code with BPSK on the AWGN channel",
+   "points": 27,
+   "lowfe": [],
+   "file": "data/figccsds256_mc.dat"
+  },
+  "figrounds": {
+   "sources": [
+    "RESULTS/isit_rounds/rounds_perframe.dat",
+    "RESULTS/isit_rounds/summary.json perframe.decoders_per_round (d_mean)"
+   ],
+   "note": "headline beam (S1, W 64, W0 128, peak 256, esD5K5, T 155), 5G, Eb/N0 2.80 dB; 1000000 frames, 1015 FE (FER 0.00102); t = split rounds performed (0 = root BP only); zero entries -> nan",
+   "points": 26,
+   "lowfe": [],
+   "file": "data/figrounds.dat",
+   "frames_peak_256": 2705,
+   "frames": 1000000,
+   "frac_peak_256": 0.002705
+  }
+ },
+ "pending": [
+  "figccsds256_beam2048: 2.0 dB extension point (job isit_ext, variant G_S1_W01024) not finished"
+ ],
+ "lowfe": [],
+ "running": [],
+ "flagged": []
+}

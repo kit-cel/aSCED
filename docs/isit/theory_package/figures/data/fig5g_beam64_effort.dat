@@ -2,20 +2,20 @@
 # note: effort = BP iterations / frame (average_beam_search_effort); effort_incl = + scored candidates / frame (D3)
 # source: RESULTS/isit_extension/raw/0008_H_peak64_bw32_fpw32_max_unsat_after_chunk_linear_tc64d_K5_es_all_c30_T155_snr2/result.json (T 155 extension)
 # source: RESULTS/isit_extension/raw/0011_H_peak64_bw32_fpw32_max_unsat_after_chunk_linear_tc64d_K5_es_all_c30_T155_snr2.5/result.json (T 155 extension)
-# source: RESULTS/peak64/0001_H_p64_bw32_fpw32_B0_esD5K5_S1_snr3/result.json
-# source: RESULTS/peak64/0002_H_p64_bw32_fpw32_B0_esD5K5_S1_snr3.5/result.json
-# source: RESULTS/peak64/0003_H_p64_bw32_fpw32_B0_esD5K5_S1_snr4/result.json
-# source: RESULTS/peak64/0004_H_p64_bw32_fpw32_B0_esD5K5_S1_snr4.5/result.json
+# source: RESULTS/isit_revision/beam/summary.json points['B64@3'] (jobs 617202/617203, sweeps/isit_rev_beam_run.py, decode_batch, stream role 5, T 155)
+# source: RESULTS/isit_revision/beam/summary.json points['B64@3.5'] (jobs 617202/617203, sweeps/isit_rev_beam_run.py, decode_batch, stream role 5, T 155)
+# source: RESULTS/isit_revision/beam/summary.json points['B64@4'] (jobs 617202/617203, sweeps/isit_rev_beam_run.py, decode_batch, stream role 5, T 155)
+# source: RESULTS/isit_revision/beam/summary.json points['B64@4.5'] (jobs 617202/617203, sweeps/isit_rev_beam_run.py, decode_batch, stream role 5, T 155)
 # row ebn0=2: RESULTS/isit_extension/raw/0008_H_peak64_bw32_fpw32_max_unsat_after_chunk_linear_tc64d_K5_es_all_c30_T155_snr2/result.json
 # row ebn0=2.5: RESULTS/isit_extension/raw/0011_H_peak64_bw32_fpw32_max_unsat_after_chunk_linear_tc64d_K5_es_all_c30_T155_snr2.5/result.json
-# row ebn0=3: RESULTS/peak64/0001_H_p64_bw32_fpw32_B0_esD5K5_S1_snr3/result.json
-# row ebn0=3.5: RESULTS/peak64/0002_H_p64_bw32_fpw32_B0_esD5K5_S1_snr3.5/result.json
-# row ebn0=4: RESULTS/peak64/0003_H_p64_bw32_fpw32_B0_esD5K5_S1_snr4/result.json
-# row ebn0=4.5: RESULTS/peak64/0004_H_p64_bw32_fpw32_B0_esD5K5_S1_snr4.5/result.json
+# row ebn0=3: RESULTS/isit_revision/beam/summary.json points['B64@3'] (jobs 617202/617203, sweeps/isit_rev_beam_run.py, decode_batch, stream role 5, T 155)
+# row ebn0=3.5: RESULTS/isit_revision/beam/summary.json points['B64@3.5'] (jobs 617202/617203, sweeps/isit_rev_beam_run.py, decode_batch, stream role 5, T 155)
+# row ebn0=4: RESULTS/isit_revision/beam/summary.json points['B64@4'] (jobs 617202/617203, sweeps/isit_rev_beam_run.py, decode_batch, stream role 5, T 155)
+# row ebn0=4.5: RESULTS/isit_revision/beam/summary.json points['B64@4.5'] (jobs 617202/617203, sweeps/isit_rev_beam_run.py, decode_batch, stream role 5, T 155)
 ebn0 effort effort_incl
 2 542.718 601.05
 2.5 231.2 251.363
-3 80.3826 85.8673
-3.5 22.6465 23.6858
-4 7.07117 7.20132
-4.5 3.87689 3.88703
+3 80.6215 86.1245
+3.5 22.6375 23.6693
+4 7.06545 7.19613
+4.5 3.87643 3.88648
