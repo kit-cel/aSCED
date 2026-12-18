@@ -250,7 +250,7 @@ CCSDS effort at equal SNR: (256,128) B 2048 / B 256 = 2.3 / 2.0 / 1.6 / 1.1× (2
    numbers are recorded in `STATUS.md`.
 5. Lib branches e756c3e / 6fbc291 are local only (push before quoting commits externally).
 
-## 12. Files changed by this package update (uncommitted)
+## 12. Files changed by this package update (commit ab785cf)
 
 - Generators: `docs/isit/figures/make_isit_figure_data.py` (revision readers, 5-it. aSCED, automatic 617756
   pickup, `caveats`), `docs/isit/tables/make_isit_tables.py` (Table I units + paired footnote, Table II rows),
