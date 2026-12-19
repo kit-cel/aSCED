@@ -5,9 +5,9 @@
 > - aSCED references now use the **5-it. gate** (BP cap 5, BP *stops* at the gate, fixed iteration counter):
 >   `fig5g_asced48g5.dat`, `fig5g_asced384g5.dat`, `fig1a_asced48g5_snr{30,40}.dat`. The 8-it.-gate files
 >   (`fig5g_asced48g.dat`, `fig5g_asced384g.dat`, `fig1a_asced48g_snr*.dat`) are still generated (notes say SUPERSEDED)
->   and are no longer plotted. **aSCED-384 at 3.5–4.5 dB is still the 8-it. point (square), pending job 617756**
->   (3.0 dB of 617756 finished and is plotted: 1.05e-3, 270 FE); the script swaps in the 5-it. shards per SNR
->   automatically once all shards of that SNR are complete.
+>   and are no longer plotted. [rev 12-19] aSCED-384 (5-it. gate) is complete at all SNRs (job 617756 at
+>   3.0–4.5 dB, 200–270 FE; no squares left in Fig. 2). The 8-it.-gate references were re-run with the fixed counter
+>   (job 617765, not plotted): `fig5g_asced48g8f.dat`, `fig5g_asced384g8f.dat`.
 > - 5G beam B 256 / B 64 / union at 3.0–4.5 dB and S1 B 32 / 64 / 256 in Fig. 1(a): new T = 155 runs (jobs
 >   617202/617203); union effort now with the fixed aSCED counter and incl. S1 scoring.
 > - CCSDS: (128,64) 2.0 dB added (beam B 256, NMSA-155); (256,128) B 2048 now T = 155 (T = 1000 curve kept as
@@ -97,7 +97,7 @@ ML among the converged members) decodes. Effort = BP it. actually performed (≤
 counting, with the **fixed lib counter** (a non-converged run counts its cap, not cap + 1; lib channel-code-lib2
 `fix/bpcount-on-452b949` @e756c3e, local). Runner `sweeps/isit_gasced5_run.py`; aSCED-48 job 617182, aSCED-384
 pilot 617183 (2.0/2.5 dB final), full aSCED-384 3.0–4.5 dB job 617756 (3.0 dB final: 1.055e-3, 270 FE / 2.56e5 fr,
-effort 4818; **3.5–4.5 dB pending**, until then the 8-it. point is plotted with a square). BP converged to a wrong word within 5 it. in **0** of the 1.2e8 … 4.8e3 aSCED-48 frames at
+effort 4818; [rev 12-19] 3.5 / 4.0 / 4.5 dB final: 9.02e-5 / 7.19e-6 / 5.32e-7 at 200 / 200 / 204 FE, effort 2607 / 1117 / 372). BP converged to a wrong word within 5 it. in **0** of the 1.2e8 … 4.8e3 aSCED-48 frames at
 every SNR (`bp_conv_wrong` = 0), so all aSCED-48 errors are ensemble errors.
 Effort: aSCED-48 1056 / 805 / 522 / 282 / 122 / 42.4 BP it./frame at 2.0–4.5 dB (ensemble on 78.0 / 60.8 / 39.9 /
 21.6 / 9.2 / 3.1 % of the frames); aSCED-384 9406 / 7328 / 4818 at 2.0 / 2.5 / 3.0 dB (pilot 2624 / 1122 / 374
@@ -196,7 +196,7 @@ references upper right, proposed + OSD-4 lower left.
 | NMSA-155 | plain BP (= the beam's root BP) | – | – | syndrome | NMSA 0.75 flooding, ≤ 155 it. | all-zero cw., ≥ 300 FE | `RESULTS/isit_baselines/bp155/5g_bg2_z11_snr*.json` `caps.155` (job 607672) → `fig5g_bp155.dat`; effort = `mean_iters` (actually run) |
 | AED-11 [mandelbaum_subcode_2025] | automorphism ensemble (author) | – | – | – | 11 paths | author's TCOM data | `external_src/5G_LDPC_132_66.tex` legend `AED-$11$` → `fig5g_aed11.dat` |
 | aSCED-48 [rev 12-18] | BP ≤ 5 it. (stops at the gate); aSCED-48 iff BP not converged | predesigned subcodes | – | ML among converged | 48 paths, NMSA ≤ 32 it., full parallel, fixed counter | random cw., 303–358 FE, 2.0–4.5 dB | `RESULTS/isit_revision/gasced5/asced48_fp/snr*.json` (job 617182, lib e756c3e) → `fig5g_asced48g5.dat` (cols ebn0 fer fe effort effort_bp effort_ens p_gate frames). Old 8-it. `fig5g_asced48g.dat` kept, not plotted |
-| aSCED-384 [rev 12-18] | as aSCED-48, 384 paths | predesigned | – | ML among converged | 384 paths, full parallel, fixed counter | 2.0/2.5 dB 5-it. pilot (327/308 FE); 3.0 dB job 617756 (270 FE); **3.5–4.5 dB: 8-it.-gate point, square, pending job 617756** | 2.0/2.5 dB `RESULTS/isit_revision/gasced5/asced384_fp_pilot/` (job 617183); 3.0 dB `gasced5/asced384_fp/snr3.0__shard0.json` (617756_1, raw id 617757); 3.5–4.5 dB `RESULTS/isit_baselines/gasced384/asced384_fp/snr*.json` `gate8` until `gasced5/asced384_fp/snr*__shard*.json` (job 617756) are all complete (then pooled per SNR automatically) → `fig5g_asced384g5.dat` (+ `_flag.dat`; column `effort5_pilot` = 5-it. pilot effort at 3.0–4.5 dB). Old `fig5g_asced384g.dat` kept |
+| aSCED-384 [rev 12-18] | as aSCED-48, 384 paths | predesigned | – | ML among converged | 384 paths, full parallel, fixed counter | 2.0/2.5 dB 5-it. pilot (327/308 FE); 3.0–4.5 dB job 617756 (270 / 200 / 200 / 204 FE) | 2.0/2.5 dB `RESULTS/isit_revision/gasced5/asced384_fp_pilot/` (job 617183); 3.0–4.5 dB `gasced5/asced384_fp/snr*__shard*.json` (job 617756, shards pooled per SNR) → `fig5g_asced384g5.dat`. Old `fig5g_asced384g.dat` kept; [rev 12-19] 8-it. gate with the fixed counter `fig5g_asced384g8f.dat` (job 617765, not plotted) |
 | Ye et al. [ye_qbeam] | quantum beam search as-is (Alg. 3) | min \|Σ LLR\| | qbeam every prune, after chunk | first codeword (tc1) | W = W0 = 128 (peak 256), hard clamp 1e6, T 155 | 2.0–4.5 dB, ≥ 311 FE | `RESULTS/isit_extension/raw/0001–0006_H_ye_asis_*` (job isit_ext 607704) → `fig5g_ye.dat` |
 | Beam, B = 64 [rev 12-18] | beam | max_unsat | S1 every prune | esD5K5 | W = W0 = 32 (fixed peak 64) | all T 155 | 3.0–4.5 dB: `RESULTS/isit_revision/beam/summary.json` `B64@<snr>` (jobs 617202/617203; FER + effort incl. scoring); 2.0/2.5 dB `RESULTS/isit_extension/raw/0008, 0011_H_peak64_*` → `fig5g_beam64.dat`, `fig5g_beam64_effort.dat` |
 | **Beam, B = 256** (headline) [rev 12-18] | beam | max_unsat | S1 every prune | esD5K5 | W 64, W0 128 | all T 155 | 3.0–4.5 dB (FER + effort, exact counters): `RESULTS/isit_revision/beam/summary.json` `B256@<snr>` (jobs 617202/617203); 2.0/2.5 dB: `RESULTS/isit_extension/raw/0007, 0010_H_headline_*` → `fig5g_beam256.dat`, `fig5g_beam256_effort.dat` |
@@ -207,27 +207,27 @@ references upper right, proposed + OSD-4 lower left.
 iterations per frame (beams: dashed = BP iterations only, solid = including one unit per candidate scored by S1).
 aSCED-48/384 decode only if BP has not converged within 5 iterations (BP stops at the gate) [rev 12-18]. *Effort-triggered union with aSCED-48
 (journal-extension candidate). OSD-4: own simulation (OSD order 4 [OSD method reference]) over the whole range.
-Caption note (optional) [rev 12-18, provisional until job 617756]: the beam beats aSCED-384 by about 2× at low SNR
-(FER ratio 0.46 / 0.42 / 0.42 at 2.0 / 2.5 / 3.0 dB, 5-it. gate) at 2.5–10% of its effort; at 3.5–4.5 dB the
-comparison still uses the 8-it. points (ratio up to 1.39 at 4.5 dB).
+Caption note (optional) [rev 12-19, final]: the beam has a lower FER than aSCED-384 up to 3.5 dB (0.42–0.70×) and
+a higher FER above (1.40 / 2.09× at 4.0 / 4.5 dB), at 0.7–10% of its effort at every SNR.
 
 **Takeaway [rev 12-18].** With B = 256 concurrent decoders the beam is within 0.15 / 0.18 / 0.27 dB of OSD-4 at FER
 1e-3 / 1e-4 / 1e-5, **0.53 / 0.46 / 0.27 dB better than 5-it.-gated aSCED-48** and 0.46 / 0.50 / 0.45 dB better than
 Ye et al.'s quantum beam search, at **0.065–0.23× the average effort of the gated aSCED-48 for Eb/N0 ≥ 3 dB** (0.93 /
-0.47× at 2.0 / 2.5 dB). **aSCED-384 (D9, provisional):** FER ratio beam / aSCED-384 0.46 / 0.42 / 0.42 at 2.0 / 2.5 / 3.0 dB
-(5-it. gate) at 0.10 / 0.05 / 0.025× its effort; 3.5–4.5 dB still vs the 8-it. points (0.63 / 1.20 / 1.39) and the
-5-it. pilot effort (0.007–0.011×). Old draft-6 wording "within 1.3× at high SNR, at 6–18% of its effort" is no longer
-supported as is (see handoff D9).
+0.47× at 2.0 / 2.5 dB). **aSCED-384 (D9) [rev 12-19, final]:** FER ratio beam / aSCED-384 (5-it. gate) 0.46 / 0.42 / 0.42 / 0.70 / 1.40 /
+2.09 at 2.0–4.5 dB, at 0.104 / 0.052 / 0.025 / 0.0115 / 0.0071 / 0.0106× its effort; Eb/N0 gain +0.23 / +0.10 / −0.07 dB
+at FER 1e-3 / 1e-4 / 1e-5 (crossover near 1e-5). The 5-it. gate makes aSCED-384 stronger at high SNR than the old 8-it.
+points (0.63 / 1.20 / 1.39). Old draft-6 wording "within 1.3× at high SNR, at 6–18% of its effort" is NOT supported
+(see handoff D9).
 
 **Key observations** (ratios at 2.0 / 2.5 / 3.0 / 3.5 / 4.0 / 4.5 dB, from the .dat files):
-**[rev 12-18]** (`*` = uses an 8-it.-gate aSCED-384 point, pending job 617756; `p` = 5-it. pilot effort; generated
-table: `docs/isit/revision/REVISION_TABLES.md`):
+**[rev 12-18/19]** (generated table: `docs/isit/revision/REVISION_TABLES.md`):
 - B 256 / aSCED-48 (5-it. gate) FER = 0.217 / 0.146 / 0.124 / 0.131 / 0.216 / 0.424; effort (beam incl. scoring /
   aSCED-48) = 0.928 / 0.474 / 0.232 / 0.106 / 0.065 / 0.093. (8-it. gate, superseded: FER 0.195 … 0.371, effort 1.47 … 0.68.)
-- B 256 / aSCED-384 FER = 0.462 / 0.420 / 0.421 / 0.632* / 1.20* / 1.39*; effort vs the 5-it. gate 0.104 / 0.052 /
-  0.025 / 0.011p / 0.0071p / 0.0105p. B 64 / aSCED-384 FER = 0.606 / 0.619 / 0.673 / 0.956* / 1.66* / 1.81* at
-  0.064 / 0.034 / 0.018 / 0.009p / 0.006p / 0.010p × its effort. aSCED-384 5-it. gate: 3.06e-2 / 6.80e-3 / 1.05e-3 at
-  2.0 / 2.5 / 3.0 dB (8-it.: 3.0 dB 9.5e-4 → ×1.11); 8-it. gate (plotted at 3.5–4.5 dB): 9.9e-5 / 8.4e-6 / 8.0e-7.
+- B 256 / aSCED-384 FER = 0.462 / 0.420 / 0.421 / 0.695 / 1.404 / 2.090; effort 0.104 / 0.052 / 0.025 / 0.0115 /
+  0.0071 / 0.0106. B 64 / aSCED-384 FER = 0.606 / 0.619 / 0.673 / 1.052 / 1.937 / 2.720 at 0.064 / 0.034 / 0.018 /
+  0.0091 / 0.0064 / 0.0104 × its effort. aSCED-384 5-it. gate: 3.06e-2 / 6.80e-3 / 1.05e-3 / 9.02e-5 / 7.19e-6 / 5.32e-7;
+  8-it. gate: 3.11e-2 / 6.38e-3 / 9.47e-4 / 1.03e-4 / 7.46e-6 / 7.83e-7 (5-it. / 8-it. = 0.98 … 1.11 up to 3.0 dB,
+  0.87 / 0.96 / 0.68 at 3.5 / 4.0 / 4.5 dB).
 - B 256 / OSD-4 = 1.59 / 1.66 / 1.98 / 2.20 / 3.42 / 3.11; B 256 / NMSA-155 = 0.106 / 0.059 / 0.033 / 0.025 / 0.029 / 0.022.
 - Ye et al. (as-is) / B 256 = 2.6 / 3.5 / 5.1 / 6.5 / 6.3 / 7.2 (B 256 is 2.6–7.2× better at the same peak 256).
 - Eb/N0 (dB) at FER 1e-3 / 1e-4 / 1e-5 (log-linear interp.): B 256 2.78 / 3.38 / 4.00; B 64 2.90 / 3.49 / 4.07; union
@@ -243,8 +243,11 @@ table: `docs/isit/revision/REVISION_TABLES.md`):
 - Gated references inherit BP's undetected errors (the beam inherits BP-5's, see the gate section). [rev 12-18] With
   the 5-it. gate: 0 BP-converged-wrong frame errors in every aSCED-48 run; root-convergence table (BP-5 wrong given
   converged, 5.0 dB: 4 / 1.49e9 = 2.7e-9): `tables/ROOT_CONV.md`.
-- **[rev 12-18] aSCED-384 at 3.5–4.5 dB is the old 8-it.-gate point with the old counter (square)** until job 617756
-  completes there (3.0 dB already final); the generator then uses the pooled 5-it. shards automatically (`manifest.json` `_asced384_5it_progress`).
+- [rev 12-19] aSCED-384 5-it. gate complete (job 617756 pooled shards; `manifest.json` `_asced384_5it_progress`).
+- [rev 12-19] 8-it.-gate refresh with the fixed counter (job 617765; BP stops at 8, members cap 32, iterations counted
+  once; not plotted): aSCED-48 effort 634 / 344 / 156 / 54.3 / 16.4 / 5.75, aSCED-384 5455 / 3092 / 1363 / 458 / 117 /
+  24.4 at 2.0–4.5 dB (old counter 665 … 5.83 / 5593 … 25.1); FER agrees with the old 8-it. runs at every SNR
+  (|z| ≤ 1.93; table in `REVISION_TABLES.md`).
 - *(8-it. gate, superseded)* **aSCED-48 3.5 dB:** the original point (5.74e-4, 354 FE) was rerun (job isit_gasced35 → `gasced_rerun35`,
   4.81e-4, 323 FE). Consistency check |z| ≤ 3 passed (z = 2.30) → pooled 5.26e-4 (677 FE). Still 1.13× the pooled
   [REF] ungated 4.67e-4 (gate costs) — fine. The script pools any further consistent rerun automatically and marks
@@ -402,7 +405,6 @@ SNR (455k frames, FER 9.55e-4) has the same distribution within noise (README). 
 
 | Figure / curve | Missing | Source when done |
 |---|---|---|
-| **Fig. 2 aSCED-384, 3.5–4.5 dB** (3.0 dB done) | 5-it.-gate points (8-it. points plotted with a square meanwhile) | job 617756 shards `RESULTS/isit_revision/gasced5/asced384_fp/snr*__shard*.json`; picked up automatically when every manifest shard is present and none is `running`; then rerun `docs/isit/revision/make_revision_numbers.py` |
 | Fig. 2 union 2.0/2.5 dB | fixed aSCED counter + scoring units (old run kept, CAVEAT) | not requested |
 | CCSDS (256,128) Beam B 2048 | 2.0 dB (dropped) | – |
 | Fig. 1b | exact first/later split (needs per-frame oracle traces of the ablation rows) | optional; approximate split documented |

@@ -85,3 +85,7 @@ Request: writing agent's "Simulation request for the ISIT revision" (items 1–7
   `sync_package.sh --check`, re-word D9.
 - 12-18: package update committed ab785cf (local, not pushed); share copy refreshed to ab785cf. Remaining: aSCED-384 3.5–4.5 dB (617756) → rerun build_previews.sh --data, make_revision_numbers.py, sync_package.sh --check, re-word D9, commit, refresh share.
 - 12-18: transfer-study files committed (p1/val summary.json not committed: 28.7 / 3.8 MB replay grids; regenerate with sweeps/isit_transfer_p1_collect.py [--out RESULTS/isit_transfer/val]). Pushed beam_search + lib branches fix/bpcount-on-452b949, fix/isit-union-bpfix, feature/bethe-clamp-prior.
+- 12-19: 617756 complete (3.5 / 4.0 / 4.5 dB: 200 / 200 / 204 FE, 9.02e-5 / 7.19e-6 / 5.32e-7) → folded into Fig. 2
+  (no squares left), tables regenerated; D9 final numbers: FER B256 / aSCED-384 0.46 / 0.42 / 0.42 / 0.70 / 1.40 / 2.09,
+  effort 0.104 … 0.0106, +0.23 / +0.10 / −0.07 dB at 1e-3 / 1e-4 / 1e-5 (wording awaits the author). 8-it.-gate refresh
+  with the fixed counter (job 617765) added as `fig5g_asced{48,384}g8f.dat` (not plotted; FER = old 8-it. runs, |z| ≤ 1.93).

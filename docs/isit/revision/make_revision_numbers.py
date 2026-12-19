@@ -50,7 +50,7 @@ CURVES = {
     "5G (132,66)": [
         ("fig5g_beam256", "Beam B 256 (proposed)", True), ("fig5g_beam64", "Beam B 64", True),
         ("fig5g_union", "Beam256 + aSCED-48 union (journal cand.)", True),
-        ("fig5g_asced48g5", "aSCED-48, 5-it. gate", False), ("fig5g_asced384g5", "aSCED-384, 5-it. gate (8-it. fallback where *)", False),
+        ("fig5g_asced48g5", "aSCED-48, 5-it. gate", False), ("fig5g_asced384g5", "aSCED-384, 5-it. gate", False),
         ("fig5g_asced48g", "aSCED-48, 8-it. gate (superseded)", False), ("fig5g_asced384g", "aSCED-384, 8-it. gate (superseded)", False),
         ("fig5g_ye", "Ye et al. (as-is)", False), ("fig5g_aed11", "AED-11 (author)", False),
         ("fig5g_bp155", "NMSA-155", False), ("fig5g_osd4", "OSD-4 (own, 2.0-4.5 dB)", False)],
@@ -117,6 +117,7 @@ def main():
     b256, b256e, b64, b64e, un = (get(n) for n in ("fig5g_beam256", "fig5g_beam256_effort", "fig5g_beam64", "fig5g_beam64_effort", "fig5g_union"))
     a48, a384, a48o, a384o = (get(n) for n in ("fig5g_asced48g5", "fig5g_asced384g5", "fig5g_asced48g", "fig5g_asced384g"))
     flag384 = dat("fig5g_asced384g5")[1]
+    a48f, a384f = get("fig5g_asced48g8f"), get("fig5g_asced384g8f")  # [rev 12-19] 8-it. gate, fixed counter (job 617765)
     bp = get("fig5g_bp155")
 
     def e384(s):
@@ -127,9 +128,9 @@ def main():
         return r["effort"], "5-it"
     md += ["## 5G (132,66): effort at equal Eb/N0 (mean BP iterations per frame)", "",
            "Beam: BP only / incl. one unit per S1-scored candidate. aSCED: incl. the initial BP (5-it. gate, BP stops at the gate, "
-           "fixed counter). aSCED-384 at SNRs where job 617756 is not finished: effort of the 5-it.-gate **pilot** (job 617183; "
-           "6.8e4–1.0e6 frames, FE too low for its FER) — marked `p`. Union: beam + aSCED-48 (BP only / incl. scoring; 2.0/2.5 dB old aSCED counter, BP only).", "",
-           "| Eb/N0 | Beam 256 BP / +scor. | Beam 64 BP / +scor. | union BP / +scor. | aSCED-48 5-it | aSCED-384 5-it | NMSA-155 | aSCED-48 8-it (old) | aSCED-384 8-it (old) |",
+           "fixed counter; aSCED-384 3.0–4.5 dB job 617756, 2.0/2.5 dB pilot 617183). 8-it. columns: [rev 12-19] 8-it. gate "
+           "re-run with the fixed counter (job 617765; BP stops at 8, members cap 32, iterations counted once). Union: beam + aSCED-48 (BP only / incl. scoring; 2.0/2.5 dB old aSCED counter, BP only).", "",
+           "| Eb/N0 | Beam 256 BP / +scor. | Beam 64 BP / +scor. | union BP / +scor. | aSCED-48 5-it | aSCED-384 5-it | NMSA-155 | aSCED-48 8-it | aSCED-384 8-it |",
            "|---|---|---|---|---|---|---|---|---|"]
     rows = {}
     for s in S:
@@ -137,10 +138,11 @@ def main():
         ui = un[s].get("effort_incl", float("nan"))
         md.append(f"| {s:g} | {b256e[s]['effort']:.4g} / {b256e[s]['effort_incl']:.4g} | {b64e[s]['effort']:.4g} / {b64e[s]['effort_incl']:.4g} | "
                   f"{un[s]['effort']:.4g} / {'–' if ui != ui else f'{ui:.4g}'} | {a48[s]['effort']:.4g} | {e3:.4g}{' p' if how == 'pilot' else ''} | "
-                  f"{bp[s]['effort']:.3g} | {a48o[s]['effort']:.4g} | {a384o[s]['effort']:.4g} |")
+                  f"{bp[s]['effort']:.3g} | {a48f[s]['effort']:.4g} | {a384f[s]['effort']:.4g} |")
         rows[f"{s:g}"] = dict(beam256_bp=b256e[s]["effort"], beam256_incl=b256e[s]["effort_incl"], beam64_bp=b64e[s]["effort"],
                               beam64_incl=b64e[s]["effort_incl"], union_bp=un[s]["effort"], union_incl=None if ui != ui else ui,
                               asced48_g5=a48[s]["effort"], asced384_g5=e3, asced384_g5_from=how, nmsa155=bp[s]["effort"],
+                              asced48_g8=a48f[s]["effort"], asced384_g8=a384f[s]["effort"],
                               asced48_g8_old=a48o[s]["effort"], asced384_g8_old=a384o[s]["effort"])
     md += ["", "### Ratios at equal Eb/N0 (beam incl. scoring / reference; FER ratio proposed / reference)", "",
            "| Eb/N0 | FER B256/aSCED-48₅ | effort B256/aSCED-48₅ | FER B256/aSCED-384 | effort B256/aSCED-384₅ | FER B64/aSCED-384 | effort B64/aSCED-384₅ | FER union/B256 | effort union/B256 (+scor.) | FER B256/OSD-4 | FER B256/NMSA-155 |",
@@ -164,7 +166,22 @@ def main():
                   f"{r['fer_b64_a384']:.3f}{fl} | {r['eff_b64_a384']:.4f}{p} | {r['fer_union_b256']:.3f} | {r['eff_union_b256']:.3f}"
                   f"{'' if ui == ui else ' (BP only)'} | {oc} | {r['fer_b256_nmsa']:.3f} |")
     out["effort_5g"] = rows
-    md += ["", "`*` aSCED-384 FER is the OLD 8-it.-gate point at that SNR (job 617756 not finished there; flagged in the figure); `p` effort from the 5-it. pilot.", ""]
+    if flag384 or any(e384(s)[1] == "pilot" for s in S):
+        md += ["", "`*` aSCED-384 FER is the OLD 8-it.-gate point at that SNR (flagged in the figure); `p` effort from the 5-it. pilot.", ""]
+    md += ["", "## 5G (132,66): 8-it.-gate refresh with the fixed counter (job 617765) vs the old 8-it. runs", "",
+           "Same decisions frame by frame as the old runs (old: BP to 32, ensemble iff not converged within 8), fresh frames; "
+           "z = (FER_new − FER_old) / sd. Effort: new = actual iterations (BP stopped at 8); old = cap+1 counter, BP run to 32.", "",
+           "| Eb/N0 | aSCED-48 FER new / old (z) | FE new | effort new / old | aSCED-384 FER new / old (z) | FE new | effort new / old |",
+           "|---|---|---|---|---|---|---|"]
+    g8 = {}
+    for s in S:
+        a, b = a48f[s], a384f[s]
+        md.append(f"| {s:g} | {a['fer']:.3g} / {a['fer_old8']:.3g} ({a['z_old8']:+.2f}) | {a['fe']:.0f} | {a['effort']:.4g} / {a['effort_old8']:.4g} | "
+                  f"{b['fer']:.3g} / {b['fer_old8']:.3g} ({b['z_old8']:+.2f}) | {b['fe']:.0f} | {b['effort']:.4g} / {b['effort_old8']:.4g} |")
+        g8[f"{s:g}"] = {k: dict(fer=r["fer"], fe=r["fe"], effort=r["effort"], fer_old8=r["fer_old8"], z_old8=r["z_old8"],
+                                effort_old8=r["effort_old8"]) for k, r in (("asced48", a), ("asced384", b))}
+    out["gasced8_fixed_5g"] = g8
+    md += [""]
     (HERE / "REVISION_NUMBERS.json").write_text(json.dumps(out, indent=1) + "\n")
     (HERE / "REVISION_TABLES.md").write_text("\n".join(md) + "\n")
     print("\n".join(md))

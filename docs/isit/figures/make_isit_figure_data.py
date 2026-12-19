@@ -287,14 +287,14 @@ def rev_src(var, snr):
     return f"RESULTS/isit_revision/beam/summary.json points['{var}@{snr:g}'] ({REV_BEAM_JOBS})"
 
 
-def gasced5_load(cfg, pattern="snr*.json"):
+def gasced5_load(cfg, pattern="snr*.json", gate=5):
     """{snr: [(path, json)]} of 5-it.-gated aSCED runs (sweeps/isit_gasced5_run.py: BP cap 5, initial BP STOPS at the
     gate; converged -> BP output, else full-parallel ensemble, members NMSA cap 32; fixed lib counter: a non-converged run
     counts its cap) under RESULTS/isit_revision/gasced5/<cfg>."""
     out = {}
-    for f in sorted((REV / "gasced5" / cfg).glob(pattern)):
+    for f in sorted((REV / f"gasced{gate}" / cfg).glob(pattern)):
         d = jl(f)
-        assert d["gate_it"] == 5 and d["member_cap"] == 32 and d["sched"] == "fp", f
+        assert d["gate_it"] == gate and d["member_cap"] == 32 and d["sched"] == "fp", f
         out.setdefault(round(float(d["snr_db"]), 2), []).append((f, d))
     return out
 
@@ -316,6 +316,28 @@ def gated5_row(snr, p, src_extra=""):
 
 
 _G5 = {}
+
+
+def gated8_fixed(cfg, old_name, scheme):
+    """[rev 12-19] aSCED behind the 8-it. gate re-run with the FIXED counter (job 617765, sweeps/isit_gasced5_run.py
+    --gate-it 8: initial BP stops at 8, members NMSA cap 32, actual iterations counted once). Pooled per SNR; each row
+    also carries the old 8-it. FER (old cap+1-counter runs, same decisions frame by frame) and the z of the difference."""
+    old = {r["ebn0"]: r for r in gated_curve(old_name, scheme, R / "isit_baselines" / "gasced" / f"{scheme}_fp")[0]}
+    rows = []
+    for snr, lst in sorted(gasced5_load(cfg, "snr*__shard*.json", gate=8).items()):
+        p = pool5(lst)
+        if not keep(f"fig5g_{scheme}g8f", snr, p["fe"], p["running"]):
+            continue
+        r = gated5_row(snr, p)
+        o = old.get(snr)
+        if o is not None:
+            r1, r2 = r["fer"], o["fer"]
+            r.update(fer_old8=r2, effort_old8=o["effort"],
+                     z_old8=(r1 - r2) / math.sqrt(r1 ** 2 / max(r["fe"], 1) + r2 ** 2 / max(o["fe"], 1)))
+        else:
+            r.update(fer_old8=float("nan"), effort_old8=float("nan"), z_old8=float("nan"))
+        rows.append(r)
+    return rows
 
 
 def gated5_asced48():
@@ -562,6 +584,17 @@ def fig2():
               note="aSCED-384, 5-it. gate (as aSCED-48 above). 2.0/2.5 dB: pilot job 617183 (>= 300 FE). 3.0-4.5 dB: job "
                    f"{GASCED5_384_JOB} shards (pooled) once finished; until then the OLD 8-it.-gate points (old counter; FER and "
                    "effort) are plotted with a square; effort5_pilot = 5-it.-gate mean effort of the pilot at that SNR (FE too low for its FER)")
+
+    # [rev 12-19] 8-it.-gate references re-run with the FIXED counter (job 617765; not plotted, effort reference for
+    # the text; FER cross-check against the old 8-it. runs in fer_old8 / z_old8)
+    for scheme, old_name in (("asced48", "fig5g_asced48g"), ("asced384", "fig5g_asced384g")):
+        rows = gated8_fixed(f"{scheme}_fp", old_name, scheme)
+        write_dat(f"fig5g_{scheme}g8f", ["ebn0", "fer", "fe", "effort", "effort_bp", "effort_ens", "p_gate", "frames",
+                                         "fer_old8", "z_old8", "effort_old8"], rows, [r["src"] for r in rows],
+                  note=f"{'aSCED-48' if scheme == 'asced48' else 'aSCED-384'}, 8-it. gate, FIXED counter (job 617765; BP cap 8, stops "
+                       "at the gate; ensemble iff not converged; members full parallel, NMSA cap 32; actual iterations counted "
+                       "once; effort = effort_bp + effort_ens). NOT plotted (Fig. 2 uses the 5-it. gate). fer_old8 / "
+                       "effort_old8 = the old 8-it. run (old cap+1 counter), z_old8 = (fer - fer_old8) / sd")
 
     # Ye et al. as-is (extension job, variant ye_asis)
     ext = ext_runs("isit_extension")

@@ -28,7 +28,7 @@ curve; the old D9 wording numbers.
 609034/609133), [O256] `RESULTS/isit_osd256`, [LAT] `RESULTS/latency_dist`, [CC] `RESULTS/ccsds_combo` (EC on CCSDS),
 [FIG] = `docs/isit/figures/FIGURES.md` + `data/*.dat`, [TAB] = `docs/isit/tables/TABLES.md` + `table_numbers.json`.
 **[rev 12-18]** [REV] = `RESULTS/isit_revision/` (beam jobs 617202/617203; aSCED 5-it. gate 617182 / 617183 / 617756;
-CCSDS 617177 / 617178; root count 617184) and `revision/REVISION_RESULTS.md`; [RC] = `tables/ROOT_CONV.md`.
+[rev 12-19] aSCED 8-it. gate, fixed counter 617765; CCSDS 617177 / 617178; root count 617184) and `revision/REVISION_RESULTS.md`; [RC] = `tables/ROOT_CONV.md`.
 Ratios FER_a/FER_b at equal Eb/N0; ≥ 300 FE per beam point, one σ on a ratio ≈ 8%; |ratio − 1| < ~0.15 = tie.
 
 ---
@@ -45,7 +45,7 @@ Ratios FER_a/FER_b at equal Eb/N0; ≥ 300 FE per beam point, one σ on a ratio 
 | D6 | **T = 155** per path (31 chunks, ≤ 30 split rounds). 0 budget-caused FE on 5G (even at T = 105) and CCSDS; FER ratios vs T = 1000 0.91–1.15 → T = 1000 FER numbers stay valid; CCSDS effort only from T = 155 rows. Worst case 16,635 BP it., latency 155 [BC]. (12-09) **[rev 12-18]** Every plotted 5G beam point is now a T = 155 run or a T = 1000 run with 0 frames past latency 155 (bit-identical). T = 105 ≡ T = 155 on the headline, paired: 444 / 444 FE (1e6 fr, 3.0 dB) and 404 / 404 (4e7 fr, 4.0 dB), 0 discordant [REV]. |
 | D7 | Prune-before-BP (ablation v03) is **not** a Table I row; text only (§8). (12-10) |
 | D8 | **[rev 12-18] References are BP-gated with the 5-iteration gate** (= the beam's root): initial BP runs ≤ 5 it. and **stops at the gate**; converged → BP's codeword, else the ensemble (members/caps unchanged) decodes. Effort = BP it. performed (≤ 5) + member it. (each ≤ 32), fixed lib counter (non-converged = cap). FER and effort from the same run. **BP baseline = NMSA-155** (= the beam's per-path budget T). (12-10/12-12; gate changed 12-17) *Old: 8-it. gate, BP-32 run to the end, cap + 1 counter.* |
-| D9 | **[rev 12-18] Wording vs aSCED-384 — numbers updated, wording to be re-confirmed by the author; 3.5–4.5 dB pending job 617756.** Old: "beats aSCED-384 by about 2× at low SNR and stays within 1.3× of it at high SNR, at 6–18% of its effort". New data: FER ratio B 256 / aSCED-384 **0.46 / 0.42 / 0.42** at 2.0 / 2.5 / 3.0 dB (5-it. gate, final), **0.63 / 1.20 / 1.39** at 3.5–4.5 dB (still vs the OLD 8-it. points); effort ratio vs the 5-it. gate **0.10 / 0.05 / 0.025** at 2.0 / 2.5 / 3.0 dB and 0.011 / 0.007 / 0.011 at 3.5–4.5 dB (5-it. pilot effort); horizontal gain +0.23 / +0.12 / −0.04 dB at FER 1e-3 / 1e-4 / 1e-5 (every interval uses an 8-it. point). Candidate (provisional): "about 2× better at low SNR and within 1.4× at high SNR, at 1–10% of its effort". vs aSCED-48 (5-it. gate, final): **0.12–0.42× FER** (0.217 / 0.146 / 0.124 / 0.131 / 0.216 / 0.424 at 2.0–4.5 dB) at **0.065–0.23× its effort at ≥ 3 dB** (0.93 / 0.47 at 2.0 / 2.5 dB); **+0.53 / +0.46 / +0.27 dB** at FER 1e-3 / 1e-4 / 1e-5. (12-12; numbers 12-18) |
+| D9 | **[rev 12-19] Wording vs aSCED-384 — all numbers final (job 617756 complete), wording to be confirmed by the author.** Old: "beats aSCED-384 by about 2× at low SNR and stays within 1.3× of it at high SNR, at 6–18% of its effort" — **no longer supported**. Final data (5-it. gate, ≥ 200 FE): FER ratio B 256 / aSCED-384 **0.46 / 0.42 / 0.42 / 0.70 / 1.40 / 2.09** at 2.0–4.5 dB; effort ratio **0.104 / 0.052 / 0.025 / 0.0115 / 0.0071 / 0.0106**; horizontal gain **+0.23 / +0.10 / −0.07 dB** at FER 1e-3 / 1e-4 / 1e-5 (crossover near 1e-5). The 5-it. gate makes aSCED-384 stronger at high SNR than the old 8-it. points (0.63 / 1.20 / 1.39). Candidate: "a lower FER than aSCED-384 down to about 1e-4 (≈ 2× at low SNR), up to 2.1× higher at 4.5 dB, at 0.7–10% of its effort". vs aSCED-48 (5-it. gate, final): **0.12–0.42× FER** (0.217 / 0.146 / 0.124 / 0.131 / 0.216 / 0.424 at 2.0–4.5 dB) at **0.065–0.23× its effort at ≥ 3 dB** (0.93 / 0.47 at 2.0 / 2.5 dB); **+0.53 / +0.46 / +0.27 dB** at FER 1e-3 / 1e-4 / 1e-5. (12-12; numbers 12-18) |
 | D10 | **Figure/table set** (§1): Fig. 1 pruning (a FER vs B per score, b error classes per score incl. same-noise genie bar); Fig. 2 5G FER + effort (union curve dotted = journal candidate); Fig. 3a CCSDS (128,64), Fig. 3b CCSDS (256,128) (separate plots, NA only, x 2.0–4.0 dB for 256, OSD-4 2.0–3.5 dB, EC (S1) curve = option A, job `isit_ec256` done 12-14); Fig. 4 rounds histogram (2.80 dB, FER ≈ 1e-3); Fig. 5 Z_c = 6 scatter (TCOM Fig. 5 style, B = 32…1024, TCOM data kept, n180 typo row removed); Table I same-noise ablation; Table II complexity (no latency rows). (12-11/12-12) |
 | D11 | OSD-4 at 4.0 dB on CCSDS (256,128): skipped. OSD-3 is not used anywhere (the beam beats it from 2.5 dB). (12-12) |
 | D12 | **Journal / future work** (not ISIT results): beam + aSCED-48 union; J1 long gate + D check on BP's codeword; J2 BP/beam + OSD-0/1; J3 clamp-LLR sweep; T13 push the width; T14 FER vs max work; T11 rate-aware stop (Z_c 6 n78, R 0.77, is stop-rule limited); T7 later-prune score. (12-12) |
@@ -69,7 +69,7 @@ Ratios FER_a/FER_b at equal Eb/N0; ≥ 300 FE per beam point, one σ on a ratio 
 | III Decoder | Alg. 1; split max_unsat; prune S1 after the chunk (SCL link); stop esD5K5; T; vs AED/aSCED; EC remark | Alg. 1 | [BR], [PS], [ES], [BC] |
 | IV-A Rules | every rule matters; split rule largest, prune score next, stop rule limits high SNR | **Table I** | [ABL], [TAB] |
 | IV-B Pruning | pruning quality, not width, limits the beam; S1 ≈ 4–8× fewer decoders than #unsat | **Fig. 1a, 1b** | [FPW], [PS], [QB], [ABL], [FIG] |
-| IV-C 5G | [rev 12-18] 0.12–0.42× aSCED-48 FER (+0.27…0.53 dB) at 0.07–0.23× effort (≥ 3 dB); ~2× better than aSCED-384 at low SNR (high SNR pending 617756); 1.4–3.4× OSD-4 | **Fig. 2** | [REV], [EXT], [OSD], [FIG] |
+| IV-C 5G | [rev 12-18] 0.12–0.42× aSCED-48 FER (+0.27…0.53 dB) at 0.07–0.23× effort (≥ 3 dB); ~2× better than aSCED-384 at low SNR, 1.4 / 2.1× worse at 4.0 / 4.5 dB, at 0.7–10% of its effort; 1.6–3.4× OSD-4 | **Fig. 2** | [REV], [EXT], [OSD], [FIG] |
 | IV-D CCSDS | no retuning; 3–350× below NMSA-155, 2–28× below aSCED-31; far from ML on (128,64) | **Fig. 3a, 3b** | [BC], [CS1F], [O256], [FIG] |
 | IV-E Complexity | BP is the gate; most frames 0–1 rounds; peak 256 rare; rare heavy tail; worst case 16,635 | **Table II**, **Fig. 4** | [CAP], [SS], [RND], [LAT], [TAB] |
 | IV-F Width scaling | beam width vs required SNR in the TCOM Z_c 6 scatter | **Fig. 5** | [ZC6] |
@@ -239,14 +239,14 @@ Meeting point (Henry): genie errors = ML-type + stop-rule; S1–OSD-4 gap ≈ S1
 later-prune losses 9× vs #unsat (W0 64, 3.0 dB) [PS, QB].
 
 ### 6.2 Fig. 2 — 5G (132,66): FER + effort (`fig_5g.tex`; FIG "Fig. 2")
-Curves: NMSA-155, AED-11 (author), aSCED-48 and aSCED-384 ([rev 12-18] 5-it. gate; aSCED-384 3.5–4.5 dB still
-8-it. points, squares, pending job 617756), Ye et al. as-is, Beam B 64, **Beam B 256**,
+Curves: NMSA-155, AED-11 (author), aSCED-48 and aSCED-384 ([rev 12-18] 5-it. gate; [rev 12-19] aSCED-384 complete,
+no squares), Ye et al. as-is, Beam B 64, **Beam B 256**,
 Beam₂₅₆ + aSCED-48 union (dotted, journal candidate), OSD-4 (own, 2.0–4.5 dB, job 594005; [rev 12-18] literature points dropped). Curve table: FIG.
 **Claim (D9) [rev 12-18].** Beam B 256 is **0.12–0.42× the FER of 5-it.-gated aSCED-48** (0.217 / 0.146 / 0.124 /
 0.131 / 0.216 / 0.424 at 2.0–4.5 dB) at **0.065–0.23× its effort** at ≥ 3 dB (0.232 / 0.106 / 0.065 / 0.093; 0.928 /
-0.474 at 2.0 / 2.5); horizontal gain **+0.53 / +0.46 / +0.27 dB** at FER 1e-3 / 1e-4 / 1e-5. vs aSCED-384: FER 0.46 /
-0.42 / 0.42 at 2.0 / 2.5 / 3.0 dB (5-it. gate) at 0.10 / 0.05 / 0.025× its effort; 3.5–4.5 dB **provisional** (vs the
-old 8-it. points: 0.63 / 1.20 / 1.39; +0.23 / +0.12 / −0.04 dB at 1e-3 / 1e-4 / 1e-5; job 617756 pending) — see D9. Within 0.15 /
+0.474 at 2.0 / 2.5); horizontal gain **+0.53 / +0.46 / +0.27 dB** at FER 1e-3 / 1e-4 / 1e-5. vs aSCED-384 [rev 12-19, final]: FER
+0.46 / 0.42 / 0.42 / 0.70 / 1.40 / 2.09 at 2.0–4.5 dB (5-it. gate) at 0.104 / 0.052 / 0.025 / 0.0115 / 0.0071 / 0.0106×
+its effort; +0.23 / +0.10 / −0.07 dB at 1e-3 / 1e-4 / 1e-5 — see D9. Within 0.15 /
 0.18 / 0.27 dB of OSD-4 at FER 1e-3 / 1e-4 / 1e-5 (B 256 / OSD-4 = 1.59 / 1.66 / 1.98 / 2.20 / 3.42 / 3.11), +0.46 /
 +0.50 / +0.45 dB vs Ye et al., +0.91 / +0.86 / +0.76 dB vs AED-11, +0.95 / +0.94 / +0.86 dB vs NMSA-155 (FER ratio
 0.106 … 0.022) [FIG key observations, `revision/REVISION_TABLES.md`].
@@ -264,8 +264,9 @@ ML lower bound 3.47e-7 (old [TU] run).
 **Caveats.** Gain over aSCED shrinks with SNR (stop rule, Table I tc8; 4.5 dB: SURVIVED_NOT_FOUND 183 of 300 FE [PS]).
 Gated references inherit BP's undetected errors (beam: BP-5's, rarer; [rev 12-18] 0 such FE in the 5-it.-gated
 aSCED-48 runs). External curves (AED-11) have unknown FE counts. [rev 12-18] aSCED effort is now the
-realizable 5-it.-gate decoder with the fixed counter; **flagged:** aSCED-384 3.5–4.5 dB (8-it. gate, old counter,
-square, pending 617756) and union 2.0 / 2.5 dB (old aSCED counter, BP only).
+realizable 5-it.-gate decoder with the fixed counter; **flagged:** union 2.0 / 2.5 dB (old aSCED counter, BP only).
+[rev 12-19] 8-it.-gate references re-run with the fixed counter (job 617765, not plotted): FER agrees with the old
+8-it. runs (|z| ≤ 1.93); effort aSCED-48 634 … 5.75, aSCED-384 5455 … 24.4 (2.0–4.5 dB; `revision/REVISION_TABLES.md`).
 
 ### 6.3 Fig. 3a / 3b — CCSDS codes (`fig_ccsds128.tex`, `fig_ccsds256.tex`; FIG "Fig. 3")
 Beam = headline (S1 with 5G weights, W 64, W0 128 → B 256, T 155) [BC; rev 12-18: (128,64) 2.0 dB added, REV]; (256,128)
@@ -365,7 +366,7 @@ line at 2.196 dB (author decision 12-14) [FIGURES_zc6.md caveats]. (iii) The n27
 3. Pruning quality, not width, is the bottleneck: S1 needs 4–8× fewer concurrent decoders than #unsat; the genie shows
    the remaining loss is stop rule + ML-type.
 4. [rev 12-18] 5G (132,66): 0.12–0.42× the FER of 5-it.-gated aSCED-48 (+0.27…0.53 dB) at 0.065–0.23× its effort
-   (≥ 3 dB); ~2× better than aSCED-384 at low SNR at 5–10% of its effort (high SNR: D9, pending job 617756); 1.4–3.4×
+   (≥ 3 dB); ~2× better than aSCED-384 at low SNR, 1.4 / 2.1× worse at 4.0 / 4.5 dB, at 0.7–10% of its effort (D9); 1.6–3.4×
    OSD-4 (0.15 / 0.18 / 0.27 dB at 1e-3 / 1e-4 / 1e-5); 2.6–7.2× better than the quantum beam search of Ye et al. at
    the same peak.
 5. Transfers without retuning to CCSDS (2–28× below aSCED-31 on (256,128)) and to the Z_c = 6 codes (beam B 32 beats
@@ -412,7 +413,8 @@ IR-first splitting; learned scores (24 features) 0.92–0.99× S1 → at most ~0
 
 | Item | Status | Where it lands |
 |---|---|---|
-| **[rev 12-18] aSCED-384 5-it. gate, 3.0–4.5 dB** (job 617756, 200 FE per point, ~570 core-h est.) | 3.0 dB **done** (270 FE, 1.05e-3, effort 4818; already in Fig. 2); 3.5–4.5 dB **running**; 8-it. points plotted with squares meanwhile; picked up automatically by `make_isit_figure_data.py` when all shards are complete; then rerun `revision/make_revision_numbers.py` and re-word D9 | Fig. 2, D9, §6.2 |
+| [rev 12-19] aSCED-384 5-it. gate, 3.0–4.5 dB (job 617756) | **done** (270 / 200 / 200 / 204 FE), in Fig. 2; D9 wording awaits the author | D9 |
+| [rev 12-19] I_round × T study (`iround/STATUS.md`) | pilot done (job 617764); author 12-19: **I_round = 5 stays**; controls (5-it. root, longer child rounds; A 25) job 617997 running | – |
 | [rev 12-18] 3000 FE for every curve | **not run** (author: 300 FE suffices); estimate ~14,200 core-h fresh / ~12,900 top-up (`revision/REVISION_RESULTS.md`) | – |
 | EC (S1) on CCSDS (256,128), option A, job `isit_ec256` | **done** 12-14; [rev 12-18] 4.0 dB top-up done (job 617178): 300 FE pooled | Fig. 3b curve `figccsds256_ec.dat`, §6.3, §8.1 |
 | Beam B 2048 on CCSDS (256,128) at 2.0 dB (`isit_extension` row 0015) | **dropped** (author 12-14): task 607704_15 died OUT_OF_MEMORY; the B 2048 curve stays at 2.5–4.0 dB | Fig. 3b |
@@ -453,7 +455,7 @@ codes (CCSDS(256,128)); completion phase on surviving beam paths (EC option C, l
 | [FIG] | `docs/isit/figures/FIGURES.md`, `data/*.dat`, `data/manifest.json` | all curves, captions, key observations |
 | [TAB] | `docs/isit/tables/TABLES.md`, `table_numbers.json` | Table I/II cells, v03, state-VN share |
 | [ABL] | `RESULTS/isit_ablation/summary.json`, `raw/00xx_*/result.json` (0023/0024 = genie) | Table I, Fig. 1b, genie |
-| [BASE] | `RESULTS/isit_baselines/{bp155,gasced,gasced_rerun35,gasced384}/` | NMSA-155; aSCED-48/384 8-it. gate ([rev 12-18] superseded except aSCED-384 3.5–4.5 dB, pending 617756) |
+| [BASE] | `RESULTS/isit_baselines/{bp155,gasced,gasced_rerun35,gasced384}/` | NMSA-155; aSCED-48/384 8-it. gate, old counter ([rev 12-18] superseded; [rev 12-19] fixed-counter rerun in `RESULTS/isit_revision/gasced8/`, job 617765) |
 | [REV] [rev 12-18] | `RESULTS/isit_revision/{beam,gasced5,ccsds,root5}/`, `docs/isit/revision/{REVISION_RESULTS.md,REVISION_TABLES.md,STATUS.md}` | revision runs: T 155 beams, union, paired pairs, 5-it. aSCED, CCSDS, root count |
 | [RC] [rev 12-18] | `docs/isit/tables/ROOT_CONV.md` (= `RESULTS/root_conv/README.md`) | P(wrong | BP converged) |
 | [EXT] | `RESULTS/isit_extension/raw/` (0001–0006 Ye as-is, 0007/0010 headline 2.0/2.5 dB, 0008/0011 B 64, 0013–0015 CCSDS), `trig_union/` | Fig. 2, Fig. 3 |

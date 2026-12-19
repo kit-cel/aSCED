@@ -250,20 +250,20 @@
    },
    "3.5": {
     "shards": "1/1",
-    "running": true,
-    "fe": 73,
-    "frames": 873056,
-    "effort": 2607.5524628431626,
+    "running": false,
+    "fe": 200,
+    "frames": 2218432,
+    "effort": 2606.6933545855813,
     "files": [
      "RESULTS/isit_revision/gasced5/asced384_fp/snr3.5__shard0.json"
     ]
    },
    "4": {
     "shards": "2/2",
-    "running": true,
-    "fe": 18,
-    "frames": 3372800,
-    "effort": 1117.4810492765655,
+    "running": false,
+    "fe": 200,
+    "frames": 27809632,
+    "effort": 1117.2276066076674,
     "files": [
      "RESULTS/isit_revision/gasced5/asced384_fp/snr4.0__shard0.json",
      "RESULTS/isit_revision/gasced5/asced384_fp/snr4.0__shard1.json"
@@ -271,10 +271,10 @@
    },
    "4.5": {
     "shards": "4/4",
-    "running": true,
-    "fe": 6,
-    "frames": 15187264,
-    "effort": 372.7853157751126,
+    "running": false,
+    "fe": 204,
+    "frames": 383285312,
+    "effort": 371.97456700349636,
     "files": [
      "RESULTS/isit_revision/gasced5/asced384_fp/snr4.5__shard0.json",
      "RESULTS/isit_revision/gasced5/asced384_fp/snr4.5__shard1.json",
@@ -285,31 +285,45 @@
   },
   "fig5g_asced384g5": {
    "sources": [
-    "RESULTS/isit_baselines/gasced384/asced384_fp/snr3.5.json [8-it. gate fallback]",
-    "RESULTS/isit_baselines/gasced384/asced384_fp/snr4.0.json [8-it. gate fallback]",
-    "RESULTS/isit_baselines/gasced384/asced384_fp/snr4.5.json [8-it. gate fallback]",
     "RESULTS/isit_revision/gasced5/asced384_fp/snr3.0__shard0.json (job 617757, 1 shards pooled)",
+    "RESULTS/isit_revision/gasced5/asced384_fp/snr3.5__shard0.json (job 617758, 1 shards pooled)",
+    "RESULTS/isit_revision/gasced5/asced384_fp/snr4.0__shard0.json + RESULTS/isit_revision/gasced5/asced384_fp/snr4.0__shard1.json (job 617759,617760, 2 shards pooled)",
+    "RESULTS/isit_revision/gasced5/asced384_fp/snr4.5__shard0.json + RESULTS/isit_revision/gasced5/asced384_fp/snr4.5__shard1.json + RESULTS/isit_revision/gasced5/asced384_fp/snr4.5__shard2.json + RESULTS/isit_revision/gasced5/asced384_fp/snr4.5__shard3.json (job 617756,617761,617762,617763, 4 shards pooled)",
     "RESULTS/isit_revision/gasced5/asced384_fp_pilot/snr2.0.json (job 617190, pilot reached its FE target)",
     "RESULTS/isit_revision/gasced5/asced384_fp_pilot/snr2.5.json (job 617191, pilot reached its FE target)"
    ],
    "note": "aSCED-384, 5-it. gate (as aSCED-48 above). 2.0/2.5 dB: pilot job 617183 (>= 300 FE). 3.0-4.5 dB: job 617756 shards (pooled) once finished; until then the OLD 8-it.-gate points (old counter; FER and effort) are plotted with a square; effort5_pilot = 5-it.-gate mean effort of the pilot at that SNR (FE too low for its FER)",
    "points": 6,
    "lowfe": [],
-   "file": "data/fig5g_asced384g5.dat",
-   "flagged": [
-    [
-     3.5,
-     "OLD 8-it. gate + old cap+1 counter (FER and effort, RESULTS/isit_baselines/gasced384/asced384_fp/snr3.5.json); 5-it. gate pending job 617756 (shards 1/1, 73 FE / 873056 frames so far)"
-    ],
-    [
-     4.0,
-     "OLD 8-it. gate + old cap+1 counter (FER and effort, RESULTS/isit_baselines/gasced384/asced384_fp/snr4.0.json); 5-it. gate pending job 617756 (shards 2/2, 18 FE / 3372800 frames so far)"
-    ],
-    [
-     4.5,
-     "OLD 8-it. gate + old cap+1 counter (FER and effort, RESULTS/isit_baselines/gasced384/asced384_fp/snr4.5.json); 5-it. gate pending job 617756 (shards 4/4, 6 FE / 15187264 frames so far)"
-    ]
-   ]
+   "file": "data/fig5g_asced384g5.dat"
+  },
+  "fig5g_asced48g8f": {
+   "sources": [
+    "RESULTS/isit_revision/gasced8/asced48_fp/snr2.0__shard0.json (job 617777)",
+    "RESULTS/isit_revision/gasced8/asced48_fp/snr2.5__shard0.json (job 617778)",
+    "RESULTS/isit_revision/gasced8/asced48_fp/snr3.0__shard0.json (job 617779)",
+    "RESULTS/isit_revision/gasced8/asced48_fp/snr3.5__shard0.json (job 617780)",
+    "RESULTS/isit_revision/gasced8/asced48_fp/snr4.0__shard0.json (job 617781)",
+    "RESULTS/isit_revision/gasced8/asced48_fp/snr4.5__shard0.json (job 617782)"
+   ],
+   "note": "aSCED-48, 8-it. gate, FIXED counter (job 617765; BP cap 8, stops at the gate; ensemble iff not converged; members full parallel, NMSA cap 32; actual iterations counted once; effort = effort_bp + effort_ens). NOT plotted (Fig. 2 uses the 5-it. gate). fer_old8 / effort_old8 = the old 8-it. run (old cap+1 counter), z_old8 = (fer - fer_old8) / sd",
+   "points": 6,
+   "lowfe": [],
+   "file": "data/fig5g_asced48g8f.dat"
+  },
+  "fig5g_asced384g8f": {
+   "sources": [
+    "RESULTS/isit_revision/gasced8/asced384_fp/snr2.0__shard0.json (job 617783)",
+    "RESULTS/isit_revision/gasced8/asced384_fp/snr2.5__shard0.json (job 617784)",
+    "RESULTS/isit_revision/gasced8/asced384_fp/snr3.0__shard0.json (job 617785)",
+    "RESULTS/isit_revision/gasced8/asced384_fp/snr3.5__shard0.json (job 617786)",
+    "RESULTS/isit_revision/gasced8/asced384_fp/snr4.0__shard0.json (job 617787)",
+    "RESULTS/isit_revision/gasced8/asced384_fp/snr4.5__shard0.json + RESULTS/isit_revision/gasced8/asced384_fp/snr4.5__shard1.json (job 617765,617788)"
+   ],
+   "note": "aSCED-384, 8-it. gate, FIXED counter (job 617765; BP cap 8, stops at the gate; ensemble iff not converged; members full parallel, NMSA cap 32; actual iterations counted once; effort = effort_bp + effort_ens). NOT plotted (Fig. 2 uses the 5-it. gate). fer_old8 / effort_old8 = the old 8-it. run (old cap+1 counter), z_old8 = (fer - fer_old8) / sd",
+   "points": 6,
+   "lowfe": [],
+   "file": "data/fig5g_asced384g8f.dat"
   },
   "fig5g_ye": {
    "sources": [
@@ -608,11 +622,7 @@
  "pending": [],
  "lowfe": [],
  "running": [],
- "flagged": [
-  "fig5g_asced384g5: ebn0=3.5: OLD 8-it. gate + old cap+1 counter (FER and effort, RESULTS/isit_baselines/gasced384/asced384_fp/snr3.5.json); 5-it. gate pending job 617756 (shards 1/1, 73 FE / 873056 frames so far)",
-  "fig5g_asced384g5: ebn0=4: OLD 8-it. gate + old cap+1 counter (FER and effort, RESULTS/isit_baselines/gasced384/asced384_fp/snr4.0.json); 5-it. gate pending job 617756 (shards 2/2, 18 FE / 3372800 frames so far)",
-  "fig5g_asced384g5: ebn0=4.5: OLD 8-it. gate + old cap+1 counter (FER and effort, RESULTS/isit_baselines/gasced384/asced384_fp/snr4.5.json); 5-it. gate pending job 617756 (shards 4/4, 6 FE / 15187264 frames so far)"
- ],
+ "flagged": [],
  "caveats": [
   "fig5g_union: ebn0=2.5: ISIT-extension run (job isit_ext_trigunion): aSCED-48 members with the OLD cap+1 counter (<= +48 BP it. per triggered frame), effort BP-only (scoring not recorded -> effort_incl nan); FER unaffected",
   "fig5g_union: ebn0=2: ISIT-extension run (job isit_ext_trigunion): aSCED-48 members with the OLD cap+1 counter (<= +48 BP it. per triggered frame), effort BP-only (scoring not recorded -> effort_incl nan); FER unaffected",

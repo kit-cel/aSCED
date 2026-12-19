@@ -9,9 +9,9 @@ fig_5g = "Fig. 2", root-convergence table = "Table III").
 
 **Bottom line.** With the realizable 5-it. gate and fixed counters, the headline beam (B 256) gains **+0.53 / +0.46 /
 +0.27 dB over aSCED-48** at FER 1e-3 / 1e-4 / 1e-5 at **0.065–0.23× its effort** (≥ 3 dB). It is 0.42–0.46× the FER of
-aSCED-384 at 2.0–3.0 dB at 2.5–10 % of its effort. aSCED-384 at 3.5–4.5 dB is still pending (job 617756); there the
-comparison still uses the old 8-it. points (flagged). Everything else requested is done at ≥ 300 FE (aSCED-384 3.0 dB:
-270 FE, its own 200-FE target); the 3000-FE target was not run (author decision).
+aSCED-384 at 2.0–3.0 dB and 0.70× at 3.5 dB, but 1.40 / 2.09× at 4.0 / 4.5 dB, at 0.7–10 % of its effort at every SNR
+(+0.23 / +0.10 / −0.07 dB at FER 1e-3 / 1e-4 / 1e-5) [rev 12-19: job 617756 complete]. Everything else requested is
+done at ≥ 300 FE (aSCED-384 3.0–4.5 dB: 200–270 FE, its own 200-FE target); the 3000-FE target was not run (author decision).
 
 ## 0. Runs, jobs, libraries
 
@@ -19,7 +19,7 @@ comparison still uses the old 8-it. points (flagged). Everything else requested 
 |---|---|---|---|---|
 | aSCED-48, 5-it. gate, 2.0–4.5 dB | **617182** [1-6] | `sweeps/isit_gasced5_run.py` | channel-code-lib2 **bpcount-fix**: branch `fix/bpcount-on-452b949` **@e756c3e** (= 452b949 + cherry-pick 387bed1, BP counter fix), local only, overlay build `build/bpfix-cp312/pkg`, .so md5 62754bc853fd6c022a0df0dfb25beb54 | `RESULTS/isit_revision/gasced5/asced48_fp/snr*.json` |
 | aSCED-384, 5-it. gate, pilot 2.0–4.5 dB | **617183** [1-6] | same | same | `gasced5/asced384_fp_pilot/` |
-| aSCED-384, 5-it. gate, 3.0–4.5 dB to 200 FE | **617756** [1-8] (**3.0 dB done, 3.5–4.5 dB running**) | same, manifest `sweeps/isit_gasced5_384_manifest.csv` | same | `gasced5/asced384_fp/snr*__shard*.json` |
+| aSCED-384, 5-it. gate, 3.0–4.5 dB to 200 FE | **617756** [1-8] (complete 12-19) | same, manifest `sweeps/isit_gasced5_384_manifest.csv` | same | `gasced5/asced384_fp/snr*__shard*.json` |
 | beam B 256 / B 256 T105 / B 64 / B 32 / state VNs excluded / tc8 / union, 3.0–4.5 dB | **617202** [1-5,8,9,12-19] + **617203** [6,7,10,11] | `sweeps/isit_rev_beam_run.py` (decode_batch, stream role 5, T 155), `sweeps/isit_rev_beam_collect.py` | beam: channel-code-lib2 **06e3651** (abl build, .so md5 26032045…); union: **union-bpfix** branch `fix/isit-union-bpfix` **@6fbc291** (= 06e3651 + 387bed1), local only, .so md5 28856482215c33273c4f908322c1dfb9 | `RESULTS/isit_revision/beam/summary.{json,md}` |
 | CCSDS (128,64) 2.0 dB beam B 256 + NMSA-155 | local run (seed 2026121720, 8 threads) | `sweeps/isit_rev_ccsds_collect.py` | `feature/isit-ablation` (off feature/beam-cap @2961076), `.venv-isit` | `RESULTS/isit_revision/ccsds/{beam,nmsa155}/` |
 | CCSDS (256,128) B 2048, T 155, 2.5–4.0 dB | **617177** [2-5] | `sweeps/isit_rev_ccsds_beam.sbatch` | same | `ccsds/b2048_t155/` |
@@ -56,16 +56,27 @@ measured maximum equals it.
 |---|---|---|---|---|---|---|
 | 2.0 | pilot 617183 (reached its FE target) | 10,688 | 327 | 3.06e-2 | 0.776 | 9406 |
 | 2.5 | pilot 617183 | 45,280 | 308 | 6.80e-3 | 0.606 | 7328 |
-| 3.0 | **617756** (shard complete) | 255,936 | 270 | 1.055e-3 | 0.399 | 4818 |
-| 3.5 | **pending 617756** (73 FE / 8.7e5 fr so far) → plotted: OLD 8-it. 9.92e-5 (326 FE), flagged | – | – | – | – | pilot 2624 |
-| 4.0 | **pending** (18 FE / 3.4e6 fr) → OLD 8-it. 8.41e-6 (307 FE), flagged | – | – | – | – | pilot 1122 |
-| 4.5 | **pending** (6 FE / 1.5e7 fr) → OLD 8-it. 8.02e-7 (301 FE), flagged | – | – | – | – | pilot 374 |
+| 3.0 | **617756** (1 shard) | 255,936 | 270 | 1.055e-3 | 0.399 | 4818 |
+| 3.5 | **617756** (1 shard) [rev 12-19] | 2,218,432 | 200 | 9.02e-5 | 0.216 | 2607 |
+| 4.0 | **617756** (2 shards pooled) [rev 12-19] | 27,809,632 | 200 | 7.19e-6 | 0.0923 | 1117 |
+| 4.5 | **617756** (4 shards pooled) [rev 12-19] | 383,285,312 | 204 | 5.32e-7 | 0.0305 | 372 |
 
-`make_isit_figure_data.py` swaps in the 617756 shards **per SNR, automatically**, as soon as every manifest shard of
-that SNR exists and none is `running` (pooled frames / FE / effort; progress in `data/manifest.json`
-`_asced384_5it_progress`). After that: `docs/isit/figures/build_previews.sh --data`,
-`.venv-isit/bin/python docs/isit/revision/make_revision_numbers.py`, `docs/isit/theory_package/sync_package.sh --check`,
-then update the D9 wording (handoff §0) and the aSCED-384 numbers in FIGURES.md / handoff §6.2.
+[rev 12-19] Complete; no aSCED-384 point is flagged any more. vs the old 8-it. points the 5-it. gate is 0.91 / 0.86 /
+0.66× in FER at 3.5 / 4.0 / 4.5 dB (old 8-it.: 9.92e-5 / 8.41e-6 / 8.02e-7), i.e. aSCED-384 got stronger at high SNR.
+
+**[rev 12-19] 8-it.-gate refresh with the fixed counter** (writing-agent request 12-18; job **617765** [1-13],
+`sweeps/isit_gasced5_run.py --gate-it 8`, same lib bpcount-fix @e756c3e; seeds 2026121901–06 / 2026121911–17;
+`RESULTS/isit_revision/gasced8/{asced48,asced384}_fp/` → `fig5g_asced{48,384}g8f.dat`, not plotted). BP stops at 8,
+members cap 32, actual iterations counted once. FER agrees with the old 8-it. runs at every SNR (|z| ≤ 1.93):
+
+| Eb/N0 | aSCED-48 FER (FE) | effort new / old | aSCED-384 FER (FE) | effort new / old |
+|---|---|---|---|---|
+| 2.0 | 7.16e-2 (332) | 634 / 665 | 3.11e-2 (216) | 5455 / 5593 |
+| 2.5 | 1.97e-2 (325) | 344 / 368 | 6.38e-3 (223) | 3092 / 3152 |
+| 3.0 | 3.83e-3 (342) | 156 / 162 | 9.47e-4 (217) | 1363 / 1389 |
+| 3.5 | 5.18e-4 (349) | 54.3 / 56.6 | 1.03e-4 (212) | 458 / 471 |
+| 4.0 | 4.62e-5 (408) | 16.4 / 16.8 | 7.46e-6 (201) | 117 / 121 |
+| 4.5 | 3.31e-6 (351) | 5.75 / 5.83 | 7.83e-7 (204) | 24.4 / 25.1 |
 
 **8-it. results preserved** for comparison: `RESULTS/isit_baselines/gasced*/` (unchanged), the old `.dat` files
 `fig5g_asced48g.dat`, `fig5g_asced384g.dat`, `fig1a_asced48g_snr{30,40}.dat` are still generated (data rows identical,
@@ -178,7 +189,7 @@ union vs every reference): `REVISION_TABLES.md`.
 | proposed | reference | 1e-3 | 1e-4 | 1e-5 |
 |---|---|---|---|---|
 | 5G B 256 | aSCED-48 (5-it.) | +0.53 | +0.46 | +0.27 |
-| 5G B 256 | aSCED-384 (5-it.; 8-it. where *) | +0.23* | +0.12* | −0.04* |
+| 5G B 256 | aSCED-384 (5-it.) [rev 12-19 final] | +0.23 | +0.10 | −0.07 |
 | 5G B 256 | Ye et al. | +0.46 | +0.50 | +0.45 |
 | 5G B 256 | AED-11 | +0.91 | +0.86 | +0.76 |
 | 5G B 256 | NMSA-155 | +0.95 | +0.94 | +0.86 |
@@ -206,18 +217,18 @@ Required Eb/N0 (dB) at 1e-3 / 1e-4 / 1e-5, 5G: B 256 2.782 / 3.381 / 4.002; B 64
 ## 9. Effort at equal Eb/N0 (5G (132,66), mean BP iterations per frame)
 
 Beam: BP only / incl. one unit per S1-scored candidate. aSCED: 5-it. gate, fixed counter, incl. the initial BP.
-`p` = 5-it. pilot effort (617756 not finished at that SNR); `*` = FER ratio uses an old 8-it. point.
+[rev 12-19] aSCED-384 3.5–4.5 dB final (job 617756); no pilot effort / 8-it. point used any more.
 
 | Eb/N0 | B 256 | B 64 | union | aSCED-48 | aSCED-384 | NMSA-155 | FER B256/aSCED-48 | effort B256/aSCED-48 | FER B256/aSCED-384 | effort B256/aSCED-384 | FER union/B256 | effort union/B256 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | 2.0 | 908 / 980 | 543 / 601 | 1355 / – ᵃ | 1056 | 9406 | 30.5 | 0.217 | 0.928 | 0.462 | 0.104 | 0.961 | 1.49 (BP/BP) ᵃ |
 | 2.5 | 360 / 382 | 231 / 251 | 581 / – ᵃ | 805 | 7328 | 15.3 | 0.146 | 0.474 | 0.420 | 0.052 | 0.865 | 1.61 (BP/BP) ᵃ |
 | 3.0 | 116 / 121 | 80.6 / 86.1 | 192 / 197 | 522 | 4818 | 8.08 | 0.124 | 0.232 | 0.421 | 0.025 | 0.766 | 1.63 |
-| 3.5 | 29.1 / 30.0 | 22.6 / 23.7 | 48.5 / 49.3 | 282 | 2624 p | 5.20 | 0.131 | 0.106 | 0.632* | 0.011p | 0.672 | 1.65 |
-| 4.0 | 7.88 / 7.97 | 7.07 / 7.20 | 11.07 / 11.16 | 122 | 1122 p | 4.06 | 0.216 | 0.065 | 1.20* | 0.0071p | 0.532 | 1.40 |
-| 4.5 | 3.94 / 3.94 | 3.88 / 3.89 | 4.26 / 4.26 | 42.4 | 374 p | 3.48 | 0.424 | 0.093 | 1.39* | 0.0105p | 0.557 | 1.08 |
+| 3.5 | 29.1 / 30.0 | 22.6 / 23.7 | 48.5 / 49.3 | 282 | 2607 | 5.20 | 0.131 | 0.106 | 0.695 | 0.0115 | 0.672 | 1.65 |
+| 4.0 | 7.88 / 7.97 | 7.07 / 7.20 | 11.07 / 11.16 | 122 | 1117 | 4.06 | 0.216 | 0.065 | 1.40 | 0.0071 | 0.532 | 1.40 |
+| 4.5 | 3.94 / 3.94 | 3.88 / 3.89 | 4.26 / 4.26 | 42.4 | 372 | 3.48 | 0.424 | 0.093 | 2.09 | 0.0106 | 0.557 | 1.08 |
 
-ᵃ old aSCED counter, BP only. More columns (B 64 / aSCED-384, B 256 / OSD-4, old 8-it. efforts): `REVISION_TABLES.md`.
+ᵃ old aSCED counter, BP only. More columns (B 64 / aSCED-384, B 256 / OSD-4, 8-it. efforts with the fixed counter): `REVISION_TABLES.md`.
 CCSDS effort at equal SNR: (256,128) B 2048 / B 256 = 2.3 / 2.0 / 1.6 / 1.1× (2.5–4.0 dB), EC / B 256 = 5.9 / 7.1 / 9.6 /
 11.2 / 6.0× (2.0–4.0 dB, BP only); (128,64) beam / NMSA-155 at 2.0 dB 2465 / 56.6.
 
@@ -225,8 +236,6 @@ CCSDS effort at equal SNR: (256,128) B 2048 / B 256 = 2.3 / 2.0 / 1.6 / 1.1× (2
 
 | where | point(s) | what is old | shown as |
 |---|---|---|---|
-| Fig. 2 aSCED-384 | 3.5 / 4.0 / 4.5 dB | **8-it. gate + old cap+1 counter (FER and effort)**; pending job 617756 | square (`fig5g_asced384g5_flag.dat`); `*` in tables |
-| Fig. 2 / tables aSCED-384 effort | 3.5–4.5 dB | effort ratios use the 5-it. **pilot** effort (FE too low for FER) | `p` |
 | Fig. 2 union | 2.0 / 2.5 dB | old aSCED counter (≤ +48 it. per triggered frame), effort BP only (no scoring units) | `manifest.json` `caveats`; FER unaffected |
 | Fig. 3b EC (S1) | all | EC's own 8-it. BP gate (gi8, MSA), no budget T | caveat |
 | handoff §6.3 | gated aSCED-31 effort ratios on (256,128) (4.1 / 2.5 / 1.4 / 0.93×) | 8-it. gate, old counter (not rerun) | text flag |
@@ -237,8 +246,7 @@ CCSDS effort at equal SNR: (256,128) B 2048 / B 256 = 2.3 / 2.0 / 1.6 / 1.1× (2
 
 ## 11. Remaining gaps
 
-1. **aSCED-384 at 3.5–4.5 dB** (job 617756, est. ~570 core-h total; at the time of writing 73 / 18 / 6 FE). Picked up
-   automatically when complete (see §1); then rerun the numbers script, re-check D9 and resync the package.
+1. ~~aSCED-384 at 3.5–4.5 dB~~ [rev 12-19] done (job 617756, 200 / 200 / 204 FE); D9 wording awaits the author.
 2. **3000 FE per point not run** (author: 300 FE suffices). Estimated cost to take every simulated curve to 3000 FE:
    **~14,200 core-h fresh / ~12,900 core-h as a top-up** (baselines NMSA, aSCED-48/384, OSD-4 not included). Dominant
    terms: EC (S1) 4.0 dB ~4,900; Table I tc8 4.0 dB ~4,000 (417 core-h now for 310 FE); (128,64) beam 5.0 dB ~1,290;

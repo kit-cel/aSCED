@@ -1,0 +1,13 @@
+task,stage,code,snr,role,variant,T_list,batch_size,shard,batch0,batch1,verify_batches,est_core_h
+1,pilot,BG2_132_66,3.0,iround_search,I4_rootc_K5,155;130;105;80;55,20000,0,0,100,1,4.5
+2,pilot,BG2_132_66,3.0,iround_search,I5_rootc_K5,155;130;105;80;55,20000,0,0,100,1,4.5
+3,pilot,BG2_132_66,3.0,iround_search,I6_rootc_K5,155;130;105;80;55,20000,0,0,100,1,5.0
+4,pilot,BG2_132_66,3.0,iround_search,I7_rootc_K5,155;130;105;80;55,20000,0,0,100,1,5.2
+5,pilot,BG2_132_66,3.0,iround_search,I8_rootc_K5,155;130;105;80;55,20000,0,0,100,1,5.4
+6,pilot,BG2_132_66,3.0,iround_search,I10_rootc_K5,155;130;105;80;55,20000,0,0,100,1,6.1
+7,pilot,BG2_132_66,4.0,iround_search,I4_rootc_K5,155;130;105;80;55,20000,0,0,4000,1,5.7
+8,pilot,BG2_132_66,4.0,iround_search,I5_rootc_K5,155;130;105;80;55,20000,0,0,4000,1,5.7
+9,pilot,BG2_132_66,4.0,iround_search,I6_rootc_K5,155;130;105;80;55,20000,0,0,4000,1,6.3
+10,pilot,BG2_132_66,4.0,iround_search,I7_rootc_K5,155;130;105;80;55,20000,0,0,4000,1,6.6
+11,pilot,BG2_132_66,4.0,iround_search,I8_rootc_K5,155;130;105;80;55,20000,0,0,4000,1,6.9
+12,pilot,BG2_132_66,4.0,iround_search,I10_rootc_K5,155;130;105;80;55,20000,0,0,4000,1,7.7
