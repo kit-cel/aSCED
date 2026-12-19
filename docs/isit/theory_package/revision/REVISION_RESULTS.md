@@ -214,6 +214,23 @@ Required Eb/N0 (dB) at 1e-3 / 1e-4 / 1e-5, 5G: B 256 2.782 / 3.381 / 4.002; B 64
 3.293 / 3.849; aSCED-48 3.317 / 3.837 / 4.268; aSCED-384 3.011* / 3.498* / 3.965*; Ye 3.237 / 3.879 / 4.448; AED-11
 3.688 / 4.243 / 4.763; NMSA-155 3.736 / 4.321 / 4.860; OSD-4 2.634 / 3.196 / 3.731 ([rev 12-18] own OSD-4 over the whole range).
 
+### Gate length: effort vs undetected errors [rev 12-19] (backs the agreed D9 wording, handoff §0)
+
+Same aSCED decoders, gate 5 vs 8 BP it. (jobs 617756/617183 vs 617765). "BP-wrong" = frame errors where BP converged
+to a wrong codeword within the gate (accepted, ensemble never runs), field `bp_conv_wrong`.
+
+| Eb/N0 (dB) | 2.0 | 2.5 | 3.0 | 3.5 | 4.0 | 4.5 |
+|---|---|---|---|---|---|---|
+| aSCED-384 effort, 5-it. / 8-it. gate | 1.7× | 2.4× | 3.5× | 5.7× | 9.5× | 15× |
+| aSCED-384 FER, 5-it. / 8-it. gate | 0.98 | 1.07 | 1.11 | 0.87 | 0.96 | 0.68 |
+| aSCED-384 BP-wrong share of FE, 8-it. gate | 0 % | 0 % | 2 % | 4 % | 22 % | 51 % |
+| aSCED-384 BP-wrong share of FE, 5-it. gate | 0 % | 0 % | 0 % | 0 % | 0.5 % | 6 % |
+| aSCED-48 FER, 5-it. / 8-it. gate | 0.91 | 0.99 | 0.93 | 0.93 | 1.01 | 0.79 |
+| aSCED-48 BP-wrong share of FE, 8-it. gate (5-it.: 0 everywhere) | 0 % | 0 % | 0 % | 1 % | 2 % | 12 % |
+
+Beam analogue (I_round pilot, `iround/STATUS.md`): root convergences to a wrong codeword at 4 dB 1 / 5 / 27 / 69 /
+134 / 260 for I = 4 / 5 / 6 / 7 / 8 / 10. FER ratios 5-it./8-it. above 1 (2.5 / 3.0 dB) are within ~1σ.
+
 ## 9. Effort at equal Eb/N0 (5G (132,66), mean BP iterations per frame)
 
 Beam: BP only / incl. one unit per S1-scored candidate. aSCED: 5-it. gate, fixed counter, incl. the initial BP.
