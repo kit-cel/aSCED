@@ -79,3 +79,10 @@ Refine T for promising I + baseline; controls for the strongest alternative and 
 K 5 vs fixed 25-it allowance); validation stream at 3.0/3.5/4.0/4.5 dB + effort at 2.0/2.5; frozen setting on
 CCSDS (128,64)/(256,128) at grid points bracketing 1e-3 / 1e-4 (runner supports the CCSDS codes via the
 transfer-study rows); final test-stream curves 300 FE (>= 200) only if settings change.
+
+## Decision 12-19: study moves to the journal extension (handoff J4)
+ISIT keeps I_round = 5, T = 155 (no curve changes). Controls 617997: 3 dB done, 5-it. root + child rounds 7 / 8 / 10
+(T 155) = FER 0.94 / 0.90 / 0.83 (z −2.1 / −3.5 / −6.0) at effort 1.10 / 1.15 / 1.27, wrong roots 1 (= baseline);
+child 10 needs T ≥ 130 (T 105: 0.93, T 80: 1.80). A 25 at I 5 = bit-identical to K 5 (3 and 4 dB); A 25 at I 10
+root 5: FER 1.09 / 1.27 (3 / 4 dB) at effort 0.42 / 0.75 (stops after 2.5 rounds). 4 dB K variants were still running
+at the time of writing. Not planned for ISIT: validation stream, 2.0/2.5 dB effort, CCSDS transfer, final curves.

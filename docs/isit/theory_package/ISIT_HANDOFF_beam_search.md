@@ -414,7 +414,7 @@ IR-first splitting; learned scores (24 features) 0.92–0.99× S1 → at most ~0
 | Item | Status | Where it lands |
 |---|---|---|
 | [rev 12-19] aSCED-384 5-it. gate, 3.0–4.5 dB (job 617756) | **done** (270 / 200 / 200 / 204 FE), in Fig. 2; D9 wording awaits the author | D9 |
-| [rev 12-19] I_round × T study (`iround/STATUS.md`) | pilot done (job 617764); author 12-19: **I_round = 5 stays**; controls (5-it. root, longer child rounds; A 25) job 617997 running | – |
+| [rev 12-19] I_round × T study (`iround/STATUS.md`) | **moved to the journal version (author 12-19, J4)**; pilot done (job 617764); author 12-19: **I_round = 5 stays**; controls (5-it. root, longer child rounds; A 25) job 617997 running | – |
 | [rev 12-18] 3000 FE for every curve | **not run** (author: 300 FE suffices); estimate ~14,200 core-h fresh / ~12,900 top-up (`revision/REVISION_RESULTS.md`) | – |
 | EC (S1) on CCSDS (256,128), option A, job `isit_ec256` | **done** 12-14; [rev 12-18] 4.0 dB top-up done (job 617178): 300 FE pooled | Fig. 3b curve `figccsds256_ec.dat`, §6.3, §8.1 |
 | Beam B 2048 on CCSDS (256,128) at 2.0 dB (`isit_extension` row 0015) | **dropped** (author 12-14): task 607704_15 died OUT_OF_MEMORY; the B 2048 curve stays at 2.5–4.0 dB | Fig. 3b |
@@ -436,6 +436,11 @@ codeword (also for the beam's root BP); **J2** BP/beam + OSD-0/1 vs higher-order
 (below the 16,635 worst case); **T11** rate-aware stop threshold (R 2/3, Z_c 6 n78); **T7** later-prune score for longer
 codes (CCSDS(256,128)); completion phase on surviving beam paths (EC option C, lib change).
 
+- *J4 — journal (author, 2026-12-19)*: **round length I_round × path budget T** (`iround/STATUS.md`). ISIT keeps
+  I_round = 5, T = 155. Search-stream results so far: a common root/child limit trades FER at 3 dB against wrong roots
+  at 4 dB (I 10: 0.89× / 1.13×); a 5-it. root with longer child rounds avoids the wrong roots and gains at 3 dB
+  (child 10: 0.83× FER at 1.27× effort, T ≥ 130), 4 dB pending (job 617997); a fixed 25-it. allowance instead of
+  K = 5 rounds stops too early with long rounds. Open for the journal: 4 dB controls, validation stream, CCSDS transfer.
 - *J3 — journal (author, 2026-12-14), not run*: **sweep the LLR the split VN is set to** (today ±30 everywhere, never
   swept; ISIT text: state the value, no emphasis). Preliminary evidence, old setup only (bw 16, max_it 1000, split-time
   pruning, tc 6, 5G H_ext; job 575488, lib 719d4fb; `sweeps/plot_data/beam_inventory.md` §2.5), only 30 vs 1e6:
