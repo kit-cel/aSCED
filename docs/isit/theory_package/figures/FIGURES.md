@@ -300,6 +300,24 @@ Common to the beam rows: S1 every prune (5G weights, not refitted), W 64, max_un
 | OSD-4 | OSD order 4 (**not ML** on this code) | | | | | all-zero cw., genie mode, ≥ 300 FE at 2.0–3.5 dB (3.5 dB: job 609116_2); OSD-3 rows deliberately not used; 4.0 dB skipped (author) | `RESULTS/isit_osd256/summary.json` `rows[order 4]` (job isit_osd256; collected by `sweeps/isit_osd256_collect.py`; parts in `RESULTS/isit_osd256/raw/ccsds256_osd4/` and `RESULTS/ccsds_S1/osd/ccsds256_osd4/`) → `figccsds256_osd4.dat` |
 | NA | normal approximation, n 256, k 128 | | | | | computed | `normal_approx()` → `figccsds256_na.dat` |
 
+## Fig. 3' — CCSDS, own vs 5G parameters [rev 12-22] (`fig_ccsds128_ded.tex`, `fig_ccsds256_ded.tex`)
+
+Same size and style as Fig. 3a/3b. All beam curves on the same TEST frames (paired per SNR), runner
+`sweeps/isit_transfer_curve_run.py`, jobs 617121/617122, written by `make_isit_figure_data.py` `fig3_dedicated()`
+(shards pooled). Parameters: `docs/isit/transfer_study/selection.json` (validation stream). Effort columns = BP
+iterations per frame EXCLUDING S1 scoring (not logged by this runner; not plotted).
+
+| Legend entry | Parameters | Range | Data source |
+|---|---|---|---|
+| Beam, B = 256, 5G param. | α 2, scale 0.75, β 5, T 155, W0 128 / W 64 | (128,64) 2.5–4.0 dB; (256,128) 2.0–3.5 dB | `RESULTS/isit_transfer/curves/raw/<code>/snr*/B256_a2_s0.75_b5_T155__shard*.json` → `figccsds{128,256}_xfer256test.dat` |
+| Beam, B = 256 / 128 / 64, own param. | (128,64): α 1, scale 0.675, β 5, T 130; (256,128): α 1, scale 0.65, β 7.5, T 125; W0/W = 128/64, 64/64, 32/32 | (128,64) 2.5–4.5 dB; (256,128) 2.0–3.5 dB | `.../B{256,128,64}_<setting>__shard*.json` → `figccsds{128,256}_ded{256,128,64}.dat` |
+| ML/OSD-4, OSD-4, NA | as Fig. 3a/3b | | `figccsds128_ml`, `figccsds256_osd4`, `figccsds{128,256}_na` |
+
+**Takeaway.** Reusing the 5G parameters works well; retuning per code still gains 0.04–0.05 dB on (128,64) and
+0.05–0.07 dB on (256,128) at B = 256 (FER 0.59–0.85×) at 0.82–0.95× the BP effort; with own parameters B = 128 already
+beats the 5G-parameter B = 256. No paired 5G point at (128,64) 4.5 dB; there the own B 256 (1.54e-6) equals the Fig. 3a
+5G curve (1.50e-6, other frames). FE per point 262–1792.
+
 **Bounds (method).** BPSK, σ² = 1/(2R·Eb/N0), information density i(y) = 1 − log2(1 + e^{−2y/σ²}); moments by
 trapezoidal integration on a 4·10⁵-point grid over ±16σ (C = 0.49999 bit at the Shannon limit 0.187 dB, check).
 NA: ε = Q((nC − k + ½ log₂ n)/√(nV)) (Polyanskiy–Poor–Verdú 2010).

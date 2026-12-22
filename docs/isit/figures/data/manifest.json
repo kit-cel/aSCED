@@ -605,6 +605,106 @@
    "lowfe": [],
    "file": "data/figccsds256_mc.dat"
   },
+  "figccsds128_ded256": {
+   "sources": [
+    "RESULTS/isit_transfer/curves/raw/CCSDS_128_64/snr2.5/B256_a1_s0.675_b5_T130__shard0.json",
+    "RESULTS/isit_transfer/curves/raw/CCSDS_128_64/snr3.5/B256_a1_s0.675_b5_T130__shard0.json",
+    "RESULTS/isit_transfer/curves/raw/CCSDS_128_64/snr3/B256_a1_s0.675_b5_T130__shard0.json",
+    "RESULTS/isit_transfer/curves/raw/CCSDS_128_64/snr4.5/B256_a1_s0.675_b5_T130__shard0.json",
+    "RESULTS/isit_transfer/curves/raw/CCSDS_128_64/snr4.5/B256_a1_s0.675_b5_T130__shard1.json",
+    "RESULTS/isit_transfer/curves/raw/CCSDS_128_64/snr4/B256_a1_s0.675_b5_T130__shard0.json"
+   ],
+   "note": "CCSDS_128_64: dedicated validated setting a1_s0.675, beta 5, T 130, B 256; TEST stream (paired across variants at each SNR); effort = BP iterations per frame EXCLUDING S1 scoring",
+   "points": 5,
+   "lowfe": [],
+   "file": "data/figccsds128_ded256.dat"
+  },
+  "figccsds128_ded128": {
+   "sources": [
+    "RESULTS/isit_transfer/curves/raw/CCSDS_128_64/snr2.5/B128_a1_s0.675_b5_T130__shard0.json",
+    "RESULTS/isit_transfer/curves/raw/CCSDS_128_64/snr3.5/B128_a1_s0.675_b5_T130__shard0.json",
+    "RESULTS/isit_transfer/curves/raw/CCSDS_128_64/snr3/B128_a1_s0.675_b5_T130__shard0.json",
+    "RESULTS/isit_transfer/curves/raw/CCSDS_128_64/snr4.5/B128_a1_s0.675_b5_T130__shard0.json",
+    "RESULTS/isit_transfer/curves/raw/CCSDS_128_64/snr4/B128_a1_s0.675_b5_T130__shard0.json"
+   ],
+   "note": "CCSDS_128_64: dedicated validated setting a1_s0.675, beta 5, T 130, B 128; TEST stream (paired across variants at each SNR); effort = BP iterations per frame EXCLUDING S1 scoring",
+   "points": 5,
+   "lowfe": [],
+   "file": "data/figccsds128_ded128.dat"
+  },
+  "figccsds128_ded64": {
+   "sources": [
+    "RESULTS/isit_transfer/curves/raw/CCSDS_128_64/snr2.5/B64_a1_s0.675_b5_T130__shard0.json",
+    "RESULTS/isit_transfer/curves/raw/CCSDS_128_64/snr3.5/B64_a1_s0.675_b5_T130__shard0.json",
+    "RESULTS/isit_transfer/curves/raw/CCSDS_128_64/snr3/B64_a1_s0.675_b5_T130__shard0.json",
+    "RESULTS/isit_transfer/curves/raw/CCSDS_128_64/snr4.5/B64_a1_s0.675_b5_T130__shard0.json",
+    "RESULTS/isit_transfer/curves/raw/CCSDS_128_64/snr4/B64_a1_s0.675_b5_T130__shard0.json"
+   ],
+   "note": "CCSDS_128_64: dedicated validated setting a1_s0.675, beta 5, T 130, B 64; TEST stream (paired across variants at each SNR); effort = BP iterations per frame EXCLUDING S1 scoring",
+   "points": 5,
+   "lowfe": [],
+   "file": "data/figccsds128_ded64.dat"
+  },
+  "figccsds128_xfer256test": {
+   "sources": [
+    "RESULTS/isit_transfer/curves/raw/CCSDS_128_64/snr2.5/B256_a2_s0.75_b5_T155__shard0.json",
+    "RESULTS/isit_transfer/curves/raw/CCSDS_128_64/snr3.5/B256_a2_s0.75_b5_T155__shard0.json",
+    "RESULTS/isit_transfer/curves/raw/CCSDS_128_64/snr3/B256_a2_s0.75_b5_T155__shard0.json",
+    "RESULTS/isit_transfer/curves/raw/CCSDS_128_64/snr4/B256_a2_s0.75_b5_T155__shard0.json"
+   ],
+   "note": "CCSDS_128_64: transferred 5G setting (alpha 2, scale 0.75, beta 5, T 155), B 256; TEST stream (paired across variants at each SNR); effort = BP iterations per frame EXCLUDING S1 scoring",
+   "points": 4,
+   "lowfe": [],
+   "file": "data/figccsds128_xfer256test.dat"
+  },
+  "figccsds256_ded256": {
+   "sources": [
+    "RESULTS/isit_transfer/curves/raw/CCSDS_256_128/snr2.5/B256_a1_s0.65_b7.5_T125__shard0.json",
+    "RESULTS/isit_transfer/curves/raw/CCSDS_256_128/snr2/B256_a1_s0.65_b7.5_T125__shard0.json",
+    "RESULTS/isit_transfer/curves/raw/CCSDS_256_128/snr3.5/B256_a1_s0.65_b7.5_T125__shard0.json",
+    "RESULTS/isit_transfer/curves/raw/CCSDS_256_128/snr3/B256_a1_s0.65_b7.5_T125__shard0.json"
+   ],
+   "note": "CCSDS_256_128: dedicated validated setting a1_s0.65, beta 7.5, T 125, B 256; TEST stream (paired across variants at each SNR); effort = BP iterations per frame EXCLUDING S1 scoring",
+   "points": 4,
+   "lowfe": [],
+   "file": "data/figccsds256_ded256.dat"
+  },
+  "figccsds256_ded128": {
+   "sources": [
+    "RESULTS/isit_transfer/curves/raw/CCSDS_256_128/snr2.5/B128_a1_s0.65_b7.5_T125__shard0.json",
+    "RESULTS/isit_transfer/curves/raw/CCSDS_256_128/snr2/B128_a1_s0.65_b7.5_T125__shard0.json",
+    "RESULTS/isit_transfer/curves/raw/CCSDS_256_128/snr3.5/B128_a1_s0.65_b7.5_T125__shard0.json",
+    "RESULTS/isit_transfer/curves/raw/CCSDS_256_128/snr3/B128_a1_s0.65_b7.5_T125__shard0.json"
+   ],
+   "note": "CCSDS_256_128: dedicated validated setting a1_s0.65, beta 7.5, T 125, B 128; TEST stream (paired across variants at each SNR); effort = BP iterations per frame EXCLUDING S1 scoring",
+   "points": 4,
+   "lowfe": [],
+   "file": "data/figccsds256_ded128.dat"
+  },
+  "figccsds256_ded64": {
+   "sources": [
+    "RESULTS/isit_transfer/curves/raw/CCSDS_256_128/snr2.5/B64_a1_s0.65_b7.5_T125__shard0.json",
+    "RESULTS/isit_transfer/curves/raw/CCSDS_256_128/snr2/B64_a1_s0.65_b7.5_T125__shard0.json",
+    "RESULTS/isit_transfer/curves/raw/CCSDS_256_128/snr3.5/B64_a1_s0.65_b7.5_T125__shard0.json",
+    "RESULTS/isit_transfer/curves/raw/CCSDS_256_128/snr3/B64_a1_s0.65_b7.5_T125__shard0.json"
+   ],
+   "note": "CCSDS_256_128: dedicated validated setting a1_s0.65, beta 7.5, T 125, B 64; TEST stream (paired across variants at each SNR); effort = BP iterations per frame EXCLUDING S1 scoring",
+   "points": 4,
+   "lowfe": [],
+   "file": "data/figccsds256_ded64.dat"
+  },
+  "figccsds256_xfer256test": {
+   "sources": [
+    "RESULTS/isit_transfer/curves/raw/CCSDS_256_128/snr2.5/B256_a2_s0.75_b5_T155__shard0.json",
+    "RESULTS/isit_transfer/curves/raw/CCSDS_256_128/snr2/B256_a2_s0.75_b5_T155__shard0.json",
+    "RESULTS/isit_transfer/curves/raw/CCSDS_256_128/snr3.5/B256_a2_s0.75_b5_T155__shard0.json",
+    "RESULTS/isit_transfer/curves/raw/CCSDS_256_128/snr3/B256_a2_s0.75_b5_T155__shard0.json"
+   ],
+   "note": "CCSDS_256_128: transferred 5G setting (alpha 2, scale 0.75, beta 5, T 155), B 256; TEST stream (paired across variants at each SNR); effort = BP iterations per frame EXCLUDING S1 scoring",
+   "points": 4,
+   "lowfe": [],
+   "file": "data/figccsds256_xfer256test.dat"
+  },
   "figrounds": {
    "sources": [
     "RESULTS/isit_rounds/rounds_perframe.dat",

@@ -1,0 +1,23 @@
+% Fig. 3b' -- CCSDS (256,128) LDPC code, [rev 12-22] dedicated vs transferred parameters: BSD-B (B = 256 / 128 / 64)
+% with the validated per-code setting (docs/isit/transfer_study/selection.json) vs the transferred 5G setting (B = 256),
+% all on the same TEST frames. Data: data/figccsds256_{ded256,ded128,ded64,xfer256test}.dat (make_isit_figure_data.py,
+% fig3_dedicated()). Usage: \begin{figure}\centering\input{figures/fig_ccsds256_ded}\caption{...}\end{figure}
+\providecommand{\isitfigdir}{figures}
+\ifdefined\isitstyleloaded\else\input{\isitfigdir/isit_fig_style}\fi
+\begin{tikzpicture}[scale=0.92]
+\begin{axis}[%
+  isit axis, isit ebn0,
+  width=.77\columnwidth, height=\ferfigheight,
+  xmin=2, xmax=3.5, xtick={2,2.5,...,3.5},
+  ymode=log, ymin=1e-6, ymax=1, ytick={1e-6,1e-5,1e-4,1e-3,1e-2,1e-1,1},
+  ylabel={FER},
+  legend style={at={(0.015,0.02)}, anchor=south west, font=\scriptsize, inner sep=1pt, nodes={inner sep=0.6pt}},
+]
+\isitplot{isit beam256 xfer}{x=ebn0, y=fer}{figccsds256_xfer256test}{Beam, $B=256$, 5G param.}
+\isitplot{isit beam256}{x=ebn0, y=fer}{figccsds256_ded256}{Beam, $B=256$, own param.}
+\isitplot{isit beam128}{x=ebn0, y=fer}{figccsds256_ded128}{Beam, $B=128$, own param.}
+\isitplot{isit beam64}{x=ebn0, y=fer}{figccsds256_ded64}{Beam, $B=64$, own param.}
+\isitplot{isit ml}{x=ebn0, y=fer}{figccsds256_osd4}{OSD-4}
+\isitplot{isit na}{x=ebn0, y=fer}{figccsds256_na}{NA}
+\end{axis}
+\end{tikzpicture}%

@@ -173,3 +173,12 @@ Selection (rule: min gm FE ratio s.t. effort <= transfer at every SNR) -> `docs/
   effort 59.7 -> 23.8 (-60%) at FE 407 -> 412. The rule above ignores effort savings below budget.
 BSD-B curves = frozen test: manifest regenerated from the validated ratios (36 tasks, est. 235 core-h),
 submitted as 617121 (32 cpus) and 617122 (8 cpus) -> `RESULTS/isit_transfer/curves`.
+
+## 2026-12-22 — BSD-B curves folded in (Fig. 3')
+Jobs 617121/617122 complete (36 tasks). New figure `docs/isit/figures/fig_ccsds{128,256}_ded.tex`, data
+`figccsds{128,256}_{ded256,ded128,ded64,xfer256test}.dat` (`make_isit_figure_data.py` `fig3_dedicated()`), handoff §6.3'.
+Own vs 5G parameters at B 256 (test frames, paired): (128,64) FER 0.80–0.85× at 0.88–0.93× effort, +0.04–0.05 dB;
+(256,128) FER 0.59–0.82× at 0.82–0.95× effort, +0.05–0.07 dB. Own B 128 beats 5G B 256; own B 64 is 0.03–0.12 dB worse
+at 0.46–0.77× effort. Effort = BP only (scoring not logged by the curve runner).
+Author storyline (12-22): reusing parameters works quite well; retuning still gains, as expected.
+

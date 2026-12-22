@@ -312,6 +312,24 @@ uses its own gate 8 and no budget T (flag). Genie row of CCSDS(256,128)
 (0 FE in 1e10 at 4.0 dB) = artifact, never plot [CS1F]. (128,64): the only aSCED-31 reference is a constructed,
 ungated ensemble: do not quote.
 
+### 6.3' Fig. 3' — CCSDS, own vs 5G parameters [rev 12-22] (`fig_ccsds128_ded.tex`, `fig_ccsds256_ded.tex`; FIG "Fig. 3'")
+Second CCSDS figure (author 12-17): beam B = 256 / 128 / 64 with the **per-code parameters** selected on a separate
+validation stream (`transfer_study/selection.json`), vs the **transferred 5G parameters** at B = 256, all on the same
+TEST frames (paired; jobs 617121/617122; 262–1792 FE per point, ≥ 200 everywhere). Fig. 3a/3b stay as they are.
+- Selected parameters (rule: lowest FER subject to effort ≤ transferred at every SNR): (128,64) min-sum scale 0.675,
+  S1 weight α 1 (5G: 2), T 130; (256,128) scale 0.65, α 1, β 7.5 (5G: 5), T 125. Z_c = 6 (78,60): no setting met the
+  effort rule → 5G parameters kept (smaller scale: 0.82–0.92× FER at +0.6…+20% effort; validation only, no curve).
+- **Storyline (author 12-22):** reusing the 5G parameters works quite well; as expected, retuning per code still gains.
+- Numbers (own / 5G, B 256): (128,64) FER 0.85 / 0.80 / 0.81 / 0.82 at 2.5–4.0 dB at 0.88–0.93× effort, **+0.04–0.05 dB**
+  (1e-2 … 1e-4); (256,128) FER 0.82 / 0.80 / 0.73 / 0.59 at 2.0–3.5 dB at 0.82–0.95× effort, **+0.05–0.07 dB**.
+  Own-parameter B 128 already beats 5G-parameter B 256 (+0.02–0.03 dB / +0.04–0.06 dB) at 0.76–0.90× effort; B 64 is
+  0.03–0.12 dB worse than 5G B 256 at 0.46–0.77× effort. (128,64) 4.5 dB (no paired 5G run): own B 256 / 128 / 64
+  = 1.54e-6 / 1.97e-6 / 3.93e-6; the Fig. 3a 5G curve (other frames) has 1.50e-6 there → no visible gain at 4.5 dB.
+- Suggested text: "Reusing the 5G parameters is close to the best per-code choice: retuning gains 0.04–0.07 dB at no
+  extra effort." Unbiased: parameters chosen on validation frames, curves on separate test frames.
+**Caveats.** Effort here = BP iterations only (this runner did not log S1 scoring; D3 effort incl. scoring not
+available for Fig. 3'); FER unaffected. Gains are small (15–40% FER) → keep the claim qualitative.
+
 ### 6.4 Fig. 4 — split rounds (`fig_rounds.tex`; FIG "Fig. 4") and Table II (`table_complexity.tex`; TAB Table II)
 **Fig. 4.** Headline beam, 5G, 2.80 dB (FER 1.015e-3, 1015 FE, 1e6 frames) [RND job 609099]: bars P(R = t), lines
 P(R ≥ t) (all frames, error frames). **52% of frames stop after the root BP, 30% after one round; 3.6% reach the first
@@ -436,6 +454,20 @@ codeword (also for the beam's root BP); **J2** BP/beam + OSD-0/1 vs higher-order
 (below the 16,635 worst case); **T11** rate-aware stop threshold (R 2/3, Z_c 6 n78); **T7** later-prune score for longer
 codes (CCSDS(256,128)); completion phase on surviving beam paths (EC option C, lib change).
 
+- *J5 — journal, for discussion (author, 2026-12-22), no simulations planned*: **search without BP, or with
+  cheaper decoders on each path.** (a) Pure A* with no BP: priority-first search over flips of the hard decision
+  (Han, Hartmann, Chen, IEEE T-IT 1993). Path cost = sum of |LLR| over the flipped bits; estimate of the remaining cost
+  (must not overestimate) from the syndrome weight: at least ceil(w(s)/d_v,max) more flips, priced at the smallest
+  unflipped |LLR|. Exact ML, so no wrong roots or BP traps, but the number of expanded nodes grows fast at low SNR,
+  so it needs a node budget and then competes with OSD-4 more than with BP. Likely gain at high SNR, where the beam
+  loses to aSCED-384 (residual errors = a few unreliable bits or BP converging to a wrong codeword). (b) Bit-flipping
+  / Gallager B / GDBF as the decoder on each beam path: much cheaper iterations, so effort needs a common unit (e.g.
+  edge operations weighted by message bit width), not iteration counts; baseline to beat = noisy GDBF (random
+  restarts vs our structured splits). Question: do 256 cheap paths match fewer BP paths at equal hardware cost?
+  (c) Fano / sequential decoding: LDPC codes have no short-memory tree, so it needs an ordered systematic form as in
+  OSD and ends up close to (a); compare with the existing syndrome_sequential work first. Cheap first check if
+  pursued (local, no cluster job): re-decode the ~700 logged beam error frames at 4 dB (iround pilot / controls
+  error_gids, same stream) with an A* flip search under a node budget, and with Gallager B / GDBF as the root decoder.
 - *J4 — journal (author, 2026-12-19)*: **round length I_round × path budget T** (`iround/STATUS.md`). ISIT keeps
   I_round = 5, T = 155. Search-stream results so far: a common root/child limit trades FER at 3 dB against wrong roots
   at 4 dB (I 10: 0.89× / 1.13×); a 5-it. root with longer child rounds avoids the wrong roots and gains at 3 dB

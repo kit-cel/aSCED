@@ -851,6 +851,40 @@ def fig3(validate=False):
         validate_mc()
 
 
+def fig3_dedicated():
+    """[rev 12-22] Second CCSDS figure: BSD-B (B 256 / 128 / 64) with the VALIDATED per-code settings
+    (docs/isit/transfer_study/selection.json) vs the transferred B 256 on the same TEST frames (jobs 617121/617122,
+    sweeps/isit_transfer_curve_run.py -> RESULTS/isit_transfer/curves/raw/<code>/snr<x>/<variant>__shard<i>.json;
+    shards pooled). effort = BP iterations per frame, EXCLUDING S1 scoring (not logged by this runner)."""
+    sel = jl(ROOT / "docs/isit/transfer_study/selection.json")
+    raw = R / "isit_transfer" / "curves" / "raw"
+    for code, short in (("CCSDS_128_64", "128"), ("CCSDS_256_128", "256")):
+        s_ = sel[code]
+        ded = f"{s_['tag']}_b{s_['beta']:g}_T{s_['T']}"
+        series = {f"figccsds{short}_ded{B}": f"B{B}_{ded}" for B in (256, 128, 64)}
+        series[f"figccsds{short}_xfer256test"] = "B256_a2_s0.75_b5_T155"
+        for name, var in series.items():
+            rows, srcs = [], []
+            for d_ in sorted(raw.joinpath(code).glob("snr*")):
+                fs = sorted(d_.glob(f"{var}__shard*.json"))
+                if not fs:
+                    continue
+                ds = [jl(f) for f in fs]
+                fe, fr = sum(d["fe"] for d in ds), sum(d["frames"] for d in ds)
+                eff = sum(d["effort"] for d in ds) / fr
+                snr = ds[0]["snr"]
+                jobs = sorted({d["slurm"]["array_job"] + "_" + d["slurm"]["array_task"] for d in ds})
+                if keep(name, snr, fe):
+                    rows.append(dict(ebn0=snr, fer=fe / fr, fe=fe, frames=fr, effort=eff,
+                                     src=", ".join(rel(f) for f in fs) + f" (jobs {', '.join(jobs)})"))
+                    srcs.extend(rel(f) for f in fs)
+            what = (f"transferred 5G setting (alpha 2, scale 0.75, beta 5, T 155), B 256" if "xfer" in name else
+                    f"dedicated validated setting {s_['tag']}, beta {s_['beta']:g}, T {s_['T']}, B {name[-3:].lstrip('d')}")
+            write_dat(name, ["ebn0", "fer", "fe", "frames", "effort"], rows, srcs,
+                      note=f"{code}: {what}; TEST stream (paired across variants at each SNR); "
+                           "effort = BP iterations per frame EXCLUDING S1 scoring")
+
+
 def ec256_points():
     """EC (S1) on CCSDS (256,128) from RESULTS/isit_ec256 (format of the other agent unknown in advance): reads every
     .dat with an Eb/N0 column + fer + FE column, else summary.json (any list/dict of records with snr / fer / FE keys).
@@ -1060,6 +1094,7 @@ def main():
     fig1()
     fig2()
     fig3(validate="--validate-mc" in sys.argv)
+    fig3_dedicated()
     fig_rounds()
     json.dump(dict(manifest=MANIFEST, pending=PENDING, lowfe=LOWFE, running=RUNNING, flagged=FLAGGED, caveats=CAVEATS),
               open(OUT / "manifest.json", "w"), indent=1, default=str)

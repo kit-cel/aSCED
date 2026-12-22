@@ -16,8 +16,8 @@ set -euo pipefail
 PKG="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 SRC="$(cd "$PKG/.." && pwd)"            # docs/isit
 REPO="$(cd "$SRC/../.." && pwd)"        # repo root (for RESULTS/root_conv/README.md)
-FIGS=(fig_pruning fig_5g fig_ccsds128 fig_ccsds256 fig_rounds fig_zc6_scatter fig_zc6_scatter_n276)
-PREV_FIGS=(pruning 5g ccsds128 ccsds256 rounds zc6)
+FIGS=(fig_pruning fig_5g fig_ccsds128 fig_ccsds256 fig_ccsds128_ded fig_ccsds256_ded fig_rounds fig_zc6_scatter fig_zc6_scatter_n276)
+PREV_FIGS=(pruning 5g ccsds128 ccsds256 ccsds128_ded ccsds256_ded rounds zc6)
 PREV_TABS=(rules complexity)
 # data files read by the used figures (prefixes); meta-converse bounds (_mc) are generated but not plotted
 DATA_RE='^(fig1a_|fig1b_|fig5g_|figccsds128_|figccsds256_|figrounds|figzc6_).*\.dat$'
