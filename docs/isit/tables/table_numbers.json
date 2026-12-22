@@ -1493,7 +1493,7 @@
    "effort": 16635,
    "latency": 155,
    "peak": 256,
-   "s1_evaluations_upper_bound": 3072,
+   "s1_evaluations_upper_bound": 2944,
    "source": "make_isit_tables.py worst_case() (= handoff 6.5)"
   },
   "worst_case_asced48_gate5": {

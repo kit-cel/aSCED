@@ -333,11 +333,16 @@ def pct_hist(h, qs=QS):
 def worst_case(T=T155):
     """Every path survives and nothing freezes: chunk k runs min(2^(k-1), 2 W0) paths until the first prune, then
     2W per chunk. Returns (BP iterations, latency, peak decoders, S1 evaluations if a prune follows every chunk from
-    the first prune on -- an upper bound). Handoff 6.5: 5 (511 + 22 128) = 16,635 at T = 155."""
+    the first prune on -- an upper bound). Handoff 6.5: 5 (511 + 22 128) = 16,635 at T = 155. The decoder stops
+    when the budget T is used up, before the (after-chunk) prune: no prune after the last chunk (lib
+    Beam_Search_Decoder::decode, 'budget exhausted' break precedes prune_stage), so S1 <= 256 + 21 128 = 2,944."""
     P, eff, peak, pruned, scored = 1, 0, 0, False, 0
-    for _ in range(T // CHUNK):
+    n_chunks = T // CHUNK
+    for k in range(n_chunks):
         eff += CHUNK * P
         peak = max(peak, P)
+        if k == n_chunks - 1:
+            break  # budget exhausted: no prune, no split
         if P > (W if pruned else W0):
             scored += P
             P, pruned = W, True

@@ -206,7 +206,7 @@ candidates per prune, 1st prune and later prunes), NMSA-155 (mean / max effort),
 - **Percentile** = smallest v with P(X ≤ v) ≥ q (as `sweeps/splitstats_collect.py`).
 - **Worst case (T = 155)**: every path survives and nothing freezes; chunk k runs min(2^(k−1), 256) paths, then 128 per
   chunk: 5·(511 + 22·128) = **16,635** BP iterations, peak **256** (handoff §6.5; recomputed and asserted by
-  `worst_case()`); latency 155 (footnote only). S1 scoring would add at most 3,072 evaluations (upper bound,
+  `worst_case()`); latency 155 (footnote only). S1 scoring would add at most 2,944 = 256 + 21·128 evaluations (upper bound; no prune after the last chunk,
   `table_numbers.json`), not in the table.
 - **NMSA-155**: iterations actually run; max = 155 at every SNR (non-converged frames run to the cap).
 - **aSCED-48 worst case [rev 12-18]** 5 + 48·32 = **1,541** BP iterations (gate BP 5 it., BP stops there, then 48
