@@ -81,8 +81,24 @@ CCSDS (128,64)/(256,128) at grid points bracketing 1e-3 / 1e-4 (runner supports 
 transfer-study rows); final test-stream curves 300 FE (>= 200) only if settings change.
 
 ## Decision 12-19: study moves to the journal extension (handoff J4)
-ISIT keeps I_round = 5, T = 155 (no curve changes). Controls 617997: 3 dB done, 5-it. root + child rounds 7 / 8 / 10
+ISIT keeps I_round = 5, T = 155 (no curve changes). Controls 617997 (complete 12-19): at 3 dB, 5-it. root + child rounds 7 / 8 / 10
 (T 155) = FER 0.94 / 0.90 / 0.83 (z −2.1 / −3.5 / −6.0) at effort 1.10 / 1.15 / 1.27, wrong roots 1 (= baseline);
 child 10 needs T ≥ 130 (T 105: 0.93, T 80: 1.80). A 25 at I 5 = bit-identical to K 5 (3 and 4 dB); A 25 at I 10
-root 5: FER 1.09 / 1.27 (3 / 4 dB) at effort 0.42 / 0.75 (stops after 2.5 rounds). 4 dB K variants were still running
-at the time of writing. Not planned for ISIT: validation stream, 2.0/2.5 dB effort, CCSDS transfer, final curves.
+root 5: FER 1.09 / 1.27 (3 / 4 dB) at effort 0.42 / 0.75 (stops after 2.5 rounds). Not planned for ISIT: validation stream, 2.0/2.5 dB effort, CCSDS transfer, final curves.
+
+### Controls at 4 dB (617997 tasks 6–8, complete; recorded 12-22)
+Paired with the baseline I5_rootc_K5 (same 8e7 frames, 743 FE at T 155); z = (only-variant − only-baseline errors) /
+sqrt(sum); effort = BP + scoring (effort_incl), as at 3 dB.
+
+| Child rounds (root 5, K 5) | FER 3 dB | z | Effort 3 dB | FER 4 dB | z | Effort 4 dB | Wrong roots 4 dB |
+|---|---|---|---|---|---|---|---|
+| 7  | 0.94 | −2.1 | 1.10 | 0.94 | −1.9 | 1.07 | 5 (= baseline) |
+| 8  | 0.90 | −3.5 | 1.15 | 0.87 | −3.9 | 1.10 | 5 |
+| 10 | 0.83 | −6.0 | 1.27 | 0.85 | −4.6 | 1.19 | 5 |
+
+T dependence at 4 dB (FER ratio, T 155 / 130 / 105 / 80): child 7 0.94 / 0.94 / 0.94 / 0.98; child 8 0.87 / 0.88 /
+0.88 / 0.99; child 10 0.85 / 0.86 / 0.90 / 1.35. A 25 at I 10 root 5: 1.27 / 1.28 / 1.29 / 1.61 at effort 0.75.
+
+Reading: the gain of longer child rounds holds at 4 dB with no extra wrong roots, so the pilot's 4 dB loss at a
+common I 10 came from the longer root (260 wrong roots vs 5). Child 10 needs T ≥ 130; child 7/8 hold down to T 105.
+Journal candidate (J4): root 5 + child rounds 8–10 at T 155, to be checked on the validation stream and CCSDS.
