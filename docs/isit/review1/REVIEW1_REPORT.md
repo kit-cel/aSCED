@@ -11,6 +11,7 @@ Helper scripts and their outputs: `scripts/`.
 | 3 α = 1 row in Table I | done; row added to Table I (author decision: keep α = 2) | `TASK3_alpha1_ablation.md` |
 | 4 Fig. 1(b) verification | done | `TASK4_fig1b_verification.md` |
 | 5 Configuration summary | done | `TASK5_configuration_summary.md` |
+| Hard vs finite split assignments (A/B/C) | done (5G); keep A, no reruns | `HARD_ASSIGN.md` |
 | R1 Public reproducibility repository | registered as a future TODO (handoff §9, item R1); not started | – |
 
 ## Task 1: frame-error definition
@@ -99,6 +100,16 @@ Full table in `TASK5_configuration_summary.md` (must state in the manuscript vs 
 - Table I rows tc1 / tc8 change three parameters.
 - Older results record the lib branch, not the exact commit.
 
+## Hard vs finite split assignments (5G, job 619757)
+- Same frames for all configs, α = 2 not refit. Exact indicator in the score only (B): FER 1.00× / 1.03× (3 / 4 dB),
+  never better on any frame. Hard ±∞ assignments in BP (C): 1.05× [0.96, 1.15] at 3 dB (n.s., 7.5 % less effort) and
+  **1.40× [1.27, 1.54] at 4 dB** (z 6.8, 2.8 % less effort). Killing GF(2)-infeasible children has no FER effect.
+- Mechanism: the finite ±30 prior lets BP overturn a wrong assignment; at 4 dB 27,115 of 4e7 frames are decoded
+  correctly only through such an overturn. Hard assignments remove that rescue, and the consistent path is lost at
+  a prune more often.
+- **Recommendation: keep L_split = 30 (A) for ISIT, no reruns.** The prior is soft by design. Journal: L_split = 30
+  beats ∞, so sweep smaller L_split (J3 addendum). CCSDS sweep not needed.
+
 ## Manuscript corrections (summary)
 1. Fig. 1(b) text: the 34% wording (Task 4).
 2. Fig. 2: Ye effort curve added; caption note on its scoring cost (Task 2).
@@ -106,3 +117,5 @@ Full table in `TASK5_configuration_summary.md` (must state in the manuscript vs 
    scoring unit (Task 3).
 4. EC description: NMSA, peak 1024, its gate (Task 5).
 5. Frame-error definition: no change needed; optional sentence on the rank condition and info-bit bound (Task 1).
+6. Split prior: optional sentence that the ±L_split prior is deliberately soft (hard assignments: 1.40× FER at
+   4 dB, paired).

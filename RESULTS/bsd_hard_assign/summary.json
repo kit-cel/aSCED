@@ -1,0 +1,886 @@
+{
+ "3": {
+  "configs": {
+   "A": {
+    "frames": 1000000,
+    "batches": [
+     0,
+     50
+    ],
+    "fe": 412,
+    "fer": 0.000412,
+    "fe_ok": true,
+    "effort": 116.371941,
+    "effort_incl_scoring": 121.466438,
+    "latency": 10.309535,
+    "outcome_of_errors": {
+     "ml_error": 170,
+     "pruned": 169,
+     "survived_not_found": 73
+    },
+    "diag": {
+     "sums": {
+      "ov_obs": 153780720,
+      "ov_bits": 12448,
+      "ov_pathchunks": 12447,
+      "pathchunks": 22633356,
+      "conv_paths": 473479,
+      "conv_ov_bits": 11444,
+      "conv_ov_paths": 11444,
+      "conv_infeasible": 8775,
+      "win_frozen": 1000000,
+      "win_depth": 516973,
+      "win_ov_bits": 71,
+      "win_infeasible": 0,
+      "children": 22633356,
+      "inf_direct": 10632,
+      "inf_gf2": 10632,
+      "killed": 0,
+      "bp_conflicts": 0,
+      "score_inf": 0,
+      "score_nan": 0,
+      "prune_stages": 28560,
+      "shadow_diff_stages": 69,
+      "shadow_diff_paths": 69,
+      "cons_stages": 1754,
+      "cons_lost": 197,
+      "cons_lost_shadow": 197,
+      "max_finite_msg": 0
+     },
+     "overturn_rate_intermediate": 8.09464281348143e-05,
+     "pathchunks_with_overturn": 0.0005499405390875309,
+     "converged_paths_violating_own_assignment": 0.02417002654816792,
+     "converged_infeasible": 8775,
+     "correct_frames_output_violates_assignment": 71,
+     "correct_frames_output_path_infeasible": 0,
+     "correct_frames_some_converged_candidate_violates": 11351,
+     "error_frames_output_violates_assignment": 0,
+     "frames_with_split": 398681,
+     "frames_with_prune_stage": 12339,
+     "shadow_diff_stage_frac": 0.002415966386554622,
+     "cons_lost_frac": 0.11231470923603193,
+     "cons_lost_shadow_frac": 0.11231470923603193,
+     "max_finite_msg": 0
+    },
+    "so_md5": [
+     "85657d55fe69d96cd5c5c8bc7316356c"
+    ],
+    "lib_commit": [
+     "fb93f00cfbf9571b6ea090bd825814cec96532c8"
+    ],
+    "core_h": 0.9840269162919786
+   },
+   "B": {
+    "frames": 1000000,
+    "batches": [
+     0,
+     50
+    ],
+    "fe": 413,
+    "fer": 0.000413,
+    "fe_ok": true,
+    "effort": 116.372689,
+    "effort_incl_scoring": 121.467336,
+    "latency": 10.30954,
+    "outcome_of_errors": {
+     "ml_error": 170,
+     "pruned": 170,
+     "survived_not_found": 73
+    },
+    "diag": {
+     "sums": {
+      "ov_obs": 153782000,
+      "ov_bits": 12397,
+      "ov_pathchunks": 12396,
+      "pathchunks": 22633484,
+      "conv_paths": 473437,
+      "conv_ov_bits": 11400,
+      "conv_ov_paths": 11400,
+      "conv_infeasible": 8751,
+      "win_frozen": 1000000,
+      "win_depth": 516969,
+      "win_ov_bits": 69,
+      "win_infeasible": 0,
+      "children": 22633484,
+      "inf_direct": 10607,
+      "inf_gf2": 10607,
+      "killed": 0,
+      "bp_conflicts": 0,
+      "score_inf": 732,
+      "score_nan": 0,
+      "prune_stages": 28561,
+      "shadow_diff_stages": 66,
+      "shadow_diff_paths": 66,
+      "cons_stages": 1755,
+      "cons_lost": 197,
+      "cons_lost_shadow": 197,
+      "max_finite_msg": 0
+     },
+     "overturn_rate_intermediate": 8.061411608640803e-05,
+     "pathchunks_with_overturn": 0.0005476841302912092,
+     "converged_paths_violating_own_assignment": 0.02407923335100552,
+     "converged_infeasible": 8751,
+     "correct_frames_output_violates_assignment": 69,
+     "correct_frames_output_path_infeasible": 0,
+     "correct_frames_some_converged_candidate_violates": 11310,
+     "error_frames_output_violates_assignment": 0,
+     "frames_with_split": 398681,
+     "frames_with_prune_stage": 12339,
+     "shadow_diff_stage_frac": 0.0023108434578621197,
+     "cons_lost_frac": 0.11225071225071225,
+     "cons_lost_shadow_frac": 0.11225071225071225,
+     "max_finite_msg": 0
+    },
+    "so_md5": [
+     "85657d55fe69d96cd5c5c8bc7316356c"
+    ],
+    "lib_commit": [
+     "fb93f00cfbf9571b6ea090bd825814cec96532c8"
+    ],
+    "core_h": 0.9967068333095974
+   },
+   "C": {
+    "frames": 1000000,
+    "batches": [
+     0,
+     50
+    ],
+    "fe": 434,
+    "fer": 0.000434,
+    "fe_ok": true,
+    "effort": 108.002297,
+    "effort_incl_scoring": 112.331632,
+    "latency": 10.24438,
+    "outcome_of_errors": {
+     "ml_error": 166,
+     "pruned": 171,
+     "survived_not_found": 97
+    },
+    "diag": {
+     "sums": {
+      "ov_obs": 140031133,
+      "ov_bits": 0,
+      "ov_pathchunks": 0,
+      "pathchunks": 20972249,
+      "conv_paths": 468796,
+      "conv_ov_bits": 0,
+      "conv_ov_paths": 0,
+      "conv_infeasible": 0,
+      "win_frozen": 1000000,
+      "win_depth": 504249,
+      "win_ov_bits": 0,
+      "win_infeasible": 0,
+      "children": 20974106,
+      "inf_direct": 1857,
+      "inf_gf2": 1857,
+      "killed": 1857,
+      "bp_conflicts": 0,
+      "score_inf": 0,
+      "score_nan": 0,
+      "prune_stages": 24200,
+      "shadow_diff_stages": 0,
+      "shadow_diff_paths": 0,
+      "cons_stages": 1617,
+      "cons_lost": 189,
+      "cons_lost_shadow": 0,
+      "max_finite_msg": 26807787
+     },
+     "overturn_rate_intermediate": 0.0,
+     "pathchunks_with_overturn": 0.0,
+     "converged_paths_violating_own_assignment": 0.0,
+     "converged_infeasible": 0,
+     "correct_frames_output_violates_assignment": 0,
+     "correct_frames_output_path_infeasible": 0,
+     "correct_frames_some_converged_candidate_violates": 0,
+     "error_frames_output_violates_assignment": 0,
+     "frames_with_split": 398681,
+     "frames_with_prune_stage": 10602,
+     "shadow_diff_stage_frac": 0.0,
+     "cons_lost_frac": 0.11688311688311688,
+     "cons_lost_shadow_frac": 0.0,
+     "max_finite_msg": 62
+    },
+    "so_md5": [
+     "85657d55fe69d96cd5c5c8bc7316356c"
+    ],
+    "lib_commit": [
+     "fb93f00cfbf9571b6ea090bd825814cec96532c8"
+    ],
+    "core_h": 0.9173301929897733
+   },
+   "C9": {
+    "frames": 1000000,
+    "batches": [
+     0,
+     50
+    ],
+    "fe": 434,
+    "fer": 0.000434,
+    "fe_ok": true,
+    "effort": 108.002297,
+    "effort_incl_scoring": 112.331632,
+    "latency": 10.24438,
+    "outcome_of_errors": {
+     "ml_error": 166,
+     "pruned": 171,
+     "survived_not_found": 97
+    },
+    "diag": {
+     "sums": {
+      "ov_obs": 140031133,
+      "ov_bits": 0,
+      "ov_pathchunks": 0,
+      "pathchunks": 20972249,
+      "conv_paths": 468796,
+      "conv_ov_bits": 0,
+      "conv_ov_paths": 0,
+      "conv_infeasible": 0,
+      "win_frozen": 1000000,
+      "win_depth": 504249,
+      "win_ov_bits": 0,
+      "win_infeasible": 0,
+      "children": 20974106,
+      "inf_direct": 1857,
+      "inf_gf2": 1857,
+      "killed": 1857,
+      "bp_conflicts": 0,
+      "score_inf": 0,
+      "score_nan": 0,
+      "prune_stages": 24200,
+      "shadow_diff_stages": 0,
+      "shadow_diff_paths": 0,
+      "cons_stages": 1617,
+      "cons_lost": 189,
+      "cons_lost_shadow": 0,
+      "max_finite_msg": 398681014464313
+     },
+     "overturn_rate_intermediate": 0.0,
+     "pathchunks_with_overturn": 0.0,
+     "converged_paths_violating_own_assignment": 0.0,
+     "converged_infeasible": 0,
+     "correct_frames_output_violates_assignment": 0,
+     "correct_frames_output_path_infeasible": 0,
+     "correct_frames_some_converged_candidate_violates": 0,
+     "error_frames_output_violates_assignment": 0,
+     "frames_with_split": 398681,
+     "frames_with_prune_stage": 10602,
+     "shadow_diff_stage_frac": 0.0,
+     "cons_lost_frac": 0.11688311688311688,
+     "cons_lost_shadow_frac": 0.0,
+     "max_finite_msg": 1000000000
+    },
+    "so_md5": [
+     "85657d55fe69d96cd5c5c8bc7316356c"
+    ],
+    "lib_commit": [
+     "fb93f00cfbf9571b6ea090bd825814cec96532c8"
+    ],
+    "core_h": 0.908403721915351
+   },
+   "Cnk": {
+    "frames": 1000000,
+    "batches": [
+     0,
+     50
+    ],
+    "fe": 434,
+    "fer": 0.000434,
+    "fe_ok": true,
+    "effort": 108.017652,
+    "effort_incl_scoring": 112.347114,
+    "latency": 10.24438,
+    "outcome_of_errors": {
+     "ml_error": 166,
+     "pruned": 171,
+     "survived_not_found": 97
+    },
+    "diag": {
+     "sums": {
+      "ov_obs": 140050956,
+      "ov_bits": 0,
+      "ov_pathchunks": 0,
+      "pathchunks": 20975320,
+      "conv_paths": 468796,
+      "conv_ov_bits": 0,
+      "conv_ov_paths": 0,
+      "conv_infeasible": 0,
+      "win_frozen": 1000000,
+      "win_depth": 504249,
+      "win_ov_bits": 0,
+      "win_infeasible": 0,
+      "children": 20975320,
+      "inf_direct": 1857,
+      "inf_gf2": 1857,
+      "killed": 0,
+      "bp_conflicts": 0,
+      "score_inf": 127,
+      "score_nan": 0,
+      "prune_stages": 24200,
+      "shadow_diff_stages": 0,
+      "shadow_diff_paths": 0,
+      "cons_stages": 1617,
+      "cons_lost": 189,
+      "cons_lost_shadow": 0,
+      "max_finite_msg": 26821345
+     },
+     "overturn_rate_intermediate": 0.0,
+     "pathchunks_with_overturn": 0.0,
+     "converged_paths_violating_own_assignment": 0.0,
+     "converged_infeasible": 0,
+     "correct_frames_output_violates_assignment": 0,
+     "correct_frames_output_path_infeasible": 0,
+     "correct_frames_some_converged_candidate_violates": 0,
+     "error_frames_output_violates_assignment": 0,
+     "frames_with_split": 398681,
+     "frames_with_prune_stage": 10602,
+     "shadow_diff_stage_frac": 0.0,
+     "cons_lost_frac": 0.11688311688311688,
+     "cons_lost_shadow_frac": 0.0,
+     "max_finite_msg": 110
+    },
+    "so_md5": [
+     "85657d55fe69d96cd5c5c8bc7316356c"
+    ],
+    "lib_commit": [
+     "fb93f00cfbf9571b6ea090bd825814cec96532c8"
+    ],
+    "core_h": 0.9202290185292562
+   }
+  },
+  "paired": [
+   {
+    "pair": "A-B",
+    "frames": 1000000,
+    "fe_x": 412,
+    "fe_y": 413,
+    "both": 412,
+    "b_only_x": 0,
+    "c_only_y": 1,
+    "z": -1.0,
+    "fer_ratio": 0.9975786924939467,
+    "fer_ratio_ci95": [
+     0.9975786924939467,
+     1.002305685334628
+    ],
+    "discordant_odds_ci95": [
+     0.0,
+     38.999999999999964
+    ],
+    "effort_diff_mean": -0.000748,
+    "effort_diff_se": 0.0006422724133962573,
+    "effort_incl_diff_mean": -0.000898,
+    "effort_incl_diff_se": 0.0007703244686466783,
+    "frames_effort_differs": 42,
+    "outcome_x_on_b": {},
+    "outcome_y_on_c": {
+     "pruned": 1
+    },
+    "divergence": {
+     "frames_with_prune_stage": 12339,
+     "frames_diverged": 65,
+     "first_divergent_stage_hist": {
+      "0": 50,
+      "1": 6,
+      "2": 4,
+      "3": 3,
+      "5": 1,
+      "8": 1
+     },
+     "candidate_set_differs_at_first_divergence": 0,
+     "discordant_frames": 1,
+     "discordant_frames_diverged": 1,
+     "note": "kept-set chain differs at stage k with the same candidate chain = a prune decision changed"
+    }
+   },
+   {
+    "pair": "A-C",
+    "frames": 1000000,
+    "fe_x": 412,
+    "fe_y": 434,
+    "both": 245,
+    "b_only_x": 167,
+    "c_only_y": 189,
+    "z": -1.1659976680069961,
+    "fer_ratio": 0.9493087557603687,
+    "fer_ratio_ci95": [
+     0.8683903329852213,
+     1.0384589995104667
+    ],
+    "discordant_odds_ci95": [
+     0.7132172740894734,
+     1.0938788852422494
+    ],
+    "effort_diff_mean": 8.369644,
+    "effort_diff_se": 0.15896163644765088,
+    "effort_incl_diff_mean": 9.134806,
+    "effort_incl_diff_se": 0.18231982363928628,
+    "frames_effort_differs": 135252,
+    "outcome_x_on_b": {
+     "ml_error": 6,
+     "pruned": 120,
+     "survived_not_found": 41
+    },
+    "outcome_y_on_c": {
+     "ml_error": 4,
+     "pruned": 124,
+     "survived_not_found": 61
+    }
+   },
+   {
+    "pair": "B-C",
+    "frames": 1000000,
+    "fe_x": 413,
+    "fe_y": 434,
+    "both": 245,
+    "b_only_x": 168,
+    "c_only_y": 189,
+    "z": -1.1114378604524227,
+    "fer_ratio": 0.9516129032258065,
+    "fer_ratio_ci95": [
+     0.8704594293848812,
+     1.0409907937558696
+    ],
+    "discordant_odds_ci95": [
+     0.7177507178952027,
+     1.10006766469894
+    ],
+    "effort_diff_mean": 8.370392,
+    "effort_diff_se": 0.15897600296628372,
+    "effort_incl_diff_mean": 9.135704,
+    "effort_incl_diff_se": 0.18233632700304273,
+    "frames_effort_differs": 135252,
+    "outcome_x_on_b": {
+     "ml_error": 6,
+     "pruned": 121,
+     "survived_not_found": 41
+    },
+    "outcome_y_on_c": {
+     "ml_error": 4,
+     "pruned": 124,
+     "survived_not_found": 61
+    }
+   }
+  ],
+  "checks": {
+   "A_equals_bethe_cp_cur_a2": {
+    "frames": 600000,
+    "identical": true,
+    "fe_bcp": 236,
+    "fe_A": 236
+   },
+   "C_equals_C9": {
+    "frames": 1000000,
+    "err": true,
+    "eff": true,
+    "scored": true,
+    "outcome": true,
+    "latency": true,
+    "stage_hashes": true,
+    "all": true
+   }
+  }
+ },
+ "4": {
+  "configs": {
+   "A": {
+    "frames": 40000000,
+    "batches": [
+     0,
+     2000
+    ],
+    "fe": 356,
+    "fer": 8.9e-06,
+    "fe_ok": true,
+    "effort": 7.84268675,
+    "effort_incl_scoring": 7.930212425,
+    "latency": 5.617019875,
+    "outcome_of_errors": {
+     "ml_error": 105,
+     "pruned": 90,
+     "survived_not_found": 161
+    },
+    "diag": {
+     "sums": {
+      "ov_obs": 180719924,
+      "ov_bits": 133563,
+      "ov_pathchunks": 133511,
+      "pathchunks": 34804334,
+      "conv_paths": 3889383,
+      "conv_ov_bits": 103047,
+      "conv_ov_paths": 103003,
+      "conv_infeasible": 10174,
+      "win_frozen": 40000000,
+      "win_depth": 3917159,
+      "win_ov_bits": 27115,
+      "win_infeasible": 1,
+      "children": 34804334,
+      "inf_direct": 13835,
+      "inf_gf2": 13834,
+      "killed": 0,
+      "bp_conflicts": 0,
+      "score_inf": 0,
+      "score_nan": 0,
+      "prune_stages": 18715,
+      "shadow_diff_stages": 585,
+      "shadow_diff_paths": 618,
+      "cons_stages": 883,
+      "cons_lost": 137,
+      "cons_lost_shadow": 137,
+      "max_finite_msg": 0
+     },
+     "overturn_rate_intermediate": 0.0007390607357714471,
+     "pathchunks_with_overturn": 0.0038360452465488926,
+     "converged_paths_violating_own_assignment": 0.026483120844617257,
+     "converged_infeasible": 10174,
+     "correct_frames_output_violates_assignment": 27115,
+     "correct_frames_output_path_infeasible": 1,
+     "correct_frames_some_converged_candidate_violates": 100530,
+     "error_frames_output_violates_assignment": 0,
+     "frames_with_split": 3692676,
+     "frames_with_prune_stage": 9609,
+     "shadow_diff_stage_frac": 0.03125834891798023,
+     "cons_lost_frac": 0.1551528878822197,
+     "cons_lost_shadow_frac": 0.1551528878822197,
+     "max_finite_msg": 0
+    },
+    "so_md5": [
+     "85657d55fe69d96cd5c5c8bc7316356c"
+    ],
+    "lib_commit": [
+     "fb93f00cfbf9571b6ea090bd825814cec96532c8"
+    ],
+    "core_h": 3.5829917674594456
+   },
+   "B": {
+    "frames": 40000000,
+    "batches": [
+     0,
+     2000
+    ],
+    "fe": 367,
+    "fer": 9.175e-06,
+    "fe_ok": true,
+    "effort": 7.8433417,
+    "effort_incl_scoring": 7.93099635,
+    "latency": 5.61702475,
+    "outcome_of_errors": {
+     "ml_error": 105,
+     "pruned": 100,
+     "survived_not_found": 162
+    },
+    "diag": {
+     "sums": {
+      "ov_obs": 180784692,
+      "ov_bits": 133039,
+      "ov_pathchunks": 132987,
+      "pathchunks": 34809326,
+      "conv_paths": 3888960,
+      "conv_ov_bits": 102596,
+      "conv_ov_paths": 102552,
+      "conv_infeasible": 10121,
+      "win_frozen": 40000000,
+      "win_depth": 3917171,
+      "win_ov_bits": 27097,
+      "win_infeasible": 2,
+      "children": 34809326,
+      "inf_direct": 13780,
+      "inf_gf2": 13780,
+      "killed": 0,
+      "bp_conflicts": 0,
+      "score_inf": 967,
+      "score_nan": 0,
+      "prune_stages": 18754,
+      "shadow_diff_stages": 559,
+      "shadow_diff_paths": 592,
+      "cons_stages": 899,
+      "cons_lost": 140,
+      "cons_lost_shadow": 140,
+      "max_finite_msg": 0
+     },
+     "overturn_rate_intermediate": 0.000735897484063529,
+     "pathchunks_with_overturn": 0.0038204416827835163,
+     "converged_paths_violating_own_assignment": 0.026370032090841766,
+     "converged_infeasible": 10121,
+     "correct_frames_output_violates_assignment": 27097,
+     "correct_frames_output_path_infeasible": 2,
+     "correct_frames_some_converged_candidate_violates": 100283,
+     "error_frames_output_violates_assignment": 0,
+     "frames_with_split": 3692676,
+     "frames_with_prune_stage": 9609,
+     "shadow_diff_stage_frac": 0.029806974512104085,
+     "cons_lost_frac": 0.1557285873192436,
+     "cons_lost_shadow_frac": 0.1557285873192436,
+     "max_finite_msg": 0
+    },
+    "so_md5": [
+     "85657d55fe69d96cd5c5c8bc7316356c"
+    ],
+    "lib_commit": [
+     "fb93f00cfbf9571b6ea090bd825814cec96532c8"
+    ],
+    "core_h": 3.6369335322909886
+   },
+   "C": {
+    "frames": 40000000,
+    "batches": [
+     0,
+     2000
+    ],
+    "fe": 498,
+    "fer": 1.245e-05,
+    "fe_ok": true,
+    "effort": 7.631668275,
+    "effort_incl_scoring": 7.705375275,
+    "latency": 5.613609125,
+    "outcome_of_errors": {
+     "ml_error": 102,
+     "pruned": 189,
+     "survived_not_found": 207
+    },
+    "diag": {
+     "sums": {
+      "ov_obs": 168330973,
+      "ov_bits": 0,
+      "ov_pathchunks": 0,
+      "pathchunks": 33198101,
+      "conv_paths": 3799334,
+      "conv_ov_bits": 0,
+      "conv_ov_paths": 0,
+      "conv_infeasible": 0,
+      "win_frozen": 40000000,
+      "win_depth": 3888390,
+      "win_ov_bits": 0,
+      "win_infeasible": 0,
+      "children": 33202952,
+      "inf_direct": 4851,
+      "inf_gf2": 4851,
+      "killed": 4851,
+      "bp_conflicts": 0,
+      "score_inf": 0,
+      "score_nan": 0,
+      "prune_stages": 15715,
+      "shadow_diff_stages": 0,
+      "shadow_diff_paths": 0,
+      "cons_stages": 965,
+      "cons_lost": 189,
+      "cons_lost_shadow": 0,
+      "max_finite_msg": 1177809692
+     },
+     "overturn_rate_intermediate": 0.0,
+     "pathchunks_with_overturn": 0.0,
+     "converged_paths_violating_own_assignment": 0.0,
+     "converged_infeasible": 0,
+     "correct_frames_output_violates_assignment": 0,
+     "correct_frames_output_path_infeasible": 0,
+     "correct_frames_some_converged_candidate_violates": 0,
+     "error_frames_output_violates_assignment": 0,
+     "frames_with_split": 3692676,
+     "frames_with_prune_stage": 8148,
+     "shadow_diff_stage_frac": 0.0,
+     "cons_lost_frac": 0.19585492227979276,
+     "cons_lost_shadow_frac": 0.0,
+     "max_finite_msg": 81
+    },
+    "so_md5": [
+     "85657d55fe69d96cd5c5c8bc7316356c"
+    ],
+    "lib_commit": [
+     "fb93f00cfbf9571b6ea090bd825814cec96532c8"
+    ],
+    "core_h": 3.4959691948360865
+   },
+   "Cnk": {
+    "frames": 40000000,
+    "batches": [
+     0,
+     2000
+    ],
+    "fe": 498,
+    "fer": 1.245e-05,
+    "fe_ok": true,
+    "effort": 7.6327159,
+    "effort_incl_scoring": 7.706426675,
+    "latency": 5.613609125,
+    "outcome_of_errors": {
+     "ml_error": 102,
+     "pruned": 189,
+     "survived_not_found": 207
+    },
+    "diag": {
+     "sums": {
+      "ov_obs": 168382380,
+      "ov_bits": 0,
+      "ov_pathchunks": 0,
+      "pathchunks": 33206482,
+      "conv_paths": 3799334,
+      "conv_ov_bits": 0,
+      "conv_ov_paths": 0,
+      "conv_infeasible": 0,
+      "win_frozen": 40000000,
+      "win_depth": 3888390,
+      "win_ov_bits": 0,
+      "win_infeasible": 0,
+      "children": 33206482,
+      "inf_direct": 4851,
+      "inf_gf2": 4851,
+      "killed": 0,
+      "bp_conflicts": 0,
+      "score_inf": 151,
+      "score_nan": 0,
+      "prune_stages": 15715,
+      "shadow_diff_stages": 0,
+      "shadow_diff_paths": 0,
+      "cons_stages": 965,
+      "cons_lost": 189,
+      "cons_lost_shadow": 0,
+      "max_finite_msg": 1177861325
+     },
+     "overturn_rate_intermediate": 0.0,
+     "pathchunks_with_overturn": 0.0,
+     "converged_paths_violating_own_assignment": 0.0,
+     "converged_infeasible": 0,
+     "correct_frames_output_violates_assignment": 0,
+     "correct_frames_output_path_infeasible": 0,
+     "correct_frames_some_converged_candidate_violates": 0,
+     "error_frames_output_violates_assignment": 0,
+     "frames_with_split": 3692676,
+     "frames_with_prune_stage": 8148,
+     "shadow_diff_stage_frac": 0.0,
+     "cons_lost_frac": 0.19585492227979276,
+     "cons_lost_shadow_frac": 0.0,
+     "max_finite_msg": 147
+    },
+    "so_md5": [
+     "85657d55fe69d96cd5c5c8bc7316356c"
+    ],
+    "lib_commit": [
+     "fb93f00cfbf9571b6ea090bd825814cec96532c8"
+    ],
+    "core_h": 3.244821767807007
+   }
+  },
+  "paired": [
+   {
+    "pair": "A-B",
+    "frames": 40000000,
+    "fe_x": 356,
+    "fe_y": 367,
+    "both": 356,
+    "b_only_x": 0,
+    "c_only_y": 11,
+    "z": -3.3166247903554,
+    "fer_ratio": 0.9700272479564033,
+    "fer_ratio_ci95": [
+     0.9700272479564033,
+     0.9869955165914992
+    ],
+    "discordant_odds_ci95": [
+     0.0,
+     0.3984334944969821
+    ],
+    "effort_diff_mean": -0.00065495,
+    "effort_diff_se": 0.00017588126335504843,
+    "effort_incl_diff_mean": -0.000783925,
+    "effort_incl_diff_se": 0.00021094576050253465,
+    "frames_effort_differs": 408,
+    "outcome_x_on_b": {},
+    "outcome_y_on_c": {
+     "pruned": 10,
+     "survived_not_found": 1
+    },
+    "divergence": {
+     "frames_with_prune_stage": 9609,
+     "frames_diverged": 540,
+     "first_divergent_stage_hist": {
+      "0": 337,
+      "1": 111,
+      "2": 48,
+      "3": 21,
+      "4": 13,
+      "5": 7,
+      "6": 2,
+      "10": 1
+     },
+     "candidate_set_differs_at_first_divergence": 0,
+     "discordant_frames": 11,
+     "discordant_frames_diverged": 11,
+     "note": "kept-set chain differs at stage k with the same candidate chain = a prune decision changed"
+    }
+   },
+   {
+    "pair": "A-C",
+    "frames": 40000000,
+    "fe_x": 356,
+    "fe_y": 498,
+    "both": 209,
+    "b_only_x": 147,
+    "c_only_y": 289,
+    "z": -6.800566625070174,
+    "fer_ratio": 0.714859437751004,
+    "fer_ratio_ci95": [
+     0.6508546741422987,
+     0.787654486433164
+    ],
+    "discordant_odds_ci95": [
+     0.41417116160401674,
+     0.6225009608442431
+    ],
+    "effort_diff_mean": 0.211018475,
+    "effort_diff_se": 0.0043361676699608795,
+    "effort_incl_diff_mean": 0.22483715,
+    "effort_incl_diff_se": 0.004868417978043466,
+    "frames_effort_differs": 700534,
+    "outcome_x_on_b": {
+     "ml_error": 3,
+     "pruned": 76,
+     "survived_not_found": 68
+    },
+    "outcome_y_on_c": {
+     "pruned": 173,
+     "survived_not_found": 116
+    }
+   },
+   {
+    "pair": "B-C",
+    "frames": 40000000,
+    "fe_x": 367,
+    "fe_y": 498,
+    "both": 210,
+    "b_only_x": 157,
+    "c_only_y": 288,
+    "z": -6.209995567133701,
+    "fer_ratio": 0.7369477911646586,
+    "fer_ratio_ci95": [
+     0.6706458235451113,
+     0.8120541878950673
+    ],
+    "discordant_odds_ci95": [
+     0.4459138451695726,
+     0.6644300155314996
+    ],
+    "effort_diff_mean": 0.211673425,
+    "effort_diff_se": 0.004349302293766723,
+    "effort_incl_diff_mean": 0.225621075,
+    "effort_incl_diff_se": 0.004884719061691256,
+    "frames_effort_differs": 700532,
+    "outcome_x_on_b": {
+     "ml_error": 3,
+     "pruned": 85,
+     "survived_not_found": 69
+    },
+    "outcome_y_on_c": {
+     "pruned": 172,
+     "survived_not_found": 116
+    }
+   }
+  ],
+  "checks": {
+   "A_equals_bethe_cp_cur_a2": {
+    "frames": 32000000,
+    "identical": true,
+    "fe_bcp": 295,
+    "fe_A": 295
+   }
+  }
+ }
+}

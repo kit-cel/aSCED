@@ -490,6 +490,8 @@ codes (CCSDS(256,128)); completion phase on surviving beam paths (EC option C, l
   early with long rounds. Open for the journal: validation stream, CCSDS transfer for root 5 + child rounds 8–10.
 - *J3 addendum (author, 2026-12-23)*: if the hard-assignment experiment (`docs/isit/review1/HARD_ASSIGN.md`) shows that
   L_split = 30 performs like L_split = ∞, sweep SMALLER L_split for the journal (does a soft split prior help?).
+  *Result (12-24, job 619757):* L_split = 30 is BETTER than ∞ (hard assignments 1.40× FER at 4.0 dB, paired; 1.05×
+  n.s. at 3.0 dB). The smaller-L_split sweep is therefore well motivated for the journal.
 - *J3 — journal (author, 2026-12-14), not run*: **sweep the LLR the split VN is set to** (today ±30 everywhere, never
   swept; ISIT text: state the value, no emphasis). Preliminary evidence, old setup only (bw 16, max_it 1000, split-time
   pruning, tc 6, 5G H_ext; job 575488, lib 719d4fb; `sweeps/plot_data/beam_inventory.md` §2.5), only 30 vs 1e6:
