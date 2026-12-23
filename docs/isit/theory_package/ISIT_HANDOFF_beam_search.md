@@ -488,6 +488,8 @@ codes (CCSDS(256,128)); completion phase on surviving beam paths (EC option C, l
   (child 10: 0.83× FER at 1.27× effort, T ≥ 130), and the gain holds at 4 dB with no extra wrong roots (child 8 / 10:
   0.87× / 0.85× FER at 1.10× / 1.19× effort; job 617997); a fixed 25-it. allowance instead of K = 5 rounds stops too
   early with long rounds. Open for the journal: validation stream, CCSDS transfer for root 5 + child rounds 8–10.
+- *J3 addendum (author, 2026-12-23)*: if the hard-assignment experiment (`docs/isit/review1/HARD_ASSIGN.md`) shows that
+  L_split = 30 performs like L_split = ∞, sweep SMALLER L_split for the journal (does a soft split prior help?).
 - *J3 — journal (author, 2026-12-14), not run*: **sweep the LLR the split VN is set to** (today ±30 everywhere, never
   swept; ISIT text: state the value, no emphasis). Preliminary evidence, old setup only (bw 16, max_it 1000, split-time
   pruning, tc 6, 5G H_ext; job 575488, lib 719d4fb; `sweeps/plot_data/beam_inventory.md` §2.5), only 30 vs 1e6:

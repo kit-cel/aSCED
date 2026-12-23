@@ -1,6 +1,6 @@
 # Review 1, task 3: the α = 1 row of Table I (S_1 vs S_2)
 
-Date: 2026-12-23. Status: **analysis done, P_rank done offline, run prepared and smoke-tested; cluster job awaits
+Date: 2026-12-23. Status (updated 12-23: runs done, results in §6): **analysis done, P_rank done offline, run prepared and smoke-tested; cluster job awaits
 author approval.** No commits, no existing file edited, no lib worktree touched.
 
 **Notation.** Paper: S_α = −log Ẑ_B + α·PM_ch. Repo / lib: `prune_score='linear'`, `prune_weights`
@@ -140,3 +140,24 @@ Proposed row "S_1 (α = 1)":
 
 Text: report b / c and z per SNR from (B). `make_isit_tables.py` is not changed here. Adding the row means a
 `v13_alpha1` entry there, which is the author's call.
+
+## 6. Results (jobs 619717 / 619718, collected 12-23; this section supersedes the "prepared / awaits" status above)
+
+Collector: `.venv-isit/bin/python sweeps/isit_abl_alpha1_collect.py` → `RESULTS/isit_abl_alpha1/summary.{json,md}`.
+
+| | 3.0 dB | 4.0 dB |
+|---|---|---|
+| **Table I convention** (job 619718, seeds 2026121030/40 as v00) FER α = 1 | 5.161e-4 (427 FE) | 9.911e-6 (318 FE) |
+| FER ratio vs v00 (±1σ, unpaired) | 1.03 ± 0.07 | 1.03 ± 0.08 |
+| effort ratio (incl. scoring) | 1.00 | 1.00 |
+| **Paired** (job 619717, revision headline frames) FE α = 1 / α = 2 | 454 / 444 | 409 / 404 |
+| only α = 1 wrong / only α = 2 wrong | 35 / 25 (z 1.29) | 16 / 11 (z 0.96) |
+| FER ratio, exact conditional 95 % CI | 1.023 [0.986, 1.058] | 1.012 [0.985, 1.037] |
+| McNemar p | 0.245 | 0.442 |
+| effort incl. scoring α = 1 / α = 2 | 120.794 / 120.883 | ratio 0.9999 |
+| P_rank / AUC (offline, F128_bw64) | 0.879 (α = 2: 0.890) | – |
+
+Table I row added in `docs/isit/tables/table_rules.tex` (generator `make_isit_tables.py`, row `v13_alpha1`,
+data `RESULTS/isit_abl_alpha1_tableI/raw`). **Author decision (12-23): keep α = 2 for ISIT**; α = 1 is equivalent
+within the statistics, every estimate leans slightly toward α = 2; α = 1 is revisited in the journal together with
+the hard-assignment experiment (`HARD_ASSIGN.md`).

@@ -1,6 +1,6 @@
 {
  "table_I": {
-  "source": "RESULTS/isit_ablation/summary.json (job 607703)",
+  "source": "RESULTS/isit_ablation/summary.json (job 607703); row v13_alpha1: RESULTS/isit_abl_alpha1_tableI/raw (job 619718)",
   "missing": [],
   "auc_config": "offline replay, 3.0 dB, F128_bw64",
   "rows": {
@@ -417,6 +417,63 @@
      "lost_F64": 559.0,
      "events_F64": 1046,
      "source": "RESULTS/prune_scores/offline_pooled.json dumps.dump_fpw1024_snr3.scores.pm_tot.F128_bw64"
+    }
+   },
+   "v13_alpha1": {
+    "3": {
+     "fer": 0.0005161280964663961,
+     "fe": 427,
+     "trials": 827314,
+     "effort": 115.55798403024728,
+     "scored": 5.042590842171171,
+     "effort_incl": 120.60057487241845,
+     "peak_max": 256,
+     "T": 155,
+     "seed": 2026121030,
+     "latency_mean": 10.298913109170158,
+     "latency_p99": 50,
+     "latency_max": 120,
+     "task": "RESULTS/isit_abl_alpha1_tableI/raw/0001_H_v13_alpha1_bw64_fpw128_max_unsat_after_chunk_linear_a1_tc64d_K5_es_all_c30_T155_snr3/result.json",
+     "flag": "",
+     "effort_incl_ratio_with_all_scoring_units": 1.0002243175264034,
+     "effort_counted": "BP + 1 per scored candidate",
+     "fer_ratio": 1.0327305392309731,
+     "sigma": 0.07097250634949503,
+     "z": 0.4611720920464014,
+     "insignificant_2sigma": true,
+     "effort_incl_ratio": 1.0002243175264034
+    },
+    "4": {
+     "fer": 9.910987489030127e-06,
+     "fe": 318,
+     "trials": 32085602,
+     "effort": 7.839321730662869,
+     "scored": 0.08730398762659962,
+     "effort_incl": 7.926625718289468,
+     "peak_max": 256,
+     "T": 155,
+     "seed": 2026121040,
+     "latency_mean": 5.616429138527617,
+     "latency_p99": 10,
+     "latency_max": 110,
+     "task": "RESULTS/isit_abl_alpha1_tableI/raw/0002_H_v13_alpha1_bw64_fpw128_max_unsat_after_chunk_linear_a1_tc64d_K5_es_all_c30_T155_snr4/result.json",
+     "flag": "",
+     "effort_incl_ratio_with_all_scoring_units": 0.9995831149600488,
+     "effort_counted": "BP + 1 per scored candidate",
+     "fer_ratio": 1.0344864070754478,
+     "sigma": 0.08250045746550728,
+     "z": 0.41801473755301627,
+     "insignificant_2sigma": true,
+     "effort_incl_ratio": 0.9995831149600488
+    },
+    "auc": {
+     "auc": 0.8789147533466655,
+     "events": 616,
+     "lost": 102.0,
+     "auc_F64": 0.8698121132734916,
+     "lost_F64": 79.0,
+     "events_F64": 1046,
+     "source": "RESULTS/prune_scores/offline_pooled.json dumps.dump_fpw1024_snr3.scores.bethe_msg+pm_ch.F128_bw64"
     }
    },
    "v08_score_bethe_msg": {

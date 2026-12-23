@@ -1,5 +1,9 @@
 # ISIT tables (beam-search BP decoding): draft 3, 2026-12-18 (ISIT revision; draft 2 of 2026-12-11)
 
+> **[review 1, 12-23]** Table I gains the row "Bethe + 1 PM_ch (α = 1)" in the prune-score group (job 619718, same
+> seeds as v00): FER ratio 1.03 ± 0.07 / 1.03 ± 0.08 (grey), effort 1.00 / 1.00, AUC 0.879. Caption: the α = 1 score
+> also gets one scoring unit per evaluation. Headline and other rows unchanged.
+
 > **[rev 12-18] What changed in draft 3** (details: `docs/isit/revision/REVISION_RESULTS.md`; changed passages tagged):
 > - **Table I:** effort ratios of the qbeam / channel LLR / SCL PM rows without scoring units (only S1 and Bethe-only
 >   get one unit per evaluation): 0.96 / 0.99, 0.99 / 0.99, 0.97 / 0.99 (3.0 / 4.0 dB); caption sentence added;
@@ -58,6 +62,7 @@ any of the 154 decoder positions wrong. Target 300 FE.
 | qbeam (Ye et al.) | v05_score_qbeam (0006 / 0017) | prune score `qbeam` (Ye–Wecker–Delfosse Alg. 3 l. 27: iteration-averaged Σ\|LLR\| over unclamped VNs, [QB] implementation) |
 | channel LLR | v06_score_channel_llr (0007 / 0018) | prune score `disc` = channel discrepancy D of the post-chunk hard decision |
 | SCL path metric | v07_score_pm_tot (0008 / 0019) | prune score `pm_tot` = plain SCL path metric over the clamps with the posterior LLR at split time |
+| Bethe + 1 PM_ch (α = 1) | v13_alpha1 (0001 / 0002 of `sweeps/isit_abl_alpha1_tableI_manifest.csv`, job 619718, `RESULTS/isit_abl_alpha1_tableI/raw`) | prune score `bethe_msg:1;pm_ch:1` = the paper's S_1 (headline "S1" = paper's S_2); same seeds and config as v00, only the PM_ch weight 2 → 1. Added 12-23 (review 1, task 3): FER 1.03 ± 0.07 / 1.03 ± 0.08 (427 / 318 FE), effort 1.00 / 1.00, AUC 0.879 (`offline_pooled` `bethe_msg+pm_ch`). Paired re-run on the revision frames (job 619717): only-α1 / only-α2 wrong 35/25 (3 dB, z 1.29, p 0.245), 16/11 (4 dB, z 0.96, p 0.442), see `docs/isit/review1/TASK3_alpha1_ablation.md`. |
 | Bethe only (no PM_ch) | v08_score_bethe_msg (0009 / 0020) | prune score `bethe_msg` = S1 without the 2·pm_ch term |
 | first codeword | v09_stop_tc1 (0010 / 0021) | stop at the first frozen codeword (tc1; no D test, no K) |
 | 8 distinct codewords | v10_stop_tc8 (0011 / 0022) | stop at 8 distinct frozen codewords (tc8; no D test, no K), else budget T |

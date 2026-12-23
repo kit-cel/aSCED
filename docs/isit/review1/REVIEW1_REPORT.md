@@ -6,12 +6,29 @@ Helper scripts and their outputs: `scripts/`.
 
 | Task | Status | Report |
 |---|---|---|
-| 1 Frame-error definition | **in progress** (report will follow) | `TASK1_frame_error_definition.md` (pending) |
+| 1 Frame-error definition | done; no claim changes | `TASK1_frame_error_definition.md` |
 | 2 Effort of Ye et al. | done; Fig. 2 updated | `TASK2_ye_effort.md` |
-| 3 α = 1 row in Table I | P_rank done; runs submitted 12-23 (jobs 619717, 619718) | `TASK3_alpha1_ablation.md` |
+| 3 α = 1 row in Table I | done; row added to Table I (author decision: keep α = 2) | `TASK3_alpha1_ablation.md` |
 | 4 Fig. 1(b) verification | done | `TASK4_fig1b_verification.md` |
 | 5 Configuration summary | done | `TASK5_configuration_summary.md` |
 | R1 Public reproducibility repository | registered as a future TODO (handoff §9, item R1); not started | – |
+
+## Task 1: frame-error definition
+- **No performance claim changes.** For every code, H_I (columns of the untransmitted VNs) has full column rank:
+  22/22 for 5G (132,66), 44/44 for the IR-extended H, 12/12 for the Z_c = 6 codes; CCSDS has none. So no nonzero
+  codeword is supported on the untransmitted VNs, and for any codeword output "wrong on any of the n_v positions" =
+  "wrong on a transmitted position". ML / OSD on the punctured code count the same events.
+- **Headline BSD-256, exact:** the stored per-frame dumps of the published runs hold the sent and decoded word of
+  every error frame. Every B = 256 error at T = 155 (2.0–4.5 dB) is a valid wrong codeword, so FER(all) − FER(tx) =
+  0 exactly (444 FE at 3 dB, 404 FE at 4 dB). Across all stored beam runs: 15,286 FE, none confined to untransmitted
+  bits.
+- **References** (local replays, fresh frames): NMSA-155 has 1 state-only error in 26,977 FE (2 dB) and 1 in 12,409
+  (3 dB), 0 in 7,546 (4 dB), relative ≤ 8e-5; aSCED-48 (5-it. gate) 0 of 899; Ye et al. 0 of 1,202. All our runners
+  use the all-positions definition (code references in the report).
+- **Optional wording:** in 5G the untransmitted VNs are systematic information bits, so the all-positions count is
+  the one that upper-bounds the information-bit FER. Suggested reviewer reply: §5 of the task report.
+- Not verified: code behind external curves (relevant only for AED-11, via invalid outputs); invalid outputs of the
+  Z_c = 6 beam and aSCED-384 not classified.
 
 ## Task 2: effort of Ye et al. (Fig. 2)
 - The effort in `fig5g_ye.dat` is correct over the full range 2.0–4.5 dB (311–466 FE per point; no frame reached
@@ -37,12 +54,16 @@ Helper scripts and their outputs: `scripts/`.
   slightly worse at equal effort, z 1.5 / 2.3 at 3 / 4 dB).
 - **P_rank at 3 dB, from existing prune dumps:** α = 1: **0.879**; α = 2: 0.890 (reproduced exactly). Difference
   +0.011, bootstrap 95% CI [0.005, 0.018].
-- **Runs submitted 12-23 (author approval):**
-  - job **619717**: paired with the revision headline BSD-256, same frames, gives exact discordant counts, z and a CI
-    on the FER ratio;
-  - job **619718**: Table I convention, same seeds as the v00 headline row, only the α weight changed.
-  - About 7.5 core-h in total. Collect with `.venv-isit/bin/python sweeps/isit_abl_alpha1_collect.py`.
-  - Expected: FER ratio S_1 / S_2 ≈ 1.03–1.05 at equal effort.
+- **Table I row (job 619718, same seeds as the v00 row, only the α weight changed):** FER ratio S_1 / S_2
+  1.03 ± 0.07 at 3 dB (427 FE) and 1.03 ± 0.08 at 4 dB (318 FE), grey (within 2σ); effort ratio 1.00 / 1.00;
+  AUC 0.879. Added to `docs/isit/tables/table_rules.tex` in the prune-score group.
+- **Paired with the revision headline (job 619717, same frames):** only-α1 / only-α2 wrong 35 / 25 at 3 dB
+  (z 1.29, ratio 1.023 [0.986, 1.058], McNemar p 0.245) and 16 / 11 at 4 dB (z 0.96, ratio 1.012 [0.985, 1.037],
+  p 0.442); effort incl. scoring equal (ratio 0.9993 / 0.9999).
+- **Reading:** α = 1 is statistically indistinguishable from α = 2 at equal effort; every estimate leans slightly
+  toward α = 2 (pooled with the older bethe_cp runs: 54/36 at 3 dB, 41/22 at 4 dB). **Author decision (12-23): keep
+  α = 2 for ISIT**; present the α = 1 row as support for the theory. α = 1 is revisited in the journal together with
+  the hard-assignment experiment.
 
 ## Task 4: Fig. 1(b)
 - **Counts verified** (genie, 3 dB, job 609032): 444 FE = 295 ML-type + 149 "survived, not found". The 149 split into
@@ -81,6 +102,7 @@ Full table in `TASK5_configuration_summary.md` (must state in the manuscript vs 
 ## Manuscript corrections (summary)
 1. Fig. 1(b) text: the 34% wording (Task 4).
 2. Fig. 2: Ye effort curve added; caption note on its scoring cost (Task 2).
-3. Table I: α = 1 row pending jobs 619717 / 619718; P_rank 0.879 already available (Task 3).
+3. Table I: new α = 1 row (FER 1.03× / 1.03×, grey; effort 1.00; AUC 0.879); caption: the α = 1 score also gets one
+   scoring unit (Task 3).
 4. EC description: NMSA, peak 1024, its gate (Task 5).
-5. Frame-error definition: pending Task 1.
+5. Frame-error definition: no change needed; optional sentence on the rank condition and info-bit bound (Task 1).
