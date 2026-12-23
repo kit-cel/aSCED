@@ -284,6 +284,7 @@ Common to the beam rows: S1 every prune (5G weights, not refitted), W 64, max_un
 | AED-16 [stuttgart_ldpc_aed] | automorphism ensemble (arXiv:2202.00287) | – | – | – | 16 paths | external | `external_src/ccsds_results.tikz` legend `$N=128$, AED-16` → `figccsds128_aed.dat` |
 | Beam, B = 256 | beam (headline) | max_unsat | S1 | esD5K5 | W0 128, **T 155** | 2.0–5.0 dB | `RESULTS/budget_cap/0014–0018` (job 601610) + `RESULTS/isit_extension/raw/0014` (2.5 dB) + [rev 12-18] 2.0 dB `RESULTS/isit_revision/ccsds/beam/` (325 FE / 4606 fr, seed 2026121720) → `figccsds128_beam256.dat` |
 | ML [channelcodes]/OSD-4 | ML (channel-codes database) ≤ 3.5 dB, our OSD-4 above | | | | | database 50 FE/point; OSD-4 ≥ 300 FE | `external_src/ccsds_results.tikz` `$N=128$, ML` (= `CCSDS128_64.tex`, asserted) + `RESULTS/ccsds_S1/summary.json` `osd['CCSDS128\|OSD-4\|4.0/4.5']` → `figccsds128_ml.dat` |
+| Beam, B = 256, retuned [rev 12-22] | beam, per-code parameters | max_unsat | S1 (α 1) | esD5K5 | scale 0.675, β 5, **T 130**, W0 128 | TEST frames, 2.5–4.5 dB, 349–635 FE (4.5 dB 2 shards, 398 FE) | `RESULTS/isit_transfer/curves/raw/CCSDS_128_64/snr*/B256_a1_s0.675_b5_T130__shard*.json` (jobs 617121/617122) → `figccsds128_ded256.dat` (effort BP only) |
 | NA | normal approximation, BI-AWGN, n 128, k 64 | | | | | computed | `normal_approx()` → `figccsds128_na.dat` |
 
 **(256,128)** — `fig_ccsds256.tex`, x 2.0–4.0 dB, y 1e-8–1; two legend boxes so that no curve is covered: references
@@ -298,9 +299,14 @@ Common to the beam rows: S1 every prune (5G weights, not refitted), W 64, max_un
 | Beam, B = 2048 [rev 12-18] | beam | max_unsat | S1 | esD5K5 | W0 1024, **T 155** (curve 2.5–4.0 dB; 2.0 dB dropped) | 2.5–4.0 dB, 300–444 FE | `RESULTS/isit_revision/ccsds/b2048_t155/` (job 617177) → `figccsds256_beam2048.dat` (cols incl. effort, effort_incl). The T = 1000 curve (`RESULTS/ccsds_S1_followup/0005–0008`) is kept as `figccsds256_beam2048_T1000.dat` (superseded, not plotted) |
 | EC (S1) [rev 12-18] | Ziv's explore-then-complete with our split rule and S1-pruned exploration | max_unsat | S1 on the exploration tree (R10, W 128) | completion of each leaf by BP-guided decimation; output min-D codeword | R10, W 128, MSA, gate 8 (EC's own gate, CAVEAT) | random codewords, 2.0–4.0 dB, ≥ 300 FE (4.0 dB pooled: job 609669_5 + top-up 617178, 300 FE / 1.616e9 fr, 623 core-h) | `RESULTS/isit_revision/ccsds/summary.json` series `ccsds256_ec` → `figccsds256_ec.dat` (cols effort, effort_incl) |
 | OSD-4 | OSD order 4 (**not ML** on this code) | | | | | all-zero cw., genie mode, ≥ 300 FE at 2.0–3.5 dB (3.5 dB: job 609116_2); OSD-3 rows deliberately not used; 4.0 dB skipped (author) | `RESULTS/isit_osd256/summary.json` `rows[order 4]` (job isit_osd256; collected by `sweeps/isit_osd256_collect.py`; parts in `RESULTS/isit_osd256/raw/ccsds256_osd4/` and `RESULTS/ccsds_S1/osd/ccsds256_osd4/`) → `figccsds256_osd4.dat` |
+| Beam, B = 256, retuned [rev 12-22] | beam, per-code parameters | max_unsat | S1 (α 1) | esD5K5 | scale 0.65, β 7.5, **T 125**, W0 128 | TEST frames, 2.0–3.5 dB, 328–1419 FE | `RESULTS/isit_transfer/curves/raw/CCSDS_256_128/snr*/B256_a1_s0.65_b7.5_T125__shard*.json` (jobs 617121/617122) → `figccsds256_ded256.dat` (effort BP only) |
 | NA | normal approximation, n 256, k 128 | | | | | computed | `normal_approx()` → `figccsds256_na.dat` |
 
 ## Fig. 3' — CCSDS, own vs 5G parameters [rev 12-22] (`fig_ccsds128_ded.tex`, `fig_ccsds256_ded.tex`)
+
+**Author 12-22: not used as a separate figure.** The own-parameter B = 256 curve is added to Fig. 3a/3b as
+"Beam, $B=256$, retuned" (style `isit beam256 own`, data `figccsds{128,256}_ded256.dat`; (128,64) 2.5–4.5 dB,
+(256,128) 2.0–3.5 dB). The stand-alone files below stay for reference / the journal.
 
 Same size and style as Fig. 3a/3b. All beam curves on the same TEST frames (paired per SNR), runner
 `sweeps/isit_transfer_curve_run.py`, jobs 617121/617122, written by `make_isit_figure_data.py` `fig3_dedicated()`

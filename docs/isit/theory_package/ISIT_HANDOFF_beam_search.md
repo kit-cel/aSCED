@@ -269,6 +269,7 @@ realizable 5-it.-gate decoder with the fixed counter; **flagged:** union 2.0 / 2
 8-it. runs (|z| ≤ 1.93); effort aSCED-48 634 … 5.75, aSCED-384 5455 … 24.4 (2.0–4.5 dB; `revision/REVISION_TABLES.md`).
 
 ### 6.3 Fig. 3a / 3b — CCSDS codes (`fig_ccsds128.tex`, `fig_ccsds256.tex`; FIG "Fig. 3")
+[rev 12-22] Both plots now also show **"Beam, B = 256, retuned"** (per-code parameters, §6.3').
 Beam = headline (S1 with 5G weights, W 64, W0 128 → B 256, T 155) [BC; rev 12-18: (128,64) 2.0 dB added, REV]; (256,128)
 also B 2048 (W0 1024, [rev 12-18] **T 155**, job 617177; 2.0 dB not simulated: curve 2.5–4.0 dB) and EC (S1) [EC1, REV];
 NA only (no meta-converse).
@@ -312,8 +313,12 @@ uses its own gate 8 and no budget T (flag). Genie row of CCSDS(256,128)
 (0 FE in 1e10 at 4.0 dB) = artifact, never plot [CS1F]. (128,64): the only aSCED-31 reference is a constructed,
 ungated ensemble: do not quote.
 
-### 6.3' Fig. 3' — CCSDS, own vs 5G parameters [rev 12-22] (`fig_ccsds128_ded.tex`, `fig_ccsds256_ded.tex`; FIG "Fig. 3'")
-Second CCSDS figure (author 12-17): beam B = 256 / 128 / 64 with the **per-code parameters** selected on a separate
+### 6.3' Retuned parameters on CCSDS [rev 12-22] — curve in Fig. 3a/3b; the separate Fig. 3' is NOT used
+**Author 12-22: the retuned B = 256 curve goes into the existing CCSDS plots** (`fig_ccsds128.tex`, `fig_ccsds256.tex`,
+legend "Beam, $B=256$, retuned", data `figccsds{128,256}_ded256.dat`). The stand-alone `fig_ccsds{128,256}_ded.tex`
+(B 256 / 128 / 64, preview only) stays for reference / the journal. Numbers below are the PAIRED comparison (same test
+frames); the Fig. 3a/3b "Beam, B = 256" curve is the headline run on other frames (test / headline 5G B 256 FER 0.88–1.12×, within noise).
+Background (author 12-17): beam B = 256 / 128 / 64 with the **per-code parameters** selected on a separate
 validation stream (`transfer_study/selection.json`), vs the **transferred 5G parameters** at B = 256, all on the same
 TEST frames (paired; jobs 617121/617122; 262–1792 FE per point, ≥ 200 everywhere). Fig. 3a/3b stay as they are.
 - Selected parameters (rule: lowest FER subject to effort ≤ transferred at every SNR): (128,64) min-sum scale 0.675,
