@@ -459,6 +459,15 @@ codeword (also for the beam's root BP); **J2** BP/beam + OSD-0/1 vs higher-order
 (below the 16,635 worst case); **T11** rate-aware stop threshold (R 2/3, Z_c 6 n78); **T7** later-prune score for longer
 codes (CCSDS(256,128)); completion phase on surviving beam paths (EC option C, lib change).
 
+- *R1 — public reproducibility repository (author, 2026-12-23): FUTURE TODO, implementation NOT started.* One
+  self-contained entry point (e.g. `reproduce_isit.py`), selectable figure/table, three modes:
+  `--mode plot` (published figures from stored aggregate results, no simulation), `--mode replay` (original experiments
+  from prerecorded channel realizations or deterministic regeneration from the original seeds; verify bit-exact
+  regeneration before claiming exact reproducibility), `--mode simulate` (fresh Monte Carlo). Where storing frames is
+  too large: deterministic regeneration via documented seeds / RNGs / configs (our runners already regenerate frames
+  from master seed + batch index; to be checked per experiment). Uses the existing decoder library, no cluster
+  dependencies, a small quick example, documented compute cost per figure. Review when implemented: the author and a
+  completely fresh subagent co-review independently (correctness, readability, reproducibility, ease of use).
 - *J5 — journal, for discussion (author, 2026-12-22), no simulations planned*: **search without BP, or with
   cheaper decoders on each path.** (a) Pure A* with no BP: priority-first search over flips of the hard decision
   (Han, Hartmann, Chen, IEEE T-IT 1993). Path cost = sum of |LLR| over the flipped bits; estimate of the remaining cost

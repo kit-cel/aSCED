@@ -1,0 +1,38 @@
+{
+ "fe": 317,
+ "trials": 1081169,
+ "fer": 0.00029320115541603577,
+ "classes": {
+  "ML_ERROR": 197,
+  "SURVIVED_NOT_FOUND/alive_at_convergence_stop": 99,
+  "SURVIVED_NOT_FOUND/frozen_wrong": 21
+ },
+ "snf_alive_stop_cause": {
+  "accept_D<=5Lc": 4,
+  "K5_rounds_after_1st_freeze": 58,
+  "K5_rounds_after_1st_freeze(+new freeze in last round, accept possible)": 37
+ },
+ "ml_alive_stop_cause": {
+  "accept_D<=5Lc": 6,
+  "K5_rounds_after_1st_freeze(+new freeze in last round, accept possible)": 11,
+  "K5_rounds_after_1st_freeze": 14
+ },
+ "snf_frozen_wrong": {
+  "consistent freeze is the trial's first freeze=True": 17,
+  "oracle later found by an inconsistent path=False": 21,
+  "consistent freeze is the trial's first freeze=False": 4
+ },
+ "outcomes": {
+  "FOUND_NOT_SELECTED": 0,
+  "ML_ERROR": 197,
+  "PRUNED": 0,
+  "SUCCESS": 1080852,
+  "SURVIVED_NOT_FOUND": 120
+ },
+ "subcauses": {
+  "alive_at_convergence_stop": 99,
+  "frozen_wrong": 21,
+  "max_iter": 0,
+  "other": 0
+ }
+}

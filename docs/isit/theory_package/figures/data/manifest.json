@@ -334,7 +334,7 @@
     "RESULTS/isit_extension/raw/0005_H_ye_asis_bw128_fpw128_min_abs_sum_llr_after_chunk_qbeam_tc1_K0_all_c1000000_T155_snr4/result.json",
     "RESULTS/isit_extension/raw/0006_H_ye_asis_bw128_fpw128_min_abs_sum_llr_after_chunk_qbeam_tc1_K0_all_c1000000_T155_snr4.5/result.json"
    ],
-   "note": "Ye-Wecker-Delfosse Alg. 3 as-is: split min |sum LLR|, qbeam score at every prune after the chunk, W = W0 = 128 (peak 256), tc1, hard clamp 1e6, T 155",
+   "note": "Ye-Wecker-Delfosse Alg. 3 as-is: split min |sum LLR|, qbeam score at every prune after the chunk, W = W0 = 128 (peak 256), tc1, hard clamp 1e6, T 155\neffort = BP it./frame over all paths incl. later-pruned ones, root counted once (average_beam_search_effort, lib 38c9c66 run_chunk counter); qbeam score cost neglected (D3 scoring units for S1/Bethe only), so the plotted effort = effort; scored = qbeam-scored candidates/frame (informational, not added)",
    "points": 6,
    "lowfe": [],
    "file": "data/fig5g_ye.dat"

@@ -598,10 +598,18 @@ def fig2():
 
     # Ye et al. as-is (extension job, variant ye_asis)
     ext = ext_runs("isit_extension")
-    rows = [dict(ebn0=p["ebn0"], fer=p["fer"], fe=p["fe"], effort=p["effort"], src=p["src"]) for p in ext
+    # Effort (verified 12-23, docs/isit/review1/TASK2_ye_effort.md): average_beam_search_effort = BP it. summed over
+    # every path incl. later-pruned children, root counted once (lib 38c9c66 run_chunk counter, unaffected by the
+    # decode() off-by-one fix 387bed1). D3 scoring units apply to S1 / Bethe only: the qbeam (Ye) score's cost is
+    # neglected, so the plotted effort is BP it. only (= "incl. scoring"); scored = qbeam-scored candidates / frame,
+    # informational, NOT added.
+    rows = [dict(ebn0=p["ebn0"], fer=p["fer"], fe=p["fe"], effort=p["effort"], scored=p["scored"], src=p["src"]) for p in ext
             if p["variant"] == "ye_asis" and keep("fig5g_ye", p["ebn0"], p["fe"])]
-    write_dat("fig5g_ye", ["ebn0", "fer", "fe", "effort"], rows, [r["src"] for r in rows],
-              note="Ye-Wecker-Delfosse Alg. 3 as-is: split min |sum LLR|, qbeam score at every prune after the chunk, W = W0 = 128 (peak 256), tc1, hard clamp 1e6, T 155")
+    write_dat("fig5g_ye", ["ebn0", "fer", "fe", "effort", "scored"], rows, [r["src"] for r in rows],
+              note="Ye-Wecker-Delfosse Alg. 3 as-is: split min |sum LLR|, qbeam score at every prune after the chunk, W = W0 = 128 (peak 256), tc1, hard clamp 1e6, T 155\n"
+                   "effort = BP it./frame over all paths incl. later-pruned ones, root counted once (average_beam_search_effort, lib 38c9c66 "
+                   "run_chunk counter); qbeam score cost neglected (D3 scoring units for S1/Bethe only), so the plotted effort = effort; "
+                   "scored = qbeam-scored candidates/frame (informational, not added)")
     if not rows:
         pend("fig5g_ye", "job isit_ext (variant ye_asis, 2.0-4.5 dB) not finished")
 
