@@ -1,7 +1,8 @@
 # pylint: disable=invalid-name
 """Hard vs soft split assignments in BSD-256 (ISIT review 1): paired A / B / C on IDENTICAL frames.
 
-  A  current: BP prior lambda + (1-2a) L_split (L_split = clamp 30) at assigned VNs; score S = bethe_msg (f10) + 2 pm_ch
+  A  current: BP prior (1-2a) L_split at assigned VNs (clamp_vn replaces lambda; L_split = clamp 30); score
+     S = bethe_msg (f10, Bethe VN prior lambda + (1-2a) L_split) + 2 pm_ch
   B  same BP as A; score S = bethe_msg_ind (f28: exact indicator prior q_j(b) = 1{b = a_j}) + 2 pm_ch
   C  hard assignments (assign_mode "hard", +-inf, sign-only NMSA, posterior fixed), score as B,
      GF(2)-infeasible children killed at split time (kill_infeasible)

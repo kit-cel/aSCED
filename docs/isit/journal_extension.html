@@ -1,0 +1,344 @@
+<title>Journal Extension</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column; a status strip up top, the active sweep as the centerpiece, then the backlog as a ledger. */
+:root {
+  --bg: #f6f7f8;
+  --surface: #ffffff;
+  --ink: #17202a;
+  --muted: #5b6672;
+  --rule: #dde2e7;
+  --accent: #0f6e6a;
+  --accent-soft: #e2f1ef;
+  --run: #1f5fbf;   --run-bg: #e6eefb;
+  --plan: #6b5a14;  --plan-bg: #f6efd6;
+  --done: #2c6e2f;  --done-bg: #e3f1e3;
+  --disc: #6a4a8c;  --disc-bg: #efe8f6;
+  --bad: #a23a2a;
+  --cell-ref: #eef3f2;
+  --f-display: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+  --f-body: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #11161b; --surface: #182027; --ink: #e4e9ee; --muted: #9aa6b1; --rule: #2a343d;
+    --accent: #5cc3bb; --accent-soft: #173431;
+    --run: #8db4f2; --run-bg: #1b2a40; --plan: #d9c37a; --plan-bg: #342d16;
+    --done: #8fcf8f; --done-bg: #1b2f1c; --disc: #c3a6e3; --disc-bg: #2b2238; --bad: #f08c7a;
+    --cell-ref: #1c2a29; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #11161b; --surface: #182027; --ink: #e4e9ee; --muted: #9aa6b1; --rule: #2a343d;
+  --accent: #5cc3bb; --accent-soft: #173431;
+  --run: #8db4f2; --run-bg: #1b2a40; --plan: #d9c37a; --plan-bg: #342d16;
+  --done: #8fcf8f; --done-bg: #1b2f1c; --disc: #c3a6e3; --disc-bg: #2b2238; --bad: #f08c7a;
+  --cell-ref: #1c2a29; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 15px; line-height: 1.55; }
+.wrap { max-width: 920px; margin: 0 auto; padding-block: 32px 56px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; gap: 36px; }
+h1, h2, h3 { font-family: var(--f-display); text-wrap: balance; margin: 0; }
+h1 { font-size: 2rem; font-weight: 700; letter-spacing: -0.01em; }
+h2 { font-size: 1.25rem; font-weight: 600; }
+h3 { font-size: 1rem; font-weight: 600; }
+p { margin: 0; max-width: 68ch; }
+.eyebrow { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 600; }
+.mono, code { font-family: var(--f-mono); font-size: 0.85em; }
+code { background: var(--accent-soft); padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+header { display: grid; gap: 10px; }
+.lede { color: var(--muted); }
+.strip { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 0.85rem; color: var(--muted); }
+.strip b { color: var(--ink); font-weight: 600; }
+.chip { display: inline-flex; align-items: center; gap: 6px; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.04em;
+  text-transform: uppercase; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+.chip::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.run { color: var(--run); background: var(--run-bg); }
+.plan { color: var(--plan); background: var(--plan-bg); }
+.done { color: var(--done); background: var(--done-bg); }
+.disc { color: var(--disc); background: var(--disc-bg); }
+section { display: grid; gap: 14px; }
+.panel { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 20px; display: grid; gap: 16px; min-width: 0; }
+.panel-head { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: baseline; justify-content: space-between; }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px 20px; margin: 0; }
+.facts div { min-width: 0; }
+.facts dt { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 600; }
+.facts dd { margin: 2px 0 0; font-size: 0.92rem; }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.88rem; font-variant-numeric: tabular-nums; }
+th, td { padding: 7px 10px; text-align: left; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 600; }
+.grid td, .grid th { text-align: center; }
+.grid td:first-child, .grid th:first-child { text-align: left; }
+.grid td.num { font-family: var(--f-mono); font-size: 0.82rem; }
+.grid tr.ref td { background: var(--cell-ref); }
+.grid .q { color: var(--muted); font-family: var(--f-mono); font-size: 0.78rem; }
+.grid .na { color: var(--rule); }
+.grid td.muted { color: var(--muted); }
+.note { font-size: 0.85rem; color: var(--muted); }
+.ledger { display: grid; gap: 0; }
+.item { display: grid; grid-template-columns: 64px 1fr auto; gap: 4px 14px; padding: 14px 0; border-bottom: 1px solid var(--rule); align-items: start; }
+.item:first-child { border-top: 1px solid var(--rule); }
+.tag { font-family: var(--f-mono); font-weight: 500; color: var(--accent); font-size: 0.9rem; }
+.item .body { display: grid; gap: 4px; min-width: 0; }
+.item .body p { font-size: 0.92rem; }
+.item .src { font-size: 0.8rem; color: var(--muted); }
+.evidence { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+.ev { border-left: 3px solid var(--accent); padding: 4px 0 4px 14px; display: grid; gap: 4px; min-width: 0; }
+.ev .big { font-family: var(--f-mono); font-size: 1.15rem; font-weight: 500; }
+@media (max-width: 560px) {
+  .item { grid-template-columns: 1fr; }
+  .item .chip { justify-self: start; }
+  h1 { font-size: 1.6rem; }
+}
+</style>
+
+<div class="wrap">
+  <header>
+    <span class="eyebrow">BSD beam search · journal version of the ISIT paper</span>
+    <h1>Journal Extension</h1>
+    <p class="lede">Open studies for the journal version: what is running, what the ISIT work already showed, and the backlog that was deferred from the conference paper.</p>
+    <div class="strip">
+      <span>Updated <b>2026-12-24</b></span>
+      <span>Codes <b>5G NR BG2 (132,66)</b>, <b>Z<sub>c</sub> 6 (78,60)</b>, then CCSDS</span>
+      <span>Running <b>J3</b>, <b>Z4</b> · building <b>Z3</b></span>
+      <span>Repo <b class="mono">beam_search</b> (pushed 2026-12-24)</span>
+    </div>
+  </header>
+
+  <section aria-labelledby="active">
+    <div class="panel">
+      <div class="panel-head">
+        <h2 id="active">J3 · Split prior L<sub>split</sub> × prune weight α</h2>
+        <span class="chip run">Running · job 619904</span>
+      </div>
+      <p>At every split VN the ISIT decoder replaces BP's prior by the soft value (1−2a<sub>j</sub>)·L<sub>split</sub> with L<sub>split</sub> = 30, a value that was never swept. The review-1 experiment showed that a hard assignment (L<sub>split</sub> = ∞) is worse, because the finite prior lets BP overturn a wrong split. This sweep asks whether a smaller, softer prior helps further, and whether α = 2 should be refit per L<sub>split</sub>.</p>
+      <dl class="facts">
+        <div><dt>Decoder</dt><dd>BSD-256 headline: W<sub>0</sub> 128, W 64, I<sub>round</sub> 5, T 155, NMSA 0.75, β 5 / K 5 / M 64</dd></div>
+        <div><dt>Score</dt><dd>Bethe + α·PM<sub>ch</sub>; the Bethe VN term at an assigned VN uses λ<sub>j</sub> + (1−2a<sub>j</sub>)·L<sub>split</sub>, while BP uses (1−2a<sub>j</sub>)·L<sub>split</sub> alone</dd></div>
+        <div><dt>Frames</dt><dd>Identical across configs (the hard-assignment frames), so every pair is compared frame by frame</dd></div>
+        <div><dt>Size</dt><dd>63 tasks, about 50 core-h; ≥ 300 frame errors per point expected</dd></div>
+      </dl>
+      <div class="scroll">
+        <table class="grid" aria-label="Sweep grid">
+          <thead>
+            <tr><th>L<sub>split</sub></th><th>3.0 dB · α 1</th><th>3.0 dB · α 2</th><th>3.0 dB · α 4</th><th>4.0 dB · α 2</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>2</td><td class="q">queued</td><td class="q">queued</td><td class="q">queued</td><td class="q">queued</td></tr>
+            <tr><td>5</td><td class="q">queued</td><td class="q">queued</td><td class="q">queued</td><td class="q">queued</td></tr>
+            <tr><td>10</td><td class="q">queued</td><td class="q">queued</td><td class="q">queued</td><td class="q">queued</td></tr>
+            <tr><td>15</td><td class="q">queued</td><td class="q">queued</td><td class="q">queued</td><td class="q">queued</td></tr>
+            <tr><td>20</td><td class="q">queued</td><td class="q">queued</td><td class="q">queued</td><td class="q">queued</td></tr>
+            <tr class="ref"><td>30 <span class="note">(ISIT)</span></td><td class="q">queued</td><td class="num">4.12e-4</td><td class="q">queued</td><td class="num">8.90e-6</td></tr>
+            <tr><td>60</td><td class="q">queued</td><td class="q">queued</td><td class="q">queued</td><td class="q">queued</td></tr>
+            <tr class="ref"><td>∞ <span class="note">(hard)</span></td><td class="na">–</td><td class="num">4.34e-4</td><td class="na">–</td><td class="num">1.245e-5</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Cells show FER. Shaded rows are references already measured on the same frames: L<sub>split</sub> = 30 is the ISIT headline (config A, 1e6 / 4e7 frames), ∞ is hard assignment (config C). The sweep reruns L<sub>split</sub> = 30 as a check that must reproduce config A bit for bit; at 4.0 dB it runs on 4.8e7 frames.</p>
+      <dl class="facts">
+        <div><dt>Runner</dt><dd><code>sweeps/jext_lsplit_run.py</code></dd></div>
+        <div><dt>Library</dt><dd><code>feature/bsd-hard-assign @fb93f00</code></dd></div>
+        <div><dt>Output</dt><dd><code>RESULTS/jext_lsplit/raw/</code></dd></div>
+        <div><dt>Next stage</dt><dd>Refine around the best L<sub>split</sub>; refit α at 4.0 dB; add 2.5–4.5 dB; transfer to CCSDS</dd></div>
+      </dl>
+    </div>
+  </section>
+
+
+  <section aria-labelledby="zc6">
+    <div class="panel">
+      <div class="panel-head">
+        <h2 id="zc6">Z · Why gating fails on Z<sub>c</sub> 6 (78,60)</h2>
+        <span class="chip done">Z1 done · Z2 done</span>
+      </div>
+      <p>At R 0.77 the beam crosses FER 1e-3 at 5.27 dB for every width, 0.26 dB above OSD-2 (ML, 5.01 dB). Three suspects: wrong roots that the beam never questions, a stop threshold β = 5 tuned at R 1/2, and errors that even ML makes. Z1 and Z2 split the gap among them using exact replays of the transfer study's β = 0 dumps; no new decoding was needed for Z1.</p>
+
+      <h3>Z1 · Post-split stop threshold β and patience K</h3>
+      <p>Every candidate word at this rate has D/L<sub>c</sub> &lt; 2, so β = 5 accepts the first codeword the beam freezes. Lowering β lets the beam keep searching for a lower-D word. That recovers 6–30 % of the frame errors, and at high SNR it costs almost no extra effort.</p>
+      <div class="scroll">
+        <table class="grid" aria-label="Z1 replay results">
+          <thead>
+            <tr><th>E<sub>b</sub>/N<sub>0</sub></th><th>FER at β 5</th><th>β 2, K 5</th><th>β 1.5, K 2</th><th>β 1, K 2</th><th>β 0, K 5 (bound)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>4.875</td><td class="num">2.45e-3</td><td class="num">0.90 / 1.07</td><td class="num">0.83 / 1.12</td><td class="num">0.78 / 1.34</td><td class="num muted">0.70 / 7.76</td></tr>
+            <tr><td>5.125</td><td class="num">1.40e-3</td><td class="num">0.91 / 1.04</td><td class="num">0.86 / 1.05</td><td class="num">0.81 / 1.19</td><td class="num muted">0.75 / 5.66</td></tr>
+            <tr><td>5.375</td><td class="num">8.04e-4</td><td class="num">0.94 / 1.01</td><td class="num">0.89 / 1.02</td><td class="num">0.84 / 1.08</td><td class="num muted">0.80 / 3.88</td></tr>
+            <tr><td>5.625</td><td class="num">4.57e-4</td><td class="num">0.95 / 1.01</td><td class="num">0.92 / 1.01</td><td class="num">0.89 / 1.04</td><td class="num muted">0.84 / 2.76</td></tr>
+            <tr><td>5.875</td><td class="num">2.64e-4</td><td class="num">0.95 / 1.00</td><td class="num">0.92 / 1.00</td><td class="num">0.89 / 1.02</td><td class="num muted">0.85 / 1.99</td></tr>
+            <tr><td>6.125</td><td class="num">1.51e-4</td><td class="num">0.96 / 1.00</td><td class="num">0.95 / 1.00</td><td class="num">0.93 / 1.01</td><td class="num muted">0.89 / 1.54</td></tr>
+            <tr><td>6.375</td><td class="num">7.43e-5</td><td class="num">0.98 / 1.00</td><td class="num">0.96 / 1.00</td><td class="num">0.93 / 1.00</td><td class="num muted">0.90 / 1.27</td></tr>
+            <tr><td>6.625</td><td class="num">4.05e-5</td><td class="num">0.99 / 1.00</td><td class="num">0.98 / 1.00</td><td class="num">0.96 / 1.00</td><td class="num muted">0.94 / 1.13</td></tr>
+            <tr class="ref"><td>Gain @1e-3</td><td class="na">–</td><td class="num">+0.034 dB</td><td class="num">+0.063 dB</td><td class="num">+0.094 dB</td><td class="num muted">+0.128 dB</td></tr>
+            <tr class="ref"><td>Gain @1e-4</td><td class="na">–</td><td class="num">+0.010 dB</td><td class="num">+0.015 dB</td><td class="num">+0.026 dB</td><td class="num muted">+0.038 dB</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Cells: FER ratio / BP-effort ratio vs the transfer point (β 5, K 5), on the validation stream (0.26–8.0 M frames per point, 300–660 FE). The search stream gives the same numbers within ±0.03. β is in L<sub>c</sub> units. β = 0 runs all K = 5 rounds after the first freeze, so it bounds what any stop rule can gain: 0.13 dB of the 0.26 dB gap. The best β falls with SNR (about 2 at 4.9 dB, 0.75 at 6.6 dB), so a fixed multiple of L<sub>c</sub> is not the right scale either. Script <code>sweeps/jext_zc6_beta_replay.py</code>.</p>
+
+      <h3>Z2 · Where the frame errors come from</h3>
+      <p>The table classifies every frame error at the transfer point on the validation stream. D is the discrepancy from the hard decision; D(tx) is that of the transmitted word. "ML-type" means the output is more likely than the transmitted word, so an ML decoder would fail too. "Stopped early" means the beam freezes the transmitted word only after its stop round, which is what Z1 recovers. "Fixable wrong root" means root BP converged to a less likely wrong word, which only a root gate can address. "Not found" means the transmitted word never froze, even when running K = 5 rounds.</p>
+      <div class="scroll">
+        <table class="grid" aria-label="Z2 frame-error taxonomy">
+          <thead>
+            <tr><th>E<sub>b</sub>/N<sub>0</sub></th><th>FE</th><th>Root, ML-type</th><th>Split, ML-type</th><th>Stopped early</th><th>Fixable wrong root</th><th>Not found</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>4.875</td><td class="num">638</td><td class="num">22 %</td><td class="num">24 %</td><td class="num">33 %</td><td class="num">9 %</td><td class="num">11 %</td></tr>
+            <tr><td>5.125</td><td class="num">586</td><td class="num">29 %</td><td class="num">20 %</td><td class="num">27 %</td><td class="num">14 %</td><td class="num">10 %</td></tr>
+            <tr><td>5.375</td><td class="num">627</td><td class="num">36 %</td><td class="num">19 %</td><td class="num">22 %</td><td class="num">14 %</td><td class="num">10 %</td></tr>
+            <tr><td>5.625</td><td class="num">658</td><td class="num">34 %</td><td class="num">20 %</td><td class="num">18 %</td><td class="num">18 %</td><td class="num">10 %</td></tr>
+            <tr><td>5.875</td><td class="num">640</td><td class="num">42 %</td><td class="num">12 %</td><td class="num">16 %</td><td class="num">24 %</td><td class="num">6 %</td></tr>
+            <tr><td>6.125</td><td class="num">651</td><td class="num">40 %</td><td class="num">15 %</td><td class="num">12 %</td><td class="num">25 %</td><td class="num">8 %</td></tr>
+            <tr><td>6.375</td><td class="num">596</td><td class="num">38 %</td><td class="num">12 %</td><td class="num">10 %</td><td class="num">35 %</td><td class="num">5 %</td></tr>
+            <tr><td>6.625</td><td class="num">304</td><td class="num">44 %</td><td class="num">13 %</td><td class="num">6 %</td><td class="num">31 %</td><td class="num">6 %</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>About half of the errors are ML-type, and no decoder change removes those. The rest shifts with SNR. At low SNR the stop rule dominates (33 % at 4.875 dB). At high SNR fixable wrong roots dominate (31–35 % at ≥ 6.4 dB). Search failures stay at 5–11 %. So Z1 fixes the low-SNR end of the curve and a root gate (Z3) would fix the high-SNR end.</p>
+      <h3>Root-gate features</h3>
+      <p>Seven features are computed for every converged root by a numpy copy of the root BP chunk, which matches the library frame for frame on 50 M frames. The features are D/L<sub>c</sub>, convergence iteration, number of flips, a flip-reliability ratio, the minimum posterior margin, unsatisfied checks after iteration 1, and hard-decision flips in iteration 1. Each gate is fitted on the search stream and evaluated on validation. Each cell is an upper bound on the FER gain: the fraction of all FE caught as fixable wrong roots, assuming the beam then decodes every caught frame correctly. FA is the fraction of correct roots the gate would re-open.</p>
+      <div class="scroll">
+        <table class="grid" aria-label="Z2 root gate upper bounds">
+          <thead>
+            <tr><th>Gate</th><th>4.875</th><th>5.125</th><th>5.375</th><th>5.625</th><th>5.875</th><th>6.125</th><th>6.375</th><th>6.625</th><th>Effort</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>D/L<sub>c</sub>, FA 0.1 %</td><td class="num">2 %</td><td class="num">4 %</td><td class="num">4 %</td><td class="num">6 %</td><td class="num">8 %</td><td class="num">8 %</td><td class="num">15 %</td><td class="num">17 %</td><td class="num">+0.6–0.9 %</td></tr>
+            <tr><td>Logistic, FA 0.1 %</td><td class="num">2 %</td><td class="num">4 %</td><td class="num">6 %</td><td class="num">7 %</td><td class="num">10 %</td><td class="num">12 %</td><td class="num">22 %</td><td class="num">23 %</td><td class="num">+0.6–0.9 %</td></tr>
+            <tr><td>D/L<sub>c</sub>, FA 0.3 %</td><td class="num">2 %</td><td class="num">5 %</td><td class="num">6 %</td><td class="num">7 %</td><td class="num">11 %</td><td class="num">12 %</td><td class="num">21 %</td><td class="num">21 %</td><td class="num">+1.9–2.6 %</td></tr>
+            <tr><td>Logistic, FA 0.3 %</td><td class="num">3 %</td><td class="num">6 %</td><td class="num">9 %</td><td class="num">10 %</td><td class="num">15 %</td><td class="num">16 %</td><td class="num">26 %</td><td class="num">26 %</td><td class="num">+1.9–2.6 %</td></tr>
+            <tr><td>Logistic, FA 1 %</td><td class="num">5 %</td><td class="num">7 %</td><td class="num">12 %</td><td class="num">14 %</td><td class="num">20 %</td><td class="num">21 %</td><td class="num">31 %</td><td class="num">31 %</td><td class="num">+6.2–8.8 %</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">The logistic gate is mostly D/L<sub>c</sub>; convergence iteration and posterior margin add a little. It beats D alone by 1–7 points at the same false-alarm rate. At 0.1 % FA and +0.6–0.9 % effort it catches up to 23 % of all FE at high SNR, about 70 % of the fixable wrong roots. Effort is rough: false alarms plus caught frames, times the mean effort of a split frame at the transfer point. Scripts <code>sweeps/jext_zc6_taxonomy.py</code> and <code>sweeps/jext_zc6_taxonomy_collect.py</code>.</p>
+      <dl class="facts">
+        <div><dt>Verdict</dt><dd>Gating fails at R 0.77 for two reasons: β = 5 is far too loose after a split, and the beam never questions a converged root. The first is fixed by a smaller β (Z1, Z4); the second needs a root gate (Z3).</dd></div>
+        <div><dt>Ceiling</dt><dd>About half of the FE are ML-type, consistent with the 0.26 dB gap to OSD-2: the beam can at most halve its FER at fixed SNR.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section aria-labelledby="evidence">
+    <h2 id="evidence">Carried over from ISIT review 1</h2>
+    <div class="evidence">
+      <div class="ev">
+        <span class="eyebrow">Hard vs soft assignment · 4.0 dB</span>
+        <span class="big">1.40× FER</span>
+        <p class="note">Hard ±∞ assignments vs L<sub>split</sub> = 30, same frames, 95 % CI [1.27, 1.54]. 27,115 of 4e7 frames decode correctly only because BP overturns an assignment. At 3.0 dB: 1.05×, not significant.</p>
+      </div>
+      <div class="ev">
+        <span class="eyebrow">Exact indicator in the score only</span>
+        <span class="big">1.00× / 1.03×</span>
+        <p class="note">FER at 3.0 / 4.0 dB with unchanged BP. Never better on any frame, so the gain from a soft prior comes from the BP trajectory, not from the score.</p>
+      </div>
+      <div class="ev">
+        <span class="eyebrow">α = 1 vs α = 2 · Table I</span>
+        <span class="big">1.03× / 1.03×</span>
+        <p class="note">Within 2σ; every estimate leans toward α = 2. ISIT keeps α = 2. Revisited in the J3 grid (α ∈ {1, 2, 4}).</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="backlog">
+    <h2 id="backlog">Backlog</h2>
+    <div class="ledger">
+      <div class="item">
+        <span class="tag">Z3</span>
+        <div class="body"><h3>Beam root gate on Z<sub>c</sub> 6 (78,60)</h3>
+          <p>Re-open a converged root when a gate score fires, and split it on its least reliable VN, since a converged root has no unsatisfied check to split on. The root word stays a candidate. Sweep the threshold of the best Z2 gate, and also apply it to 5G (covers J1). Approved 2026-12-24: library change on a new branch from 06e3651 with the gate off by default, so the defaults stay bit-identical.</p>
+          <span class="src">about 10–20 core-h after the library change · Z2 upper bound with the logistic gate: 2–23 % of FE at 0.1 % FA, growing with SNR</span></div>
+        <span class="chip run">Approved · library change in progress</span>
+      </div>
+      <div class="item">
+        <span class="tag">Z4</span>
+        <div class="body"><h3>Rate-aware stop threshold β(R)</h3>
+          <p>One β = 0 dump run per point gives exact replays for every β and every K ≤ 5. Runs on 5G BG2 K 66 at R 1/3 (2.0, 2.6 dB), R 1/2 (2.5, 3.0, 3.5 dB) and R 2/3 (4.0, 4.6, 5.2 dB), on the search and validation streams, at least 450 FE each. Then β(R) is fitted jointly with (78,60) at R 0.77 and CCSDS at R 1/2 (existing dumps). At R 2/3, 74 % of the beam's errors today are "survived, not found"; at R 1/3 it is 12 %.</p>
+          <span class="src">sweeps/jext_rate_{dump_run.py, manifest.csv, array.sbatch} · 20 tasks, about 23 core-h (measured locally) · submitted 2026-12-24</span></div>
+        <span class="chip run">Running · job 620162</span>
+      </div>
+      <div class="item">
+        <span class="tag">J4</span>
+        <div class="body"><h3>Round length I<sub>round</sub> × path budget T</h3>
+          <p>A 5-iteration root with longer child rounds (8–10) gives 0.83–0.87× FER at 1.10–1.27× effort at 3 and 4 dB, without extra wrong roots. Next: confirm on the validation stream at 3 and 4 dB, then transfer to CCSDS (cost to be estimated before submitting).</p>
+          <span class="src">docs/isit/iround/STATUS.md · jobs 617764, 617997</span></div>
+        <span class="chip done">Pilot done</span>
+      </div>
+      <div class="item">
+        <span class="tag">J1</span>
+        <div class="body"><h3>Long gate with a D check on BP's codeword</h3>
+          <p>Accept BP's codeword only if D ≤ 5·L<sub>c</sub>, also for the beam's root BP. Targets wrong roots that a short gate lets through.</p></div>
+        <span class="chip plan">Planned</span>
+      </div>
+      <div class="item">
+        <span class="tag">J2</span>
+        <div class="body"><h3>BP / beam + OSD-0/1 vs higher-order OSD</h3>
+          <p>Cheap OSD on the beam's output against OSD-4 alone (meeting with Henry, 2026-12-11).</p></div>
+        <span class="chip plan">Planned</span>
+      </div>
+      <div class="item">
+        <span class="tag">T13</span>
+        <div class="body"><h3>Push the width</h3>
+          <p>W<sub>0</sub> 256/512, W 128 to close the OSD-4 gap and beat aSCED-384 at high SNR, where the beam is 1.40–2.09× worse at ≥ 4 dB.</p></div>
+        <span class="chip plan">Planned</span>
+      </div>
+      <div class="item">
+        <span class="tag">T14</span>
+        <div class="body"><h3>FER vs a cap on per-frame work</h3>
+          <p>Cap below the 16,635-iteration worst case and trace the FER cost. A first version needs no simulation: count every stored frame whose effort exceeds the cap as an error. That gives an upper bound on the FER.</p></div>
+        <span class="chip plan">Planned</span>
+      </div>
+      <div class="item">
+        <span class="tag">T11</span>
+        <div class="body"><h3>Rate-aware stop threshold</h3>
+          <p>Z<sub>c</sub> 6 (78,60) at R 0.77 is limited by the stop rule (confirmed by Z1). Now handled as Z4.</p></div>
+        <span class="chip plan">Planned</span>
+      </div>
+      <div class="item">
+        <span class="tag">T7</span>
+        <div class="body"><h3>Later-prune score for longer codes</h3>
+          <p>CCSDS (256,128): a score tuned for prunes after the first.</p></div>
+        <span class="chip plan">Planned</span>
+      </div>
+      <div class="item">
+        <span class="tag">U</span>
+        <div class="body"><h3>Beam + aSCED-48 union and completion phase</h3>
+          <p>The union (Fig. 2 dotted curve) and a decimation completion on surviving beam paths (EC option C; needs a library change).</p></div>
+        <span class="chip plan">Planned</span>
+      </div>
+      <div class="item">
+        <span class="tag">NOMS</span>
+        <div class="body"><h3>Offset min-sum and the root discrepancy gate</h3>
+          <p>Offset min-sum was deferred on 2026-12-15 (library support exists at 06e3651). The Z<sub>c</sub> 6 root discrepancy gate was deferred on 2026-12-17 (expected gain 0.02–0.07 dB; needs a split-rule change) and is now Z3.</p></div>
+        <span class="chip plan">Deferred</span>
+      </div>
+      <div class="item">
+        <span class="tag">T6</span>
+        <div class="body"><h3>Latency distribution of the final decoders</h3>
+          <p>Dropped from ISIT Table II; Fig. 4 covered rounds only.</p></div>
+        <span class="chip plan">Planned</span>
+      </div>
+      <div class="item">
+        <span class="tag">J5</span>
+        <div class="body"><h3>Search without BP, or with cheaper decoders per path</h3>
+          <p>A* over bit flips (exact ML, node budget), bit-flipping or GDBF on each path with a hardware-cost effort unit, and Fano-style search. First check would be local: re-decode the ~700 logged 4 dB beam errors.</p></div>
+        <span class="chip disc">Discussion</span>
+      </div>
+      <div class="item">
+        <span class="tag">R1</span>
+        <div class="body"><h3>Public reproducibility repository</h3>
+          <p>One entry point with plot, replay and simulate modes; co-reviewed by the author and a fresh reviewer when implemented.</p></div>
+        <span class="chip disc">Future</span>
+      </div>
+    </div>
+    <p class="note">Source for every item: <code>docs/isit/ISIT_HANDOFF_beam_search.md</code> §9 (journal list D12, J1–J5, R1).</p>
+  </section>
+</div>

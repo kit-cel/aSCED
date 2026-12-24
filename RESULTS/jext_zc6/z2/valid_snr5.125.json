@@ -1,0 +1,71 @@
+{
+ "stream": "valid",
+ "snr": 5.125,
+ "frames": 420000,
+ "batches": [
+  0,
+  20
+ ],
+ "L_c": 10.014208723016797,
+ "checks": {
+  "root_conv_vs_nosplit_mismatch": 0,
+  "root_word_vs_ok_mismatch": 0,
+  "conv_it_vs_root_eff_mismatch": 0,
+  "sha1_mismatch": 0
+ },
+ "taxonomy": {
+  "transfer": {
+   "fe": 586,
+   "root_ml": 171,
+   "root_fix": 80,
+   "split_ml": 116,
+   "split_late": 159,
+   "split_nf": 60,
+   "split_nf_nocw": 0
+  },
+  "dump": {
+   "fe": 439,
+   "root_ml": 171,
+   "root_fix": 80,
+   "split_ml": 129,
+   "split_late": 0,
+   "split_nf": 59,
+   "split_nf_nocw": 0
+  }
+ },
+ "correct_roots": 406316,
+ "wrong_roots": 251,
+ "correct_subsample_rate": 0.3687968371983242,
+ "seconds": 25.50675106048584,
+ "t_bp": 23.35347819328308,
+ "provenance": {
+  "lib_worktree": "/home/pj9034/channel-code-lib2/.claude/worktrees/isit-ablation",
+  "lib_head": "06e3651341456c9d1408ede009a90991e0c1a44b",
+  "lib_branch": "feature/isit-transfer-noms",
+  "lib_tracked_dirty": "",
+  "so_path": "/home/pj9034/channel-code-lib2/.claude/worktrees/isit-ablation/build/noms-cp313/pkg/channel_code_lib2/channel_coding.cpython-313-x86_64-linux-gnu.so",
+  "so_md5": "26032045a3a0721e2de570a79ba45a33",
+  "ccl_file": "/home/pj9034/channel-code-lib2/.claude/worktrees/isit-ablation/build/noms-cp313/pkg/channel_code_lib2/__init__.py",
+  "asced_worktree": "/home/pj9034/aSCED/.claude/worktrees/beam_search",
+  "asced_head": "957414eccea77e6fbb6681f7bc5a7c0b69f7e255",
+  "asced_branch": "beam_search",
+  "study_script_md5": {
+   "isit_transfer_alpha_collect.py": "d6a0ca1b67d583bdc8d881fbe12cf7db",
+   "isit_transfer_alpha_run.py": "7e06bb4ca0aeccf2f1eb32c2d9280e1c",
+   "isit_transfer_common.py": "6fd86f5c0d78d96864d502512ecd2830",
+   "isit_transfer_curve_run.py": "b9765385462df09447d1c0000e03f1da",
+   "isit_transfer_dump.py": "32b6b23830a2b5303d48b2218a4db56b",
+   "isit_transfer_generate_curve_manifest.py": "cbe54e02065efae3209fa2458150c3d8",
+   "isit_transfer_generate_p1_manifest.py": "4333e3639f65aa018a5c85343e15ef74",
+   "isit_transfer_generate_p1b_manifest.py": "3de9454000a22e55ef587be9fe77363a",
+   "isit_transfer_generate_p2_manifest.py": "fafc6f3df0747f46d349bf3a1572be88",
+   "isit_transfer_generate_val_manifest.py": "f92bce96e208237153fd5b3280008d5d",
+   "isit_transfer_p0.py": "14feeb020469bb429792edc5b50db3c1",
+   "isit_transfer_p1_collect.py": "845aa07a96c2c82138933c612074b11f",
+   "isit_transfer_p1_run.py": "2401b0dcab95e76b294759aeb2a239e8",
+   "isit_transfer_replay.py": "6ea28dabc1d11999a515b7d805d7bf1e",
+   "isit_transfer_repro_check.py": "7b1cc14fb5adecfceb1d95166774f207",
+   "isit_transfer_root_gate_diag.py": "93932be52e70eb62efb30c49942b2810"
+  }
+ }
+}

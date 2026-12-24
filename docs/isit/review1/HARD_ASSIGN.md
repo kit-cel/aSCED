@@ -10,14 +10,15 @@ Status (2026-12-24): **done.** Job 619757 complete (25/25 tasks), collected into
 
 ## 1. Question and configurations
 
-At a split, BSD assigns a value a_j to a VN j. The current decoder (A) does this softly: BP keeps running with
-the prior λ_j + (1−2a_j)·L_split, where L_split = 30, and BP may overturn the assignment. The Bethe term of
-the prune score uses the same finite prior. The reviewer asks whether the soft treatment matters. We separate
-two effects:
+At a split, BSD assigns a value a_j to a VN j. The current decoder (A) does this softly: `clamp_vn` *replaces*
+the BP prior of VN j by (1−2a_j)·L_split, where L_split = 30 (the channel LLR λ_j is no longer part of BP's prior
+at j), and BP may overturn the assignment. The Bethe VN term of the prune score (`bethe_msg`, f10) instead *adds*
+the channel LLR: its prior at j is λ_j + (1−2a_j)·L_split. The reviewer asks whether the soft treatment matters.
+We separate two effects:
 
 | cfg | BP at assigned VNs | Bethe VN prior in the prune score | score |
 |---|---|---|---|
-| **A** (current) | soft prior λ_j + (1−2a_j)·30 (`clamp_vn`) | λ_j + (1−2a_j)·30 (`bethe_msg`, f10) | f10 + 2·pm_ch |
+| **A** (current) | soft prior (1−2a_j)·30, replacing λ_j (`clamp_vn`) | λ_j + (1−2a_j)·30 (`bethe_msg`, f10) | f10 + 2·pm_ch |
 | **B** | identical to A | exact indicator q_j(b) = 1{b = a_j} (`bethe_msg_ind`, f28) | f28 + 2·pm_ch |
 | **C** | hard: ±∞ in every later iteration, sign-only NMSA, posterior fixed (`assign_mode="hard"`) | indicator (f28) | f28 + 2·pm_ch |
 | C9 | C with ±1e9 instead of ±∞ | indicator | equivalence check only |
