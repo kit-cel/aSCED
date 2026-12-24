@@ -12,6 +12,7 @@ Helper scripts and their outputs: `scripts/`.
 | 4 Fig. 1(b) verification | done | `TASK4_fig1b_verification.md` |
 | 5 Configuration summary | done | `TASK5_configuration_summary.md` |
 | Hard vs finite split assignments (A/B/C) | done (5G); keep A, no reruns | `HARD_ASSIGN.md` |
+| 6 Abstract claim at equal FER 10^-3 | done; claim holds (0.537 dB, 43.5% less effort) | `TASK6_equal_fer_claim.md` |
 | R1 Public reproducibility repository | registered as a future TODO (handoff §9, item R1); not started | – |
 
 ## Task 1: frame-error definition
@@ -110,6 +111,14 @@ Full table in `TASK5_configuration_summary.md` (must state in the manuscript vs 
 - **Recommendation: keep L_split = 30 (A) for ISIT, no reruns.** The prior is soft by design. Journal: L_split = 30
   beats ∞, so sweep smaller L_split (J3 addendum). CCSDS sweep not needed.
 
+## Task 6: abstract claim at equal FER 10^-3 (5G)
+- **The claim holds.** New runs with at least 1000 FE per point, at three Eb/N0 points per decoder bracketing FER
+  10^-3 (BSD-256: job 620182; 5-it.-gated aSCED-48: job 620183; both with the Fig. 2 configurations and libraries).
+- Required Eb/N0 at FER 10^-3: BSD-256 2.799 dB, aSCED-48 3.337 dB. Gain **0.537 dB (95% CI 0.522–0.551)**.
+- Mean effort there: 198.9 (incl. scoring) vs 352.2 (gate + ensemble). **43.5% less (95% CI 42.0–45.2%)**.
+- "0.53 dB" and "approximately 40%" can stay ("more than 40%" is also supported). Figures and equal-SNR numbers
+  are unchanged.
+
 ## Manuscript corrections (summary)
 1. Fig. 1(b) text: the 34% wording (Task 4).
 2. Fig. 2: Ye effort curve added; caption note on its scoring cost (Task 2).
@@ -119,3 +128,4 @@ Full table in `TASK5_configuration_summary.md` (must state in the manuscript vs 
 5. Frame-error definition: no change needed; optional sentence on the rank condition and info-bit bound (Task 1).
 6. Split prior: optional sentence that the ±L_split prior is deliberately soft (hard assignments: 1.40× FER at
    4 dB, paired).
+7. Abstract: the equal-FER claim (0.53 dB, about 40% less effort) is confirmed; no change needed (Task 6).
