@@ -4,6 +4,7 @@
 Run (from anywhere; numpy + scipy needed for the bounds of Fig. 3):
     /home/pj9034/aSCED/.claude/worktrees/beam_search/.venv-qb/bin/python docs/isit/figures/make_isit_figure_data.py
     (... --validate-mc   additionally checks the saddlepoint meta-converse by importance sampling)
+    (... --only-ec128    writes only data/figccsds128_ec.dat: no wipe, no other file, manifest.json untouched)
 
 Rules
 -----
@@ -893,6 +894,35 @@ def fig3_dedicated():
                            "effort = BP iterations per frame EXCLUDING S1 scoring")
 
 
+def fig3_ec128():
+    """[12-27] EC (S1) on CCSDS (128,64): the (256,128) EC configuration (sweeps/isit_ec256_manifest.csv row 1,
+    ec_R10_W128_S1_maxunsat_sg_msa_gi8) transferred unchanged, decoded on the TEST frames of the BSD-256 curves
+    (sweeps/isit_ec128_run.py, job 620252, lib @06e3651). Pools the shard jsons of group 'main' (decoder 'ec')."""
+    name = "figccsds128_ec"
+    raw = R / "isit_ec128" / "raw" / "main"
+    rows, srcs = [], []
+    for d_ in sorted(raw.glob("snr*")):
+        fs = sorted(d_.glob("shard*.json"))
+        if not fs:
+            continue
+        ds = [jl(f) for f in fs]
+        ts = [d["totals"]["ec"] for d in ds]
+        fe, fr = sum(t["fe"] for t in ts), sum(t["frames"] for t in ts)
+        eff, sc = sum(t["effort"] for t in ts), sum(t["scored"] for t in ts)
+        snr = ds[0]["snr"]
+        jobs = sorted({d["slurm"]["array_job"] + "_" + d["slurm"]["array_task"] for d in ds})
+        if keep(name, snr, fe, any(d.get("stopped") is None for d in ds)):
+            rows.append(dict(ebn0=snr, fer=fe / fr, fe=fe, frames=fr, effort=eff / fr, effort_incl=(eff + sc) / fr,
+                             src=", ".join(rel(f) for f in fs) + f" totals.ec (jobs {', '.join(jobs)})"))
+            srcs.extend(rel(f) for f in fs)
+    if not rows:
+        pend(name, "EC on (128,64) (RESULTS/isit_ec128, job 620252) not available")
+    write_dat(name, ["ebn0", "fer", "fe", "frames", "effort", "effort_incl"], rows, srcs,
+              note="EC (S1) on CCSDS (128,64): (256,128) EC configuration unchanged (R10, W 128, S1 alpha 2, max_unsat, "
+                   "MSA 0.75, gate 8 / 32 initial it., settle 10, geometric 2x1.5, <= 2 retries); TEST frames paired with "
+                   "the BSD-256 curves; effort = BP it./frame, effort_incl = + S1-scored candidates/frame")
+
+
 def ec256_points():
     """EC (S1) on CCSDS (256,128) from RESULTS/isit_ec256 (format of the other agent unknown in advance): reads every
     .dat with an Eb/N0 column + fer + FE column, else summary.json (any list/dict of records with snr / fer / FE keys).
@@ -1094,6 +1124,13 @@ def _sp_logQ(ebn0, n, k, s):
 # ==================================================================================================== main
 def main():
     OUT.mkdir(exist_ok=True)
+    if "--only-ec128" in sys.argv:
+        # [12-27] writes ONLY data/figccsds128_ec.dat (no wipe, no other series, manifest.json untouched); the full
+        # run below also builds it
+        fig3_ec128()
+        print(f"wrote data/figccsds128_ec.dat; manifest entry (not written in this mode): {MANIFEST.get('figccsds128_ec')}")
+        print("PENDING:", PENDING, "LOWFE:", LOWFE)
+        return
     # wipe only the files this script owns (other figure scripts, e.g. sweeps/isit_zc6_collect.py -> figzc6_*.dat,
     # write into the same directory)
     for pre in OWN_PREFIXES:
@@ -1103,6 +1140,7 @@ def main():
     fig2()
     fig3(validate="--validate-mc" in sys.argv)
     fig3_dedicated()
+    fig3_ec128()
     fig_rounds()
     json.dump(dict(manifest=MANIFEST, pending=PENDING, lowfe=LOWFE, running=RUNNING, flagged=FLAGGED, caveats=CAVEATS),
               open(OUT / "manifest.json", "w"), indent=1, default=str)

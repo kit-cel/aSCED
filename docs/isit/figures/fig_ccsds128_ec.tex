@@ -1,0 +1,37 @@
+% Fig. 3a -- CCSDS (128,64) LDPC code: FER, one code per plot, per-family markers, legend inside,
+% normal approximation only (no meta-converse). Data: data/figccsds128_*.dat (make_isit_figure_data.py).
+% [12-27] = fig_ccsds128.tex + EC (S1) curve (data/figccsds128_ec.dat, job 620252; style and legend text as in
+% fig_ccsds256.tex). Legend split into two boxes as in fig_ccsds256.tex (references + EC upper right, beams + ML + NA
+% lower left) so that no curve is covered.
+% Usage: \begin{figure}\centering\input{figures/fig_ccsds128_ec}\caption{...}\end{figure}
+\providecommand{\isitfigdir}{figures}
+\ifdefined\isitstyleloaded\else\input{\isitfigdir/isit_fig_style}\fi
+\begin{tikzpicture}[scale=0.92]
+\begin{axis}[%
+  isit axis, isit ebn0, name=fc128ec,
+  width=.77\columnwidth, height=\ferfigheight,
+  xmin=2, xmax=5, xtick={2,2.5,...,5},
+  ymode=log, ymin=1e-8, ymax=1, ytick={1e-8,1e-7,1e-6,1e-5,1e-4,1e-3,1e-2,1e-1,1},
+  ylabel={FER},
+  legend style={at={(0.015,0.02)}, anchor=south west, font=\scriptsize, inner sep=1pt, nodes={inner sep=0.6pt}},
+]
+\isitplotf{isit bp}{x=ebn0, y=fer}{figccsds128_bp155}
+\isitplotf{isit aed}{x=ebn0, y=fer}{figccsds128_aed}
+\isitplot{isit beam256}{x=ebn0, y=fer}{figccsds128_beam256}{Beam, $B=256$}
+\isitplot{isit beam256 own}{x=ebn0, y=fer}{figccsds128_ded256}{Beam, $B=256$, retuned}
+\isitplotf{isit ec}{x=ebn0, y=fer}{figccsds128_ec}
+\isitplot{isit ml}{x=ebn0, y=fer}{figccsds128_ml}{ML \cite{channelcodes}/OSD-4}
+\isitplot{isit na}{x=ebn0, y=fer}{figccsds128_na}{NA}
+\end{axis}
+% second legend (references + EC), upper-right corner
+\begin{axis}[%
+  scale only axis, hide axis, at={(fc128ec.south west)}, anchor=south west,
+  width=.77\columnwidth, height=\ferfigheight, xmin=0, xmax=1, ymin=0, ymax=1,
+  legend style={at={(0.985,0.98)}, anchor=north east, legend cell align=left, align=left, draw=white!15!black,
+    font=\scriptsize, inner sep=1pt, nodes={inner sep=0.6pt}},
+]
+\isitlegend{isit bp}{figccsds128_bp155}{NMSA-$155$}
+\isitlegend{isit aed}{figccsds128_aed}{AED-$16$ \cite{stuttgart_ldpc_aed}}
+\isitlegend{isit ec}{figccsds128_ec}{EC (S1)}
+\end{axis}
+\end{tikzpicture}%
