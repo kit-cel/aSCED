@@ -2,7 +2,8 @@
 
 Review of the ISIT version of "Belief Propagation Decoding with Beam Search for Short Classical LDPC Codes". The appendix was out of scope. The manuscript, code and results were not changed, and no new simulations were run.
 
-- `CONSOLIDATED_REPORT.md` — start here. It covers the P0–P3 findings, which reviewers raised each one, the simulation recommendations and a revision checklist.
+- `REVIEW2_SUMMARY.md` / `REVIEW2_SUMMARY.pdf` — short summary for sharing. It lists the findings and the proposed actions. The actions are Claude's proposals and the author has not yet approved them.
+- `CONSOLIDATED_REPORT.md` — start here for the full detail. It covers the P0–P3 findings, which reviewers raised each one, the simulation recommendations and a revision checklist.
 - `REVIEW_OWN.md` — the coordinator's own technical review. It was written before the A–C reports were read.
 - `REVIEW_A_implementation.md` — Reviewer A. Implementation check: Algorithm 1 was re-implemented and compared frame by frame against the library.
 - `REVIEW_B_numerics.md` — Reviewer B. Numerical consistency and fairness, with a verification table. The analysis scripts are in `B_scripts/`. They read `RESULTS/` and are kept here for the record.
