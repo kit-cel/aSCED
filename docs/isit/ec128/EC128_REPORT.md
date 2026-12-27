@@ -1,7 +1,8 @@
 # EC on CCSDS (128,64): (256,128) configuration transferred unchanged, paired with BSD-256 (job 620252)
 
 Status 2026-12-27: main group 2.0–4.0 dB and the four 3.0 dB ablations are done (≥ 300 EC FE per point).
-Optional rows 10–19 (4.5 dB) and 22–23 (3.5 dB ablations) were not run. Draft for the author. The storyline wording
+BSD-1024 and BSD-2048 on the same frames are done (job 620686, §12), and the author's NBP-D / BP-MBS / NN-MBS points are
+compared in §13. The optional rows 10–19 (4.5 dB) and 22–23 (3.5 dB ablations) are **skipped** at the author's request. Draft for the author. The storyline wording
 (§9) is left open on purpose.
 
 **Sources.** Unless a row says otherwise, every number comes from `RESULTS/isit_ec128/summary.json`, written by
@@ -177,6 +178,12 @@ paired gains.
 
 The gap between BSD-256 and ML is 0.72 / 0.74 / 0.71 dB at 1e-2 / 1e-3 / 1e-4, and EC closes 20 / 25 / 27 % of it.
 
+**ML gap at 1e-2 (checked 12-27).** EC crosses 1e-2 at 2.526 dB, ML at 1.952 dB: EC − ML = −0.575 dB, i.e. **0.57 dB**
+(the earlier "0.58" came from rounding 0.5746 twice, via 0.575; corrected throughout). The value ≈ 0.55 dB arises from combining the
+*plotted* BSD-256 crossing (`beam256.dat`, 2.655 dB) with the *paired* gain (+0.146 dB): 2.655 − 0.146 − 1.952 = 0.557.
+The paired BSD-256 crossing on the same frames is 2.673 dB, 0.018 dB to the right of the plotted one, so the mix
+loses 0.018 dB. Use the direct EC − ML value: −0.57 / −0.56 / −0.52 dB at 1e-2 / 1e-3 / 1e-4.
+
 ## 6. Complexity at equal SNR
 
 Definitions: effort = BP iterations over all paths per frame, excluding scoring. Latency = BP iterations on the
@@ -338,12 +345,12 @@ What each ablation shows:
 | EC data | `figccsds256_ec.dat`: random codewords, lib @38c9c66; **not paired** with the beam | this study: TEST frames, **paired** with BSD-256 / retuned |
 | EC − BSD-256 [dB] at 1e-2 / 1e-3 / 1e-4 / 1e-5 | +0.151 / +0.161 / +0.163 / +0.147 (vs plotted `beam256`; FIGURES.md: 0.16 / 0.16 / 0.15 at 1e-3 / 1e-4 / 1e-5) | +0.146 / +0.182 / +0.189 / – (paired); 1e-5 vs plotted B256 only: +0.18* |
 | EC − retuned BSD-256 [dB] | +0.080 / +0.113 / +0.101 / – (`ded256`, 2.0–3.5 dB) | +0.097 / +0.130 / +0.152 / – (paired) |
-| EC − B 2048 [dB] | +0.083 / +0.080 / +0.064 / +0.054 | no B 2048 on (128,64) |
+| EC − B 2048 [dB] | +0.083 / +0.080 / +0.064 / +0.054 | +0.055 / +0.061 / +0.065 / – (paired, §12) |
 | FER EC / BSD-256 at 2.0 / 2.5 / 3.0 / 3.5 / 4.0 dB | 0.61 / 0.50 / 0.40 / 0.31 / 0.22 | 0.61 / 0.60 / 0.50 / 0.39 / 0.33 |
 | effort EC / BSD-256, BP (incl. scoring) | 5.9 / 7.1 / 9.6 / 11.2 / 6.0 (5.3 / 6.5 / 9.2 / 11.1 / 6.1) | 5.1 / 6.2 / 8.6 / 12.7 / 17.6 (4.6 / 5.6 / 8.0 / 12.1 / 17.2) |
 | EC BP it./frame at 2.0 → 4.0 dB | 17577 / 5940 / 1557 / 255 / 24.9 | 12179 / 5984 / 2373 / 762 / 179 |
 | best available reference | OSD-4 (**not ML**: ML-certain errors 7 / 1 / 0 of its FE) | ML (database up to 3.5 dB; OSD-4 above) |
-| EC vs best reference, Eb/N0 at 1e-2 / 1e-3 / 1e-4 | EC − OSD-4 = −0.23 / −0.04 / **+0.10** dB (EC beats OSD-4 at 1e-4) | EC − ML = −0.58 / −0.56 / −0.52 dB |
+| EC vs best reference, Eb/N0 at 1e-2 / 1e-3 / 1e-4 | EC − OSD-4 = −0.23 / −0.04 / **+0.10** dB (EC beats OSD-4 at 1e-4) | EC − ML = −0.57 / −0.56 / −0.52 dB |
 | FER EC / best reference by SNR | EC/OSD-4 = 3.02 / 1.98 / 0.98 / 0.35 (2.0–3.5 dB) | EC/ML = 4.4 / 9.5 / 11.5 / 15.0 / 17.2 (2.0–4.0 dB) |
 
 \* Supplementary: edge crossing at 4.0 dB.
@@ -367,18 +374,16 @@ Where the claim needs care:
 - The price is higher on the short code: 5–18× the BP effort of BSD-256, growing with SNR, versus 6–11× on (256,128).
 - At 3.0–4.0 dB, 46–68 % of the EC effort goes to frames explored after an initial BP that had already converged in
   9–32 it. Against BSD, those frames contribute at most 0–3 corrections per point.
-- EC stays 0.52–0.58 dB from ML on (128,64), with a FER 4–17× that of ML; it closes only 20–27 % of the BSD-to-ML gap.
+- EC stays 0.52–0.57 dB from ML on (128,64), with a FER 4–17× that of ML; it closes only 20–27 % of the BSD-to-ML gap.
   On (256,128) it reaches OSD-4, but OSD-4 is not ML there. So "near-ML" cannot be claimed for (128,64).
 - EC uses its own gate of 8 it. with 32 initial it. and has no latency budget: its latency reaches 242 BP it. against
   155 / 130 for the BSDs, and its peak is 1024 decoders against 256.
 
 ## 10. Open items
 
-- **External curves.** NBP-D, BP-MBS and NN-MBS points are **not in the repo** (nothing in
-  `docs/isit/figures/external_src`). The gaps of EC and BSD against those curves need their data points from the
-  author.
-- **Optional 4.5 dB point** (manifest rows 10–19): estimated 117–272 core-h (manifest `est_point_core_h`).
-- **Optional 3.5 dB ablations** (rows 22–23): estimated 48–113 core-h per the manifest (the brief says 49–114).
+- **External curves.** Done: the author's points are in `docs/isit/ec128/ccsds128_references.csv`; see §13.
+- **Optional 4.5 dB point** (manifest rows 10–19) and **3.5 dB ablations** (rows 22–23): skipped at the author's
+  request (2026-12-27). Estimates were 117–272 and 48–113 core-h.
 - **Calibration of those estimates.** Actual cost at 3.0 dB ablations was 16.8 core-h against an estimate of 18–43.
   At 4.0 dB main it was 72.2 core-h against 44–103.
 - **Figure data, full regeneration.** A full run of `make_isit_figure_data.py` cannot run in this worktree today: input
@@ -396,9 +401,14 @@ This is `fig_ccsds128.tex` plus one curve, "EC (S1)", in the style `isit ec` wit
 `fig_ccsds256.tex`. The legend is split into two boxes as in `fig_ccsds256.tex`:
 
 - upper right: NMSA-155, AED-16, EC (S1);
-- lower left: Beam B = 256, retuned, ML/OSD-4, NA.
+- lower left: Beam B = 256, retuned, Beam B = 1024, Beam B = 2048, ML/OSD-4, NA (row sep −0.6 pt).
 
-Checked at 600 dpi: no curve is covered. Preview: `preview/preview_ccsds128_ec.{pdf,png,svg}` (wrapper
+Update 12-27: the B = 1024 / 2048 curves were added (styles `isit beam1024` = new, KITcyan!60!black solid squares, and
+`isit beam2048` = existing), data `figccsds128_beam{1024,2048}.dat` written by `make_isit_figure_data.py --only-ec128`
+from `RESULTS/isit_ec128_bigB/raw/{b1024,b2048}/` shard jsons (`totals.bsd<B>`); all existing .dat files are unchanged
+(md5). The literature curves (NBP-D, BP-MBS, NN-MBS) are **not** plotted; they are compared numerically in §13.
+
+Checked at 600 dpi: ML is fully visible; NA passes behind the lower legend's corner, as in `fig_ccsds128.tex`. Preview: `preview/preview_ccsds128_ec.{pdf,png,svg}` (wrapper
 `preview/preview_ccsds128_ec.tex`, built with the commands of `build_previews.sh`). Width 246.24 pt × 160.22 pt, equal
 to `fig_ccsds128` / `fig_ccsds256` (246.24 pt).
 
@@ -412,13 +422,85 @@ to `fig_ccsds128` / `fig_ccsds256` (246.24 pt).
   effort.
 - Eb/N0 at FER 1e-4: EC 3.58, BSD-256 3.77, retuned 3.73, ML 3.05 dB.
 - EC − BSD-256 = +0.15 / +0.18 / +0.19 dB at 1e-2 / 1e-3 / 1e-4.
-- EC − ML = −0.58 / −0.56 / −0.52 dB.
+- EC − ML = −0.57 / −0.56 / −0.52 dB.
+- EC − B 1024 = +0.09 / +0.11 / +0.11 dB; EC − B 2048 = +0.06 / +0.06 / +0.06 dB (paired).
 
 **Caption addition (draft).** "EC (S1): explore-then-complete [Ziv] with the (256,128) configuration unchanged."
 
-## Running (2026-12-27)
-BSD-1024 (W0 512 / W 64) and BSD-2048 (W0 1024 / W 64), 5G parameters (= BSD-256 except W0), on exactly the EC
-study's frames (per-frame paired with EC / BSD-256 / retuned), ≥ 300 FE per point: job 620686, runner
-`sweeps/isit_ec128_bigB_run.py`, outputs `RESULTS/isit_ec128_bigB/`, collector `sweeps/isit_ec128_bigB_collect.py`.
-Checks passed before submission: bsd1024 with W0 128 reproduces bsd256 frame for frame; re-decoding a stored batch
-reproduces ec / bsd256 / bsd256rt exactly. Both curves will be added to `fig_ccsds128_ec.tex` and to this report.
+## 12. BSD-1024 and BSD-2048 on the same frames (job 620686)
+
+BSD-1024 = W0 512 / W 64 and BSD-2048 = W0 1024 / W 64, with the 5G parameters (`a2_s0.75_b5_T155`, identical to
+BSD-256 except W0), run on exactly the EC study's TEST frames, so every frame is paired with EC, BSD-256 and retuned.
+Runner `sweeps/isit_ec128_bigB_run.py` (lib overlay @06e3651, same .so as EC), collector
+`sweeps/isit_ec128_bigB_collect.py` → `RESULTS/isit_ec128_bigB/summary.json`; all 12 tasks COMPLETED, every paired batch
+present (`missing_paired` empty). Checks before submission: bsd1024 with W0 128 reproduces bsd256 frame for frame;
+re-decoding a stored batch reproduces ec / bsd256 / bsd256rt exactly. ≥ 391 FE per point.
+
+| Eb/N0 | B | FE / frames | FER | FER / BSD-256 | no-cw share | wrong cw (ML-certain) | effort BP it./frame (incl. scoring) | effort / BSD-256 | EC-only / B-only err, p | B-only / BSD-256-only err, p |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 2.0 | 1024 | 1102 / 20 000 | 5.510e-02 | 0.86 | 94 % | 63 (12) | 3943.9 (4343.6) | 1.64 | 180 / 506, 9.8e-37 | 37 / 216, 6.2e-32 |
+| 2.0 | 2048 | 990 / 20 000 | 4.950e-02 | 0.77 | 92 % | 82 (17) | 5916.6 (6428.6) | 2.47 | 197 / 411, 2.6e-18 | 54 / 345, 5.3e-53 |
+| 2.5 | 1024 | 632 / 40 000 | 1.580e-02 | 0.85 | 93 % | 44 (12) | 1648.7 (1796.2) | 1.70 | 123 / 311, 7.3e-20 | 25 / 139, 2.3e-20 |
+| 2.5 | 2048 | 549 / 40 000 | 1.372e-02 | 0.74 | 90 % | 55 (14) | 2461.8 (2650.5) | 2.53 | 143 / 248, 1.2e-07 | 32 / 229, 7.1e-38 |
+| 3.0 | 1024 | 475 / 200 000 | 2.375e-03 | 0.77 | 93 % | 32 (7) | 477.6 (512.5) | 1.72 | 117 / 288, 9.6e-18 | 35 / 173, 3.8e-23 |
+| 3.0 | 2048 | 391 / 200 000 | 1.955e-03 | 0.64 | 90 % | 41 (7) | 696.2 (740.3) | 2.51 | 137 / 224, 5.4e-06 | 29 / 251, 2.7e-45 |
+| 3.5 | 1024 | 536 / 1.98e6 | 2.707e-04 | 0.69 | 94 % | 32 (8) | 100.1 (106.1) | 1.67 | 150 / 383, 1.6e-24 | 38 / 282, 3.3e-47 |
+| 3.5 | 2048 | 430 / 1.98e6 | 2.172e-04 | 0.55 | 91 % | 40 (8) | 141.1 (148.5) | 2.36 | 167 / 294, 3.5e-09 | 37 / 387, 1.2e-74 |
+| 4.0 | 1024 | 570 / 3.008e7 | 1.895e-05 | 0.63 | 92 % | 43 (6) | 15.2 (15.9) | 1.50 | 189 / 459, 7.5e-27 | 55 / 393, 5.2e-64 |
+| 4.0 | 2048 | 432 / 3.008e7 | 1.436e-05 | 0.48 | 87 % | 55 (5) | 19.9 (20.6) | 1.96 | 204 / 336, 1.5e-08 | 62 / 538, 1.2e-95 |
+
+"EC-only / B-only err": frames EC gets wrong and B gets right / the reverse (exact McNemar p). Effort = BP iterations per
+frame without scoring; ratio vs BSD-256 on the same frames.
+
+Required Eb/N0 and gains (`RESULTS/isit_ec128/compare.json`, written by `sweeps/isit_ec128_compare.py`; same
+interpolation rule as §5; CI = Poisson bootstrap, 20000 draws, seed 20261227):
+
+| FER | BSD-256 | retuned | BSD-1024 | BSD-2048 | EC | EC − B 1024 [95 % CI] | EC − B 2048 [95 % CI] | B 1024 − BSD-256 | B 2048 − BSD-256 | B 2048 − B 1024 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1e-2 | 2.673 | 2.624 | 2.621 | 2.581 | 2.526 | **+0.094** [0.067, 0.123] | **+0.055** [0.027, 0.084] | +0.052 | +0.091 | +0.039 |
+| 1e-3 | 3.273 | 3.221 | 3.199 | 3.153 | 3.091 | **+0.108** [0.084, 0.135] | **+0.061** [0.035, 0.089] | +0.074 | +0.120 | +0.047 |
+| 1e-4 | 3.767 | 3.730 | 3.687 | 3.643 | 3.578 | **+0.109** [0.089, 0.131] | **+0.065** [0.043, 0.088] | +0.080 | +0.124 | +0.044 |
+
+BSD-1024 vs retuned: +0.003 / +0.022 / +0.043 dB (the 1e-2 value is not significant: CI [−0.021, 0.026]).
+BSD-2048 vs ML: −0.630 / −0.617 / −0.588 dB.
+
+Findings:
+
+- **Width helps BSD, with diminishing returns.** 4× the width (1024) gains 0.05–0.08 dB for 1.5–1.7× the effort;
+  8× (2048) gains 0.09–0.12 dB for 2.0–2.5×. Each doubling from 1024 to 2048 buys 0.04–0.05 dB. The effort grows far
+  less than the width because most frames stop early (gate / stop rule), and the ratio falls at 4.0 dB.
+- **EC beats both wider beams on every point**, with McNemar p ≤ 5e-6. The margin shrinks with width: +0.09–0.11 dB vs
+  B 1024 and +0.06 dB vs B 2048, against +0.15–0.19 dB vs B 256. EC needs 3.1–11.8× (vs 1024) and 2.1–9.0× (vs 2048) the
+  BP effort of the wider beams, and the same peak (1024) as BSD-1024.
+- **The error mechanism is unchanged.** 87–94 % of the wider beams' FE are still no-codeword (PRUNED) errors; the wrong
+  codewords rise slightly with width (32–82 per point), and ML-certain wrong codewords stay at 5–17 per point.
+- On (256,128) EC − B 2048 is +0.08 / +0.06 / +0.05 dB at 1e-3 / 1e-4 / 1e-5 (FIGURES.md); here +0.06 / +0.06 / +0.07 dB
+  at 1e-2 / 1e-3 / 1e-4 — the same size.
+
+## 13. Literature references (author-supplied points)
+
+The NBP-D (10,4,4), BP-MBS and NN-MBS points are in `docs/isit/ec128/ccsds128_references.csv` (verbatim from the author;
+1.0–3.5 dB for the MBS curves, 0–4.5 dB for NBP-D). Same horizontal rule: a target is reported only where **both**
+curves bracket it, so the MBS curves give no 1e-4 value (their last point, 3.5 dB, is 2.4e-4 / 1.3e-4). These curves come
+from other papers and other frames: the gains are unpaired and have no CI.
+
+Required Eb/N0 [dB]: NBP-D 2.648 / 3.405 / 4.029; BP-MBS 2.499 / 3.149 / –; NN-MBS 2.411 / 3.049 / – at 1e-2 / 1e-3 / 1e-4.
+
+Gain = Eb/N0(reference) − Eb/N0(decoder) [dB]; positive = the decoder is better:
+
+| decoder | vs NBP-D @1e-2 / 1e-3 / 1e-4 | vs BP-MBS @1e-2 / 1e-3 | vs NN-MBS @1e-2 / 1e-3 |
+|---|---|---|---|
+| EC | +0.122 / +0.313 / +0.451 | −0.028 / +0.057 | **−0.116 / −0.043** |
+| BSD-2048 | +0.067 / +0.252 / +0.387 | −0.083 / −0.004 | −0.171 / −0.104 |
+| BSD-1024 | +0.028 / +0.205 / +0.342 | −0.122 / −0.050 | −0.210 / −0.151 |
+| retuned BSD-256 | +0.025 / +0.183 / +0.299 | −0.125 / −0.073 | −0.213 / −0.173 |
+| BSD-256 | −0.024 / +0.132 / +0.262 | −0.174 / −0.124 | −0.262 / −0.224 |
+
+Findings:
+
+- Every beam decoder beats NBP-D at 1e-3 and 1e-4, by more as FER falls (NBP-D has a flatter slope). At 1e-2 only EC,
+  BSD-2048 and BSD-1024/retuned are ahead, the last two by under 0.03 dB.
+- **BP-MBS ≈ EC**: −0.03 dB at 1e-2, +0.06 dB at 1e-3. BSD-2048 ties BP-MBS at 1e-3 (−0.004 dB).
+- **NN-MBS beats every decoder in this study**, EC included, by 0.04 dB (1e-3) to 0.12 dB (1e-2). The gap to EC shrinks
+  as FER falls, but there is no NN-MBS point below 1.3e-4 to tell whether the curves cross.
+

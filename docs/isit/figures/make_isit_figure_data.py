@@ -4,7 +4,7 @@
 Run (from anywhere; numpy + scipy needed for the bounds of Fig. 3):
     /home/pj9034/aSCED/.claude/worktrees/beam_search/.venv-qb/bin/python docs/isit/figures/make_isit_figure_data.py
     (... --validate-mc   additionally checks the saddlepoint meta-converse by importance sampling)
-    (... --only-ec128    writes only data/figccsds128_ec.dat: no wipe, no other file, manifest.json untouched)
+    (... --only-ec128    writes only data/figccsds128_{ec,beam1024,beam2048}.dat: no wipe, no other file, manifest.json untouched)
 
 Rules
 -----
@@ -923,6 +923,36 @@ def fig3_ec128():
                    "the BSD-256 curves; effort = BP it./frame, effort_incl = + S1-scored candidates/frame")
 
 
+def fig3_bigB128():
+    """[12-27] BSD-1024 (W0 512 / W 64) and BSD-2048 (W0 1024 / W 64) on CCSDS (128,64), 5G parameters (= BSD-256 of
+    the EC study except W0), decoded on exactly the EC study's TEST frames (sweeps/isit_ec128_bigB_run.py, job
+    620686, lib @06e3651). Pools the shard jsons of groups b1024 / b2048."""
+    for grp, dec, W0 in (("b1024", "bsd1024", 512), ("b2048", "bsd2048", 1024)):
+        name = f"figccsds128_beam{dec[3:]}"
+        raw = R / "isit_ec128_bigB" / "raw" / grp
+        rows, srcs = [], []
+        for d_ in sorted(raw.glob("snr*")):
+            fs = sorted(d_.glob("shard*.json"))
+            if not fs:
+                continue
+            ds = [jl(f) for f in fs]
+            ts = [d["totals"][dec] for d in ds]
+            fe, fr = sum(t["fe"] for t in ts), sum(t["frames"] for t in ts)
+            eff, sc = sum(t["effort"] for t in ts), sum(t["scored"] for t in ts)
+            snr = ds[0]["snr"]
+            jobs = sorted({d["slurm"]["array_job"] + "_" + d["slurm"]["array_task"] for d in ds})
+            if keep(name, snr, fe, any(d.get("stopped") is None for d in ds)):
+                rows.append(dict(ebn0=snr, fer=fe / fr, fe=fe, frames=fr, effort=eff / fr, effort_incl=(eff + sc) / fr,
+                                 src=", ".join(rel(f) for f in fs) + f" totals.{dec} (jobs {', '.join(jobs)})"))
+                srcs.extend(rel(f) for f in fs)
+        if not rows:
+            pend(name, f"BSD-{dec[3:]} on (128,64) (RESULTS/isit_ec128_bigB, job 620686) not available")
+        write_dat(name, ["ebn0", "fer", "fe", "frames", "effort", "effort_incl"], rows, srcs,
+                  note=f"BSD-{dec[3:]} on CCSDS (128,64): 5G parameters (alpha 2, NMSA 0.75, beta 5, K 5, T 155), "
+                       f"W0 {W0} / W 64 (peak {dec[3:]}); same TEST frames as EC / BSD-256 (per-frame paired); "
+                       "effort = BP it./frame, effort_incl = + S1-scored candidates/frame")
+
+
 def ec256_points():
     """EC (S1) on CCSDS (256,128) from RESULTS/isit_ec256 (format of the other agent unknown in advance): reads every
     .dat with an Eb/N0 column + fer + FE column, else summary.json (any list/dict of records with snr / fer / FE keys).
@@ -1128,7 +1158,9 @@ def main():
         # [12-27] writes ONLY data/figccsds128_ec.dat (no wipe, no other series, manifest.json untouched); the full
         # run below also builds it
         fig3_ec128()
-        print(f"wrote data/figccsds128_ec.dat; manifest entry (not written in this mode): {MANIFEST.get('figccsds128_ec')}")
+        fig3_bigB128()
+        print(f"wrote data/figccsds128_ec.dat, figccsds128_beam1024.dat, figccsds128_beam2048.dat; manifest entries "
+              f"(not written in this mode): {[MANIFEST.get(k) for k in ('figccsds128_ec', 'figccsds128_beam1024', 'figccsds128_beam2048')]}")
         print("PENDING:", PENDING, "LOWFE:", LOWFE)
         return
     # wipe only the files this script owns (other figure scripts, e.g. sweeps/isit_zc6_collect.py -> figzc6_*.dat,
@@ -1141,6 +1173,7 @@ def main():
     fig3(validate="--validate-mc" in sys.argv)
     fig3_dedicated()
     fig3_ec128()
+    fig3_bigB128()
     fig_rounds()
     json.dump(dict(manifest=MANIFEST, pending=PENDING, lowfe=LOWFE, running=RUNNING, flagged=FLAGGED, caveats=CAVEATS),
               open(OUT / "manifest.json", "w"), indent=1, default=str)
