@@ -1,0 +1,2 @@
+{"4.875": 280, "5.125": 272, "5.375": 265, "5.625": 258, "5.875": 245, "6.125": 232, "6.375": 212, "6.625": 205,
+ "_note": "core-seconds per 1e6 frames (wall x 4 threads, incl. single-thread frame generation), local smoke 12-24: search 4.875 [0,13) 18.1 s, valid 5.625 [0,20) 25.8 s, valid 6.375 [0,20) 21.0 s; others interpolated"}
