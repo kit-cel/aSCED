@@ -1,0 +1,12 @@
+# ISIT manuscript review, round 2 (2026-12-27)
+
+Review of the ISIT version of "Belief Propagation Decoding with Beam Search for Short Classical LDPC Codes". The appendix was out of scope. The manuscript, code and results were not changed, and no new simulations were run.
+
+- `CONSOLIDATED_REPORT.md` — start here. It covers the P0–P3 findings, which reviewers raised each one, the simulation recommendations and a revision checklist.
+- `REVIEW_OWN.md` — the coordinator's own technical review. It was written before the A–C reports were read.
+- `REVIEW_A_implementation.md` — Reviewer A. Implementation check: Algorithm 1 was re-implemented and compared frame by frame against the library.
+- `REVIEW_B_numerics.md` — Reviewer B. Numerical consistency and fairness, with a verification table. The analysis scripts are in `B_scripts/`. They read `RESULTS/` and are kept here for the record.
+- `REVIEW_C_isit_reviewer.md` — Reviewer C. An independent ISIT-style review based only on the manuscript and the public literature.
+- `REVIEWER_BRIEF_GENERAL.md` — the general instructions every reviewer received.
+
+The top finding is P0 C1: the abstract's "approximately 40% less effort" holds only with the 5-iteration gate on aSCED. With an 8-iteration gate, BSD-256 needs 2.6x as much effort at FER 1e-3 (data: `RESULTS/isit_revision/gasced8/`).
