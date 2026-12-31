@@ -1,0 +1,54 @@
+# Task 2 (BSD + completion) -- files for the main session to commit in aSCED (branch beam_search).
+# All are NEW files; no existing tracked file was modified (git status: only untracked additions).
+# Do NOT commit: RESULTS/sec4c_bsdc/{screen,valid,test}/raw/** (per-frame npz + shard jsons, 216 MB),
+#   RESULTS/sec4c_bsdc/{screen,valid,test}/tasks/**, RESULTS/sec4c_bsdc/bitid/*.npz(.json), sweeps/logs/sec4c_bsdc_*.
+# Lib commit (separate repo, local branch, not pushed): channel-code-lib2 feature/bsd-completion @f6c73a9.
+
+# scripts / configs / manifests
+sweeps/sec4c_bsdc_common.py
+sweeps/sec4c_bsdc_configs.csv
+sweeps/sec4c_bsdc_run.py
+sweeps/sec4c_bsdc_make_manifests.py
+sweeps/sec4c_bsdc_array.sbatch
+sweeps/sec4c_bsdc_bitid.py
+sweeps/sec4c_bsdc_screen_report.py
+sweeps/sec4c_bsdc_test_report.py
+sweeps/sec4c_bsdc_summary.py
+sweeps/sec4c_bsdc_figure.py
+sweeps/sec4c_bsdc_screen1_manifest.csv
+sweeps/sec4c_bsdc_screen2_manifest.csv
+sweeps/sec4c_bsdc_screen3_manifest.csv
+sweeps/sec4c_bsdc_valid_manifest.csv
+sweeps/sec4c_bsdc_test_manifest.csv
+
+# results (small JSON; summary.json is the analogue of RESULTS/isit_ec128/summary.json)
+RESULTS/sec4c_bsdc/summary.json
+# optional, cited as sources in REPORT.md (small tables, no per-frame data):
+RESULTS/sec4c_bsdc/test_report.json
+RESULTS/sec4c_bsdc/bitid/bitid.json
+RESULTS/sec4c_bsdc/screen/screen123.json
+RESULTS/sec4c_bsdc/valid/valid.json
+
+# documentation
+docs/isit/sec4c_ccsds128/bsdc/STATUS.md
+docs/isit/sec4c_ccsds128/bsdc/REPORT.md
+docs/isit/sec4c_ccsds128/bsdc/summary.json
+docs/isit/sec4c_ccsds128/bsdc/screening_tables.md
+docs/isit/sec4c_ccsds128/bsdc/files_to_commit.txt
+
+# standalone figure preview (not a manuscript figure)
+docs/isit/sec4c_ccsds128/bsdc/figures/fig_ccsds128_bsdc.tex
+docs/isit/sec4c_ccsds128/bsdc/figures/preview_ccsds128_bsdc.tex
+docs/isit/sec4c_ccsds128/bsdc/figures/preview_ccsds128_bsdc.pdf
+docs/isit/sec4c_ccsds128/bsdc/figures/preview_ccsds128_bsdc.png
+docs/isit/sec4c_ccsds128/bsdc/figures/data/bsdc_b1024.dat
+docs/isit/sec4c_ccsds128/bsdc/figures/data/bsdc_b256.dat
+docs/isit/sec4c_ccsds128/bsdc/figures/data/bsdc_b256r12.dat
+docs/isit/sec4c_ccsds128/bsdc/figures/data/ref_bpmbs.dat
+docs/isit/sec4c_ccsds128/bsdc/figures/data/ref_nnmbs.dat
+docs/isit/sec4c_ccsds128/bsdc/figures/data/figccsds128_beam256.dat
+docs/isit/sec4c_ccsds128/bsdc/figures/data/figccsds128_beam1024.dat
+docs/isit/sec4c_ccsds128/bsdc/figures/data/figccsds128_beam2048.dat
+docs/isit/sec4c_ccsds128/bsdc/figures/data/figccsds128_ded256.dat
+docs/isit/sec4c_ccsds128/bsdc/figures/data/figccsds128_ec.dat
+docs/isit/sec4c_ccsds128/bsdc/figures/data/figccsds128_ml.dat

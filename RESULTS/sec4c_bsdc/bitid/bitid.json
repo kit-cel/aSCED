@@ -1,0 +1,249 @@
+{
+ "base": {
+  "npz": "RESULTS/sec4c_bsdc/bitid/base.npz",
+  "lib": "base",
+  "provenance": {
+   "lib": "base",
+   "lib_worktree": "/home/pj9034/channel-code-lib2/.claude/worktrees/isit-ablation",
+   "lib_head": "06e3651341456c9d1408ede009a90991e0c1a44b",
+   "lib_branch": "feature/isit-transfer-noms",
+   "lib_tracked_dirty": "",
+   "so_path": "/home/pj9034/channel-code-lib2/.claude/worktrees/isit-ablation/build/noms-cp313/pkg/channel_code_lib2/channel_coding.cpython-313-x86_64-linux-gnu.so",
+   "so_md5": "26032045a3a0721e2de570a79ba45a33",
+   "ccl_file": "/home/pj9034/channel-code-lib2/.claude/worktrees/isit-ablation/build/noms-cp313/pkg/channel_code_lib2/__init__.py",
+   "asced_worktree": "/home/pj9034/aSCED/.claude/worktrees/beam_search",
+   "asced_head": "87fa9a589212e059c4719c5db20d2f48429711b0",
+   "script_md5": {
+    "sec4c_bsdc_bitid.py": "c7248a457f333f61f88fcd6864f38d89",
+    "sec4c_bsdc_common.py": "d784ea880ad7c774496e90ba7cf993d0"
+   }
+  }
+ },
+ "bsdc": {
+  "npz": "RESULTS/sec4c_bsdc/bitid/bsdc.npz",
+  "lib": "bsdc",
+  "provenance": {
+   "lib": "bsdc",
+   "lib_worktree": "/home/pj9034/channel-code-lib2/.claude/worktrees/bsd-completion",
+   "lib_head": "f6c73a986b8fbc1977aa0426d0b5ed6c4360c5ad",
+   "lib_branch": "feature/bsd-completion",
+   "lib_tracked_dirty": "",
+   "so_path": "/home/pj9034/channel-code-lib2/.claude/worktrees/bsd-completion/build/bsdc-cp313/pkg/channel_code_lib2/channel_coding.cpython-313-x86_64-linux-gnu.so",
+   "so_md5": "51dac651f10bca673600d9307db34f89",
+   "ccl_file": "/home/pj9034/channel-code-lib2/.claude/worktrees/bsd-completion/build/bsdc-cp313/pkg/channel_code_lib2/__init__.py",
+   "asced_worktree": "/home/pj9034/aSCED/.claude/worktrees/beam_search",
+   "asced_head": "87fa9a589212e059c4719c5db20d2f48429711b0",
+   "script_md5": {
+    "sec4c_bsdc_bitid.py": "c7248a457f333f61f88fcd6864f38d89",
+    "sec4c_bsdc_common.py": "d784ea880ad7c774496e90ba7cf993d0"
+   }
+  }
+ },
+ "points": {
+  "B256_snr2.5": {
+   "frames": 20000,
+   "fe_base": 366,
+   "fe_bsdc": 366,
+   "effort_base": 977.91275,
+   "effort_bsdc": 977.91275,
+   "identical_fields": {
+    "dec": true,
+    "conv": true,
+    "outcome": true,
+    "effort": true,
+    "latency": true,
+    "scored": true,
+    "peak": true,
+    "splits": true
+   },
+   "frames_with_any_difference": 0,
+   "off_knobs_identical": true,
+   "stored_published_check": {
+    "available": true,
+    "path": "RESULTS/isit_ec128/raw/main/snr2.5/shard0/b000000.npz",
+    "stored_frames": 9117,
+    "effort": true,
+    "latency": true,
+    "peak": true,
+    "scored": true,
+    "conv": true,
+    "outcome": true,
+    "err_words": true,
+    "triv_effort_hist": true,
+    "triv_latency_hist": true,
+    "llr_sha1_match": true
+   }
+  },
+  "B1024_snr2.5": {
+   "frames": 20000,
+   "fe_base": 318,
+   "fe_bsdc": 318,
+   "effort_base": 1675.0539,
+   "effort_bsdc": 1675.0539,
+   "identical_fields": {
+    "dec": true,
+    "conv": true,
+    "outcome": true,
+    "effort": true,
+    "latency": true,
+    "scored": true,
+    "peak": true,
+    "splits": true
+   },
+   "frames_with_any_difference": 0,
+   "off_knobs_identical": true,
+   "stored_published_check": {
+    "available": true,
+    "path": "RESULTS/isit_ec128_bigB/raw/b1024/snr2.5/shard0/b000000.npz",
+    "stored_frames": 8869,
+    "effort": true,
+    "latency": true,
+    "peak": true,
+    "scored": true,
+    "conv": true,
+    "outcome": true,
+    "err_words": true,
+    "triv_effort_hist": true,
+    "triv_latency_hist": true,
+    "llr_sha1_match": true
+   }
+  },
+  "B256_snr3": {
+   "frames": 20000,
+   "fe_base": 72,
+   "fe_bsdc": 72,
+   "effort_base": 287.0837,
+   "effort_bsdc": 287.0837,
+   "identical_fields": {
+    "dec": true,
+    "conv": true,
+    "outcome": true,
+    "effort": true,
+    "latency": true,
+    "scored": true,
+    "peak": true,
+    "splits": true
+   },
+   "frames_with_any_difference": 0,
+   "off_knobs_identical": true,
+   "stored_published_check": {
+    "available": true,
+    "path": "RESULTS/isit_ec128/raw/main/snr3/shard0/b000000.npz",
+    "stored_frames": 5110,
+    "effort": true,
+    "latency": true,
+    "peak": true,
+    "scored": true,
+    "conv": true,
+    "outcome": true,
+    "err_words": true,
+    "triv_effort_hist": true,
+    "triv_latency_hist": true,
+    "llr_sha1_match": true
+   }
+  },
+  "B1024_snr3": {
+   "frames": 20000,
+   "fe_base": 59,
+   "fe_bsdc": 59,
+   "effort_base": 492.3284,
+   "effort_bsdc": 492.3284,
+   "identical_fields": {
+    "dec": true,
+    "conv": true,
+    "outcome": true,
+    "effort": true,
+    "latency": true,
+    "scored": true,
+    "peak": true,
+    "splits": true
+   },
+   "frames_with_any_difference": 0,
+   "off_knobs_identical": true,
+   "stored_published_check": {
+    "available": true,
+    "path": "RESULTS/isit_ec128_bigB/raw/b1024/snr3/shard0/b000000.npz",
+    "stored_frames": 4879,
+    "effort": true,
+    "latency": true,
+    "peak": true,
+    "scored": true,
+    "conv": true,
+    "outcome": true,
+    "err_words": true,
+    "triv_effort_hist": true,
+    "triv_latency_hist": true,
+    "llr_sha1_match": true
+   }
+  },
+  "B256_snr3.5": {
+   "frames": 20000,
+   "fe_base": 9,
+   "fe_bsdc": 9,
+   "effort_base": 62.3248,
+   "effort_bsdc": 62.3248,
+   "identical_fields": {
+    "dec": true,
+    "conv": true,
+    "outcome": true,
+    "effort": true,
+    "latency": true,
+    "scored": true,
+    "peak": true,
+    "splits": true
+   },
+   "frames_with_any_difference": 0,
+   "off_knobs_identical": true,
+   "stored_published_check": {
+    "available": true,
+    "path": "RESULTS/isit_ec128/raw/main/snr3.5/shard0/b000000.npz",
+    "stored_frames": 2100,
+    "effort": true,
+    "latency": true,
+    "peak": true,
+    "scored": true,
+    "conv": true,
+    "outcome": true,
+    "err_words": true,
+    "triv_effort_hist": true,
+    "triv_latency_hist": true,
+    "llr_sha1_match": true
+   }
+  },
+  "B1024_snr3.5": {
+   "frames": 20000,
+   "fe_base": 6,
+   "fe_bsdc": 6,
+   "effort_base": 104.69505,
+   "effort_bsdc": 104.69505,
+   "identical_fields": {
+    "dec": true,
+    "conv": true,
+    "outcome": true,
+    "effort": true,
+    "latency": true,
+    "scored": true,
+    "peak": true,
+    "splits": true
+   },
+   "frames_with_any_difference": 0,
+   "off_knobs_identical": true,
+   "stored_published_check": {
+    "available": true,
+    "path": "RESULTS/isit_ec128_bigB/raw/b1024/snr3.5/shard0/b000000.npz",
+    "stored_frames": 1977,
+    "effort": true,
+    "latency": true,
+    "peak": true,
+    "scored": true,
+    "conv": true,
+    "outcome": true,
+    "err_words": true,
+    "triv_effort_hist": true,
+    "triv_latency_hist": true,
+    "llr_sha1_match": true
+   }
+  }
+ },
+ "verdict": "bit-identical on every frame and field"
+}

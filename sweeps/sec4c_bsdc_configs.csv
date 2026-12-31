@@ -1,0 +1,92 @@
+name,B,T,mode,R,prune,settle,sched,di,note,hard
+B256_off,256,155,off,,,,,,ordinary BSD (5G parameters),1
+B256_A_s10,256,155,A,,0,10,g2x1.5,5,"A on_failure, EC completion",1
+B256_A_s10_p,256,155,A,,1,10,g2x1.5,5,"A, S2 prune to W first",1
+B256_A_s0,256,155,A,,0,0,g2x1.5,5,"A, no settle",1
+B256_A_s10_T105,256,105,A,,0,10,g2x1.5,5,A matched: T 105 + completion <= 50,1
+B256_A_s0_T115,256,115,A,,0,0,g2x1.5,5,A matched: T 115 + completion <= 40,1
+B256_B2_s10,256,155,B,2,0,10,g2x1.5,5,"B after R rounds, EC completion",1
+B256_B4_s10,256,155,B,4,0,10,g2x1.5,5,"B after R rounds, EC completion",1
+B256_B6_s10,256,155,B,6,0,10,g2x1.5,5,"B after R rounds, EC completion",1
+B256_B8_s10,256,155,B,8,0,10,g2x1.5,5,"B after R rounds, EC completion",1
+B256_B10_s10,256,155,B,10,0,10,g2x1.5,5,"B after R rounds, EC completion",1
+B256_B12_s10,256,155,B,12,0,10,g2x1.5,5,"B after R rounds, EC completion",1
+B256_B14_s10,256,155,B,14,0,10,g2x1.5,5,"B after R rounds, EC completion",1
+B256_B16_s10,256,155,B,16,0,10,g2x1.5,5,"B after R rounds, EC completion",1
+B256_B20_s10,256,155,B,20,0,10,g2x1.5,5,"B after R rounds, EC completion",1
+B256_B8_s10_p,256,155,B,8,1,10,g2x1.5,5,"B, S2 prune first",1
+B256_B10_s10_p,256,155,B,10,1,10,g2x1.5,5,"B, S2 prune first",1
+B256_B12_s10_p,256,155,B,12,1,10,g2x1.5,5,"B, S2 prune first",1
+B256_B16_s10_p,256,155,B,16,1,10,g2x1.5,5,"B, S2 prune first",1
+B256_B20_s10_p,256,155,B,20,1,10,g2x1.5,5,"B, S2 prune first",1
+B256_B8_s0,256,155,B,8,0,0,g2x1.5,5,"B, no settle",1
+B256_B16_s0,256,155,B,16,0,0,g2x1.5,5,"B, no settle",1
+B1024_off,1024,155,off,,,,,,ordinary BSD (5G parameters),1
+B1024_A_s10,1024,155,A,,0,10,g2x1.5,5,"A on_failure, EC completion",1
+B1024_A_s10_p,1024,155,A,,1,10,g2x1.5,5,"A, S2 prune to W first",1
+B1024_A_s0,1024,155,A,,0,0,g2x1.5,5,"A, no settle",1
+B1024_A_s10_T105,1024,105,A,,0,10,g2x1.5,5,A matched: T 105 + completion <= 50,1
+B1024_A_s0_T115,1024,115,A,,0,0,g2x1.5,5,A matched: T 115 + completion <= 40,1
+B1024_B2_s10,1024,155,B,2,0,10,g2x1.5,5,"B after R rounds, EC completion",1
+B1024_B4_s10,1024,155,B,4,0,10,g2x1.5,5,"B after R rounds, EC completion",1
+B1024_B6_s10,1024,155,B,6,0,10,g2x1.5,5,"B after R rounds, EC completion",1
+B1024_B8_s10,1024,155,B,8,0,10,g2x1.5,5,"B after R rounds, EC completion",1
+B1024_B10_s10,1024,155,B,10,0,10,g2x1.5,5,"B after R rounds, EC completion",1
+B1024_B12_s10,1024,155,B,12,0,10,g2x1.5,5,"B after R rounds, EC completion",1
+B1024_B14_s10,1024,155,B,14,0,10,g2x1.5,5,"B after R rounds, EC completion",1
+B1024_B16_s10,1024,155,B,16,0,10,g2x1.5,5,"B after R rounds, EC completion",1
+B1024_B20_s10,1024,155,B,20,0,10,g2x1.5,5,"B after R rounds, EC completion",1
+B1024_B10_s10_p,1024,155,B,10,1,10,g2x1.5,5,"B, S2 prune first",1
+B1024_B12_s10_p,1024,155,B,12,1,10,g2x1.5,5,"B, S2 prune first",1
+B1024_B16_s10_p,1024,155,B,16,1,10,g2x1.5,5,"B, S2 prune first",1
+B1024_B20_s10_p,1024,155,B,20,1,10,g2x1.5,5,"B, S2 prune first",1
+B1024_B10_s0,1024,155,B,10,0,0,g2x1.5,5,"B, no settle",1
+B1024_B16_s0,1024,155,B,16,0,0,g2x1.5,5,"B, no settle",1
+B256_B12_s10_g1,256,155,B,12,0,10,g1x1.5,5,"B12, geometric first 1",1
+B256_B12_s10_u8,256,155,B,12,0,10,u8,5,"B12, uniform 8 chunks",1
+B256_B12_s10_di10,256,155,B,12,0,10,g2x1.5,10,"B12, 10 it. per step",1
+B256_B12_s20,256,155,B,12,0,20,g2x1.5,5,"B12, settle 20",1
+B1024_B12_s10_g1,1024,155,B,12,0,10,g1x1.5,5,"B12, geometric first 1",1
+B1024_B12_s10_u8,1024,155,B,12,0,10,u8,5,"B12, uniform 8 chunks",1
+B1024_B12_s10_di10,1024,155,B,12,0,10,g2x1.5,10,"B12, 10 it. per step",1
+B1024_B12_s20,1024,155,B,12,0,20,g2x1.5,5,"B12, settle 20",1
+B256_B8_s10_u8_di10,256,155,B,8,0,10,u8,10,"B8, uniform 8, 10 it.",1
+B256_B8_s10_u16,256,155,B,8,0,10,u16,5,"B8, uniform 16",1
+B256_B8_s10_soft,256,155,B,8,0,10,g2x1.5,5,"B8, EC completion with soft +-30 decimation",0
+B256_B8_s10_u8_soft,256,155,B,8,0,10,u8,5,"B8, uniform 8, soft",0
+B256_B8_s10_u8_di10_soft,256,155,B,8,0,10,u8,10,"B8, uniform 8, 10 it., soft",0
+B256_B12_s10_u8_di10,256,155,B,12,0,10,u8,10,"B12, uniform 8, 10 it.",1
+B256_B12_s10_u16,256,155,B,12,0,10,u16,5,"B12, uniform 16",1
+B256_B12_s10_soft,256,155,B,12,0,10,g2x1.5,5,"B12, EC completion with soft +-30 decimation",0
+B256_B12_s10_u8_soft,256,155,B,12,0,10,u8,5,"B12, uniform 8, soft",0
+B256_B12_s10_u8_di10_soft,256,155,B,12,0,10,u8,10,"B12, uniform 8, 10 it., soft",0
+B256_B8_s10_di10,256,155,B,8,0,10,g2x1.5,10,"B8, 10 it. per step",1
+B256_B8_s10_u8,256,155,B,8,0,10,u8,5,"B8, uniform 8",1
+B256_B11_s10_u8,256,155,B,11,0,10,u8,5,"B11, uniform 8",1
+B256_B13_s10_u8,256,155,B,13,0,10,u8,5,"B13, uniform 8",1
+B1024_B10_s10_u8_di10,1024,155,B,10,0,10,u8,10,"B10, uniform 8, 10 it.",1
+B1024_B10_s10_u16,1024,155,B,10,0,10,u16,5,"B10, uniform 16",1
+B1024_B10_s10_soft,1024,155,B,10,0,10,g2x1.5,5,"B10, EC completion with soft +-30 decimation",0
+B1024_B10_s10_u8_soft,1024,155,B,10,0,10,u8,5,"B10, uniform 8, soft",0
+B1024_B10_s10_u8_di10_soft,1024,155,B,10,0,10,u8,10,"B10, uniform 8, 10 it., soft",0
+B1024_B10_s10_u8,1024,155,B,10,0,10,u8,5,"B10, uniform 8",1
+B1024_B10_s10_di10,1024,155,B,10,0,10,g2x1.5,10,"B10, 10 it. per step",1
+B1024_B9_s10,1024,155,B,9,0,10,g2x1.5,5,"B9 (512 leaves), EC completion",1
+B1024_B9_s10_u8_di10,1024,155,B,9,0,10,u8,10,"B9, uniform 8, 10 it.",1
+B1024_B11_s10_u8,1024,155,B,11,0,10,u8,5,"B11, uniform 8",1
+B256_B9_s10_u16,256,155,B,9,0,10,u16,5,"B9, uniform 16",1
+B256_B10_s10_u16,256,155,B,10,0,10,u16,5,"B10, uniform 16",1
+B256_B11_s10_u16,256,155,B,11,0,10,u16,5,"B11, uniform 16",1
+B256_B12_s0_u18,256,155,B,12,0,0,u18,5,"B12, no settle, uniform 18 (worst latency 150)",1
+B256_B12_s10_u16_di10,256,155,B,12,0,10,u16,10,"B12, uniform 16, 10 it. (worst latency 225, unconstrained)",1
+B256_B12_s10_u32,256,155,B,12,0,10,u32,5,"B12, uniform 32 (worst latency 230, unconstrained)",1
+B256_B10_s10_u32,256,155,B,10,0,10,u32,5,"B10, uniform 32 (worst latency 220, unconstrained)",1
+B1024_B10_s0_u16,1024,155,B,10,0,0,u16,5,"B10, no settle, uniform 16",1
+B1024_B10_s0_u20,1024,155,B,10,0,0,u20,5,"B10, no settle, uniform 20 (worst latency 150)",1
+B1024_B10_s10_u18,1024,155,B,10,0,10,u18,5,"B10, uniform 18 (worst latency 150)",1
+B1024_B10_s10_u16_di10,1024,155,B,10,0,10,u16,10,"B10, uniform 16, 10 it. (worst latency 215, unconstrained)",1
+B1024_B10_s10_u32,1024,155,B,10,0,10,u32,5,"B10, uniform 32 (worst latency 220, unconstrained)",1
+B512_off,512,155,off,,,,,,"ordinary BSD-512 (W0 256, W 64), exploratory",
+B512_B9_s10_u16,512,155,B,9,0,10,u16,5,"B512, B9 (512 leaves), uniform 16",1
+B512_B9_s10_u8_di10,512,155,B,9,0,10,u8,10,"B512, B9, uniform 8, 10 it.",1
+B256_B10_s0_u16,256,155,B,10,0,0,u16,5,"B10, no settle, uniform 16 (= the B1024 rule)",1
