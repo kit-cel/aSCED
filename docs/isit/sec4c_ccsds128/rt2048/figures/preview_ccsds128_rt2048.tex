@@ -1,0 +1,29 @@
+% Standalone preview of fig_ccsds128_rt2048.tex at IEEE conference column width (preamble of
+% docs/isit/figures/preview/preview_ccsds128_ec.tex). Style files are read (never modified) from docs/isit/figures:
+% relative path ../../../figures once this folder sits in the beam_search worktree, else the absolute fallback.
+% Build (in this folder): pdflatex preview_ccsds128_rt2048.tex; pdftoppm -r 200 -png -singlefile
+%   preview_ccsds128_rt2048.pdf preview_ccsds128_rt2048
+\documentclass[conference]{IEEEtran}
+\usepackage{amsmath,amsfonts,amssymb}
+\usepackage{xcolor}
+\IfFileExists{siunitx-v2.sty}{\usepackage{siunitx-v2}}{\usepackage{siunitx}}
+\usepackage{pgf,tikz,pgfplots}
+\pgfplotsset{compat=1.17}
+\usepackage{pgfplotstable}
+\newcommand{\isitstyledir}{../../../figures}
+\IfFileExists{\isitstyledir/isit_fig_style.tex}{}{%
+  \renewcommand{\isitstyledir}{/home/pj9034/aSCED/.claude/worktrees/beam_search/docs/isit/figures}}
+\input{\isitstyledir/preview/KITColors}
+\input{\isitstyledir/preview/personal_colors}
+\newlength{\ferfigheight}
+\setlength{\ferfigheight}{4.8cm}
+\newcommand{\isitfigdir}{.}
+\begin{document}
+\sbox1{\input{fig_ccsds128_rt2048}}
+\typeout{ISITFIG fig_ccsds128_rt2048 width=\the\wd1\space height=\the\ht1\space columnwidth=\the\columnwidth}
+\sbox0{\begin{minipage}{\columnwidth}\centering\usebox1\end{minipage}}
+\hoffset=\dimexpr-1in+4pt\relax\voffset=\dimexpr-1in+4pt\relax
+\pdfpagewidth=\dimexpr\wd0+8pt\relax
+\pdfpageheight=\dimexpr\ht0+\dp0+8pt\relax
+\shipout\vbox{\box0}
+\end{document}

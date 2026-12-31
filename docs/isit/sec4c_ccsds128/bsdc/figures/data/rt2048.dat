@@ -1,0 +1,7 @@
+# rt2048: Task 1 retuned BSD-2048 from RESULTS/sec4c_rt2048/summary.json
+ebn0 fer
+2 0.0409
+2.5 0.01083
+3 0.00167656
+3.5 0.000167053
+4 1.08178e-05

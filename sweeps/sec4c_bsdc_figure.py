@@ -28,12 +28,12 @@ def rt2048_curve():
     if not p.exists():
         return None
     s = json.load(open(p))
-    # accept {"curves": {name: {"x": [...], "fer": [...]}}} or {"test": {"x": .., "fer": ..}} (whatever Task 1 wrote)
-    for key in ("retuned", "rt2048", "bsd2048_retuned"):
-        c = s.get("curves", {}).get(key) or s.get(key)
-        if isinstance(c, dict) and "x" in c and "fer" in c:
-            return c
-    return None
+    # Task 1 layout: {"test": {"bsd2048rt": {"<ebn0>": {"fer": .., "fe": .., "frames": ..}, ...}}}
+    t = s.get("test", {}).get("bsd2048rt")
+    if not isinstance(t, dict):
+        return None
+    pts = sorted((float(x), v["fer"]) for x, v in t.items())
+    return {"x": [x for x, _ in pts], "fer": [y for _, y in pts]}
 
 
 def main():
@@ -92,7 +92,7 @@ def main():
 \isitplot{isit beam256 own}{x=ebn0, y=fer}{figccsds128_ded256}{BSD-256, retuned}
 \isitplot{isit beam1024}{x=ebn0, y=fer}{figccsds128_beam1024}{BSD-1024}
 \isitplot{isit beam2048}{x=ebn0, y=fer}{figccsds128_beam2048}{BSD-2048}
-\isitplot{isit rt2048}{x=ebn0, y=fer}{rt2048}{BSD-2048, retuned (Task 1)}
+\isitplot{isit rt2048}{x=ebn0, y=fer}{rt2048}{BSD-2048, retuned ($W{=}64$, Task 1)}
 \isitplot{isit bsdc256}{x=ebn0, y=fer}{bsdc_b256}{BSD-256 + compl. ($R{=}10$)}
 \isitplot{isit bsdc256r12}{x=ebn0, y=fer}{bsdc_b256r12}{BSD-256 + compl. ($R{=}12$)}
 \isitplot{isit bsdc1024}{x=ebn0, y=fer}{bsdc_b1024}{BSD-1024 + compl. ($R{=}10$)}

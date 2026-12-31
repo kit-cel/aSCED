@@ -1,0 +1,598 @@
+{
+ "frozen_at": "2026-12-31 18:14:57 CET",
+ "rule": "W study (separate from the fixed-W selection): W in 32,64,128,256,512,1024 at the selected alpha / scale, W0 1024; per W the selection rule (gm FE ratio vs transfer, effort <= transfer at every validation SNR 3.0 / 3.5 / 4.0 dB, beta / T by exact replay); pick = lowest gm over W (ties: lower effort, smaller T, smaller W); taken to test only if 'meaningful' vs the selected W 64 (gm ratio <= 0.90 and paired 95% CI upper bound < 1)",
+ "W": 1024,
+ "alpha": 1.25,
+ "ms_scale": 0.675,
+ "beta": 6.5,
+ "T": 130,
+ "gm": 0.267977562351,
+ "val_fe": [
+  123.0,
+  106.0,
+  86.0
+ ],
+ "val_effort_ratio": [
+  0.9498213058559517,
+  0.6416861944829632,
+  0.4610243266394049
+ ],
+ "vs_selected_W64": {
+  "cells_both_W_W64": [
+   [
+    121,
+    2,
+    225
+   ],
+   [
+    100,
+    6,
+    202
+   ],
+   [
+    71,
+    15,
+    195
+   ]
+  ],
+  "gm_ratio": 0.3429637742499476,
+  "ci95": [
+   0.31024642010110903,
+   0.37498016797104244
+  ]
+ },
+ "take_to_test": true,
+ "table": {
+  "64": {
+   "W": 64,
+   "variant": "a1.25_s0.675",
+   "fixed_point": {
+    "beta": 5.0,
+    "T": 130,
+    "fe": [
+     346.0,
+     302.0,
+     266.0
+    ],
+    "effort": [
+     642.41791,
+     127.12445222222222,
+     18.134178019145804
+    ],
+    "effort_ratio": [
+     0.9105182390966143,
+     0.9131644598540205,
+     0.9071946559308741
+    ],
+    "gm": 0.7813582146896888,
+    "vs_selected_W64": {
+     "cells_both_W_W64": [
+      [
+       346,
+       0,
+       0
+      ],
+      [
+       302,
+       0,
+       0
+      ],
+      [
+       266,
+       0,
+       0
+      ]
+     ],
+     "gm_ratio": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ]
+    }
+   },
+   "constrained": {
+    "beta": 5.0,
+    "T": 130,
+    "gm": 0.78135821469,
+    "fe": [
+     346.0,
+     302.0,
+     266.0
+    ],
+    "effort": [
+     642.41791,
+     127.12445222222222,
+     18.134178019145804
+    ],
+    "effort_ratio": [
+     0.9105182390966143,
+     0.9131644598540205,
+     0.9071946559308741
+    ],
+    "vs_selected_W64": {
+     "cells_both_W_W64": [
+      [
+       346,
+       0,
+       0
+      ],
+      [
+       302,
+       0,
+       0
+      ],
+      [
+       266,
+       0,
+       0
+      ]
+     ],
+     "gm_ratio": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ]
+    }
+   },
+   "frames": [
+    200000,
+    1800000,
+    27160000
+   ],
+   "dump_core_h": 34.02284602906969,
+   "peak_max": 2048,
+   "meaningful": false
+  },
+  "128": {
+   "W": 128,
+   "variant": "a1.25_s0.675_W128",
+   "fixed_point": {
+    "beta": 5.0,
+    "T": 130,
+    "fe": [
+     283.0,
+     241.0,
+     202.0
+    ],
+    "effort": [
+     680.397755,
+     132.55366833333332,
+     18.61892886597938
+    ],
+    "effort_ratio": [
+     0.9643482165182623,
+     0.9521637798972409,
+     0.931445183153067
+    ],
+    "gm": 0.6183678552253333,
+    "vs_selected_W64": {
+     "cells_both_W_W64": [
+      [
+       283,
+       0,
+       63
+      ],
+      [
+       241,
+       0,
+       61
+      ],
+      [
+       202,
+       0,
+       64
+      ]
+     ],
+     "gm_ratio": 0.7914012339025756,
+     "ci95": [
+      0.7641511510467436,
+      0.8173697346964105
+     ]
+    }
+   },
+   "constrained": {
+    "beta": 5.0,
+    "T": 130,
+    "gm": 0.618367855225,
+    "fe": [
+     283.0,
+     241.0,
+     202.0
+    ],
+    "effort": [
+     680.397755,
+     132.55366833333332,
+     18.61892886597938
+    ],
+    "effort_ratio": [
+     0.9643482165182623,
+     0.9521637798972409,
+     0.931445183153067
+    ],
+    "vs_selected_W64": {
+     "cells_both_W_W64": [
+      [
+       283,
+       0,
+       63
+      ],
+      [
+       241,
+       0,
+       61
+      ],
+      [
+       202,
+       0,
+       64
+      ]
+     ],
+     "gm_ratio": 0.7914012339025756,
+     "ci95": [
+      0.7637316406188585,
+      0.8178492916627786
+     ]
+    }
+   },
+   "frames": [
+    200000,
+    1800000,
+    27160000
+   ],
+   "dump_core_h": 36.24791350046794,
+   "peak_max": 2048,
+   "meaningful": true
+  },
+  "256": {
+   "W": 256,
+   "variant": "a1.25_s0.675_W256",
+   "fixed_point": {
+    "beta": 5.0,
+    "T": 130,
+    "fe": [
+     215.0,
+     187.0,
+     147.0
+    ],
+    "effort": [
+     754.060725,
+     143.2230277777778,
+     19.57189171575847
+    ],
+    "effort_ratio": [
+     1.0687529609797404,
+     1.0288042663163548,
+     0.979118852381829
+    ],
+    "gm": 0.4663669402866619,
+    "vs_selected_W64": {
+     "cells_both_W_W64": [
+      [
+       215,
+       0,
+       131
+      ],
+      [
+       187,
+       0,
+       115
+      ],
+      [
+       147,
+       0,
+       119
+      ]
+     ],
+     "gm_ratio": 0.5968670086509251,
+     "ci95": [
+      0.5632567808023448,
+      0.6287075353215247
+     ]
+    }
+   },
+   "constrained": {
+    "beta": 5.25,
+    "T": 130,
+    "gm": 0.467422072707,
+    "fe": [
+     215.0,
+     187.0,
+     148.0
+    ],
+    "effort": [
+     699.813565,
+     127.21297555555556,
+     16.65202971281296
+    ],
+    "effort_ratio": [
+     0.9918668284010389,
+     0.9138003435133382,
+     0.8330475387368913
+    ],
+    "vs_selected_W64": {
+     "cells_both_W_W64": [
+      [
+       215,
+       0,
+       131
+      ],
+      [
+       187,
+       0,
+       115
+      ],
+      [
+       147,
+       1,
+       119
+      ]
+     ],
+     "gm_ratio": 0.5982173911014489,
+     "ci95": [
+      0.5652415590876549,
+      0.6300039260429375
+     ]
+    }
+   },
+   "frames": [
+    200000,
+    1800000,
+    27160000
+   ],
+   "dump_core_h": 52.3786486392551,
+   "peak_max": 2048,
+   "meaningful": true
+  },
+  "512": {
+   "W": 512,
+   "variant": "a1.25_s0.675_W512",
+   "fixed_point": {
+    "beta": 5.0,
+    "T": 130,
+    "fe": [
+     161.0,
+     140.0,
+     100.0
+    ],
+    "effort": [
+     898.097625,
+     164.27457333333334,
+     21.454920139911636
+    ],
+    "effort_ratio": [
+     1.2729007945184023,
+     1.1800224064167908,
+     1.0733207137264194
+    ],
+    "gm": 0.3382049244259796,
+    "vs_selected_W64": {
+     "cells_both_W_W64": [
+      [
+       161,
+       0,
+       185
+      ],
+      [
+       140,
+       0,
+       162
+      ],
+      [
+       100,
+       0,
+       166
+      ]
+     ],
+     "gm_ratio": 0.4328423481927497,
+     "ci95": [
+      0.39874054060579933,
+      0.4650751775877034
+     ]
+    }
+   },
+   "constrained": {
+    "beta": 6.0,
+    "T": 130,
+    "gm": 0.346740745344,
+    "fe": [
+     161.0,
+     141.0,
+     107.0
+    ],
+    "effort": [
+     626.0764,
+     95.23639555555556,
+     10.791808173784977
+    ],
+    "effort_ratio": [
+     0.8873569251329676,
+     0.6841051440985514,
+     0.5398794857286848
+    ],
+    "vs_selected_W64": {
+     "cells_both_W_W64": [
+      [
+       161,
+       0,
+       185
+      ],
+      [
+       140,
+       1,
+       162
+      ],
+      [
+       99,
+       8,
+       167
+      ]
+     ],
+     "gm_ratio": 0.4437666857852254,
+     "ci95": [
+      0.40987099089698287,
+      0.4773874339220718
+     ]
+    }
+   },
+   "frames": [
+    200000,
+    1800000,
+    27160000
+   ],
+   "dump_core_h": 51.89358589808146,
+   "peak_max": 2048,
+   "meaningful": true
+  },
+  "1024": {
+   "W": 1024,
+   "variant": "a1.25_s0.675_W1024",
+   "fixed_point": {
+    "beta": 5.0,
+    "T": 130,
+    "fe": [
+     120.0,
+     102.0,
+     72.0
+    ],
+    "effort": [
+     1180.36085,
+     205.76321222222222,
+     25.196472974963182
+    ],
+    "effort_ratio": [
+     1.6729609587637164,
+     1.478044933623622,
+     1.2604985793709556
+    ],
+    "gm": 0.24730520729177227,
+    "vs_selected_W64": {
+     "cells_both_W_W64": [
+      [
+       120,
+       0,
+       226
+      ],
+      [
+       102,
+       0,
+       200
+      ],
+      [
+       72,
+       0,
+       194
+      ]
+     ],
+     "gm_ratio": 0.31650682445309386,
+     "ci95": [
+      0.28567792469129916,
+      0.34682922927071985
+     ]
+    }
+   },
+   "constrained": {
+    "beta": 6.5,
+    "T": 130,
+    "gm": 0.267977562351,
+    "fe": [
+     123.0,
+     106.0,
+     86.0
+    ],
+    "effort": [
+     670.148265,
+     89.33112222222222,
+     9.215549447717232
+    ],
+    "effort_ratio": [
+     0.9498213058559517,
+     0.6416861944829632,
+     0.4610243266394049
+    ],
+    "vs_selected_W64": {
+     "cells_both_W_W64": [
+      [
+       121,
+       2,
+       225
+      ],
+      [
+       100,
+       6,
+       202
+      ],
+      [
+       71,
+       15,
+       195
+      ]
+     ],
+     "gm_ratio": 0.3429637742499476,
+     "ci95": [
+      0.31024642010110903,
+      0.37498016797104244
+     ]
+    }
+   },
+   "frames": [
+    200000,
+    1800000,
+    27160000
+   ],
+   "dump_core_h": 69.1013817024231,
+   "peak_max": 2048,
+   "meaningful": true
+  }
+ },
+ "provenance": {
+  "lib_worktree": "/home/pj9034/channel-code-lib2/.claude/worktrees/isit-ablation",
+  "lib_head": "06e3651341456c9d1408ede009a90991e0c1a44b",
+  "lib_branch": "feature/isit-transfer-noms",
+  "lib_tracked_dirty": "",
+  "so_path": "/home/pj9034/channel-code-lib2/.claude/worktrees/isit-ablation/build/noms-cp313/pkg/channel_code_lib2/channel_coding.cpython-313-x86_64-linux-gnu.so",
+  "so_md5": "26032045a3a0721e2de570a79ba45a33",
+  "ccl_file": "/home/pj9034/channel-code-lib2/.claude/worktrees/isit-ablation/build/noms-cp313/pkg/channel_code_lib2/__init__.py",
+  "asced_worktree": "/home/pj9034/aSCED/.claude/worktrees/beam_search",
+  "asced_head": "b4695b85d8487e95895c2888478128f5efa7b01c",
+  "asced_branch": "beam_search",
+  "study_script_md5": {
+   "isit_transfer_alpha_collect.py": "d6a0ca1b67d583bdc8d881fbe12cf7db",
+   "isit_transfer_alpha_run.py": "7e06bb4ca0aeccf2f1eb32c2d9280e1c",
+   "isit_transfer_common.py": "6fd86f5c0d78d96864d502512ecd2830",
+   "isit_transfer_curve_run.py": "b9765385462df09447d1c0000e03f1da",
+   "isit_transfer_dump.py": "32b6b23830a2b5303d48b2218a4db56b",
+   "isit_transfer_generate_curve_manifest.py": "cbe54e02065efae3209fa2458150c3d8",
+   "isit_transfer_generate_p1_manifest.py": "4333e3639f65aa018a5c85343e15ef74",
+   "isit_transfer_generate_p1b_manifest.py": "3de9454000a22e55ef587be9fe77363a",
+   "isit_transfer_generate_p2_manifest.py": "fafc6f3df0747f46d349bf3a1572be88",
+   "isit_transfer_generate_val_manifest.py": "f92bce96e208237153fd5b3280008d5d",
+   "isit_transfer_p0.py": "14feeb020469bb429792edc5b50db3c1",
+   "isit_transfer_p1_collect.py": "845aa07a96c2c82138933c612074b11f",
+   "isit_transfer_p1_run.py": "2401b0dcab95e76b294759aeb2a239e8",
+   "isit_transfer_replay.py": "6ea28dabc1d11999a515b7d805d7bf1e",
+   "isit_transfer_repro_check.py": "7b1cc14fb5adecfceb1d95166774f207",
+   "isit_transfer_root_gate_diag.py": "93932be52e70eb62efb30c49942b2810"
+  },
+  "sec4c_rt2048_scripts": "/home/pj9034/aSCED/.claude/worktrees/sim-orchestrator-6e0478/sec4c_rt2048/sweeps",
+  "sec4c_rt2048_script_md5": {
+   "sec4c_rt2048_collect_dumps.py": "58bac9d3a0b11ebd673c14f2a472ebf4",
+   "sec4c_rt2048_collect_test.py": "ec5cd27e2d9ecb2191f28e740088a946",
+   "sec4c_rt2048_common.py": "ca30686e4e1450b12ecd26dced61a7b5",
+   "sec4c_rt2048_dump_array.sbatch": "25b810981e90dcc04684280aab482738",
+   "sec4c_rt2048_dump_run.py": "9f3341d7a88fb854e8ed5e7abc744c36",
+   "sec4c_rt2048_generate_manifest.py": "9f7edc724569e40d1fdb6b7ebdb7ccfa",
+   "sec4c_rt2048_generate_test_manifest.py": "b79f6506fa3ec7e76845100237376aeb",
+   "sec4c_rt2048_generate_testw_manifest.py": "958270384978218c0c9cd18f3f5245a7",
+   "sec4c_rt2048_manifest.csv": "e24858f94d45445b6469f1b479f233c4",
+   "sec4c_rt2048_summary.py": "df5a0696d3db925e979e19fd20153d7c",
+   "sec4c_rt2048_test_array.sbatch": "56987418c09b4ba6e0df088ca9d7b183",
+   "sec4c_rt2048_test_manifest.csv": "973f5b108ab95c7b845bdc85a49c43df",
+   "sec4c_rt2048_test_run.py": "4c62472370f8dca8c96df79608e94982",
+   "sec4c_rt2048_testw_array.sbatch": "0f6be91f38e14140c64f9574f3c74fb0",
+   "sec4c_rt2048_testw_run.py": "3b4c6c3c2010c714634e15fdf296a23e",
+   "sec4c_rt2048_verify.py": "66aa72f14badfa80014e1e2e26818cb7",
+   "sec4c_rt2048_verify.sbatch": "86bc1a117724a74b2873bfc03bcbf4cf",
+   "sec4c_rt2048_wstudy.py": "095cf32d961964cb440712e9138a1a0c"
+  }
+ }
+}

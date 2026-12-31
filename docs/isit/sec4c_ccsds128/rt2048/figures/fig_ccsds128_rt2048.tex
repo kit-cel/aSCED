@@ -1,0 +1,54 @@
+% Sec. IV-C Task 1 preview (NOT a published figure): CCSDS (128,64), BSD-2048 with the transferred 5G parameters,
+% the BSD-256-tuned parameters and the parameters retuned for BSD-2048 (docs/isit/sec4c_ccsds128/rt2048/REPORT.md),
+% against BSD-256 / retuned BSD-256 / EC (all on the same TEST frames) and NBP-D, BP-MBS, NN-MBS (author-supplied
+% points, docs/isit/ec128/ccsds128_references.csv) and ML (database <= 3.5 dB, OSD-4 above).
+% Data: data/rt2048_*.dat (written by sweeps/sec4c_rt2048_collect_test.py). Styles: docs/isit/figures/isit_fig_style.tex
+% (read only); the BSD-2048 variants and the literature curves get local styles defined below. The W-study pick
+% (W 1024 = W0, separate from the fixed-W study) is drawn only if data/rt2048_bsd2048rtW.dat exists.
+\providecommand{\isitfigdir}{.}
+\ifdefined\isitstyleloaded\else\input{\isitstyledir/isit_fig_style}\fi
+\pgfplotsset{
+  rt beam2048 b256t/.style={color=KITcyan!70!black, line width=1pt, dashed, mark=diamond, mark size=2.5pt,
+    mark options={solid}},
+  rt beam2048 rt/.style={color=KITblue, line width=1.4pt, solid, mark=pentagon*, mark size=2.4pt, mark options={solid}},
+  rt beam2048 W/.style={color=KITgreen!60!black, line width=1.2pt, densely dashed, mark=triangle*, mark size=2.4pt,
+    mark options={solid}},
+  rt nbpd/.style={color=KITbrown, line width=0.9pt, dotted, mark=star, mark size=2.3pt, mark options={solid}},
+  rt bpmbs/.style={color=KITpurple!80, line width=0.9pt, dashdotted, mark=o, mark size=2pt, mark options={solid}},
+  rt nnmbs/.style={color=KITorange!90!black, line width=0.9pt, dashed, mark=square, mark size=2pt, mark options={solid}},
+}
+\begin{tikzpicture}[scale=0.92]
+\begin{axis}[%
+  isit axis, isit ebn0, name=frt,
+  width=.77\columnwidth, height=1.25\ferfigheight,
+  xmin=2, xmax=4.5, xtick={2,2.5,...,4.5},
+  ymode=log, ymin=1e-6, ymax=1e-1, ytick={1e-6,1e-5,1e-4,1e-3,1e-2,1e-1},
+  ylabel={FER},
+  legend style={at={(0.015,0.02)}, anchor=south west, font=\tiny, inner sep=1pt, nodes={inner sep=0.3pt},
+    row sep=-0.8pt},
+]
+\isitplot{isit beam256}{x=ebn0, y=fer}{rt2048_bsd256}{BSD-256 (5G par.)}
+\isitplot{isit beam256 own}{x=ebn0, y=fer}{rt2048_bsd256rt}{BSD-256, retuned}
+\isitplot{isit beam2048}{x=ebn0, y=fer}{rt2048_bsd2048}{BSD-2048 (5G par.)}
+\isitplot{rt beam2048 b256t}{x=ebn0, y=fer}{rt2048_bsd2048b256t}{BSD-2048 (BSD-256 par.)}
+\isitplot{rt beam2048 rt}{x=ebn0, y=fer}{rt2048_bsd2048rt}{BSD-2048, retuned}
+\isitplot{rt beam2048 W}{x=ebn0, y=fer}{rt2048_bsd2048rtW}{BSD-2048, retuned, $W{=}1024$}
+\isitplot{isit ml}{x=ebn0, y=fer}{rt2048_ref_ml}{ML/OSD-4}
+\isitplotf{isit ec}{x=ebn0, y=fer}{rt2048_ec}
+\isitplotf{rt nbpd}{x=ebn0, y=fer}{rt2048_ref_nbpd}
+\isitplotf{rt bpmbs}{x=ebn0, y=fer}{rt2048_ref_bpmbs}
+\isitplotf{rt nnmbs}{x=ebn0, y=fer}{rt2048_ref_nnmbs}
+\end{axis}
+% second legend (references), upper-right corner
+\begin{axis}[%
+  scale only axis, hide axis, at={(frt.south west)}, anchor=south west,
+  width=.77\columnwidth, height=1.25\ferfigheight, xmin=0, xmax=1, ymin=0, ymax=1,
+  legend style={at={(0.985,0.98)}, anchor=north east, legend cell align=left, align=left, draw=white!15!black,
+    font=\tiny, inner sep=1pt, nodes={inner sep=0.4pt}, row sep=-0.8pt},
+]
+\isitlegend{isit ec}{rt2048_ec}{EC (S1)}
+\isitlegend{rt nbpd}{rt2048_ref_nbpd}{NBP-D(10,4,4)}
+\isitlegend{rt bpmbs}{rt2048_ref_bpmbs}{BP-MBS}
+\isitlegend{rt nnmbs}{rt2048_ref_nnmbs}{NN-MBS}
+\end{axis}
+\end{tikzpicture}%

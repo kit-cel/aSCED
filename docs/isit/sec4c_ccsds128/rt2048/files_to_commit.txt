@@ -1,0 +1,65 @@
+# Sec. IV-C Task 1 (retuned BSD-2048): files to commit, paths relative to the beam_search worktree root.
+# Written into the mirror tree /home/pj9034/aSCED/.claude/worktrees/sim-orchestrator-6e0478/sec4c_rt2048/
+# (see REPORT.md §0). Copy into beam_search 1:1, e.g.
+#   M=/home/pj9034/aSCED/.claude/worktrees/sim-orchestrator-6e0478/sec4c_rt2048
+#   B=/home/pj9034/aSCED/.claude/worktrees/beam_search
+#   cd "$M" && grep -v '^#' docs/isit/sec4c_ccsds128/rt2048/files_to_commit.txt | grep . | rsync -a --files-from=- ./ "$B"/
+# Small files only. NOT committed: raw dumps / per-batch npz (RESULTS/sec4c_rt2048/{S1,S2,VAL,WS,test}/,
+# ~GBs), the large replay grids RESULTS/sec4c_rt2048/{search,valid}_summary.json (1.8 MB / 0.7 MB; regenerable with
+# sec4c_rt2048_collect_dumps.py collect), stdout captures and sweeps/logs/.
+
+# scripts, sbatch and manifests
+sweeps/sec4c_rt2048_common.py
+sweeps/sec4c_rt2048_verify.py
+sweeps/sec4c_rt2048_verify.sbatch
+sweeps/sec4c_rt2048_generate_manifest.py
+sweeps/sec4c_rt2048_manifest.csv
+sweeps/sec4c_rt2048_dump_run.py
+sweeps/sec4c_rt2048_dump_array.sbatch
+sweeps/sec4c_rt2048_collect_dumps.py
+sweeps/sec4c_rt2048_wstudy.py
+sweeps/sec4c_rt2048_generate_test_manifest.py
+sweeps/sec4c_rt2048_test_manifest.csv
+sweeps/sec4c_rt2048_test_run.py
+sweeps/sec4c_rt2048_test_array.sbatch
+sweeps/sec4c_rt2048_generate_testw_manifest.py
+sweeps/sec4c_rt2048_testw_manifest.csv
+sweeps/sec4c_rt2048_testw_run.py
+sweeps/sec4c_rt2048_testw_array.sbatch
+sweeps/sec4c_rt2048_collect_test.py
+sweeps/sec4c_rt2048_summary.py
+
+# small results
+RESULTS/sec4c_rt2048/summary.json
+RESULTS/sec4c_rt2048/extra_jobs.json
+RESULTS/sec4c_rt2048/selection.json
+RESULTS/sec4c_rt2048/w_selection.json
+RESULTS/sec4c_rt2048/verify/verdict.json
+RESULTS/sec4c_rt2048/search_rank.json
+RESULTS/sec4c_rt2048/valid_rank.json
+RESULTS/sec4c_rt2048/wstudy_3_3.5.json
+RESULTS/sec4c_rt2048/wstudy_3_3.5_4.json
+RESULTS/sec4c_rt2048/test_summary.json
+
+# report, log, figure preview
+docs/isit/sec4c_ccsds128/rt2048/REPORT.md
+docs/isit/sec4c_ccsds128/rt2048/STATUS.md
+docs/isit/sec4c_ccsds128/rt2048/summary.json
+docs/isit/sec4c_ccsds128/rt2048/selection.json
+docs/isit/sec4c_ccsds128/rt2048/w_selection.json
+docs/isit/sec4c_ccsds128/rt2048/files_to_commit.txt
+docs/isit/sec4c_ccsds128/rt2048/figures/fig_ccsds128_rt2048.tex
+docs/isit/sec4c_ccsds128/rt2048/figures/preview_ccsds128_rt2048.tex
+docs/isit/sec4c_ccsds128/rt2048/figures/preview_ccsds128_rt2048.pdf
+docs/isit/sec4c_ccsds128/rt2048/figures/preview_ccsds128_rt2048.png
+docs/isit/sec4c_ccsds128/rt2048/figures/data/rt2048_bsd256.dat
+docs/isit/sec4c_ccsds128/rt2048/figures/data/rt2048_bsd256rt.dat
+docs/isit/sec4c_ccsds128/rt2048/figures/data/rt2048_bsd2048.dat
+docs/isit/sec4c_ccsds128/rt2048/figures/data/rt2048_bsd2048b256t.dat
+docs/isit/sec4c_ccsds128/rt2048/figures/data/rt2048_bsd2048rt.dat
+docs/isit/sec4c_ccsds128/rt2048/figures/data/rt2048_bsd2048rtW.dat
+docs/isit/sec4c_ccsds128/rt2048/figures/data/rt2048_ec.dat
+docs/isit/sec4c_ccsds128/rt2048/figures/data/rt2048_ref_nbpd.dat
+docs/isit/sec4c_ccsds128/rt2048/figures/data/rt2048_ref_bpmbs.dat
+docs/isit/sec4c_ccsds128/rt2048/figures/data/rt2048_ref_nnmbs.dat
+docs/isit/sec4c_ccsds128/rt2048/figures/data/rt2048_ref_ml.dat

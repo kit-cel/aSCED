@@ -52,3 +52,8 @@ docs/isit/sec4c_ccsds128/bsdc/figures/data/figccsds128_beam2048.dat
 docs/isit/sec4c_ccsds128/bsdc/figures/data/figccsds128_ded256.dat
 docs/isit/sec4c_ccsds128/bsdc/figures/data/figccsds128_ec.dat
 docs/isit/sec4c_ccsds128/bsdc/figures/data/figccsds128_ml.dat
+
+# added by the main session after Task 1 finished
+sweeps/sec4c_bsdc_vs_rt2048.py
+RESULTS/sec4c_bsdc/vs_rt2048.json
+docs/isit/sec4c_ccsds128/bsdc/figures/data/rt2048.dat
