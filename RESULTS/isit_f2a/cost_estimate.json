@@ -1,0 +1,461 @@
+{
+ "total_est_core_h": 118.88,
+ "tasks": 24,
+ "cpus_per_task": 32,
+ "frames_per_point": 1500000,
+ "wall_h_per_task_est": {
+  "1": 0.185,
+  "2": 0.243125,
+  "3": 0.1909375,
+  "4": 0.185,
+  "5": 0.243125,
+  "6": 0.1909375,
+  "7": 0.185,
+  "8": 0.243125,
+  "9": 0.1909375,
+  "10": 0.185,
+  "11": 0.243125,
+  "12": 0.1909375,
+  "13": 0.0925,
+  "14": 0.1215625,
+  "15": 0.095625,
+  "16": 0.0925,
+  "17": 0.1215625,
+  "18": 0.095625,
+  "19": 0.0925,
+  "20": 0.1215625,
+  "21": 0.095625,
+  "22": 0.0925,
+  "23": 0.1215625,
+  "24": 0.095625
+ },
+ "fer_sources": {
+  "S1": "B32/64/256 isit_revision (these frames); B128 prune_scores 0001 (T1000, other frames)",
+  "unsat": "B32 beam_fpw 0021 (bw16 fpw16); B128-2048 beam_fpw 0001/0005/0009/0013/0017 (T1000, other frames)",
+  "qbeam": "B128/256/2048 prune_qbeam 0001/0005/0009 (T1000, other frames)",
+  "genie": "B256 isit_ablation 0023 (v11); B128 prune_scores 0029 is the unsat-ranked genie (GA), not v11"
+ },
+ "model": "(core-s per frame, 32 threads): B 32 / 64 / 256 = measured on these frames by the revision run (job\n617204: 116 / 157 / 223 s for 1e6 frames -> 0.0037 / 0.0050 / 0.0071); B 128 = 0.77 x B 256 (prune_scores 0001 vs\n0005 wall-time ratio per frame); B 512 / 1024 / 2048 = 1.69 / 2.25 / 3.10 x B 256 (beam_fpw 0009 / 0013 / 0017 vs\n0005 per-frame wall-time ratio, +7 / +14 / +28 % margin for the S1 scoring at the wide first prune; local pilot\nbitid_smoke: 15-29 core-ms per frame at B 2048 on 1500-frame batches).  Same model for every score (unsat / qbeam\nhave no Bethe scoring: slight overestimate).",
+ "per_point": {
+  "S1_B32": {
+   "score": "S1",
+   "B": 32,
+   "W": 16,
+   "W0": 16,
+   "frames": 1500000,
+   "est_core_h": 1.5416666666666665,
+   "tasks": [
+    1,
+    13
+   ],
+   "fer_est": 0.001129,
+   "core_s_per_frame": 0.0037,
+   "expected_fe": 1694
+  },
+  "S1_B64": {
+   "score": "S1",
+   "B": 64,
+   "W": 32,
+   "W0": 32,
+   "frames": 1500000,
+   "est_core_h": 2.083333333333333,
+   "tasks": [
+    1,
+    13
+   ],
+   "fer_est": 0.00071,
+   "core_s_per_frame": 0.005,
+   "expected_fe": 1065
+  },
+  "S1_B128": {
+   "score": "S1",
+   "B": 128,
+   "W": 64,
+   "W0": 64,
+   "frames": 1500000,
+   "est_core_h": 2.2916666666666665,
+   "tasks": [
+    1,
+    13
+   ],
+   "fer_est": 0.000489,
+   "core_s_per_frame": 0.0055,
+   "expected_fe": 733
+  },
+  "S1_B256": {
+   "score": "S1",
+   "B": 256,
+   "W": 64,
+   "W0": 128,
+   "frames": 1500000,
+   "est_core_h": 2.9583333333333335,
+   "tasks": [
+    1,
+    13
+   ],
+   "fer_est": 0.000444,
+   "core_s_per_frame": 0.0071,
+   "expected_fe": 666
+  },
+  "S1_B512": {
+   "score": "S1",
+   "B": 512,
+   "W": 64,
+   "W0": 256,
+   "frames": 1500000,
+   "est_core_h": 5.0,
+   "tasks": [
+    2,
+    14
+   ],
+   "fer_est": "~4.0e-4",
+   "core_s_per_frame": 0.012,
+   "expected_fe": 600
+  },
+  "S1_B1024": {
+   "score": "S1",
+   "B": 1024,
+   "W": 64,
+   "W0": 512,
+   "frames": 1500000,
+   "est_core_h": 6.666666666666667,
+   "tasks": [
+    2,
+    14
+   ],
+   "fer_est": "~3.7e-4",
+   "core_s_per_frame": 0.016,
+   "expected_fe": 555
+  },
+  "S1_B2048": {
+   "score": "S1",
+   "B": 2048,
+   "W": 64,
+   "W0": 1024,
+   "frames": 1500000,
+   "est_core_h": 9.166666666666666,
+   "tasks": [
+    3,
+    15
+   ],
+   "fer_est": "~3.5e-4",
+   "core_s_per_frame": 0.022,
+   "expected_fe": 525
+  },
+  "unsat_B32": {
+   "score": "unsat",
+   "B": 32,
+   "W": 16,
+   "W0": 16,
+   "frames": 1500000,
+   "est_core_h": 1.5416666666666665,
+   "tasks": [
+    4,
+    16
+   ],
+   "fer_est": 0.00218,
+   "core_s_per_frame": 0.0037,
+   "expected_fe": 3270
+  },
+  "unsat_B64": {
+   "score": "unsat",
+   "B": 64,
+   "W": 32,
+   "W0": 32,
+   "frames": 1500000,
+   "est_core_h": 2.083333333333333,
+   "tasks": [
+    4,
+    16
+   ],
+   "fer_est": "~1.5e-3",
+   "core_s_per_frame": 0.005,
+   "expected_fe": 2250
+  },
+  "unsat_B128": {
+   "score": "unsat",
+   "B": 128,
+   "W": 64,
+   "W0": 64,
+   "frames": 1500000,
+   "est_core_h": 2.2916666666666665,
+   "tasks": [
+    4,
+    16
+   ],
+   "fer_est": 0.000921,
+   "core_s_per_frame": 0.0055,
+   "expected_fe": 1382
+  },
+  "unsat_B256": {
+   "score": "unsat",
+   "B": 256,
+   "W": 64,
+   "W0": 128,
+   "frames": 1500000,
+   "est_core_h": 2.9583333333333335,
+   "tasks": [
+    4,
+    16
+   ],
+   "fer_est": 0.000702,
+   "core_s_per_frame": 0.0071,
+   "expected_fe": 1053
+  },
+  "unsat_B512": {
+   "score": "unsat",
+   "B": 512,
+   "W": 64,
+   "W0": 256,
+   "frames": 1500000,
+   "est_core_h": 5.0,
+   "tasks": [
+    5,
+    17
+   ],
+   "fer_est": 0.000632,
+   "core_s_per_frame": 0.012,
+   "expected_fe": 948
+  },
+  "unsat_B1024": {
+   "score": "unsat",
+   "B": 1024,
+   "W": 64,
+   "W0": 512,
+   "frames": 1500000,
+   "est_core_h": 6.666666666666667,
+   "tasks": [
+    5,
+    17
+   ],
+   "fer_est": 0.000484,
+   "core_s_per_frame": 0.016,
+   "expected_fe": 726
+  },
+  "unsat_B2048": {
+   "score": "unsat",
+   "B": 2048,
+   "W": 64,
+   "W0": 1024,
+   "frames": 1500000,
+   "est_core_h": 9.166666666666666,
+   "tasks": [
+    6,
+    18
+   ],
+   "fer_est": 0.000425,
+   "core_s_per_frame": 0.022,
+   "expected_fe": 638
+  },
+  "qbeam_B32": {
+   "score": "qbeam",
+   "B": 32,
+   "W": 16,
+   "W0": 16,
+   "frames": 1500000,
+   "est_core_h": 1.5416666666666665,
+   "tasks": [
+    7,
+    19
+   ],
+   "fer_est": "~2.2e-3",
+   "core_s_per_frame": 0.0037,
+   "expected_fe": 3300
+  },
+  "qbeam_B64": {
+   "score": "qbeam",
+   "B": 64,
+   "W": 32,
+   "W0": 32,
+   "frames": 1500000,
+   "est_core_h": 2.083333333333333,
+   "tasks": [
+    7,
+    19
+   ],
+   "fer_est": "~1.5e-3",
+   "core_s_per_frame": 0.005,
+   "expected_fe": 2250
+  },
+  "qbeam_B128": {
+   "score": "qbeam",
+   "B": 128,
+   "W": 64,
+   "W0": 64,
+   "frames": 1500000,
+   "est_core_h": 2.2916666666666665,
+   "tasks": [
+    7,
+    19
+   ],
+   "fer_est": 0.000866,
+   "core_s_per_frame": 0.0055,
+   "expected_fe": 1299
+  },
+  "qbeam_B256": {
+   "score": "qbeam",
+   "B": 256,
+   "W": 64,
+   "W0": 128,
+   "frames": 1500000,
+   "est_core_h": 2.9583333333333335,
+   "tasks": [
+    7,
+    19
+   ],
+   "fer_est": 0.00075,
+   "core_s_per_frame": 0.0071,
+   "expected_fe": 1125
+  },
+  "qbeam_B512": {
+   "score": "qbeam",
+   "B": 512,
+   "W": 64,
+   "W0": 256,
+   "frames": 1500000,
+   "est_core_h": 5.0,
+   "tasks": [
+    8,
+    20
+   ],
+   "fer_est": "~6.0e-4",
+   "core_s_per_frame": 0.012,
+   "expected_fe": 900
+  },
+  "qbeam_B1024": {
+   "score": "qbeam",
+   "B": 1024,
+   "W": 64,
+   "W0": 512,
+   "frames": 1500000,
+   "est_core_h": 6.666666666666667,
+   "tasks": [
+    8,
+    20
+   ],
+   "fer_est": "~5.0e-4",
+   "core_s_per_frame": 0.016,
+   "expected_fe": 750
+  },
+  "qbeam_B2048": {
+   "score": "qbeam",
+   "B": 2048,
+   "W": 64,
+   "W0": 1024,
+   "frames": 1500000,
+   "est_core_h": 9.166666666666666,
+   "tasks": [
+    9,
+    21
+   ],
+   "fer_est": 0.000452,
+   "core_s_per_frame": 0.022,
+   "expected_fe": 678
+  },
+  "genie_B32": {
+   "score": "genie",
+   "B": 32,
+   "W": 16,
+   "W0": 16,
+   "frames": 1500000,
+   "est_core_h": 1.5416666666666665,
+   "tasks": [
+    10,
+    22
+   ],
+   "fer_est": "~4.0e-4",
+   "core_s_per_frame": 0.0037,
+   "expected_fe": 600
+  },
+  "genie_B64": {
+   "score": "genie",
+   "B": 64,
+   "W": 32,
+   "W0": 32,
+   "frames": 1500000,
+   "est_core_h": 2.083333333333333,
+   "tasks": [
+    10,
+    22
+   ],
+   "fer_est": "~3.5e-4",
+   "core_s_per_frame": 0.005,
+   "expected_fe": 525
+  },
+  "genie_B128": {
+   "score": "genie",
+   "B": 128,
+   "W": 64,
+   "W0": 64,
+   "frames": 1500000,
+   "est_core_h": 2.2916666666666665,
+   "tasks": [
+    10,
+    22
+   ],
+   "fer_est": "~3.1e-4",
+   "core_s_per_frame": 0.0055,
+   "expected_fe": 465
+  },
+  "genie_B256": {
+   "score": "genie",
+   "B": 256,
+   "W": 64,
+   "W0": 128,
+   "frames": 1500000,
+   "est_core_h": 2.9583333333333335,
+   "tasks": [
+    10,
+    22
+   ],
+   "fer_est": 0.000299,
+   "core_s_per_frame": 0.0071,
+   "expected_fe": 448
+  },
+  "genie_B512": {
+   "score": "genie",
+   "B": 512,
+   "W": 64,
+   "W0": 256,
+   "frames": 1500000,
+   "est_core_h": 5.0,
+   "tasks": [
+    11,
+    23
+   ],
+   "fer_est": "~2.9e-4",
+   "core_s_per_frame": 0.012,
+   "expected_fe": 435
+  },
+  "genie_B1024": {
+   "score": "genie",
+   "B": 1024,
+   "W": 64,
+   "W0": 512,
+   "frames": 1500000,
+   "est_core_h": 6.666666666666667,
+   "tasks": [
+    11,
+    23
+   ],
+   "fer_est": "~2.9e-4",
+   "core_s_per_frame": 0.016,
+   "expected_fe": 435
+  },
+  "genie_B2048": {
+   "score": "genie",
+   "B": 2048,
+   "W": 64,
+   "W0": 1024,
+   "frames": 1500000,
+   "est_core_h": 9.166666666666666,
+   "tasks": [
+    12,
+    24
+   ],
+   "fer_est": "~2.9e-4",
+   "core_s_per_frame": 0.022,
+   "expected_fe": 435
+  }
+ }
+}

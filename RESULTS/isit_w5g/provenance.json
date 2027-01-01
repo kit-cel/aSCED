@@ -1,0 +1,1153 @@
+{
+ "generated": "2027-01-01T10:33:59",
+ "collector": "sweeps/isit_w5g_collect.py",
+ "reused_stored": [
+  "beam_search:RESULTS/isit_revision/beam/raw/snr3/B256__shard0.json",
+  "beam_search:RESULTS/isit_revision/beam/raw/snr3.5/B256__shard0.json",
+  "beam_search:RESULTS/isit_revision/beam/raw/snr4/B256__shard0.json"
+ ],
+ "verification": "RESULTS/isit_w5g/verify/verdict.json (job 623418)",
+ "figure_refs": {
+  "OSD-4": "beam_search:docs/isit/figures/data/fig5g_osd4.dat",
+  "published BSD-256": "beam_search:docs/isit/figures/data/fig5g_beam256.dat"
+ },
+ "points": {
+  "B256@2": [
+   {
+    "path": "RESULTS/isit_w5g/raw/revision/snr2/B256__b000000_000010.json",
+    "batches": [
+     0,
+     10
+    ],
+    "stage": "ISIT_W5G",
+    "job": "623480",
+    "array_job": "623451",
+    "array_task": "29",
+    "node": "cpu-sim01-01",
+    "so_md5": "26032045a3a0721e2de570a79ba45a33",
+    "lib_head": "06e3651341456c9d1408ede009a90991e0c1a44b",
+    "asced_head": "374b45be891cf0d2cba7ac802e2d1c3623192cb2",
+    "llr_sha1_of_batch_sha1s": "6fe58b2cc2a47af30359553f600c6d60f5547d53",
+    "seconds": 55.354899168014526,
+    "num_threads": 32
+   },
+   {
+    "path": "RESULTS/isit_w5g/raw/revision/snr2/B256__b000010_000020.json",
+    "batches": [
+     10,
+     20
+    ],
+    "stage": "ISIT_W5G",
+    "job": "623481",
+    "array_job": "623451",
+    "array_task": "30",
+    "node": "cpu-sim01-01",
+    "so_md5": "26032045a3a0721e2de570a79ba45a33",
+    "lib_head": "06e3651341456c9d1408ede009a90991e0c1a44b",
+    "asced_head": "374b45be891cf0d2cba7ac802e2d1c3623192cb2",
+    "llr_sha1_of_batch_sha1s": "d08ed35fa6754c290d63c7898ccd2fed1187217e",
+    "seconds": 55.43457841873169,
+    "num_threads": 32
+   }
+  ],
+  "B256_W128@2": [
+   {
+    "path": "RESULTS/isit_w5g/raw/revision/snr2/B256_W128__b000000_000010.json",
+    "batches": [
+     0,
+     10
+    ],
+    "stage": "ISIT_W5G",
+    "job": "623484",
+    "array_job": "623451",
+    "array_task": "31",
+    "node": "cpu-sim01-02",
+    "so_md5": "26032045a3a0721e2de570a79ba45a33",
+    "lib_head": "06e3651341456c9d1408ede009a90991e0c1a44b",
+    "asced_head": "374b45be891cf0d2cba7ac802e2d1c3623192cb2",
+    "llr_sha1_of_batch_sha1s": "6fe58b2cc2a47af30359553f600c6d60f5547d53",
+    "seconds": 78.89545059204102,
+    "num_threads": 32
+   },
+   {
+    "path": "RESULTS/isit_w5g/raw/revision/snr2/B256_W128__b000010_000020.json",
+    "batches": [
+     10,
+     20
+    ],
+    "stage": "ISIT_W5G",
+    "job": "623485",
+    "array_job": "623451",
+    "array_task": "32",
+    "node": "mixed-sim01-04",
+    "so_md5": "26032045a3a0721e2de570a79ba45a33",
+    "lib_head": "06e3651341456c9d1408ede009a90991e0c1a44b",
+    "asced_head": "374b45be891cf0d2cba7ac802e2d1c3623192cb2",
+    "llr_sha1_of_batch_sha1s": "d08ed35fa6754c290d63c7898ccd2fed1187217e",
+    "seconds": 108.79415035247803,
+    "num_threads": 32
+   }
+  ],
+  "B2048_W64@2": [
+   {
+    "path": "RESULTS/isit_w5g/raw/revision/snr2/B2048_W64__b000000_000010.json",
+    "batches": [
+     0,
+     10
+    ],
+    "stage": "ISIT_W5G",
+    "job": "623486",
+    "array_job": "623451",
+    "array_task": "33",
+    "node": "mixed-sim01-04",
+    "so_md5": "26032045a3a0721e2de570a79ba45a33",
+    "lib_head": "06e3651341456c9d1408ede009a90991e0c1a44b",
+    "asced_head": "374b45be891cf0d2cba7ac802e2d1c3623192cb2",
+    "llr_sha1_of_batch_sha1s": "6fe58b2cc2a47af30359553f600c6d60f5547d53",
+    "seconds": 190.98153805732727,
+    "num_threads": 32
+   },
+   {
+    "path": "RESULTS/isit_w5g/raw/revision/snr2/B2048_W64__b000010_000020.json",
+    "batches": [
+     10,
+     20
+    ],
+    "stage": "ISIT_W5G",
+    "job": "623487",
+    "array_job": "623451",
+    "array_task": "34",
+    "node": "mixed-sim01-04",
+    "so_md5": "26032045a3a0721e2de570a79ba45a33",
+    "lib_head": "06e3651341456c9d1408ede009a90991e0c1a44b",
+    "asced_head": "374b45be891cf0d2cba7ac802e2d1c3623192cb2",
+    "llr_sha1_of_batch_sha1s": "d08ed35fa6754c290d63c7898ccd2fed1187217e",
+    "seconds": 192.44312357902527,
+    "num_threads": 32
+   }
+  ],
+  "B2048_W1024@2": [
+   {
+    "path": "RESULTS/isit_w5g/raw/revision/snr2/B2048_W1024__b000000_000010.json",
+    "batches": [
+     0,
+     10
+    ],
+    "stage": "ISIT_W5G",
+    "job": "623488",
+    "array_job": "623451",
+    "array_task": "35",
+    "node": "cpu-sim01-01",
+    "so_md5": "26032045a3a0721e2de570a79ba45a33",
+    "lib_head": "06e3651341456c9d1408ede009a90991e0c1a44b",
+    "asced_head": "374b45be891cf0d2cba7ac802e2d1c3623192cb2",
+    "llr_sha1_of_batch_sha1s": "6fe58b2cc2a47af30359553f600c6d60f5547d53",
+    "seconds": 206.48036551475525,
+    "num_threads": 32
+   },
+   {
+    "path": "RESULTS/isit_w5g/raw/revision/snr2/B2048_W1024__b000010_000020.json",
+    "batches": [
+     10,
+     20
+    ],
+    "stage": "ISIT_W5G",
+    "job": "623489",
+    "array_job": "623451",
+    "array_task": "36",
+    "node": "cpu-sim01-01",
+    "so_md5": "26032045a3a0721e2de570a79ba45a33",
+    "lib_head": "06e3651341456c9d1408ede009a90991e0c1a44b",
+    "asced_head": "374b45be891cf0d2cba7ac802e2d1c3623192cb2",
+    "llr_sha1_of_batch_sha1s": "d08ed35fa6754c290d63c7898ccd2fed1187217e",
+    "seconds": 207.23646998405457,
+    "num_threads": 32
+   }
+  ],
+  "B256@2.5": [
+   {
+    "path": "RESULTS/isit_w5g/raw/revision/snr2.5/B256__b000000_000010.json",
+    "batches": [
+     0,
+     10
+    ],
+    "stage": "ISIT_W5G",
+    "job": "623492",
+    "array_job": "623451",
+    "array_task": "37",
+    "node": "cpu-sim01-02",
+    "so_md5": "26032045a3a0721e2de570a79ba45a33",
+    "lib_head": "06e3651341456c9d1408ede009a90991e0c1a44b",
+    "asced_head": "374b45be891cf0d2cba7ac802e2d1c3623192cb2",
+    "llr_sha1_of_batch_sha1s": "195757f4bcf4d4f9dfc88c6adaad2afc3c331aa8",
+    "seconds": 82.88712573051453,
+    "num_threads": 32
+   },
+   {
+    "path": "RESULTS/isit_w5g/raw/revision/snr2.5/B256__b000010_000020.json",
+    "batches": [
+     10,
+     20
+    ],
+    "stage": "ISIT_W5G",
+    "job": "623494",
+    "array_job": "623451",
+    "array_task": "38",
+    "node": "cpu-sim01-03",
+    "so_md5": "26032045a3a0721e2de570a79ba45a33",
+    "lib_head": "06e3651341456c9d1408ede009a90991e0c1a44b",
+    "asced_head": "374b45be891cf0d2cba7ac802e2d1c3623192cb2",
+    "llr_sha1_of_batch_sha1s": "679c85f79729a10fd71e76e777113db8ee3bd00b",
+    "seconds": 81.6135778427124,
+    "num_threads": 32
+   }
+  ],
+  "B256_W128@2.5": [
+   {
+    "path": "RESULTS/isit_w5g/raw/revision/snr2.5/B256_W128__b000000_000010.json",
+    "batches": [
+     0,
+     10
+    ],
+    "stage": "ISIT_W5G",
+    "job": "623495",
+    "array_job": "623451",
+    "array_task": "39",
+    "node": "mixed-sim03-01",
+    "so_md5": "26032045a3a0721e2de570a79ba45a33",
+    "lib_head": "06e3651341456c9d1408ede009a90991e0c1a44b",
+    "asced_head": "374b45be891cf0d2cba7ac802e2d1c3623192cb2",
+    "llr_sha1_of_batch_sha1s": "195757f4bcf4d4f9dfc88c6adaad2afc3c331aa8",
+    "seconds": 145.1174213886261,
+    "num_threads": 32
+   },
+   {
+    "path": "RESULTS/isit_w5g/raw/revision/snr2.5/B256_W128__b000010_000020.json",
+    "batches": [
+     10,
+     20
+    ],
+    "stage": "ISIT_W5G",
+    "job": "623499",
+    "array_job": "623451",
+    "array_task": "40",
+    "node": "mixed-sim01-04",
+    "so_md5": "26032045a3a0721e2de570a79ba45a33",
+    "lib_head": "06e3651341456c9d1408ede009a90991e0c1a44b",
+    "asced_head": "374b45be891cf0d2cba7ac802e2d1c3623192cb2",
+    "llr_sha1_of_batch_sha1s": "679c85f79729a10fd71e76e777113db8ee3bd00b",
+    "seconds": 147.33116793632507,
+    "num_threads": 32
+   }
+  ],
+  "B2048_W64@2.5": [
+   {
+    "path": "RESULTS/isit_w5g/raw/revision/snr2.5/B2048_W64__b000000_000010.json",
+    "batches": [
+     0,
+     10
+    ],
+    "stage": "ISIT_W5G",
+    "job": "623500",
+    "array_job": "623451",
+    "array_task": "41",
+    "node": "mixed-sim02-06",
+    "so_md5": "26032045a3a0721e2de570a79ba45a33",
+    "lib_head": "06e3651341456c9d1408ede009a90991e0c1a44b",
+    "asced_head": "374b45be891cf0d2cba7ac802e2d1c3623192cb2",
+    "llr_sha1_of_batch_sha1s": "195757f4bcf4d4f9dfc88c6adaad2afc3c331aa8",
+    "seconds": 194.8557949066162,
+    "num_threads": 32
+   },
+   {
+    "path": "RESULTS/isit_w5g/raw/revision/snr2.5/B2048_W64__b000010_000020.json",
+    "batches": [
+     10,
+     20
+    ],
+    "stage": "ISIT_W5G",
+    "job": "623501",
+    "array_job": "623451",
+    "array_task": "42",
+    "node": "mixed-sim02-05",
+    "so_md5": "26032045a3a0721e2de570a79ba45a33",
+    "lib_head": "06e3651341456c9d1408ede009a90991e0c1a44b",
+    "asced_head": "374b45be891cf0d2cba7ac802e2d1c3623192cb2",
+    "llr_sha1_of_batch_sha1s": "679c85f79729a10fd71e76e777113db8ee3bd00b",
+    "seconds": 194.68651843070984,
+    "num_threads": 32
+   }
+  ],
+  "B2048_W1024@2.5": [
+   {
+    "path": "RESULTS/isit_w5g/raw/revision/snr2.5/B2048_W1024__b000000_000010.json",
+    "batches": [
+     0,
+     10
+    ],
+    "stage": "ISIT_W5G",
+    "job": "623502",
+    "array_job": "623451",
+    "array_task": "43",
+    "node": "mixed-sim04-01",
+    "so_md5": "26032045a3a0721e2de570a79ba45a33",
+    "lib_head": "06e3651341456c9d1408ede009a90991e0c1a44b",
+    "asced_head": "374b45be891cf0d2cba7ac802e2d1c3623192cb2",
+    "llr_sha1_of_batch_sha1s": "195757f4bcf4d4f9dfc88c6adaad2afc3c331aa8",
+    "seconds": 330.81911969184875,
+    "num_threads": 32
+   },
+   {
+    "path": "RESULTS/isit_w5g/raw/revision/snr2.5/B2048_W1024__b000010_000020.json",
+    "batches": [
+     10,
+     20
+    ],
+    "stage": "ISIT_W5G",
+    "job": "623503",
+    "array_job": "623451",
+    "array_task": "44",
+    "node": "cpu-sim02-01",
+    "so_md5": "26032045a3a0721e2de570a79ba45a33",
+    "lib_head": "06e3651341456c9d1408ede009a90991e0c1a44b",
+    "asced_head": "374b45be891cf0d2cba7ac802e2d1c3623192cb2",
+    "llr_sha1_of_batch_sha1s": "679c85f79729a10fd71e76e777113db8ee3bd00b",
+    "seconds": 400.8911180496216,
+    "num_threads": 32
+   }
+  ],
+  "B256@3": [
+   {
+    "path": "beam_search:RESULTS/isit_revision/beam/raw/snr3/B256__shard0.json",
+    "batches": [
+     0,
+     50
+    ],
+    "stage": "ISIT_REVISION",
+    "job": "617204",
+    "array_job": "617202",
+    "array_task": "1",
+    "node": "cpu-sim02-01",
+    "so_md5": "26032045a3a0721e2de570a79ba45a33",
+    "lib_head": "06e3651341456c9d1408ede009a90991e0c1a44b",
+    "asced_head": "b7390108aacdb6831d9f34c73c2417d22e95cc5e",
+    "llr_sha1_of_batch_sha1s": "e0508f6492b36b8828887bfeb70b4ad90dd92536",
+    "seconds": 222.54826664924622,
+    "num_threads": 32
+   },
+   {
+    "path": "RESULTS/isit_w5g/raw/revision/snr3/B256__b000050_000100.json",
+    "batches": [
+     50,
+     100
+    ],
+    "stage": "ISIT_W5G",
+    "job": "623452",
+    "array_job": "623451",
+    "array_task": "2",
+    "node": "cpu-sim01-03",
+    "so_md5": "26032045a3a0721e2de570a79ba45a33",
+    "lib_head": "06e3651341456c9d1408ede009a90991e0c1a44b",
+    "asced_head": "374b45be891cf0d2cba7ac802e2d1c3623192cb2",
+    "llr_sha1_of_batch_sha1s": "26912fd924da2b8c4663fad31022a3146e48a766",
+    "seconds": 121.4236900806427,
+    "num_threads": 32
+   },
+   {
+    "path": "RESULTS/isit_w5g/raw/revision/snr3/B256__b000100_000150.json",
+    "batches": [
+     100,
+     150
+    ],
+    "stage": "ISIT_W5G",
+    "job": "623453",
+    "array_job": "623451",
+    "array_task": "3",
+    "node": "mixed-sim01-03",
+    "so_md5": "26032045a3a0721e2de570a79ba45a33",
+    "lib_head": "06e3651341456c9d1408ede009a90991e0c1a44b",
+    "asced_head": "374b45be891cf0d2cba7ac802e2d1c3623192cb2",
+    "llr_sha1_of_batch_sha1s": "214f29e4e0d432d0c11733b11fe92c617c5e59e6",
+    "seconds": 159.9792459011078,
+    "num_threads": 32
+   }
+  ],
+  "B256_W128@3": [
+   {
+    "path": "RESULTS/isit_w5g/raw/revision/snr3/B256_W128__b000000_000050.json",
+    "batches": [
+     0,
+     50
+    ],
+    "stage": "ISIT_W5G",
+    "job": "623454",
+    "array_job": "623451",
+    "array_task": "4",
+    "node": "mixed-sim01-04",
+    "so_md5": "26032045a3a0721e2de570a79ba45a33",
+    "lib_head": "06e3651341456c9d1408ede009a90991e0c1a44b",
+    "asced_head": "374b45be891cf0d2cba7ac802e2d1c3623192cb2",
+    "llr_sha1_of_batch_sha1s": "e0508f6492b36b8828887bfeb70b4ad90dd92536",
+    "seconds": 218.97735691070557,
+    "num_threads": 32
+   },
+   {
+    "path": "RESULTS/isit_w5g/raw/revision/snr3/B256_W128__b000050_000100.json",
+    "batches": [
+     50,
+     100
+    ],
+    "stage": "ISIT_W5G",
+    "job": "623455",
+    "array_job": "623451",
+    "array_task": "5",
+    "node": "mixed-sim01-04",
+    "so_md5": "26032045a3a0721e2de570a79ba45a33",
+    "lib_head": "06e3651341456c9d1408ede009a90991e0c1a44b",
+    "asced_head": "374b45be891cf0d2cba7ac802e2d1c3623192cb2",
+    "llr_sha1_of_batch_sha1s": "26912fd924da2b8c4663fad31022a3146e48a766",
+    "seconds": 220.38632893562317,
+    "num_threads": 32
+   },
+   {
+    "path": "RESULTS/isit_w5g/raw/revision/snr3/B256_W128__b000100_000150.json",
+    "batches": [
+     100,
+     150
+    ],
+    "stage": "ISIT_W5G",
+    "job": "623456",
+    "array_job": "623451",
+    "array_task": "6",
+    "node": "mixed-sim01-04",
+    "so_md5": "26032045a3a0721e2de570a79ba45a33",
+    "lib_head": "06e3651341456c9d1408ede009a90991e0c1a44b",
+    "asced_head": "374b45be891cf0d2cba7ac802e2d1c3623192cb2",
+    "llr_sha1_of_batch_sha1s": "214f29e4e0d432d0c11733b11fe92c617c5e59e6",
+    "seconds": 219.40476155281067,
+    "num_threads": 32
+   }
+  ],
+  "B2048_W64@3": [
+   {
+    "path": "RESULTS/isit_w5g/raw/revision/snr3/B2048_W64__b000000_000050.json",
+    "batches": [
+     0,
+     50
+    ],
+    "stage": "ISIT_W5G",
+    "job": "623457",
+    "array_job": "623451",
+    "array_task": "7",
+    "node": "mixed-sim01-05",
+    "so_md5": "26032045a3a0721e2de570a79ba45a33",
+    "lib_head": "06e3651341456c9d1408ede009a90991e0c1a44b",
+    "asced_head": "374b45be891cf0d2cba7ac802e2d1c3623192cb2",
+    "llr_sha1_of_batch_sha1s": "e0508f6492b36b8828887bfeb70b4ad90dd92536",
+    "seconds": 381.0670835971832,
+    "num_threads": 32
+   },
+   {
+    "path": "RESULTS/isit_w5g/raw/revision/snr3/B2048_W64__b000050_000100.json",
+    "batches": [
+     50,
+     100
+    ],
+    "stage": "ISIT_W5G",
+    "job": "623458",
+    "array_job": "623451",
+    "array_task": "8",
+    "node": "mixed-sim01-05",
+    "so_md5": "26032045a3a0721e2de570a79ba45a33",
+    "lib_head": "06e3651341456c9d1408ede009a90991e0c1a44b",
+    "asced_head": "374b45be891cf0d2cba7ac802e2d1c3623192cb2",
+    "llr_sha1_of_batch_sha1s": "26912fd924da2b8c4663fad31022a3146e48a766",
+    "seconds": 381.7727851867676,
+    "num_threads": 32
+   },
+   {
+    "path": "RESULTS/isit_w5g/raw/revision/snr3/B2048_W64__b000100_000150.json",
+    "batches": [
+     100,
+     150
+    ],
+    "stage": "ISIT_W5G",
+    "job": "623459",
+    "array_job": "623451",
+    "array_task": "9",
+    "node": "mixed-sim01-05",
+    "so_md5": "26032045a3a0721e2de570a79ba45a33",
+    "lib_head": "06e3651341456c9d1408ede009a90991e0c1a44b",
+    "asced_head": "374b45be891cf0d2cba7ac802e2d1c3623192cb2",
+    "llr_sha1_of_batch_sha1s": "214f29e4e0d432d0c11733b11fe92c617c5e59e6",
+    "seconds": 382.1161913871765,
+    "num_threads": 32
+   }
+  ],
+  "B2048_W1024@3": [
+   {
+    "path": "RESULTS/isit_w5g/raw/revision/snr3/B2048_W1024__b000000_000050.json",
+    "batches": [
+     0,
+     50
+    ],
+    "stage": "ISIT_W5G",
+    "job": "623460",
+    "array_job": "623451",
+    "array_task": "10",
+    "node": "mixed-sim02-02",
+    "so_md5": "26032045a3a0721e2de570a79ba45a33",
+    "lib_head": "06e3651341456c9d1408ede009a90991e0c1a44b",
+    "asced_head": "374b45be891cf0d2cba7ac802e2d1c3623192cb2",
+    "llr_sha1_of_batch_sha1s": "e0508f6492b36b8828887bfeb70b4ad90dd92536",
+    "seconds": 413.3723268508911,
+    "num_threads": 32
+   },
+   {
+    "path": "RESULTS/isit_w5g/raw/revision/snr3/B2048_W1024__b000050_000100.json",
+    "batches": [
+     50,
+     100
+    ],
+    "stage": "ISIT_W5G",
+    "job": "623461",
+    "array_job": "623451",
+    "array_task": "11",
+    "node": "mixed-sim02-03",
+    "so_md5": "26032045a3a0721e2de570a79ba45a33",
+    "lib_head": "06e3651341456c9d1408ede009a90991e0c1a44b",
+    "asced_head": "374b45be891cf0d2cba7ac802e2d1c3623192cb2",
+    "llr_sha1_of_batch_sha1s": "26912fd924da2b8c4663fad31022a3146e48a766",
+    "seconds": 415.2261781692505,
+    "num_threads": 32
+   },
+   {
+    "path": "RESULTS/isit_w5g/raw/revision/snr3/B2048_W1024__b000100_000150.json",
+    "batches": [
+     100,
+     150
+    ],
+    "stage": "ISIT_W5G",
+    "job": "623462",
+    "array_job": "623451",
+    "array_task": "12",
+    "node": "mixed-sim02-04",
+    "so_md5": "26032045a3a0721e2de570a79ba45a33",
+    "lib_head": "06e3651341456c9d1408ede009a90991e0c1a44b",
+    "asced_head": "374b45be891cf0d2cba7ac802e2d1c3623192cb2",
+    "llr_sha1_of_batch_sha1s": "214f29e4e0d432d0c11733b11fe92c617c5e59e6",
+    "seconds": 418.0057120323181,
+    "num_threads": 32
+   }
+  ],
+  "B256@3.5": [
+   {
+    "path": "beam_search:RESULTS/isit_revision/beam/raw/snr3.5/B256__shard0.json",
+    "batches": [
+     0,
+     104
+    ],
+    "stage": "ISIT_REVISION",
+    "job": "617218",
+    "array_job": "617203",
+    "array_task": "6",
+    "node": "cpu-sim01-03",
+    "so_md5": "26032045a3a0721e2de570a79ba45a33",
+    "lib_head": "06e3651341456c9d1408ede009a90991e0c1a44b",
+    "asced_head": "b7390108aacdb6831d9f34c73c2417d22e95cc5e",
+    "llr_sha1_of_batch_sha1s": "b9524d99ee67ed61ca75b607f26f2685cf4f0111",
+    "seconds": 488.77410888671875,
+    "num_threads": 8
+   },
+   {
+    "path": "RESULTS/isit_w5g/raw/revision/snr3.5/B256__b000104_000200.json",
+    "batches": [
+     104,
+     200
+    ],
+    "stage": "ISIT_W5G",
+    "job": "623504",
+    "array_job": "623451",
+    "array_task": "46",
+    "node": "cpu-sim01-03",
+    "so_md5": "26032045a3a0721e2de570a79ba45a33",
+    "lib_head": "06e3651341456c9d1408ede009a90991e0c1a44b",
+    "asced_head": "374b45be891cf0d2cba7ac802e2d1c3623192cb2",
+    "llr_sha1_of_batch_sha1s": "dbdb66fa5ffc3644c04acc2731db71aa9fdafc73",
+    "seconds": 145.30539202690125,
+    "num_threads": 32
+   },
+   {
+    "path": "RESULTS/isit_w5g/raw/revision/snr3.5/B256__b000200_000300.json",
+    "batches": [
+     200,
+     300
+    ],
+    "stage": "ISIT_W5G",
+    "job": "623505",
+    "array_job": "623451",
+    "array_task": "47",
+    "node": "cpu-sim01-02",
+    "so_md5": "26032045a3a0721e2de570a79ba45a33",
+    "lib_head": "06e3651341456c9d1408ede009a90991e0c1a44b",
+    "asced_head": "374b45be891cf0d2cba7ac802e2d1c3623192cb2",
+    "llr_sha1_of_batch_sha1s": "864e23a72a4c278611b90dc08d81fd7df18e4b4e",
+    "seconds": 148.71976280212402,
+    "num_threads": 32
+   },
+   {
+    "path": "RESULTS/isit_w5g/raw/revision/snr3.5/B256__b000300_000400.json",
+    "batches": [
+     300,
+     400
+    ],
+    "stage": "ISIT_W5G",
+    "job": "623506",
+    "array_job": "623451",
+    "array_task": "48",
+    "node": "cpu-sim01-03",
+    "so_md5": "26032045a3a0721e2de570a79ba45a33",
+    "lib_head": "06e3651341456c9d1408ede009a90991e0c1a44b",
+    "asced_head": "374b45be891cf0d2cba7ac802e2d1c3623192cb2",
+    "llr_sha1_of_batch_sha1s": "c5b80a6a361ddd94ae9aee5d5766d03bc6103e0f",
+    "seconds": 150.11819672584534,
+    "num_threads": 32
+   }
+  ],
+  "B256_W128@3.5": [
+   {
+    "path": "RESULTS/isit_w5g/raw/revision/snr3.5/B256_W128__b000000_000104.json",
+    "batches": [
+     0,
+     104
+    ],
+    "stage": "ISIT_W5G",
+    "job": "623507",
+    "array_job": "623451",
+    "array_task": "49",
+    "node": "mixed-sim01-05",
+    "so_md5": "26032045a3a0721e2de570a79ba45a33",
+    "lib_head": "06e3651341456c9d1408ede009a90991e0c1a44b",
+    "asced_head": "374b45be891cf0d2cba7ac802e2d1c3623192cb2",
+    "llr_sha1_of_batch_sha1s": "b9524d99ee67ed61ca75b607f26f2685cf4f0111",
+    "seconds": 263.52931928634644,
+    "num_threads": 32
+   },
+   {
+    "path": "RESULTS/isit_w5g/raw/revision/snr3.5/B256_W128__b000104_000200.json",
+    "batches": [
+     104,
+     200
+    ],
+    "stage": "ISIT_W5G",
+    "job": "623508",
+    "array_job": "623451",
+    "array_task": "50",
+    "node": "cpu-sim01-01",
+    "so_md5": "26032045a3a0721e2de570a79ba45a33",
+    "lib_head": "06e3651341456c9d1408ede009a90991e0c1a44b",
+    "asced_head": "374b45be891cf0d2cba7ac802e2d1c3623192cb2",
+    "llr_sha1_of_batch_sha1s": "dbdb66fa5ffc3644c04acc2731db71aa9fdafc73",
+    "seconds": 167.86794877052307,
+    "num_threads": 32
+   },
+   {
+    "path": "RESULTS/isit_w5g/raw/revision/snr3.5/B256_W128__b000200_000300.json",
+    "batches": [
+     200,
+     300
+    ],
+    "stage": "ISIT_W5G",
+    "job": "623509",
+    "array_job": "623451",
+    "array_task": "51",
+    "node": "mixed-sim01-05",
+    "so_md5": "26032045a3a0721e2de570a79ba45a33",
+    "lib_head": "06e3651341456c9d1408ede009a90991e0c1a44b",
+    "asced_head": "374b45be891cf0d2cba7ac802e2d1c3623192cb2",
+    "llr_sha1_of_batch_sha1s": "864e23a72a4c278611b90dc08d81fd7df18e4b4e",
+    "seconds": 254.26707005500793,
+    "num_threads": 32
+   },
+   {
+    "path": "RESULTS/isit_w5g/raw/revision/snr3.5/B256_W128__b000300_000400.json",
+    "batches": [
+     300,
+     400
+    ],
+    "stage": "ISIT_W5G",
+    "job": "623511",
+    "array_job": "623451",
+    "array_task": "52",
+    "node": "mixed-sim02-02",
+    "so_md5": "26032045a3a0721e2de570a79ba45a33",
+    "lib_head": "06e3651341456c9d1408ede009a90991e0c1a44b",
+    "asced_head": "374b45be891cf0d2cba7ac802e2d1c3623192cb2",
+    "llr_sha1_of_batch_sha1s": "c5b80a6a361ddd94ae9aee5d5766d03bc6103e0f",
+    "seconds": 205.3238615989685,
+    "num_threads": 32
+   }
+  ],
+  "B2048_W64@3.5": [
+   {
+    "path": "RESULTS/isit_w5g/raw/revision/snr3.5/B2048_W64__b000000_000104.json",
+    "batches": [
+     0,
+     104
+    ],
+    "stage": "ISIT_W5G",
+    "job": "623512",
+    "array_job": "623451",
+    "array_task": "53",
+    "node": "mixed-sim01-04",
+    "so_md5": "26032045a3a0721e2de570a79ba45a33",
+    "lib_head": "06e3651341456c9d1408ede009a90991e0c1a44b",
+    "asced_head": "374b45be891cf0d2cba7ac802e2d1c3623192cb2",
+    "llr_sha1_of_batch_sha1s": "b9524d99ee67ed61ca75b607f26f2685cf4f0111",
+    "seconds": 443.40653467178345,
+    "num_threads": 32
+   },
+   {
+    "path": "RESULTS/isit_w5g/raw/revision/snr3.5/B2048_W64__b000104_000200.json",
+    "batches": [
+     104,
+     200
+    ],
+    "stage": "ISIT_W5G",
+    "job": "623513",
+    "array_job": "623451",
+    "array_task": "54",
+    "node": "mixed-sim02-03",
+    "so_md5": "26032045a3a0721e2de570a79ba45a33",
+    "lib_head": "06e3651341456c9d1408ede009a90991e0c1a44b",
+    "asced_head": "374b45be891cf0d2cba7ac802e2d1c3623192cb2",
+    "llr_sha1_of_batch_sha1s": "dbdb66fa5ffc3644c04acc2731db71aa9fdafc73",
+    "seconds": 361.24019289016724,
+    "num_threads": 32
+   },
+   {
+    "path": "RESULTS/isit_w5g/raw/revision/snr3.5/B2048_W64__b000200_000300.json",
+    "batches": [
+     200,
+     300
+    ],
+    "stage": "ISIT_W5G",
+    "job": "623514",
+    "array_job": "623451",
+    "array_task": "55",
+    "node": "mixed-sim01-04",
+    "so_md5": "26032045a3a0721e2de570a79ba45a33",
+    "lib_head": "06e3651341456c9d1408ede009a90991e0c1a44b",
+    "asced_head": "374b45be891cf0d2cba7ac802e2d1c3623192cb2",
+    "llr_sha1_of_batch_sha1s": "864e23a72a4c278611b90dc08d81fd7df18e4b4e",
+    "seconds": 426.25553727149963,
+    "num_threads": 32
+   },
+   {
+    "path": "RESULTS/isit_w5g/raw/revision/snr3.5/B2048_W64__b000300_000400.json",
+    "batches": [
+     300,
+     400
+    ],
+    "stage": "ISIT_W5G",
+    "job": "623515",
+    "array_job": "623451",
+    "array_task": "56",
+    "node": "mixed-sim02-04",
+    "so_md5": "26032045a3a0721e2de570a79ba45a33",
+    "lib_head": "06e3651341456c9d1408ede009a90991e0c1a44b",
+    "asced_head": "374b45be891cf0d2cba7ac802e2d1c3623192cb2",
+    "llr_sha1_of_batch_sha1s": "c5b80a6a361ddd94ae9aee5d5766d03bc6103e0f",
+    "seconds": 373.46265959739685,
+    "num_threads": 32
+   }
+  ],
+  "B2048_W1024@3.5": [
+   {
+    "path": "RESULTS/isit_w5g/raw/revision/snr3.5/B2048_W1024__b000000_000104.json",
+    "batches": [
+     0,
+     104
+    ],
+    "stage": "ISIT_W5G",
+    "job": "623516",
+    "array_job": "623451",
+    "array_task": "57",
+    "node": "mixed-sim03-01",
+    "so_md5": "26032045a3a0721e2de570a79ba45a33",
+    "lib_head": "06e3651341456c9d1408ede009a90991e0c1a44b",
+    "asced_head": "374b45be891cf0d2cba7ac802e2d1c3623192cb2",
+    "llr_sha1_of_batch_sha1s": "b9524d99ee67ed61ca75b607f26f2685cf4f0111",
+    "seconds": 577.7316069602966,
+    "num_threads": 32
+   },
+   {
+    "path": "RESULTS/isit_w5g/raw/revision/snr3.5/B2048_W1024__b000104_000200.json",
+    "batches": [
+     104,
+     200
+    ],
+    "stage": "ISIT_W5G",
+    "job": "623517",
+    "array_job": "623451",
+    "array_task": "58",
+    "node": "mixed-sim03-01",
+    "so_md5": "26032045a3a0721e2de570a79ba45a33",
+    "lib_head": "06e3651341456c9d1408ede009a90991e0c1a44b",
+    "asced_head": "374b45be891cf0d2cba7ac802e2d1c3623192cb2",
+    "llr_sha1_of_batch_sha1s": "dbdb66fa5ffc3644c04acc2731db71aa9fdafc73",
+    "seconds": 541.8353066444397,
+    "num_threads": 32
+   },
+   {
+    "path": "RESULTS/isit_w5g/raw/revision/snr3.5/B2048_W1024__b000200_000300.json",
+    "batches": [
+     200,
+     300
+    ],
+    "stage": "ISIT_W5G",
+    "job": "623518",
+    "array_job": "623451",
+    "array_task": "59",
+    "node": "cpu-sim01-01",
+    "so_md5": "26032045a3a0721e2de570a79ba45a33",
+    "lib_head": "06e3651341456c9d1408ede009a90991e0c1a44b",
+    "asced_head": "374b45be891cf0d2cba7ac802e2d1c3623192cb2",
+    "llr_sha1_of_batch_sha1s": "864e23a72a4c278611b90dc08d81fd7df18e4b4e",
+    "seconds": 414.738427400589,
+    "num_threads": 32
+   },
+   {
+    "path": "RESULTS/isit_w5g/raw/revision/snr3.5/B2048_W1024__b000300_000400.json",
+    "batches": [
+     300,
+     400
+    ],
+    "stage": "ISIT_W5G",
+    "job": "623451",
+    "array_job": "623451",
+    "array_task": "60",
+    "node": "cpu-sim01-01",
+    "so_md5": "26032045a3a0721e2de570a79ba45a33",
+    "lib_head": "06e3651341456c9d1408ede009a90991e0c1a44b",
+    "asced_head": "374b45be891cf0d2cba7ac802e2d1c3623192cb2",
+    "llr_sha1_of_batch_sha1s": "c5b80a6a361ddd94ae9aee5d5766d03bc6103e0f",
+    "seconds": 411.29883074760437,
+    "num_threads": 32
+   }
+  ],
+  "B256@4": [
+   {
+    "path": "beam_search:RESULTS/isit_revision/beam/raw/snr4/B256__shard0.json",
+    "batches": [
+     0,
+     200
+    ],
+    "stage": "ISIT_REVISION",
+    "job": "617210",
+    "array_job": "617202",
+    "array_task": "9",
+    "node": "cpu-sim01-01",
+    "so_md5": "26032045a3a0721e2de570a79ba45a33",
+    "lib_head": "06e3651341456c9d1408ede009a90991e0c1a44b",
+    "asced_head": "b7390108aacdb6831d9f34c73c2417d22e95cc5e",
+    "llr_sha1_of_batch_sha1s": "e21e41b3abd98e57cfcad91fc6f2c42fa78ce8c6",
+    "seconds": 279.9456844329834,
+    "num_threads": 32
+   },
+   {
+    "path": "RESULTS/isit_w5g/raw/revision/snr4/B256__b000200_000400.json",
+    "batches": [
+     200,
+     400
+    ],
+    "stage": "ISIT_W5G",
+    "job": "623463",
+    "array_job": "623451",
+    "array_task": "14",
+    "node": "mixed-sim02-05",
+    "so_md5": "26032045a3a0721e2de570a79ba45a33",
+    "lib_head": "06e3651341456c9d1408ede009a90991e0c1a44b",
+    "asced_head": "374b45be891cf0d2cba7ac802e2d1c3623192cb2",
+    "llr_sha1_of_batch_sha1s": "1d2afeb353740d36905986c15842de346b255c11",
+    "seconds": 333.1806552410126,
+    "num_threads": 32
+   },
+   {
+    "path": "RESULTS/isit_w5g/raw/revision/snr4/B256__b000400_000600.json",
+    "batches": [
+     400,
+     600
+    ],
+    "stage": "ISIT_W5G",
+    "job": "623464",
+    "array_job": "623451",
+    "array_task": "15",
+    "node": "mixed-sim02-06",
+    "so_md5": "26032045a3a0721e2de570a79ba45a33",
+    "lib_head": "06e3651341456c9d1408ede009a90991e0c1a44b",
+    "asced_head": "374b45be891cf0d2cba7ac802e2d1c3623192cb2",
+    "llr_sha1_of_batch_sha1s": "f301e63b7f5c1a671c36d09c4fa82667baa7f963",
+    "seconds": 333.1371760368347,
+    "num_threads": 32
+   },
+   {
+    "path": "RESULTS/isit_w5g/raw/revision/snr4/B256__b000600_000750.json",
+    "batches": [
+     600,
+     750
+    ],
+    "stage": "ISIT_W5G",
+    "job": "623465",
+    "array_job": "623451",
+    "array_task": "16",
+    "node": "mixed-sim03-01",
+    "so_md5": "26032045a3a0721e2de570a79ba45a33",
+    "lib_head": "06e3651341456c9d1408ede009a90991e0c1a44b",
+    "asced_head": "374b45be891cf0d2cba7ac802e2d1c3623192cb2",
+    "llr_sha1_of_batch_sha1s": "6ae1863c5f4daf54e26c76ba38f40afb24531fac",
+    "seconds": 298.6828098297119,
+    "num_threads": 32
+   }
+  ],
+  "B256_W128@4": [
+   {
+    "path": "RESULTS/isit_w5g/raw/revision/snr4/B256_W128__b000000_000200.json",
+    "batches": [
+     0,
+     200
+    ],
+    "stage": "ISIT_W5G",
+    "job": "623466",
+    "array_job": "623451",
+    "array_task": "17",
+    "node": "mixed-sim03-01",
+    "so_md5": "26032045a3a0721e2de570a79ba45a33",
+    "lib_head": "06e3651341456c9d1408ede009a90991e0c1a44b",
+    "asced_head": "374b45be891cf0d2cba7ac802e2d1c3623192cb2",
+    "llr_sha1_of_batch_sha1s": "e21e41b3abd98e57cfcad91fc6f2c42fa78ce8c6",
+    "seconds": 438.6917872428894,
+    "num_threads": 32
+   },
+   {
+    "path": "RESULTS/isit_w5g/raw/revision/snr4/B256_W128__b000200_000400.json",
+    "batches": [
+     200,
+     400
+    ],
+    "stage": "ISIT_W5G",
+    "job": "623467",
+    "array_job": "623451",
+    "array_task": "18",
+    "node": "mixed-sim03-01",
+    "so_md5": "26032045a3a0721e2de570a79ba45a33",
+    "lib_head": "06e3651341456c9d1408ede009a90991e0c1a44b",
+    "asced_head": "374b45be891cf0d2cba7ac802e2d1c3623192cb2",
+    "llr_sha1_of_batch_sha1s": "1d2afeb353740d36905986c15842de346b255c11",
+    "seconds": 437.3178677558899,
+    "num_threads": 32
+   },
+   {
+    "path": "RESULTS/isit_w5g/raw/revision/snr4/B256_W128__b000400_000600.json",
+    "batches": [
+     400,
+     600
+    ],
+    "stage": "ISIT_W5G",
+    "job": "623468",
+    "array_job": "623451",
+    "array_task": "19",
+    "node": "mixed-sim04-01",
+    "so_md5": "26032045a3a0721e2de570a79ba45a33",
+    "lib_head": "06e3651341456c9d1408ede009a90991e0c1a44b",
+    "asced_head": "374b45be891cf0d2cba7ac802e2d1c3623192cb2",
+    "llr_sha1_of_batch_sha1s": "f301e63b7f5c1a671c36d09c4fa82667baa7f963",
+    "seconds": 450.53855657577515,
+    "num_threads": 32
+   },
+   {
+    "path": "RESULTS/isit_w5g/raw/revision/snr4/B256_W128__b000600_000750.json",
+    "batches": [
+     600,
+     750
+    ],
+    "stage": "ISIT_W5G",
+    "job": "623469",
+    "array_job": "623451",
+    "array_task": "20",
+    "node": "mixed-sim04-01",
+    "so_md5": "26032045a3a0721e2de570a79ba45a33",
+    "lib_head": "06e3651341456c9d1408ede009a90991e0c1a44b",
+    "asced_head": "374b45be891cf0d2cba7ac802e2d1c3623192cb2",
+    "llr_sha1_of_batch_sha1s": "6ae1863c5f4daf54e26c76ba38f40afb24531fac",
+    "seconds": 335.3546898365021,
+    "num_threads": 32
+   }
+  ],
+  "B2048_W64@4": [
+   {
+    "path": "RESULTS/isit_w5g/raw/revision/snr4/B2048_W64__b000000_000200.json",
+    "batches": [
+     0,
+     200
+    ],
+    "stage": "ISIT_W5G",
+    "job": "623470",
+    "array_job": "623451",
+    "array_task": "21",
+    "node": "mixed-sim03-02",
+    "so_md5": "26032045a3a0721e2de570a79ba45a33",
+    "lib_head": "06e3651341456c9d1408ede009a90991e0c1a44b",
+    "asced_head": "374b45be891cf0d2cba7ac802e2d1c3623192cb2",
+    "llr_sha1_of_batch_sha1s": "e21e41b3abd98e57cfcad91fc6f2c42fa78ce8c6",
+    "seconds": 674.2095441818237,
+    "num_threads": 32
+   },
+   {
+    "path": "RESULTS/isit_w5g/raw/revision/snr4/B2048_W64__b000200_000400.json",
+    "batches": [
+     200,
+     400
+    ],
+    "stage": "ISIT_W5G",
+    "job": "623471",
+    "array_job": "623451",
+    "array_task": "22",
+    "node": "mixed-sim03-02",
+    "so_md5": "26032045a3a0721e2de570a79ba45a33",
+    "lib_head": "06e3651341456c9d1408ede009a90991e0c1a44b",
+    "asced_head": "374b45be891cf0d2cba7ac802e2d1c3623192cb2",
+    "llr_sha1_of_batch_sha1s": "1d2afeb353740d36905986c15842de346b255c11",
+    "seconds": 670.4212732315063,
+    "num_threads": 32
+   },
+   {
+    "path": "RESULTS/isit_w5g/raw/revision/snr4/B2048_W64__b000400_000600.json",
+    "batches": [
+     400,
+     600
+    ],
+    "stage": "ISIT_W5G",
+    "job": "623472",
+    "array_job": "623451",
+    "array_task": "23",
+    "node": "mixed-sim03-02",
+    "so_md5": "26032045a3a0721e2de570a79ba45a33",
+    "lib_head": "06e3651341456c9d1408ede009a90991e0c1a44b",
+    "asced_head": "374b45be891cf0d2cba7ac802e2d1c3623192cb2",
+    "llr_sha1_of_batch_sha1s": "f301e63b7f5c1a671c36d09c4fa82667baa7f963",
+    "seconds": 636.5825917720795,
+    "num_threads": 32
+   },
+   {
+    "path": "RESULTS/isit_w5g/raw/revision/snr4/B2048_W64__b000600_000750.json",
+    "batches": [
+     600,
+     750
+    ],
+    "stage": "ISIT_W5G",
+    "job": "623473",
+    "array_job": "623451",
+    "array_task": "24",
+    "node": "mixed-sim03-02",
+    "so_md5": "26032045a3a0721e2de570a79ba45a33",
+    "lib_head": "06e3651341456c9d1408ede009a90991e0c1a44b",
+    "asced_head": "374b45be891cf0d2cba7ac802e2d1c3623192cb2",
+    "llr_sha1_of_batch_sha1s": "6ae1863c5f4daf54e26c76ba38f40afb24531fac",
+    "seconds": 495.55214977264404,
+    "num_threads": 32
+   }
+  ],
+  "B2048_W1024@4": [
+   {
+    "path": "RESULTS/isit_w5g/raw/revision/snr4/B2048_W1024__b000000_000200.json",
+    "batches": [
+     0,
+     200
+    ],
+    "stage": "ISIT_W5G",
+    "job": "623474",
+    "array_job": "623451",
+    "array_task": "25",
+    "node": "mixed-sim03-02",
+    "so_md5": "26032045a3a0721e2de570a79ba45a33",
+    "lib_head": "06e3651341456c9d1408ede009a90991e0c1a44b",
+    "asced_head": "374b45be891cf0d2cba7ac802e2d1c3623192cb2",
+    "llr_sha1_of_batch_sha1s": "e21e41b3abd98e57cfcad91fc6f2c42fa78ce8c6",
+    "seconds": 990.6407134532928,
+    "num_threads": 32
+   },
+   {
+    "path": "RESULTS/isit_w5g/raw/revision/snr4/B2048_W1024__b000200_000400.json",
+    "batches": [
+     200,
+     400
+    ],
+    "stage": "ISIT_W5G",
+    "job": "623475",
+    "array_job": "623451",
+    "array_task": "26",
+    "node": "cpu-sim01-03",
+    "so_md5": "26032045a3a0721e2de570a79ba45a33",
+    "lib_head": "06e3651341456c9d1408ede009a90991e0c1a44b",
+    "asced_head": "374b45be891cf0d2cba7ac802e2d1c3623192cb2",
+    "llr_sha1_of_batch_sha1s": "1d2afeb353740d36905986c15842de346b255c11",
+    "seconds": 611.1412374973297,
+    "num_threads": 32
+   },
+   {
+    "path": "RESULTS/isit_w5g/raw/revision/snr4/B2048_W1024__b000400_000600.json",
+    "batches": [
+     400,
+     600
+    ],
+    "stage": "ISIT_W5G",
+    "job": "623476",
+    "array_job": "623451",
+    "array_task": "27",
+    "node": "cpu-sim02-02",
+    "so_md5": "26032045a3a0721e2de570a79ba45a33",
+    "lib_head": "06e3651341456c9d1408ede009a90991e0c1a44b",
+    "asced_head": "374b45be891cf0d2cba7ac802e2d1c3623192cb2",
+    "llr_sha1_of_batch_sha1s": "f301e63b7f5c1a671c36d09c4fa82667baa7f963",
+    "seconds": 1263.1211652755737,
+    "num_threads": 32
+   },
+   {
+    "path": "RESULTS/isit_w5g/raw/revision/snr4/B2048_W1024__b000600_000750.json",
+    "batches": [
+     600,
+     750
+    ],
+    "stage": "ISIT_W5G",
+    "job": "623477",
+    "array_job": "623451",
+    "array_task": "28",
+    "node": "mixed-sim01-03",
+    "so_md5": "26032045a3a0721e2de570a79ba45a33",
+    "lib_head": "06e3651341456c9d1408ede009a90991e0c1a44b",
+    "asced_head": "374b45be891cf0d2cba7ac802e2d1c3623192cb2",
+    "llr_sha1_of_batch_sha1s": "6ae1863c5f4daf54e26c76ba38f40afb24531fac",
+    "seconds": 623.6561260223389,
+    "num_threads": 32
+   }
+  ]
+ },
+ "cost": {
+  "per_job": {
+   "623418": {
+    "core_h": 0.9955555555555555,
+    "states": {
+     "COMPLETED": 1
+    }
+   },
+   "623451": {
+    "core_h": 176.15111111111116,
+    "states": {
+     "COMPLETED": 57
+    }
+   }
+  },
+  "total_core_h": 177.14666666666673
+ }
+}

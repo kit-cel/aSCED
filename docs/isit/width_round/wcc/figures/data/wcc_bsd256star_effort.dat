@@ -1,0 +1,10 @@
+# written by sweeps/isit_wcc_collect.py (WCC, width round 2027-01-01); candidate only, not a plotted curve
+# BSD-256*: W 64, W0 128, alpha 1, NMSA 0.675, beta 5, T 130: effort / error statistics on the per-frame sample of job 620252 (RESULTS/isit_ec128/raw/main, paired-plan TEST batches; same configuration and stream as wcc_bsd256star.dat; at 2.5 dB the same frames, at 3.0-4.0 dB a superset of its batches). 4.5 dB: no per-frame data exist (job 617121 stored totals only; mean effort 2.576 in wcc_bsd256star.dat)
+# streams: TEST role 3 (seed [20261215, 3, round(1000 Eb/N0), 3, b], 20000 frames per batch); frames_paired = original paired-plan batches (sweeps/isit_ec128_bigB_batches.json), frames_ext = Task 1 extension batches, frames_more = Task 1 W-pick extension (moreW) batches, frames_new = WCC batches at an SNR never drawn before (4.25 dB)
+# effort = BP it./frame excl. scoring; effort_incl = + 1 BP-it. equivalent per Bethe score evaluation; p99 / p999 / max = observed per-frame quantiles / maximum; latency = parallel BP-iteration depth; peak = concurrent decoders
+ebn0 fer fe frames fer_lo fer_hi frames_paired frames_ext frames_more frames_new no_cw wrong_cw wrong_cw_ml effort effort_p99 effort_p999 effort_max effort_incl effort_incl_p99 effort_incl_p999 effort_incl_max latency_mean latency_p99 latency_p999 latency_max peak_max peak_mean
+2 5.385000e-02 1077 20000 5.076176e-02 5.706873e-02 20000 0 0 0 1009 68 18 2067.1476 13435 13435 13435 2336.8272 15739 15739 15739 33.1433 130 130 130 256 89.2878
+2.5 1.587500e-02 635 40000 1.467284e-02 1.714816e-02 40000 0 0 0 588 47 12 853.3982 13435 13435 13435 953.1843 15739 15739 15739 18.8248 130 130 130 256 43.3999
+3 2.450000e-03 490 200000 2.238078e-03 2.676542e-03 200000 0 0 0 455 35 5 248.1008 5752 13435 13435 272.5687 6519 15739 15739 10.1444 70 130 130 256 15.4340
+3.5 3.232323e-04 640 1980000 2.986754e-04 3.492695e-04 1980000 0 0 0 591 49 6 54.4293 2239 6394 13435 58.8248 2239 7289 15739 6.4917 45 75 130 256 4.4068
+4 2.519947e-05 758 30080000 2.343725e-05 2.705908e-05 30080000 0 0 0 701 57 5 9.4712 14 2245 13435 9.9692 14 2245 15739 5.3185 10 45 130 256 1.5216

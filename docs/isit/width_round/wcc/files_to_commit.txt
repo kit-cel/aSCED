@@ -1,0 +1,29 @@
+# WCC: small files to commit (paths relative to the tree root). Written in the mirror tree
+# /home/pj9034/aSCED/.claude/worktrees/sim-orchestrator-6e0478/width_round/ ; copy 1:1 into beam_search, e.g.
+#   cd /home/pj9034/aSCED/.claude/worktrees/sim-orchestrator-6e0478/width_round && \
+#   grep -v '^#' docs/isit/width_round/wcc/files_to_commit.txt | xargs -I{} cp --parents {} /home/pj9034/aSCED/.claude/worktrees/beam_search/
+# RESULTS/isit_wcc/*.json are gitignored there: force-add (git add -f). No raw npz (RESULTS/isit_wcc/test/raw, 148 MB
+# ), no logs (sweeps/logs/isit_wcc), no tasks/ markers.
+sweeps/isit_wcc_common.py
+sweeps/isit_wcc_run.py
+sweeps/isit_wcc_verify.py
+sweeps/isit_wcc_generate_manifest.py
+sweeps/isit_wcc_collect.py
+sweeps/isit_wcc_tables.py
+sweeps/isit_wcc_manifest.csv
+sweeps/isit_wcc_verify.sbatch
+sweeps/isit_wcc_array.sbatch
+RESULTS/isit_wcc/summary.json
+RESULTS/isit_wcc/provenance.json
+RESULTS/isit_wcc/verify/verdict.json
+RESULTS/isit_wcc/verify/verdict_nodecode.json
+RESULTS/isit_wcc/collect_stdout.txt
+docs/isit/width_round/wcc/REPORT.md
+docs/isit/width_round/wcc/STATUS.md
+docs/isit/width_round/wcc/files_to_commit.txt
+docs/isit/width_round/wcc/figures/data/wcc_bsd2048.dat
+docs/isit/width_round/wcc/figures/data/wcc_bsd2048b256t.dat
+docs/isit/width_round/wcc/figures/data/wcc_bsd2048rt.dat
+docs/isit/width_round/wcc/figures/data/wcc_bsd2048rtW_W1024_b6.5_a1.25.dat
+docs/isit/width_round/wcc/figures/data/wcc_bsd256star.dat
+docs/isit/width_round/wcc/figures/data/wcc_bsd256star_effort.dat

@@ -1,0 +1,46 @@
+{
+ "generator": "sweeps/isit_f2a_collect.py",
+ "note": "CANDIDATES for Fig. 2(a) (data name fig1a_*); the published docs/isit/figures/data/fig1a_* files are unchanged",
+ "files": {
+  "fig1a_unsat_snr30_cand_tableI256": {
+   "file": "data/fig1a_unsat_snr30_cand_tableI256.dat",
+   "points": 7,
+   "b256_source": "RESULTS/isit_ablation/raw/0005_H_v04_score_unsat_bw64_fpw128_max_unsat_after_chunk_unsat_checks_tc64d_K5_es_all_c30_T155_snr3/result.json"
+  },
+  "fig1a_unsat_snr30_cand_common": {
+   "file": "data/fig1a_unsat_snr30_cand_common.dat",
+   "points": 7,
+   "b256_source": "common frames"
+  },
+  "fig1a_qbeam_snr30_cand_tableI256": {
+   "file": "data/fig1a_qbeam_snr30_cand_tableI256.dat",
+   "points": 7,
+   "b256_source": "RESULTS/isit_ablation/raw/0006_H_v05_score_qbeam_bw64_fpw128_max_unsat_after_chunk_qbeam_tc64d_K5_es_all_c30_T155_snr3/result.json"
+  },
+  "fig1a_qbeam_snr30_cand_common": {
+   "file": "data/fig1a_qbeam_snr30_cand_common.dat",
+   "points": 7,
+   "b256_source": "common frames"
+  },
+  "fig1a_S1_snr30_cand_tableI256": {
+   "file": "data/fig1a_S1_snr30_cand_tableI256.dat",
+   "points": 7,
+   "b256_source": "RESULTS/isit_ablation/raw/0001_H_v00_headline_bw64_fpw128_max_unsat_after_chunk_linear_tc64d_K5_es_all_c30_T155_snr3/result.json"
+  },
+  "fig1a_S1_snr30_cand_common": {
+   "file": "data/fig1a_S1_snr30_cand_common.dat",
+   "points": 7,
+   "b256_source": "common frames"
+  },
+  "fig1a_genie_snr30_cand_tableI256": {
+   "file": "data/fig1a_genie_snr30_cand_tableI256.dat",
+   "points": 7,
+   "b256_source": "RESULTS/isit_ablation/raw/0023_H_v11_genie_bw64_fpw128_max_unsat_after_chunk_linear_tc64d_K5_es_all_c30_T155_snr3/result.json"
+  },
+  "fig1a_genie_snr30_cand_common": {
+   "file": "data/fig1a_genie_snr30_cand_common.dat",
+   "points": 7,
+   "b256_source": "common frames"
+  }
+ }
+}

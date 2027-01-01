@@ -1,0 +1,95 @@
+{
+ "mode": "full",
+ "twins": {
+  "S1_B32": {
+   "revision": "B32",
+   "fe": [
+    1129,
+    1129
+   ],
+   "frames": [
+    1000000,
+    1000000
+   ],
+   "llr_digest": [
+    "e0508f6492b36b8828887bfeb70b4ad90dd92536",
+    "e0508f6492b36b8828887bfeb70b4ad90dd92536"
+   ],
+   "json_mismatch": [],
+   "npz_mismatch": [],
+   "identical": true
+  },
+  "S1_B64": {
+   "revision": "B64",
+   "fe": [
+    710,
+    710
+   ],
+   "frames": [
+    1000000,
+    1000000
+   ],
+   "llr_digest": [
+    "e0508f6492b36b8828887bfeb70b4ad90dd92536",
+    "e0508f6492b36b8828887bfeb70b4ad90dd92536"
+   ],
+   "json_mismatch": [],
+   "npz_mismatch": [],
+   "identical": true
+  },
+  "S1_B256": {
+   "revision": "B256",
+   "fe": [
+    444,
+    444
+   ],
+   "frames": [
+    1000000,
+    1000000
+   ],
+   "llr_digest": [
+    "e0508f6492b36b8828887bfeb70b4ad90dd92536",
+    "e0508f6492b36b8828887bfeb70b4ad90dd92536"
+   ],
+   "json_mismatch": [],
+   "npz_mismatch": [],
+   "identical": true
+  }
+ },
+ "w5g": {
+  "status": "compared",
+  "w5g_root": "/home/pj9034/aSCED/.claude/worktrees/sim-orchestrator-6e0478/width_round/RESULTS/isit_w5g",
+  "pairs": [
+   {
+    "f2a": "S1_B2048__shard0.json",
+    "w5g": "/home/pj9034/aSCED/.claude/worktrees/sim-orchestrator-6e0478/width_round/RESULTS/isit_w5g/raw/revision/snr3/B2048_W64__b000000_000050.json",
+    "common_batches": [
+     0,
+     50
+    ],
+    "fe": [
+     331,
+     331
+    ],
+    "identical_errors": true,
+    "json_mismatch": [],
+    "npz_mismatch": []
+   },
+   {
+    "f2a": "S1_B2048__shard1.json",
+    "w5g": "/home/pj9034/aSCED/.claude/worktrees/sim-orchestrator-6e0478/width_round/RESULTS/isit_w5g/raw/revision/snr3/B2048_W64__b000050_000100.json",
+    "common_batches": [
+     50,
+     75
+    ],
+    "fe": [
+     183,
+     183
+    ],
+    "identical_errors": true
+   }
+  ],
+  "all_identical": true
+ },
+ "all_twins_identical": true
+}

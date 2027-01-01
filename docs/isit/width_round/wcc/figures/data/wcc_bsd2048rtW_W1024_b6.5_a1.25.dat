@@ -1,0 +1,12 @@
+# written by sweeps/isit_wcc_collect.py (WCC, width round 2027-01-01); candidate only, not a plotted curve
+# BSD-2048, W = W0 selection: W 1024, W0 1024, alpha 1.25, NMSA 0.675, beta 6.5, T 130
+# SEPARATE CANDIDATE: W = W0 = 1024 (no second narrowing), beta 6.5, alpha 1.25 (frozen w_selection.json); no WCC runs (Task 1 data, 2.0-4.0 dB, reaches 3.28e-6 at 4.0 dB)
+# CCSDS (128,64); B 2048 (peak); T 130 incl. root; K 5; max_unsat split; inherited messages; post-round pruning; no completion; lib 06e3651
+# streams: TEST role 3 (seed [20261215, 3, round(1000 Eb/N0), 3, b], 20000 frames per batch); frames_paired = original paired-plan batches (sweeps/isit_ec128_bigB_batches.json), frames_ext = Task 1 extension batches, frames_more = Task 1 W-pick extension (moreW) batches, frames_new = WCC batches at an SNR never drawn before (4.25 dB)
+# effort = BP it./frame excl. scoring; effort_incl = + 1 BP-it. equivalent per Bethe score evaluation; p99 / p999 / max = observed per-frame quantiles / maximum; latency = parallel BP-iteration depth; peak = concurrent decoders
+ebn0 fer fe frames fer_lo fer_hi frames_paired frames_ext frames_more frames_new no_cw wrong_cw wrong_cw_ml effort effort_p99 effort_p999 effort_max effort_incl effort_incl_p99 effort_incl_p999 effort_incl_max latency_mean latency_p99 latency_p999 latency_max peak_max peak_mean
+2 1.865000e-02 373 20000 1.682030e-02 2.062146e-02 20000 0 0 0 168 205 71 11032.8366 163834 163835 163835 12541.3500 192505 192507 192507 25.0852 130 130 130 2048 349.7812
+2.5 4.260000e-03 426 100000 3.865766e-03 4.683398e-03 40000 60000 0 0 194 232 73 3408.9480 92152 163835 163835 3845.0887 106487 192507 192507 13.9584 95 130 130 2048 123.5440
+3 5.765625e-04 369 640000 5.192430e-04 6.384782e-04 200000 440000 0 0 147 222 70 664.1811 20162 102393 163835 740.1905 20162 118776 192507 8.1882 60 100 130 2048 29.1241
+3.5 5.028409e-05 354 7040000 4.518187e-05 5.580473e-05 1980000 4060000 1000000 0 158 196 35 88.0779 152 30563 163835 96.6692 152 32595 192507 5.9407 25 65 130 2048 5.2459
+4 3.284195e-06 352 107180000 2.950028e-06 3.645849e-06 30080000 63100000 14000000 0 107 245 33 9.4789 13 312 163835 10.0538 13 312 192507 5.2252 10 30 130 2048 1.4307

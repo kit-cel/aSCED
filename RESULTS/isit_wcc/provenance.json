@@ -1,0 +1,177 @@
+{
+ "provenance": {
+  "lib_worktree": "/home/pj9034/channel-code-lib2/.claude/worktrees/isit-ablation",
+  "lib_head": "06e3651341456c9d1408ede009a90991e0c1a44b",
+  "lib_branch": "feature/isit-transfer-noms",
+  "lib_tracked_dirty": "",
+  "so_path": "/home/pj9034/channel-code-lib2/.claude/worktrees/isit-ablation/build/noms-cp313/pkg/channel_code_lib2/channel_coding.cpython-313-x86_64-linux-gnu.so",
+  "so_md5": "26032045a3a0721e2de570a79ba45a33",
+  "ccl_file": "/home/pj9034/channel-code-lib2/.claude/worktrees/isit-ablation/build/noms-cp313/pkg/channel_code_lib2/__init__.py",
+  "asced_worktree": "/home/pj9034/aSCED/.claude/worktrees/beam_search",
+  "asced_head": "374b45be891cf0d2cba7ac802e2d1c3623192cb2",
+  "asced_branch": "beam_search",
+  "study_script_md5": {
+   "isit_transfer_alpha_collect.py": "d6a0ca1b67d583bdc8d881fbe12cf7db",
+   "isit_transfer_alpha_run.py": "7e06bb4ca0aeccf2f1eb32c2d9280e1c",
+   "isit_transfer_common.py": "6fd86f5c0d78d96864d502512ecd2830",
+   "isit_transfer_curve_run.py": "b9765385462df09447d1c0000e03f1da",
+   "isit_transfer_dump.py": "32b6b23830a2b5303d48b2218a4db56b",
+   "isit_transfer_generate_curve_manifest.py": "cbe54e02065efae3209fa2458150c3d8",
+   "isit_transfer_generate_p1_manifest.py": "4333e3639f65aa018a5c85343e15ef74",
+   "isit_transfer_generate_p1b_manifest.py": "3de9454000a22e55ef587be9fe77363a",
+   "isit_transfer_generate_p2_manifest.py": "fafc6f3df0747f46d349bf3a1572be88",
+   "isit_transfer_generate_val_manifest.py": "f92bce96e208237153fd5b3280008d5d",
+   "isit_transfer_p0.py": "14feeb020469bb429792edc5b50db3c1",
+   "isit_transfer_p1_collect.py": "845aa07a96c2c82138933c612074b11f",
+   "isit_transfer_p1_run.py": "2401b0dcab95e76b294759aeb2a239e8",
+   "isit_transfer_replay.py": "6ea28dabc1d11999a515b7d805d7bf1e",
+   "isit_transfer_repro_check.py": "7b1cc14fb5adecfceb1d95166774f207",
+   "isit_transfer_root_gate_diag.py": "93932be52e70eb62efb30c49942b2810"
+  },
+  "sec4c_rt2048_scripts": "/home/pj9034/aSCED/.claude/worktrees/beam_search/sweeps",
+  "sec4c_rt2048_script_md5": {
+   "sec4c_rt2048_collect_dumps.py": "58bac9d3a0b11ebd673c14f2a472ebf4",
+   "sec4c_rt2048_collect_test.py": "ec5cd27e2d9ecb2191f28e740088a946",
+   "sec4c_rt2048_common.py": "ca30686e4e1450b12ecd26dced61a7b5",
+   "sec4c_rt2048_dump_array.sbatch": "25b810981e90dcc04684280aab482738",
+   "sec4c_rt2048_dump_run.py": "9f3341d7a88fb854e8ed5e7abc744c36",
+   "sec4c_rt2048_generate_manifest.py": "9f7edc724569e40d1fdb6b7ebdb7ccfa",
+   "sec4c_rt2048_generate_test_manifest.py": "b79f6506fa3ec7e76845100237376aeb",
+   "sec4c_rt2048_generate_testw_manifest.py": "958270384978218c0c9cd18f3f5245a7",
+   "sec4c_rt2048_manifest.csv": "e24858f94d45445b6469f1b479f233c4",
+   "sec4c_rt2048_summary.py": "603c644eda2ed569a5087dbffa6f68af",
+   "sec4c_rt2048_test_array.sbatch": "56987418c09b4ba6e0df088ca9d7b183",
+   "sec4c_rt2048_test_manifest.csv": "973f5b108ab95c7b845bdc85a49c43df",
+   "sec4c_rt2048_test_run.py": "4c62472370f8dca8c96df79608e94982",
+   "sec4c_rt2048_testw_array.sbatch": "0f6be91f38e14140c64f9574f3c74fb0",
+   "sec4c_rt2048_testw_manifest.csv": "34473b37f9c884e77861d0f4ecfbd220",
+   "sec4c_rt2048_testw_run.py": "3b4c6c3c2010c714634e15fdf296a23e",
+   "sec4c_rt2048_verify.py": "66aa72f14badfa80014e1e2e26818cb7",
+   "sec4c_rt2048_verify.sbatch": "86bc1a117724a74b2873bfc03bcbf4cf",
+   "sec4c_rt2048_wstudy.py": "095cf32d961964cb440712e9138a1a0c"
+  },
+  "isit_wcc_scripts": "/home/pj9034/aSCED/.claude/worktrees/sim-orchestrator-6e0478/width_round/sweeps",
+  "isit_wcc_script_md5": {
+   "isit_wcc_array.sbatch": "f8dedf33d0743cb9daa08d8fec749a16",
+   "isit_wcc_collect.py": "2cb0b4b08fe7dc4f968a07d51adaf3e0",
+   "isit_wcc_common.py": "d72d7b977e1a96ab31096e2439a8b701",
+   "isit_wcc_generate_manifest.py": "57e11792a76d234f8265367b2264186d",
+   "isit_wcc_manifest.csv": "70602077b7b00ea6d47024f12eddda0e",
+   "isit_wcc_run.py": "8a611327ad5831e9f82b26b8c1272557",
+   "isit_wcc_tables.py": "0d1353d5213ead732f6a36c6536e2ca2",
+   "isit_wcc_verify.py": "48b3c81b0116b56dd7410465359a7ed8",
+   "isit_wcc_verify.sbatch": "2d2676d3598f9b726ccf30328dc2835b"
+  },
+  "selection_md5": "7c107c85bff4dae98409318e35c6f413",
+  "w_selection_md5": "e904961c178538f32af1fa5b8a404cb7",
+  "beam_search_head": "374b45be891cf0d2cba7ac802e2d1c3623192cb2",
+  "collector": "/home/pj9034/aSCED/.claude/worktrees/sim-orchestrator-6e0478/width_round/sweeps/isit_wcc_collect.py",
+  "sources": {
+   "task1": "/home/pj9034/aSCED/.claude/worktrees/beam_search/RESULTS/sec4c_rt2048/test/raw",
+   "bsd2048_paired": "/home/pj9034/aSCED/.claude/worktrees/beam_search/RESULTS/isit_ec128_bigB/raw/b2048 (job 620686)",
+   "ec128": "/home/pj9034/aSCED/.claude/worktrees/beam_search/RESULTS/isit_ec128/raw/main (job 620252)",
+   "wcc": "/home/pj9034/aSCED/.claude/worktrees/sim-orchestrator-6e0478/width_round/RESULTS/isit_wcc/test/raw",
+   "published": "/home/pj9034/aSCED/.claude/worktrees/beam_search/docs/isit/figures/data"
+  },
+  "verify": true
+ },
+ "jobs": {
+  "623419": {
+   "state": "COMPLETED",
+   "elapsed": "00:02:10",
+   "core_h": 1.1555555555555554
+  },
+  "623420_1": {
+   "state": "COMPLETED",
+   "elapsed": "00:12:51",
+   "core_h": 6.8533333333333335
+  },
+  "623420_2": {
+   "state": "COMPLETED",
+   "elapsed": "00:11:44",
+   "core_h": 6.257777777777778
+  },
+  "623420_3": {
+   "state": "COMPLETED",
+   "elapsed": "00:09:52",
+   "core_h": 5.262222222222222
+  },
+  "623420_4": {
+   "state": "COMPLETED",
+   "elapsed": "00:09:49",
+   "core_h": 5.235555555555556
+  },
+  "623420_5": {
+   "state": "COMPLETED",
+   "elapsed": "00:09:47",
+   "core_h": 5.217777777777778
+  },
+  "623420_6": {
+   "state": "COMPLETED",
+   "elapsed": "00:09:37",
+   "core_h": 5.128888888888889
+  },
+  "623420_7": {
+   "state": "COMPLETED",
+   "elapsed": "00:09:24",
+   "core_h": 5.013333333333334
+  },
+  "623420_8": {
+   "state": "COMPLETED",
+   "elapsed": "00:09:45",
+   "core_h": 5.2
+  },
+  "623420_9": {
+   "state": "COMPLETED",
+   "elapsed": "00:12:53",
+   "core_h": 6.871111111111111
+  },
+  "623421_101": {
+   "state": "COMPLETED",
+   "elapsed": "00:38:48",
+   "core_h": 20.69333333333333
+  },
+  "623421_102": {
+   "state": "COMPLETED",
+   "elapsed": "00:38:48",
+   "core_h": 20.69333333333333
+  },
+  "623421_103": {
+   "state": "COMPLETED",
+   "elapsed": "00:38:50",
+   "core_h": 20.711111111111112
+  },
+  "623421_104": {
+   "state": "COMPLETED",
+   "elapsed": "00:38:50",
+   "core_h": 20.711111111111112
+  },
+  "623421_105": {
+   "state": "COMPLETED",
+   "elapsed": "00:38:49",
+   "core_h": 20.702222222222222
+  },
+  "623421_106": {
+   "state": "COMPLETED",
+   "elapsed": "00:38:49",
+   "core_h": 20.702222222222222
+  },
+  "623421_107": {
+   "state": "COMPLETED",
+   "elapsed": "00:38:50",
+   "core_h": 20.711111111111112
+  },
+  "623421_108": {
+   "state": "COMPLETED",
+   "elapsed": "00:38:51",
+   "core_h": 20.72
+  },
+  "623421_109": {
+   "state": "COMPLETED",
+   "elapsed": "00:38:51",
+   "core_h": 20.72
+  }
+ },
+ "core_h_total": 238.56,
+ "manifest_md5": "70602077b7b00ea6d47024f12eddda0e"
+}

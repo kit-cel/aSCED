@@ -1,0 +1,11 @@
+# written by sweeps/isit_wcc_collect.py (WCC, width round 2027-01-01); candidate only, not a plotted curve
+# BSD-256*: W 64, W0 128, alpha 1, NMSA 0.675, beta 5, T 130
+# = docs/isit/figures/data/figccsds128_ded256.dat (2.5-4.5 dB, job 617121, TEST batches 0..n-1, values copied unchanged) + 2.0 dB from RESULTS/isit_ec128/raw/main/snr2 (job 620252_1, decoder bsd256rt, TEST batch 0); same configuration, lib and TEST stream rule verified (RESULTS/isit_wcc/verify/verdict.json, bsd256star_2.0)
+# effort = BP it./frame excl. scoring (as published); effort statistics: wcc_bsd256star_effort.dat
+ebn0 fer fe frames effort source_job
+2 5.385000e-02 1077 20000 2067.1476 620252
+2.5 1.587500e-02 635 40000 853.3980 617121
+3 2.492860e-03 349 140000 247.9720 617121
+3.5 3.120690e-04 362 1160000 54.4484 617121
+4 2.634330e-05 353 13400000 9.5153 617121
+4.5 1.542760e-06 398 257980000 2.5759 617121

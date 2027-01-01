@@ -1,0 +1,27 @@
+# WP F2A: small files to commit (paths relative to the mirror root
+# /home/pj9034/aSCED/.claude/worktrees/sim-orchestrator-6e0478/width_round/ = same relative layout as beam_search).
+# No raw npz, no logs, nothing under RESULTS/isit_f2a/raw/ or RESULTS/isit_f2a/tasks/.
+sweeps/isit_f2a_run.py
+sweeps/isit_f2a_bitid.py
+sweeps/isit_f2a_generate_manifest.py
+sweeps/isit_f2a_manifest.csv
+sweeps/isit_f2a_array.sbatch
+sweeps/isit_f2a_collect.py
+RESULTS/isit_f2a/cost_estimate.json
+RESULTS/isit_f2a/bitid_smoke.json
+RESULTS/isit_f2a/bitid_full.json
+RESULTS/isit_f2a/summary.json
+RESULTS/isit_f2a/summary.md
+RESULTS/isit_f2a/provenance.json
+docs/isit/width_round/f2a/STATUS.md
+docs/isit/width_round/f2a/REPORT.md
+docs/isit/width_round/f2a/files_to_commit.txt
+docs/isit/width_round/f2a/figures/data/manifest.json
+docs/isit/width_round/f2a/figures/data/fig1a_unsat_snr30_cand_tableI256.dat
+docs/isit/width_round/f2a/figures/data/fig1a_unsat_snr30_cand_common.dat
+docs/isit/width_round/f2a/figures/data/fig1a_qbeam_snr30_cand_tableI256.dat
+docs/isit/width_round/f2a/figures/data/fig1a_qbeam_snr30_cand_common.dat
+docs/isit/width_round/f2a/figures/data/fig1a_S1_snr30_cand_tableI256.dat
+docs/isit/width_round/f2a/figures/data/fig1a_S1_snr30_cand_common.dat
+docs/isit/width_round/f2a/figures/data/fig1a_genie_snr30_cand_tableI256.dat
+docs/isit/width_round/f2a/figures/data/fig1a_genie_snr30_cand_common.dat

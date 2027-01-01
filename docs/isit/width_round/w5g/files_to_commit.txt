@@ -1,0 +1,28 @@
+# W5G files to land in beam_search (paths relative to the tree root; written in the mirror tree
+# /home/pj9034/aSCED/.claude/worktrees/sim-orchestrator-6e0478/width_round/, copy 1:1). Small files only:
+# no npz, no raw shard json (RESULTS/isit_w5g/raw/), no task json, no logs.
+sweeps/isit_w5g_run.py
+sweeps/isit_w5g_verify.py
+sweeps/isit_w5g_verify.sbatch
+sweeps/isit_w5g_array.sbatch
+sweeps/isit_w5g_make_manifest.py
+sweeps/isit_w5g_manifest.csv
+sweeps/isit_w5g_collect.py
+sweeps/isit_w5g_tables.py
+RESULTS/isit_w5g/verify/verdict.json
+RESULTS/isit_w5g/verify/pilot.json
+RESULTS/isit_w5g/summary.json
+RESULTS/isit_w5g/summary.md
+RESULTS/isit_w5g/provenance.json
+RESULTS/isit_w5g/report_tables.md
+docs/isit/width_round/w5g/REPORT.md
+docs/isit/width_round/w5g/STATUS.md
+docs/isit/width_round/w5g/files_to_commit.txt
+docs/isit/width_round/w5g/figures/data/w5g_B256_role5.dat
+docs/isit/width_round/w5g/figures/data/w5g_B256_role5_effort.dat
+docs/isit/width_round/w5g/figures/data/w5g_B256_W128.dat
+docs/isit/width_round/w5g/figures/data/w5g_B256_W128_effort.dat
+docs/isit/width_round/w5g/figures/data/w5g_B2048_W64.dat
+docs/isit/width_round/w5g/figures/data/w5g_B2048_W64_effort.dat
+docs/isit/width_round/w5g/figures/data/w5g_B2048_W1024.dat
+docs/isit/width_round/w5g/figures/data/w5g_B2048_W1024_effort.dat
